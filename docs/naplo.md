@@ -34,3 +34,9 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - Az autók színe és típusa véletlen, csak a helyük és az állásuk valódi. Fotóval nem fedett utcában a régi szabály rakja le őket.
 - Tornyok: két panelmodul és tükörképeik; a fával takart oldalakat (74, 76, 80 egy része, 110 és 143 hosszú oldala) ebből egészítettem ki.
 
+3. Szinte minden panelház és tetős ház homlokzata: ablakok, franciaablakok, erkélyek, lépcsőházak, garázsok, emelt bejáratok a kukatárolóval.
+
+## Homlokzatok: honnan vannak
+- Fotóról olvasva a típusfalak; az azonos alaprajzú házak azonos oldalai ugyanazt kapták (ahol több fotó is volt, egyezett).
+- A 139-142. és 158. ház a térkép szerint ötszintes, a fotón garázs + három emelet: négy szint lett.
+- A zárt udvarok belső falairól nincs fotó, ott a régi, szabály szerinti kiosztás maradt.
