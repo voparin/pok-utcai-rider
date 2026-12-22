@@ -19,3 +19,9 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - A cseréptetős lakóházak valójában négyszintesek (garázs + 3 lakószint); az OSM csak a lakószinteket számolja. Javítva.
 - Lőpormalom utca: az 50, 84, 47 számú (map.json szerinti) ház homlokzata fotóról leolvasva; a 48-as a 47-es mintáját kapta, mert a fotóin fák takarják. A déli oldal egyforma házait három ház fotójából raktam össze.
 - Falfestmény: négy fotóból kiegyenesítve; az árnyalat közelítő.
+- Játszóterek: a játékok típusa, színe és nagyjából a helye fotóról való (2-4 m pontosság); a hátsó, takart részeken a sorrend becslés.
+- Iskola: előtér, virágágy, támfal, sorompó, lépcsőház fotóról; az aula kétszintes, a játékban még háromszintes.
+- Tesztelésnél mindig friss fejlesztői szerver kell, különben a falellenőrzés üres térképet lát.
+
+## Kész részek
+1. Iskola, Lőpormalom utca, három játszótér.

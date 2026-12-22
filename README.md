@@ -25,3 +25,11 @@ To publish, upload `dist/` to any static host (e.g. drag it onto Netlify).
 - `src/things.json`: lamps, poles, benches, bins, hydrants, cable cabinets, manholes, mailboxes, bike racks and traffic signs, from objects Mapillary recognised in street photos seen since 2023 (CC BY-SA, [Mapillary](https://www.mapillary.com) contributors), merged with OpenStreetMap. Rebuild: `node tools/fetch-features.mjs && node tools/fetch-terrain.mjs && node tools/build-things.mjs`.
 - Ground height: public AWS Terrain Tiles, with roofs and tree tops filtered out by a low percentile and smoothed. It gives the gentle fall of the land, not kerbs, steps or the railway bank.
 - Still made up: which car stands where, most tree positions, exact window and balcony order, posters, playground equipment details.
+
+## Real facades and places
+
+- `tools/fetch-pool.mjs` lists every Mapillary photo of the estate, `tools/fetch-sfm.mjs` gets the 3D point clouds made from them.
+- `tools/align.py` and `tools/align2.py` move those clouds onto the OpenStreetMap outlines; `tools/facades.py` and `tools/walls.py` then project panoramas onto the walls. They need Python with numpy, scipy and opencv.
+- What was read off the pictures is in `src/layouts.js` (walls), `src/places.js` (playgrounds, school forecourt) and `src/plants.js` (known trees and hedges).
+- `src/photo/mural.webp` is made from four Mapillary photos, so it is CC BY-SA 4.0, © Mapillary contributors.
+- `docs/naplo.md` is the work log (Hungarian).

@@ -28,14 +28,14 @@ gR=1.; gB=1.;
 vec3 ph=texture2D(tA,rot(wp)/1.7).rgb/.198; vec3 dirtc=vec3(.27,.215,.145)*mix(vec3(1.),ph,.6)*(.8+.4*n2.g); float dk=IN(a.z+(n1.g-.5)*.7); vec2 qx=dFdx(wp),qy=dFdy(wp); float ax_=dFdx(a.z),ay_=dFdy(a.z); vec2 gw=vec2(ax_*qy.y-ay_*qx.y,ay_*qx.x-ax_*qy.x)*sign(qx.x*qy.y-qx.y*qy.x); float side=(dot(gw,vec2(.75,.66))>0.?1.:-1.)*(1.4+a.z);
 if(wp.x>-263.&&wp.x<-192.&&wp.y>-95.&&wp.y<-17.){ float tw=IN(a.z); float cu=sin(wp.x*.11+wp.y*.17)*.75; vec3 tr=mix(vec3(.055,.065,.08),vec3(.33,.235,.13),smoothstep(-.05,.05,side+cu))*mix(vec3(1.),ph,.5); tr=mix(vec3(.4,.39,.36),tr,smoothstep(0.,-.1,a.z)); col=mix(col,tr,tw); } else // the two-tone rubber running path
 col=mix(col,dirtc,dk*.9);
-vec3 rub=mix(vec3(.33,.10,.065),vec3(.42,.33,.2),step(.55,n3.g))*ph; col=mix(col,rub,IN(b.z)*.92);
+vec3 rub=mix(vec3(.4,.32,.21),vec3(.25,.2,.12),smoothstep(.35,.75,n3.g*.6+n2.g*.4))*mix(vec3(1.),ph,.7); col=mix(col,rub,IN(b.z)*.92);
 vec3 pt=vec3(.17,.175,.17)*ph; pt=mix(pt,vec3(.62),smoothstep(.09,.05,abs(b.y+.6))*.6); col=mix(col,pt,IN(b.y));
 // paving: poured asphalt walks and concrete slabs
-float beh=max(step(abs(wp.x+398.+.26*(wp.y-8.)),8.),step(abs(wp.x+440.),62.)*step(abs(wp.y+30.),48.)); beh=max(beh,step(distance(wp,vec2(-400.2,-82.2)),11.)); vec2 bq=vec2(wp.x*.966+wp.y*.259,wp.y*.966-wp.x*.259)/1.6;
+float beh=max(step(abs(wp.x+398.+.26*(wp.y-8.)),8.),step(abs(wp.x+440.),62.)*step(abs(wp.y+30.),48.)); beh=max(beh,step(distance(wp,vec2(-400.2,-82.2)),11.)); float fc=step(abs(wp.x-3.5),19.6)*step(abs(wp.y+171.2),24.8); beh=max(beh,fc); vec2 bq=vec2(wp.x*.966+wp.y*.259,wp.y*.966-wp.x*.259)/1.6;
 vec3 pav=mix(vec3(.21,.205,.2)*mix(texture2D(tA,wp/2.1).rgb/.198,vec3(1.),far*.5)*(.85+.3*n3.b),texture2D(tP,bq).rgb*(.8+.35*n2.g)*1.35,beh); pav=mix(pav,pav*vec3(.6,.55,.45),smoothstep(.55,.8,n2.g*.6+n1.g*.4)*.5);
 float pk=IN(a.y); col=mix(col,vec3(.36,.35,.33)*ph,IN(a.y-.12)); col=mix(col,pav,pk); gR=mix(gR,.88,pk);
 // asphalt with patches, cracks and fluff blown to the kerb
-float rd=min(a.x,b.x), rk=IN(rd); vec3 a1=texture2D(tA,wp/2.6).rgb, a2=texture2D(tA,rot(wp)/7.1).rgb; vec3 as=mix(a1,a2,.35+.3*far)*mix(.62,.98,n3.b*.6+n2.g*.4)*vec3(1.02,1.,.97); float patchk=smoothstep(.615,.625,texture2D(nz,wp*.021+.37).b); as=mix(as,as*.5,patchk*.8);
+float rd=min(a.x,b.x), rk=IN(rd)*(1.-fc*pk); vec3 a1=texture2D(tA,wp/2.6).rgb, a2=texture2D(tA,rot(wp)/7.1).rgb; vec3 as=mix(a1,a2,.35+.3*far)*mix(.62,.98,n3.b*.6+n2.g*.4)*vec3(1.02,1.,.97); float patchk=smoothstep(.615,.625,texture2D(nz,wp*.021+.37).b); as=mix(as,as*.5,patchk*.8);
 float crack=1.-texture2D(nz,wp*.083).a; as*=1.-crack*.42*(1.-far); as*=1.-.18*smoothstep(.35,.1,abs(abs(a.x+1.9)-.7))*n2.g;
 float gut=smoothstep(-.75,-.05,rd)*smoothstep(.38,.62,n2.g*.6+n1.g*.45); as=mix(as,vec3(.6,.58,.52),gut*.3); as=mix(as,vec3(.09,.08,.065),smoothstep(-.35,0.,rd)*.35);
 col=mix(col,as,rk); gR=mix(gR,.82,rk); gK=max(max(pk,rk),max(dk,IN(b.y)));

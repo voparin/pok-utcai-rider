@@ -4,6 +4,7 @@ import { map, pts, rng, isGrass, road, path, bld, wood, pitch, play, dirt, parki
 import { barkTex } from './textures.js';
 import { photo } from './photos.js';
 import { tint } from './buildings.js';
+import { PLANTS, HEDGES, CLEAR } from './plants.js';
 export const wind = { value: 0 };
 const SPEC = { // unit trees are built at real size, then scaled a little per instance
   broad: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 2.05 }, birch: { h: 11, trunk: .13, y: 6.6, rx: 2.3, ry: 4.4, n: 140, s: 1.7 },
@@ -36,11 +37,13 @@ export function createNature(scene) {
   const put = (k, x, z, s = .8 + r() * .45) => { T_[k].push({ x, z, s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
   const pick = (x, z) => { const q = r(), p = Math.sin(x * .011) + Math.cos(z * .013); return p > 1.4 && q < .3 ? 'poplar' : q < .66 ? 'broad' : q < .78 ? 'birch' : q < .9 ? 'pine' : q < .97 ? 'willow' : 'poplar'; };
   // open lawns, judged by eye from an aerial photo: [x, z, radius]
-  const OPEN = [[-388, 100, 48], [-87, 234, 45], [413, -13, 40], [-114, -109, 24], [-330, 190, 30]], open = (x, z) => OPEN.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]);
+  const OPEN = [[-388, 100, 48], [-87, 234, 45], [413, -13, 40], [-114, -109, 24], [-330, 190, 30], ...CLEAR], open = (x, z) => OPEN.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]);
   const court = (x, z) => map.b.some(b => b.c && b.l < 10 && Math.abs(b.cx - x) < 26 && Math.abs(b.cz - z) < 26);
   const calm = (k, x, z) => (k === 'pine' || k === 'willow') && Math.min(path(x, z), road(x, z), dirt(x, z)) < (k === 'pine' ? 3.7 : 5.5) ? 'birch' : k;   // no low branches over paths
   const ok = (x, z) => road(x, z) > .5 && path(x, z) > .35 && bld(x, z) > 1.8 && parking(x, z) > .4;
-  for (const [x, z] of map.trees) if (ok(x, z)) put('broad', x, z);
+  for (const [k, x, z, s] of PLANTS) if (road(x, z) > 0 && bld(x, z) > .8) put(k, x, z, s);
+  for (const [h, ...f] of HEDGES) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += .8) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (road(x, z) > .4 && path(x, z) > .3 && bld(x, z) > .5) { put('bush', x, z, h * .8 + r() * .15); addObstacle(x, z, .5, 'hedge'); } } } }
+  for (const [x, z] of map.trees) if (ok(x, z) && !near(x, z, 3.5)) put('broad', x, z);
   for (const f of map.rows) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += 7) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (ok(x, z) && !near(x, z, 4)) put('broad', x, z); } } }
   for (let a = -.2; a < 2.6; a += .2) { const x = -400 + Math.cos(a - .9) * 9.5, z = -82 - Math.abs(Math.sin(a - .9)) * 0 + Math.sin(a - .9) * 9.5; if (ok(x, z)) put('juniper', x, z, 1.1 + r() * .4); }
   for (const [k, x, z, s] of [['pine', -386, -97, .8], ['pine', -391, -100, .9], ['poplar', -384, -104, 1.05], ['willow', -388, -45, .95]]) if (ok(x, z)) put(k, x, z, s);

@@ -6,6 +6,7 @@ export const BOUNDS = { x0: -585, x1: 505, z0: -545, z1: 415 };
 map.areas.push({ k: 'plaza', p: Array.from({ length: 16 }, (_, i) => i % 2 ? -82.2 + 7.6 * Math.sin((i >> 1) * Math.PI / 4 + .39) : -400.2 + 7.6 * Math.cos((i >> 1) * Math.PI / 4 + .39)) }); // paving round the fountain
 for (const r of map.roads) if (r.k === 'path' && r.p.some((v, i) => i % 2 === 0 && Math.hypot(v + 222, r.p[i + 1] + 64) < 9)) { r.w = 2.8; r.track = 1; } // running path
 map.areas.push({ k: 'plaza', p: [-473, -6, -438, -1, -399, 3, -400, 17, -427, 14, -437, 21, -473, 18] }); // the clock square is paved wall to wall
+map.areas.push({ k: 'plaza', p: [4.4, -195.6, 13.8, -194.6, 22.6, -193.6, 20.6, -177, 13.2, -173.2, 10.4, -152.5, 10.6, -146, 1.4, -147, 1.2, -158.6, -7.4, -170.2, -15.6, -173, -15.8, -180.6, 2.5, -178.6] }); // school forecourt
 const RANGE = 4;                                            // metres either side stored in a byte
 export const mobile = matchMedia('(pointer:coarse)').matches;
 export const N = mobile ? 2048 : 3072;

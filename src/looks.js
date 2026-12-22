@@ -12,6 +12,8 @@ export const LOOKS = {
 };
 // Buildings round the clock square: the green-roofed arcade and the orange pharmacy
 export const MARKET = { 124: { wall: '#d8c8a4', roof: '#4c6a4c', trim: '#24402f', peaks: 1 }, 138: { wall: '#b9763f', roof: '#7a4a3a', trim: '#5a3322', L: 2 } };
+// Single buildings that differ from the rule for their kind
+export const OWN = { 119: { L: 1, wall: '#7a4038', roof: '#5b4a42' } }; // the playground's wooden house
 export function lookFor(b, i, list) { // unphotographed neighbours borrow from the closest block of the same kind
   if (LOOKS[i]) return LOOKS[i]; if (!b.c) return brown; let best = [1e9, red];
   for (const k in LOOKS) { const o = list[k]; if (!o || !o.c || (o.l >= 10) !== (b.l >= 10)) continue; const d = Math.hypot(o.p[0] - b.p[0], o.p[1] - b.p[1]); if (d < best[0]) best = [d, LOOKS[k]]; } return best[1];
