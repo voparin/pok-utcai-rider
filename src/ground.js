@@ -1,18 +1,25 @@
 // One plane; the shader decides asphalt, paving, dirt or grass from the distance fields.
 import * as T from 'three';
 import { photo } from './photos.js';
+import TREES from './trees.json';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { A, B, N, SIZE, OX, OZ, map, pts, road, path, parking, DRIVE, rng, mobile } from './geo.js';
 const field = d => { const t = new T.DataTexture(d, N, N); t.magFilter = T.LinearFilter; t.minFilter = T.LinearFilter; t.needsUpdate = true; return t; };
 export const uFields = { fA: { value: null }, fB: { value: null } };
 export const GLSL_FIELDS = `uniform sampler2D fA,fB; vec4 fld(sampler2D t,vec2 w){vec2 u=(w-vec2(${OX}.,${OZ}.))/${SIZE}.; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(4.); return (texture2D(t,u)*2.-1.)*4.;}`;
+// How deep in tree shade every spot is: under the crowns the estate has bare, leaf-strewn earth instead of lawn
+function shadeMap() {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 860; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 860); g.globalCompositeOperation = 'lighter';
+  for (const [x, z, h, r] of TREES) { const R = h < 0 ? 1.5 : r * 1.15 + 1, q = g.createRadialGradient(x + 560, z + 470, 0, x + 560, z + 470, R); q.addColorStop(0, h < 0 ? '#555' : '#999'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(x + 560 - R, z + 470 - R, 2 * R, 2 * R); }
+  const t = new T.CanvasTexture(c); t.flipY = false; t.colorSpace = T.NoColorSpace; return t;
+}
 export function createGround(scene, noise) {
   uFields.fA.value = field(A); uFields.fB.value = field(B);
   const mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
   mat.onBeforeCompile = s => {
-    Object.assign(s.uniforms, uFields, { nz: { value: noise }, tG: { value: photo.grass }, tGn: { value: photo.grass_n }, tS: { value: photo.ground }, tA: { value: photo.asphalt }, tAn: { value: photo.asphalt_n }, tP: { value: photo.paving } });
+    Object.assign(s.uniforms, uFields, { nz: { value: noise }, tG: { value: photo.grass }, tGn: { value: photo.grass_n }, tS: { value: photo.ground }, tA: { value: photo.asphalt }, tAn: { value: photo.asphalt_n }, tP: { value: photo.paving }, tC: { value: shadeMap() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 wp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nwp=(modelMatrix*vec4(position,1.)).xz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 wp; uniform sampler2D nz,tG,tGn,tS,tA,tAn,tP; float gR; float gB; float gK; vec2 rot(vec2 p){return vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8);} ${GLSL_FIELDS}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 wp; uniform sampler2D nz,tG,tGn,tS,tA,tAn,tP,tC; float gR; float gB; float gK; vec2 rot(vec2 p){return vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8);} ${GLSL_FIELDS}`)
       .replace('#include <map_fragment>', `
 vec4 a=fld(fA,wp), b=fld(fB,wp); vec4 n1=texture2D(nz,wp*.55), n2=texture2D(nz,wp*.071), n3=texture2D(nz,wp*.0113);
 float aa=max(fwidth(wp.x),fwidth(wp.y))*.7+.012; float far=smoothstep(30.,140.,vViewPosition.z);
@@ -21,6 +28,8 @@ float aa=max(fwidth(wp.x),fwidth(wp.y))*.7+.012; float far=smoothstep(30.,140.,v
 float wear=smoothstep(.9,.0,min(a.y,min(a.x,a.z)))*.55+smoothstep(.62,.8,n2.b)*.5;
 vec3 g1=texture2D(tG,wp/1.9).rgb, g2=texture2D(tG,rot(wp)/5.3).rgb; vec3 grass=mix(g1,g2,clamp(.25+.5*far+(n2.g-.5),0.,1.)); grass*=mix(vec3(.62,.7,.62),vec3(1.12,1.02,.9),n2.g*.6+n3.b*.5); grass=mix(grass,grass*vec3(1.5,1.18,1.0),smoothstep(.45,.75,n3.b)*.6);
 vec3 soil=texture2D(tS,wp/2.4).rgb*vec3(.72,.62,.75); vec3 col=mix(grass,soil,clamp(wear*(.25+n1.g*1.1),0.,.9));
+vec2 cu0=(wp-vec2(-560.,-470.))/vec2(1080.,860.); float cn=cu0.x<0.||cu0.y<0.||cu0.x>1.||cu0.y>1.?0.:texture2D(tC,cu0).r;
+float bare=smoothstep(.1,.42,cn*1.25+(n2.g-.5)*.4+(n1.r-.5)*.25)*step(.02,cn); vec3 litter=mix(soil*vec3(1.1,1.02,.9),vec3(.40,.27,.13),smoothstep(.52,.7,texture2D(nz,wp*1.7).g)*.75*n2.b*1.6); col=mix(col,litter,bare*.92);
 float wd=IN(b.w); col=mix(col,mix(vec3(.10,.085,.045),vec3(.06,.085,.025),n2.g)*(.6+.8*n1.r),wd*.7);
 float fl=smoothstep(.6,.8,n2.g*.55+n3.b*.6)*(.35+.65*n1.r); col=mix(col,vec3(.62,.6,.54),fl*.32*(1.-wd));
 gR=1.; gB=1.;
@@ -33,7 +42,7 @@ vec3 pt=vec3(.17,.175,.17)*ph; pt=mix(pt,vec3(.62),smoothstep(.09,.05,abs(b.y+.6
 // paving: poured asphalt walks and concrete slabs
 float beh=max(step(abs(wp.x+398.+.26*(wp.y-8.)),8.),step(abs(wp.x+440.),62.)*step(abs(wp.y+30.),48.)); beh=max(beh,step(distance(wp,vec2(-400.2,-82.2)),11.)); float fc=step(abs(wp.x-3.5),19.6)*step(abs(wp.y+171.2),24.8); beh=max(beh,fc); vec2 bq=vec2(wp.x*.966+wp.y*.259,wp.y*.966-wp.x*.259)/1.6;
 vec3 pav=mix(vec3(.21,.205,.2)*mix(texture2D(tA,wp/2.1).rgb/.198,vec3(1.),far*.5)*(.85+.3*n3.b),texture2D(tP,bq).rgb*(.8+.35*n2.g)*1.35,beh); pav=mix(pav,pav*vec3(.6,.55,.45),smoothstep(.55,.8,n2.g*.6+n1.g*.4)*.5);
-float pk=IN(a.y); col=mix(col,vec3(.36,.35,.33)*ph,IN(a.y-.12)); col=mix(col,pav,pk); gR=mix(gR,.88,pk);
+float pk=IN(a.y); { float lz=205.5+.125*wp.x; float gp=step(-46.,wp.x)*step(wp.x,176.)*step(abs(wp.y-lz+.5),7.5); vec2 q=vec2(wp.x*.992+wp.y*.124,wp.y*.992-wp.x*.124)/vec2(.6,.4); vec2 f=abs(fract(q+vec2(.5*mod(floor(q.y),2.),0.))-.5); float hole=(1.-smoothstep(.3,.36,f.x))*(1.-smoothstep(.12,.19,f.y))*(1.-far*.6); pav=mix(pav,mix(vec3(.42,.39,.34)*ph,mix(soil,grass,n2.b),hole),gp); } col=mix(col,vec3(.36,.35,.33)*ph,IN(a.y-.12)); col=mix(col,pav,pk); gR=mix(gR,.88,pk);
 // asphalt with patches, cracks and fluff blown to the kerb
 float rd=min(a.x,b.x), rk=IN(rd)*(1.-fc*pk); vec3 a1=texture2D(tA,wp/2.6).rgb, a2=texture2D(tA,rot(wp)/7.1).rgb; vec3 as=mix(a1,a2,.35+.3*far)*mix(.62,.98,n3.b*.6+n2.g*.4)*vec3(1.02,1.,.97); float patchk=smoothstep(.615,.625,texture2D(nz,wp*.021+.37).b); as=mix(as,as*.5,patchk*.8);
 float crack=1.-texture2D(nz,wp*.083).a; as*=1.-crack*.42*(1.-far); as*=1.-.18*smoothstep(.35,.1,abs(abs(a.x+1.9)-.7))*n2.g;

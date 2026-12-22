@@ -8,6 +8,11 @@ map.areas.push({ k: 'plaza', p: Array.from({ length: 16 }, (_, i) => i % 2 ? -82
 for (const r of map.roads) if (r.k === 'path' && r.p.some((v, i) => i % 2 === 0 && Math.hypot(v + 222, r.p[i + 1] + 64) < 9)) { r.w = 2.8; r.track = 1; } // running path
 map.areas.push({ k: 'plaza', p: [-473, -6, -438, -1, -399, 3, -400, 17, -427, 14, -437, 21, -473, 18] }); // the clock square is paved wall to wall
 map.areas.push({ k: 'plaza', p: [4.4, -195.6, 13.8, -194.6, 22.6, -193.6, 20.6, -177, 13.2, -173.2, 10.4, -152.5, 10.6, -146, 1.4, -147, 1.2, -158.6, -7.4, -170.2, -15.6, -173, -15.8, -180.6, 2.5, -178.6] }); // school forecourt
+// the lane behind Lőpormalom utca: one car wide, with grass pavers in front of the garages on its north side
+export const LANE = [-65.2, 185.1, -55.8, 197.6, -50.3, 201.6, -20.5, 207.7, 20.2, 213.1, 54.9, 217.6, 67.9, 219.3, 92.6, 223, 171.9, 232];
+const laneZ = x => { for (let i = 2; i < LANE.length; i += 2) if (x <= LANE[i]) return LANE[i - 1] + (LANE[i + 1] - LANE[i - 1]) * (x - LANE[i - 2]) / (LANE[i] - LANE[i - 2]); return 232; };
+for (const r of map.roads) if (r.k === 'living_street' && r.p.length > 3 && Math.abs(laneZ(r.p[0]) - r.p[1]) < .5 && Math.abs(laneZ(r.p.at(-2)) - r.p.at(-1)) < .5) { r.w = 3.4; r.lane = 1; }
+for (const i of [55, 57, 58, 59, 61, 63]) { const p = map.b[i].p, a = [p[16], p[17]], b = [p[4], p[5]]; map.areas.push({ k: 'plaza', p: [...a, ...b, b[0] - 1, laneZ(b[0] - 1), (a[0] + b[0]) / 2, laneZ((a[0] + b[0]) / 2), a[0] - 1, laneZ(a[0] - 1)] }); }
 export const seenCars = new Set(parked.seen.map(c => c.join())); // 8 m cells where photos show which cars stand there
 for (const [x0, z0, x1, z1, nx, nz, d] of parked.bays) map.areas.push({ k: 'parking', bay: 1, p: [x0, z0, x1, z1, x1 + nx * d, z1 + nz * d, x0 + nx * d, z0 + nz * d] });
 const RANGE = 4;                                            // metres either side stored in a byte

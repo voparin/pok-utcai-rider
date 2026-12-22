@@ -40,3 +40,5 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - Fotóról olvasva a típusfalak; az azonos alaprajzú házak azonos oldalai ugyanazt kapták (ahol több fotó is volt, egyezett).
 - A 139-142. és 158. ház a térkép szerint ötszintes, a fotón garázs + három emelet: négy szint lett.
 - A zárt udvarok belső falairól nincs fotó, ott a régi, szabály szerinti kiosztás maradt.
+4. A Lőpormalom utca mögötti szervizút: valódi szélesség, gyephézagos beállók, betonfalas fehér kerítés, hátsó garázsok; avaros föld a fák alatt az egész telepen.
+- A szervizút fáit és cserjéit kézzel, fotó alapján ültettem (ott nincs jól illesztett kép), a helyük 3-5 m pontosságú. A házak hátsó oldalának kiosztása két fotóból általánosítva.

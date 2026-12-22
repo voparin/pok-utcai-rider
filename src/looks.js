@@ -8,6 +8,7 @@ export const LOOKS = {
   118: green, 122: { g: '#33524a', r: '#3f6f58', s: '#b8492f' }, 135: { g: '#e2dfd5', r: '#b06a3a', s: '#c99c3c', solid: 1 }, 136: { g: '#33463c', r: '#4a4a3e', s: '#b3a58f' }, 139: red, 140: red, 141: red, 142: red, 145: green, 146: green, 148: { g: '#7a3a2c', r: '#7c3c2e', s: '#a86048' }, 149: { g: '#d9d4c5', r: '#a5502f', s: '#cd8a3e' }, 156: { g: '#1f6a48', r: '#a5502f', s: '#c9793f' }, 158: { g: '#1f6a48', r: '#4f7f68', s: '#d9d5c8' },
   162: { g: '#d9d4c5', r: '#7d3b2c', s: '#cbb46a' }, 163: { g: '#e2dfd5', r: '#5d9270', s: '#d8bd3e', solid: 1, b: '#e4e0d6' }, 164: { g: '#e2dfd5', r: '#b04f34', s: '#bfb09a', b: '#e4e0d6' }, 181: { ...blue, r: '#8fa58c' }, 182: { ...blue, r: '#8a3d34', s: '#8a3d34' }, 183: { ...blue, s: '#9a4238' }, 184: { ...blue, r: '#8a4a3c', s: '#8a3d34' }, 185: blue, 186: { ...blue, s: '#d2b052' }, 187: blue,
   87: { g: '#a5573c', r: '#e4e2da', s: '#c9b190', w: '#c6b296', b: '#a8604a' }, 88: { g: '#a5573c', r: '#e4e2da', s: '#a8604a', w: '#cbbca4', b: '#a8604a' }, 102: { g: '#a5573c', r: '#7d8184', s: '#c9b99c', w: '#cfc2a8', b: '#a8604a' }, 103: { g: '#a5573c', r: '#e4e2da', s: '#c9b99c', w: '#cfc2a8', b: '#a8604a' },
+  ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].map(i => [i, { ...brown, g: '#6b4536' }])),
   49: { ...brown, g: '#a83228' }, 51: { ...brown, g: '#a83228' }, 52: { ...brown, g: '#6f4d3a' }, 53: { ...brown, g: '#6f4d3a' }, 54: { ...brown, g: '#93503a' },
   48: { ...brown, g: '#a8322a', r: '#a8322a' },
 };

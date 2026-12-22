@@ -48,7 +48,10 @@ const PITCHED = Object.fromEntries([
   // blue four-storey blocks: flats down to the ground, wide loggias
   ...[185, 186, 187].flatMap(b => [[b + '_2', ['_.6 W2.8 N1.8 _.4 B5 _.4 W2.8 _.6 H2.8 _.6 W2.8 _.4 B5 _.4 N1.8 W2.8 _', '_.6 W2.8 N1.8 _.4 B5 _.4 W2.8 _.6 d2.8 _.6 W2.8 _.4 B5 _.4 N1.8 W2.8 _']], [b + '_0', Array(2).fill('_.6 W2.8 _.5 N1.8 W2.8 B5 N1.8 W2.8 _ W2.8 N1.8 B5 W2.8 N1.8 _.5 W2.8 _.6')], [b + '_1', BARE], [b + '_3', BARE]]),
 ]);
+// backs of the houses south of Lőpormalom utca, stepping out towards the lane
+const BACK = { 7: ['W2.6 B3.4', 'g g'], 5: ['W3 N1.6 W', 'g g'], 3: ['B3.4 _', 'g g'], 1: ['W2.6', 'g'], 9: BARE, 0: ['_ W2.6 _1', BARE[0]], 8: ['_ N1.8 _', BARE[0]], 10: ['_ W2.6 _', BARE[0]], 2: BARE, 4: BARE, 6: BARE };
 export const WALLS = {
+  ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].flatMap(b => Object.entries(BACK).map(([k, w]) => [b + '_' + k, w]))),
   ...PITCHED,
   ...TOWERS, ...BLOCKS,
   // Lőpormalom utca, north side
