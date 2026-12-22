@@ -52,7 +52,7 @@ if __name__ == '__main__':
     ctx = mp.get_context('fork'); ks = [os.path.basename(f)[:-2] for f in glob.glob(R + 'photos/sfm/*.z')]
     with ctx.Pool(9) as p: CL = {k: v for k, v in p.imap_unordered(load, ks, 16) if v}
     import cv2; full = A.field(); i0, j0 = int((Z0 - A.Z0) / S), int((X0 - A.X0) / S); wall = np.exp(-(full[i0:i0 + N, j0:j0 + N] / .8) ** 2); good = {}; print(len(CL), 'usable clouds', flush=True)
-    for step in range(8):
+    for step in range(int(sys.argv[1]) if len(sys.argv) > 1 else 8):
         F = wall
         if good:
             m = sum((raster(place(*CL[k][:2], v)) > 0).astype(np.float32) for k, v in good.items()); F = np.maximum(wall, np.clip(cv2.GaussianBlur((np.minimum(m, 4) / 4).astype(np.float32), (0, 0), 1.1) * 1.8, 0, 1))
@@ -60,6 +60,6 @@ if __name__ == '__main__':
         with ctx.Pool(9) as p: res = dict(p.imap_unordered(trio, todo, 4))
         new = {k: v for k, v in res.items() if v and v[8] < 1.8 and v[9] < 1.5 and v[10] < .05 and v[4] > .13 and math.hypot(v[0], v[1]) < 13.3}
         good.update(new); print('round', step, 'new', len(new), 'total', len(good), flush=True)
-        if len(new) < 12: break
+        if len(new) < 5: break
     out = {k: None for k in ks}; out.update({k: [*v[:3], 0, max(.31, v[4]), max(400, v[5]), *v[6:]] for k, v in good.items()}); json.dump(out, open(R + 'photos/align.json', 'w'))
     s = json.load(open(R + 'photos/align-stage1.json')); d = [math.hypot(v[0] - s[k][0], v[1] - s[k][1]) for k, v in good.items() if s.get(k) and s[k][4] > .3 and s[k][5] > 400]; print('versus stage 1:', len(d), 'shared,', sum(x < 1.5 for x in d), 'agree')

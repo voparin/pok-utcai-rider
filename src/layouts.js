@@ -4,7 +4,19 @@
 // Upper: W wide window, N narrow window, F french window, P pair, H stairwell glass, B balcony, _ bare wall
 // Ground: same capitals for flats, or g garage, d door, w window, v ventilation door, s shop front, _ bare wall, n narrow window
 const south = ['_1.4 W3 N2 F2.6 H2.8 F2.4 N2.6 W3 _', '_1.4 W3 N2 F2.6 d2.8 F2.4 N2.6 W3 _'], garden = ['B3.4 N2.6 W2.6 W2.7 N1.8 B3.6 N1.8 B4 W3.2 N2 W3 _.8 B3.6 N1.6 W3 _.6 B3.8 N1.6 W3 N2', 'w g g g g g g g g d g g g g g d g g'];
+// Ten-storey towers: two panel modules, 27 m and 16 m, and their mirror images; gable ends have one window on each side of a glazed slit
+const LONG = 'W3.2 N1.4 B3.4 W3.1 N1.7 B3.4 B3.4 N1.5 W', SHORT = 'W3.2 N1.8 B3.4 W3.6 N1.7 W', turn = q => q.split(' ').reverse().join(' '), END = '_2.7 W2.5 _.9 H1 _.9 W2.5 _', GG = 'g g d g g g';
+// edges in the order long, short, gable, long, short, gable (m = mirrored), with the ground floor of each where a photo shows it
+const tower = (i, e, m, g) => e.map((k, n) => [i + '_' + k, [n % 3 === 2 ? END : m ? turn(n % 3 ? SHORT : LONG) : n % 3 ? SHORT : LONG, g[n] || (n % 3 ? 'g g g' : GG)]]);
+const TOWERS = Object.fromEntries([
+  tower(73, [0, 2, 3, 4, 6, 7], 0, ['g3.5 g d4 s s g', 'g g g g d', 'g g g', 0, 's s s', '_ d _']), tower(77, [0, 2, 3, 4, 6, 7], 0, ['g3.5 w d g g g', '_ v _ v d', 'v _ d v d', 0, 's s s', 'w w']), tower(80, [0, 2, 3, 4, 6, 7], 0, []),
+  tower(72, [2, 0, 7, 6, 4, 3], 1, ['s s s s s s', 's s d', 's s s', 's s s s s s', 'd s s', 's s s']), tower(74, [2, 0, 7, 6, 4, 3], 1, [0, 0, 's s s', 's s s d w w', 0, 'g g g']), tower(76, [2, 0, 7, 6, 4, 3], 1, [0, 'g d w w', 'w w w', 'w g s d w w', 0, 'g g g']),
+  // the two long ones are a plain and a mirrored tower joined by a middle part
+  [['110_11', [LONG, 'g d s s g s']], ['110_9', [SHORT, 's s s']], ['110_10', [END, 's s s']], ['110_3', [turn(LONG), '_ _ _ d g g']], ['110_5', [turn(SHORT), 'd d d d']], ['110_4', [END, '_ d _']], ['143_6', [LONG, 'w s d s w w']], ['143_4', [SHORT, 's s s d']], ['143_5', [END, 's s s']], ['143_10', [turn(LONG), 'w w s s d w']], ['143_0', [turn(SHORT), 'w w w']], ['143_11', [END, 'w w w']],
+    ...['110_1', '143_8'].map(k => [k, ['N2.9 N2 W2.9 B3.2 N1.8 W3 _ W3 N1.9 B3.2 W3.2 N2 N2', 's s s s s s s d']]), ...['110_7', '143_2'].map(k => [k, [turn(LONG).replace(/^W /, 'W3 ') + ' ' + LONG, 'w w s s d w w d s s w w']])],
+].flat());
 export const WALLS = {
+  ...TOWERS,
   // Lőpormalom utca, north side
   '50_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
   '84_7': ['B3.5 N2 W2.8 W3.2 N2 B4 N1.6 B4 W3.2 N2 W3 _1.4 B4.2 N2 B3.9 W3 W3.1 N2.3 _1.2', 'w g g g g g g g g d g g g g g g g g'], '47_7': garden, '48_6': garden,

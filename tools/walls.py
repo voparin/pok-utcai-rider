@@ -3,7 +3,7 @@ Resumable. Usage: python walls.py [seconds]. Writes photos/walls/<building>_<edg
 import sys, os, json, time, concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2, facades as F
-O = F.R + 'photos/walls/'; os.makedirs(O, exist_ok=True); end = time.time() + float(sys.argv[1] if len(sys.argv) > 1 else 60)
+O = F.R + os.environ.get('SHEETS', 'photos/walls/'); os.makedirs(O, exist_ok=True); end = time.time() + float(sys.argv[1] if len(sys.argv) > 1 else 60)
 jobs = []
 for i, b in enumerate(F.MAP['b']):
     c = F.POLY[i].mean(0)

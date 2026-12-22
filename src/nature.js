@@ -5,6 +5,7 @@ import { barkTex } from './textures.js';
 import { photo } from './photos.js';
 import { tint } from './buildings.js';
 import { PLANTS, HEDGES, CLEAR } from './plants.js';
+import TREES from './trees.json';
 export const wind = { value: 0 };
 const SPEC = { // unit trees are built at real size, then scaled a little per instance
   broad: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 2.05 }, birch: { h: 11, trunk: .13, y: 6.6, rx: 2.3, ry: 4.4, n: 140, s: 1.7 },
@@ -36,9 +37,6 @@ export function createNature(scene) {
   const near = (x, z, d) => { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const t of grid.get(((x / 4 | 0) + i) + ',' + ((z / 4 | 0) + j)) || []) if (Math.hypot(t[0] - x, t[1] - z) < d) return true; return false; };
   const put = (k, x, z, s = .8 + r() * .45) => { T_[k].push({ x, z, s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
   const pick = (x, z) => { const q = r(), p = Math.sin(x * .011) + Math.cos(z * .013); return p > 1.4 && q < .3 ? 'poplar' : q < .66 ? 'broad' : q < .78 ? 'birch' : q < .9 ? 'pine' : q < .97 ? 'willow' : 'poplar'; };
-  // open lawns, judged by eye from an aerial photo: [x, z, radius]
-  const OPEN = [[-388, 100, 48], [-87, 234, 45], [413, -13, 40], [-114, -109, 24], [-330, 190, 30], ...CLEAR], open = (x, z) => OPEN.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]);
-  const court = (x, z) => map.b.some(b => b.c && b.l < 10 && Math.abs(b.cx - x) < 26 && Math.abs(b.cz - z) < 26);
   const calm = (k, x, z) => (k === 'pine' || k === 'willow') && Math.min(path(x, z), road(x, z), dirt(x, z)) < (k === 'pine' ? 3.7 : 5.5) ? 'birch' : k;   // no low branches over paths
   const ok = (x, z) => road(x, z) > .5 && path(x, z) > .35 && bld(x, z) > 1.8 && parking(x, z) > .4;
   for (const [k, x, z, s] of PLANTS) if (road(x, z) > 0 && bld(x, z) > .8) put(k, x, z, s);
@@ -47,15 +45,19 @@ export function createNature(scene) {
   for (const f of map.rows) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += 7) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (ok(x, z) && !near(x, z, 4)) put('broad', x, z); } } }
   for (let a = -.2; a < 2.6; a += .2) { const x = -400 + Math.cos(a - .9) * 9.5, z = -82 - Math.abs(Math.sin(a - .9)) * 0 + Math.sin(a - .9) * 9.5; if (ok(x, z)) put('juniper', x, z, 1.1 + r() * .4); }
   for (const [k, x, z, s] of [['pine', -386, -97, .8], ['pine', -391, -100, .9], ['poplar', -384, -104, 1.05], ['willow', -388, -45, .95]]) if (ok(x, z)) put(k, x, z, s);
-  // OSM only knows some of the trees; fill lawns the way the estate really looks: thick with green.
-  const step = 7;
-  for (let gz = OZ + 10; gz < OZ + SIZE - 10; gz += step) for (let gx = OX + 10; gx < OX + SIZE - 10; gx += step) {
-    const x = gx + r() * step, z = gz + r() * step, w = wood(x, z) < 0, clump = Math.sin(x * .045 + 1) * Math.cos(z * .05) * .5 + .5;
-    if (!isGrass(x, z, .9) || bld(x, z) < 3.4 || near(x, z, w ? 3.5 : 5.2)) continue;
-    const railway = x < -485 && z < 250 && x > -545 + 0; if (railway || open(x, z)) continue;
-    if (r() < (w ? .85 : court(x, z) ? .7 : .32 + clump * .4) * (mobile ? .75 : 1)) put(w && r() < .4 ? 'poplar' : calm(pick(x, z), x, z), x, z);
+  // Measured trees (tools/plant.py): place and size are real, the species is a guess from height and crown.
+  for (const [x, z, h, R] of TREES) {
+    if (h < 0) { if (isGrass(x, z, .3) && bld(x, z) > .7 && !(mobile && r() < .4)) put('bush', x, z, -h * .62 + r() * .15); continue; }
+    if (!ok(x, z) || near(x, z, h > 8 ? 3.2 : 2.6) || CLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) || (mobile && r() < .25)) continue;
+    const q = r(), k = h > 17 && R < 4.5 && q < .6 ? 'poplar' : R > 4 && q > .94 ? 'willow' : q < .7 ? 'broad' : q < .84 ? 'birch' : 'pine', K = calm(k, x, z);
+    put(K, x, z, Math.min(1.7, Math.max(.42, h / SPEC[K].h)));
   }
-  for (let i = 0; i < (mobile ? 1500 : 4200); i++) { const x = BOUNDS.x0 + r() * (BOUNDS.x1 - BOUNDS.x0), z = BOUNDS.z0 + r() * (BOUNDS.z1 - BOUNDS.z0), b = bld(x, z); if (isGrass(x, z, .9) && b > 1.1 && (b < 3 || wood(x, z) < 0 || r() < .12) && !(x < -485 && z < 250)) put(b > 2.6 && r() < .22 ? 'juniper' : 'bush', x, z, .6 + r() * .9); }
+  // The canopy map ends at the edge of the estate; beyond it woods are filled loosely
+  for (let gz = OZ + 10; gz < OZ + SIZE - 10; gz += 7) for (let gx = OX + 10; gx < OX + SIZE - 10; gx += 7) {
+    const x = gx + r() * 7, z = gz + r() * 7, w = wood(x, z) < 0; if (x > -558 && x < 518 && z > -468 && z < 388) continue;
+    if (isGrass(x, z, .9) && bld(x, z) > 3.4 && !near(x, z, w ? 3.5 : 6) && r() < (w ? .85 : .4)) put(w && r() < .4 ? 'poplar' : calm(pick(x, z), x, z), x, z);
+  }
+  for (let i = 0; i < (mobile ? 1500 : 4200); i++) { const x = BOUNDS.x0 + r() * (BOUNDS.x1 - BOUNDS.x0), z = BOUNDS.z0 + r() * (BOUNDS.z1 - BOUNDS.z0), b = bld(x, z); if (isGrass(x, z, .9) && b > 1.1 && ((b < 3 && r() < .5) || wood(x, z) < 0 || r() < .02) && !(x < -485 && z < 250)) put(b > 2.6 && r() < .22 ? 'juniper' : 'bush', x, z, .6 + r() * .9); }
   const shaderSway = m => { m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wind;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2; float sw=position.y*.006; transformed.x+=sin(wind*1.1+ph)*sw+sin(wind*3.7+position.x*2.+position.y)*.025; transformed.z+=cos(wind*.9+ph)*sw+cos(wind*3.1+position.z*2.)*.02;\n#endif'); s.fragmentShader = s.fragmentShader.replace('#include <alphatest_fragment>', '{ vec2 a=dFdx(vMapUv*512.),b=dFdy(vMapUv*512.); diffuseColor.a*=1.+max(0.,.25*log2(max(dot(a,a)*dot(b,b),1e-6)))*.32; vec3 fc=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))); diffuseColor.a*=smoothstep(.12,.34,abs(dot(fc,normalize(vViewPosition))))*smoothstep(.5,1.3,length(vViewPosition)); }\n#include <alphatest_fragment>').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS>0\nreflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*pow(max(dot(-geometryViewDir,directionalLights[0].direction),0.),3.)*.22;\n#endif'); }; return m; };
   const sets = [];
   for (const k in T_) {

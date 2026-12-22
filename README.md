@@ -33,3 +33,4 @@ To publish, upload `dist/` to any static host (e.g. drag it onto Netlify).
 - What was read off the pictures is in `src/layouts.js` (walls), `src/places.js` (playgrounds, school forecourt) and `src/plants.js` (known trees and hedges).
 - `src/photo/mural.webp` is made from four Mapillary photos, so it is CC BY-SA 4.0, © Mapillary contributors.
 - `docs/naplo.md` is the work log (Hungarian).
+- `tools/fetch-canopy.py`, `fetch-masks.py`, `carve.py`, `contacts.py`, `trees.py` and `plant.py` make `src/trees.json`; `tools/parked.py` makes `src/parked.json`. Tree canopy heights: Meta and World Resources Institute, High Resolution Canopy Height Maps, CC BY 4.0. Everything else in them is derived from Mapillary photos (CC BY-SA 4.0).

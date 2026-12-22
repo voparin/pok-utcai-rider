@@ -25,3 +25,12 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 
 ## Kész részek
 1. Iskola, Lőpormalom utca, három játszótér.
+2. Fák, bokrok, parkoló autók az egész telepen; a hét tízemeletes homlokzata.
+
+## Fák és autók: honnan vannak
+- 3792 jól illesztett 360°-os kép (minden évből) növény- és autókörvonalai, 610 pontfelhő, és a Meta/WRI 1 m-es lombkorona-térképe (CC BY 4.0).
+- Az utcák mentén a fák, bokrok, autósorok helye mért (1-3 m). Az udvarok belsejében a lombkorona-térkép csúcsai adják: ott a folt valódi, az egyes törzsek helye közelítés.
+- A fafaj mindenhol becslés magasság és koronaszélesség alapján. A lombkorona-térkép néhány éves felvételen alapul, azóta kivágott fák szerepelhetnek, ha az utcáról nem látszik a helyük.
+- Az autók színe és típusa véletlen, csak a helyük és az állásuk valódi. Fotóval nem fedett utcában a régi szabály rakja le őket.
+- Tornyok: két panelmodul és tükörképeik; a fával takart oldalakat (74, 76, 80 egy része, 110 és 143 hosszú oldala) ebből egészítettem ki.
+
