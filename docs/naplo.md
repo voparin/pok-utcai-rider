@@ -42,3 +42,5 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - A zárt udvarok belső falairól nincs fotó, ott a régi, szabály szerinti kiosztás maradt.
 4. A Lőpormalom utca mögötti szervizút: valódi szélesség, gyephézagos beállók, betonfalas fehér kerítés, hátsó garázsok; avaros föld a fák alatt az egész telepen.
 - A szervizút fáit és cserjéit kézzel, fotó alapján ültettem (ott nincs jól illesztett kép), a helyük 3-5 m pontosságú. A házak hátsó oldalának kiosztása két fotóból általánosítva.
+5. Aszfaltos kihajtó a garázsok előtt, alacsonyabb szegélykő, melegebb aszfaltszín, szárazabb gyep, avar a fák alatt, aljnövényzet (401 bokor) ott, ahol a fotókon térdtől koronáig zöld látszik.
+- A kihajtók alakja számított (garázsajtótól a legközelebbi útig, legfeljebb 11 m), nem fotóról mért. Az aljnövényzet egyes bokrainak helye véletlen a sűrű sávon belül.

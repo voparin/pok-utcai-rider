@@ -1,6 +1,7 @@
 // Map data, distance fields and road graph. Everything else asks this module "what is here?".
 import raw from './map.json';
 import parked from './parked.json';
+import { WALLS, bays } from './layouts.js';
 export const map = raw;
 export const SIZE = 1280, OX = -680, OZ = -660;           // field covers OX..OX+SIZE, OZ..OZ+SIZE
 export const BOUNDS = { x0: -585, x1: 505, z0: -545, z1: 415 };
@@ -13,6 +14,13 @@ export const LANE = [-65.2, 185.1, -55.8, 197.6, -50.3, 201.6, -20.5, 207.7, 20.
 const laneZ = x => { for (let i = 2; i < LANE.length; i += 2) if (x <= LANE[i]) return LANE[i - 1] + (LANE[i + 1] - LANE[i - 1]) * (x - LANE[i - 2]) / (LANE[i] - LANE[i - 2]); return 232; };
 for (const r of map.roads) if (r.k === 'living_street' && r.p.length > 3 && Math.abs(laneZ(r.p[0]) - r.p[1]) < .5 && Math.abs(laneZ(r.p.at(-2)) - r.p.at(-1)) < .5) { r.w = 3.4; r.lane = 1; }
 for (const i of [55, 57, 58, 59, 61, 63]) { const p = map.b[i].p, a = [p[16], p[17]], b = [p[4], p[5]]; map.areas.push({ k: 'plaza', p: [...a, ...b, b[0] - 1, laneZ(b[0] - 1), (a[0] + b[0]) / 2, laneZ((a[0] + b[0]) / 2), a[0] - 1, laneZ(a[0] - 1)] }); }
+// every garage has a paved way out: from the doors to the nearest road within 11 m
+for (const key in WALLS) {
+  const [b, e] = key.split('_').map(Number), p = map.b[b].p, n = p.length / 2, ax = p[2 * e], az = p[2 * e + 1], dx = p[(2 * e + 2) % (2 * n)] - ax, dz = p[(2 * e + 3) % (2 * n)] - az, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, nx = uz, nz = -ux; let run = null;
+  const g = bays(key, L)[1].filter(q => q[2] === 'g').sort((s, t) => s[0] - t[0]), out = (x, z) => { for (let d = 1; d < 11; d += .5) { const X = x + nx * d, Z = z + nz * d; for (const r of map.roads) if (r.w > 3 && r.k !== 'footway' && r.k !== 'path') for (let i = 0; i + 3 < r.p.length; i += 2) { const vx = r.p[i + 2] - r.p[i], vz = r.p[i + 3] - r.p[i + 1], t = Math.max(0, Math.min(1, ((X - r.p[i]) * vx + (Z - r.p[i + 1]) * vz) / (vx * vx + vz * vz || 1))); if (Math.hypot(X - r.p[i] - vx * t, Z - r.p[i + 1] - vz * t) < r.w / 2) return d + .6; } } return 0; };
+  const flush = () => { if (!run) return; const [s, t] = run, q = v => [ax + ux * v, az + uz * v], S = q(s), E = q(t), ds = out(...S), dt = out(...E); run = null; if (ds && dt) map.areas.push({ k: 'parking', bay: 1, p: [...S, ...E, E[0] + nx * dt, E[1] + nz * dt, S[0] + nx * ds, S[1] + nz * ds] }); };
+  for (const [s, t] of g) { if (run && s - run[1] < 3.2) run[1] = t; else { flush(); run = [s, t]; } } flush();
+}
 export const seenCars = new Set(parked.seen.map(c => c.join())); // 8 m cells where photos show which cars stand there
 for (const [x0, z0, x1, z1, nx, nz, d] of parked.bays) map.areas.push({ k: 'parking', bay: 1, p: [x0, z0, x1, z1, x1 + nx * d, z1 + nz * d, x0 + nx * d, z0 + nz * d] });
 const RANGE = 4;                                            // metres either side stored in a byte

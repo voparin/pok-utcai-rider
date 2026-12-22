@@ -44,4 +44,10 @@ for r, i, j in sorted(((rw[i, j], i, j) for i, j in zip(*np.nonzero((rw == nd.ma
     if taken[i, j] or bad[y, u] or q[1][y, u] < .35: continue
     a = slice(max(0, i - 2), i + 3), slice(max(0, j - 2), j + 3); taken[a] = True; tall = q[2][y, u] > .6; low = q[1][y, u] < .55
     out.append([round(j / 2 + X0 + .25, 1), round(i / 2 + Z0 + .25, 1), -(2.4 if tall else .9 if low else 1.6), 1]); count['shrub'] = count.get('shrub', 0) + 1
+# thicket: where photos see green from knee to crown height just behind the edge, fill the undergrowth
+thick = (np.minimum(q[1], q[2]) > .78) & (q[3] > .6) & nd.binary_dilation((q[2] < .45) & (look[2] > 1), iterations=5) & (look[2] > 1.2) & (bad == 0); seenb = {}
+for y, u in g.permutation(np.argwhere(thick)):
+    k = (u // 2, y // 2)
+    if any((k[0] + a, k[1] + b) in seenb for a in (-1, 0, 1) for b in (-1, 0, 1)): continue
+    seenb[k] = 1; out.append([round(float(u + X0 + g.random()), 1), round(float(y + Z0 + g.random()), 1), -round(float(1.7 + g.random() * 1.1), 1), 1]); count['thicket'] = count.get('thicket', 0) + 1
 json.dump(out, open(R + 'src/trees.json', 'w'), separators=(',', ':')); a = np.array(out[:n]); print(count, 'trees', n, 'height', np.percentile(a[:, 2], [10, 50, 90]).round(1), os.path.getsize(R + 'src/trees.json'))
