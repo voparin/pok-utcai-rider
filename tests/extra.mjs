@@ -1,0 +1,9 @@
+import './env.mjs';
+import {chromium} from 'playwright-core';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log(e.message));
+await p.goto('http://localhost:5199/#debug');await p.waitForFunction(()=>document.body.classList.contains('ready'));await p.waitForTimeout(1300);await p.click('#start');await p.waitForTimeout(2400);await p.screenshot({path:'s_fly.png'});await p.waitForFunction(()=>__ride.state()=='ride');
+await p.keyboard.down('Shift');await p.keyboard.down('w');await p.waitForTimeout(2500);await p.screenshot({path:'s_sprint.png'});await p.keyboard.up('w');await p.keyboard.up('Shift');
+console.log(await p.evaluate(()=>{const h=__ride.traffic.hev.trains;__ride.bike.place(-478,40,-1.9);let o=[];for(const t of h){let best=[1e9];for(let d=0;d<t.k.len;d+=5){const q=t.k.at(d),l=Math.hypot(q[0]+515,q[1]-40);if(l<best[0])best=[l,d]}t.d=best[1]-t.dir*10+t.dir*30;o.push([t.k.len|0,best])}return JSON.stringify(o)}));await p.waitForTimeout(500);await p.screenshot({path:'s_hev.png'});
+await p.keyboard.press('m');await p.waitForTimeout(700);await p.screenshot({path:'s_map.png'});await p.keyboard.press('Escape');await p.evaluate(()=>{__ride.go(-120,-60);__ride.setTime(2)});await p.waitForTimeout(700);await p.screenshot({path:'s_night.png'});
+// long run: traffic and people keep moving without NaN
+console.log(await p.evaluate(()=>{const t=__ride.traffic;for(let i=0;i<9000;i++)t.update(.033,i*.033,__ride.bike);return{cars:t.cars.filter(c=>!isFinite(c.x)).length,moving:t.cars.filter(c=>c.v>.5).length,of:t.cars.length,ppl:t.crowd.flatMap(c=>c.L).filter(m=>!isFinite(m.x)).length,out:t.cars.filter(c=>Math.abs(c.x)>760||Math.abs(c.z)>760).length}}));await b.close();

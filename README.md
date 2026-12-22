@@ -1,0 +1,25 @@
+# Pók utcai lakótelep
+
+Explore the Pók utcai lakótelep (Budapest III.) in the browser, in first person: on foot, with a pram, or by bike, scooter, motorbike or car. Pick on the start screen or in the pause menu, or press 1–6.
+
+Each mode's speed, handling and size are in `src/modes.js`; what you see of yourself is in `src/rides.js` (the bike is in `src/bike.js`).
+
+    npm install
+    npm run dev      # local development
+    npm run build    # writes one self-contained file: dist/index.html
+    npm run map      # rebuilds src/map.json from data/osm-raw.json (delete that file to download fresh data)
+
+To publish, upload `dist/` to any static host (e.g. drag it onto Netlify).
+
+- Streets, footprints, storeys, shops, stops: OpenStreetMap contributors, ODbL. Keep the on-screen credit.
+- Paint, balconies and garages of each block follow 2025-26 Mapillary photos (CC BY-SA, mostly by grozsa11; looked at, none included; see src/looks.js, keyed by building index in map.json). Stairs, roofs and the HÉV livery follow published photos of the estate (looked at, not copied); lawns follow an aerial photo.
+- Surfaces are real photographs, all CC0: asphalt, grass, worn ground, roof tiles, bark and leaves from ambientCG (Asphalt031, Grass004, Ground037, RoofingTiles014B, Bark001, LeafSet014/019/022/023/024/029); pebble-dash (gravel_embedded_concrete) and skies (kloofendal_48d_partly_cloudy_puresky, kloppenheim_06_puresky) from Poly Haven. They were not taken on the estate.
+- Made up: which window sits where on each wall, most individual trees, parked cars, shopfront details, deliveries.
+- `src/geo.js` map and collision, `src/buildings.js` + `src/textures.js` facades, `src/game.js` texts, places and deliveries.
+- Add `#debug` to the URL to get `window.__ride` in the console.
+
+## Real positions and heights
+
+- `src/things.json`: lamps, poles, benches, bins, hydrants, cable cabinets, manholes, mailboxes, bike racks and traffic signs, from objects Mapillary recognised in street photos seen since 2023 (CC BY-SA, [Mapillary](https://www.mapillary.com) contributors), merged with OpenStreetMap. Rebuild: `node tools/fetch-features.mjs && node tools/fetch-terrain.mjs && node tools/build-things.mjs`.
+- Ground height: public AWS Terrain Tiles, with roofs and tree tops filtered out by a low percentile and smoothed. It gives the gentle fall of the land, not kerbs, steps or the railway bank.
+- Still made up: which car stands where, most tree positions, exact window and balcony order, posters, playground equipment details.

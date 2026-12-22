@@ -1,0 +1,7 @@
+import './env.mjs';
+import {chromium} from 'playwright-core';const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu']});const p=await b.newPage({viewport:{width:600,height:400}});await p.goto('http://localhost:5199/#debug');await p.waitForFunction(()=>document.body.classList.contains('ready'));
+console.log(JSON.stringify(await p.evaluate(async()=>{const g=await import('/src/geo.js'),{bike:b,jobs}=__ride;__ride.set('ride');document.querySelector('.modes [data-mode=car]').click();
+const C=1,free=new Map(),ok=(i,j)=>{const k=i+','+j;if(!free.has(k)){const x=i*C,z=j*C;free.set(k,x>-585&&x<505&&z>-545&&z<415&&g.bld(x,z)>1.25&&g.obstacles(x,z).every(o=>Math.hypot(o.x-x,o.z-z)>o.r+.95))}return free.get(k)};
+const T=[];let c=0;while(jobs.goal()&&c++<20){const q=jobs.goal();T.push([q.x,q.z]);b.x=q.x;b.z=q.z;jobs.update(c)}__ride.go(-424,12);const s=[Math.round(b.x),Math.round(b.z)],seen=new Set(),Q=[];for(let a=-2;a<3;a++)for(let d=-2;d<3;d++)if(ok(s[0]+a,s[1]+d)){Q.push([s[0]+a,s[1]+d]);seen.add((s[0]+a)+','+(s[1]+d))}
+for(let h=0;h<Q.length;h++){const[i,j]=Q[h];for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=(i+a)+','+(j+d);if(!seen.has(k)&&ok(i+a,j+d)){seen.add(k);Q.push([i+a,j+d])}}}
+return{start:s,surf:g.surface(b.x,b.z),cells:Q.length,reach:T.map(([x,z])=>{for(let a=-5;a<6;a++)for(let d=-5;d<6;d++)if(Math.hypot(a,d)<5.5&&seen.has((Math.round(x)+a)+','+(Math.round(z)+d)))return 1;return 0})}})));await b.close();

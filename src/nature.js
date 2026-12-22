@@ -1,0 +1,80 @@
+import * as T from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { map, pts, rng, isGrass, road, path, bld, wood, pitch, play, dirt, parking, addObstacle, mobile, BOUNDS, OX, OZ, SIZE } from './geo.js';
+import { barkTex } from './textures.js';
+import { photo } from './photos.js';
+import { tint } from './buildings.js';
+export const wind = { value: 0 };
+const SPEC = { // unit trees are built at real size, then scaled a little per instance
+  broad: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 2.05 }, birch: { h: 11, trunk: .13, y: 6.6, rx: 2.3, ry: 4.4, n: 140, s: 1.7 },
+  poplar: { h: 21, trunk: .24, y: 11.6, rx: 1.75, ry: 9.6, n: 210, s: 1.9, lob: 24 }, pine: { h: 12, trunk: .18, y: 6.4, rx: 2.7, ry: 5.8, n: 140, s: 2, cone: 1, flat: 1, lob: 20 }, willow: { h: 12, trunk: .42, y: 6.6, rx: 5, ry: 5.4, n: 220, s: 2.2, weep: 1, lob: 18 }, juniper: { h: 0, trunk: 0, y: .7, rx: 1.9, ry: .8, n: 40, s: 1.3, flat: 1 }, bush: { h: 0, trunk: 0, y: .75, rx: 1, ry: .8, n: 24, s: 1.1 },
+};
+function leaves(sp, r, dens) { // photographed sprigs hung on a dozen or so boughs, so the crown gets gaps and a broken outline
+  const P = [], N = [], U = [], I = [], C = [], v = new T.Vector3(), q = new T.Quaternion(), e = new T.Euler(), n = Math.round(sp.n * dens), sz = sp.s * (dens < 1 ? 1.55 : 1), rb = rng(21), B = [], nb = sp.h ? sp.lob || 15 : 5;
+  for (let i = 0; i < nb; i++) { const u = 1 - 2 * (i + .5) / nb, a = i * 2.4 + rb() * .7, w = sp.cone ? Math.max(.1, (1 - u) * .6) : Math.sqrt(1 - u * u * .85), k = .5 + rb() * .22; B.push([Math.cos(a) * w * k * sp.rx, sp.y + u * sp.ry * .74, Math.sin(a) * w * k * sp.rx, .3 + rb() * .16]); }
+  for (let i = 0; i < n; i++) {
+    const b = B[i % nb], a = r() * 6.283, u = r() * 2 - 1, rad = .35 + .65 * Math.cbrt(r()), rr = Math.sqrt(1 - u * u), R = b[3] * sp.rx * 1.35, V = Math.min(b[3] * sp.ry * .95, R * 1.7);
+    const cx = b[0] + Math.cos(a) * rr * rad * R, cz = b[2] + Math.sin(a) * rr * rad * R, cy = b[1] + u * rad * V - (sp.weep ? r() * r() * 3.2 : 0);
+    if (sp.weep || sp.flat) q.setFromEuler(e.set((r() - .5) * .5 + (sp.flat ? -1.1 : 0), r() * 6.28, (r() - .5) * .4, 'YXZ')); else q.setFromEuler(e.set((r() - .5) * 2, r() * 6.28, (r() - .5) * 1.4, 'YXZ'));
+    const s = sz * (.7 + r() * .6), k = P.length / 3, out = Math.min(1, Math.hypot(cx / sp.rx, (cy - sp.y) / sp.ry, cz / sp.rx)), ao = (.34 + .66 * out) * (.78 + .22 * (u + 1) / 2);
+    const nn = new T.Vector3((cx - b[0]) / R * .6 + cx / sp.rx * .7, (cy - b[1]) / V * .6 + (cy - sp.y) / sp.ry * .6 + .4, (cz - b[2]) / R * .6 + cz / sp.rx * .7).normalize();
+    for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { v.set(x * s / 2, y * s / 2 * (sp.weep ? 1.5 : 1), 0).applyQuaternion(q); P.push(cx + v.x, Math.max(.05, cy + v.y), cz + v.z); N.push(nn.x, nn.y, nn.z); U.push(x / 2 + .5, y / 2 + .5); C.push(ao, ao, ao); } I.push(k, k + 1, k + 2, k, k + 2, k + 3);
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); return g;
+}
+const LEAF = { // photo sprig and colour correction per species
+  broad: ['broad', 1.0, 1.12, .8], birch: ['birch', 1.25, 1.35, .85], poplar: ['poplar', 1.25, 1.32, .95], pine: ['pine', .85, .95, .8], willow: ['willow', 1.0, 1.1, .75], juniper: ['pine', 1.05, 1.15, 1.15], bush: ['poplar', 1.05, 1.2, .8] };
+function limb(a, b, r0, r1, seg = 7) { const d = b.clone().sub(a), g = new T.CylinderGeometry(r1, r0, d.length(), seg, 1, true).translate(0, d.length() / 2, 0); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, u.getY(i) * d.length() / 2); return g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(a.x, a.y, a.z); }
+function trunk(sp, r, near) {
+  const top = new T.Vector3((r() - .5) * .5, sp.h * .82, (r() - .5) * .5), mid = new T.Vector3((r() - .5) * .3, sp.h * .3, (r() - .5) * .3), g = [limb(new T.Vector3(0, -.1, 0), new T.Vector3(0, .35, 0), sp.trunk * 1.45, sp.trunk * 1.1), limb(new T.Vector3(0, .3, 0), mid, sp.trunk * 1.1, sp.trunk * .8), limb(mid, top, sp.trunk * .8, sp.trunk * .2)];
+  if (near) for (let i = 0; i < 9; i++) { const t = r() * .75, a = mid.clone().lerp(top, t), an = r() * 6.28, l = sp.rx * (.5 + r() * .45); g.push(limb(a, a.clone().add(new T.Vector3(Math.cos(an) * l, l * (sp.rx < 2 ? 1.6 : .75), Math.sin(an) * l)), sp.trunk * .42 * (1 - t * .5), .02, 5)); }
+  return mergeGeometries(g);
+}
+export function createNature(scene) {
+  const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], willow: [], juniper: [], bush: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
+  const near = (x, z, d) => { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const t of grid.get(((x / 4 | 0) + i) + ',' + ((z / 4 | 0) + j)) || []) if (Math.hypot(t[0] - x, t[1] - z) < d) return true; return false; };
+  const put = (k, x, z, s = .8 + r() * .45) => { T_[k].push({ x, z, s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
+  const pick = (x, z) => { const q = r(), p = Math.sin(x * .011) + Math.cos(z * .013); return p > 1.4 && q < .3 ? 'poplar' : q < .66 ? 'broad' : q < .78 ? 'birch' : q < .9 ? 'pine' : q < .97 ? 'willow' : 'poplar'; };
+  // open lawns, judged by eye from an aerial photo: [x, z, radius]
+  const OPEN = [[-388, 100, 48], [-87, 234, 45], [413, -13, 40], [-114, -109, 24], [-330, 190, 30]], open = (x, z) => OPEN.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]);
+  const court = (x, z) => map.b.some(b => b.c && b.l < 10 && Math.abs(b.cx - x) < 26 && Math.abs(b.cz - z) < 26);
+  const calm = (k, x, z) => (k === 'pine' || k === 'willow') && Math.min(path(x, z), road(x, z), dirt(x, z)) < (k === 'pine' ? 3.7 : 5.5) ? 'birch' : k;   // no low branches over paths
+  const ok = (x, z) => road(x, z) > .5 && path(x, z) > .35 && bld(x, z) > 1.8 && parking(x, z) > .4;
+  for (const [x, z] of map.trees) if (ok(x, z)) put('broad', x, z);
+  for (const f of map.rows) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += 7) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (ok(x, z) && !near(x, z, 4)) put('broad', x, z); } } }
+  for (let a = -.2; a < 2.6; a += .2) { const x = -400 + Math.cos(a - .9) * 9.5, z = -82 - Math.abs(Math.sin(a - .9)) * 0 + Math.sin(a - .9) * 9.5; if (ok(x, z)) put('juniper', x, z, 1.1 + r() * .4); }
+  for (const [k, x, z, s] of [['pine', -386, -97, .8], ['pine', -391, -100, .9], ['poplar', -384, -104, 1.05], ['willow', -388, -45, .95]]) if (ok(x, z)) put(k, x, z, s);
+  // OSM only knows some of the trees; fill lawns the way the estate really looks: thick with green.
+  const step = 7;
+  for (let gz = OZ + 10; gz < OZ + SIZE - 10; gz += step) for (let gx = OX + 10; gx < OX + SIZE - 10; gx += step) {
+    const x = gx + r() * step, z = gz + r() * step, w = wood(x, z) < 0, clump = Math.sin(x * .045 + 1) * Math.cos(z * .05) * .5 + .5;
+    if (!isGrass(x, z, .9) || bld(x, z) < 3.4 || near(x, z, w ? 3.5 : 5.2)) continue;
+    const railway = x < -485 && z < 250 && x > -545 + 0; if (railway || open(x, z)) continue;
+    if (r() < (w ? .85 : court(x, z) ? .7 : .32 + clump * .4) * (mobile ? .75 : 1)) put(w && r() < .4 ? 'poplar' : calm(pick(x, z), x, z), x, z);
+  }
+  for (let i = 0; i < (mobile ? 1500 : 4200); i++) { const x = BOUNDS.x0 + r() * (BOUNDS.x1 - BOUNDS.x0), z = BOUNDS.z0 + r() * (BOUNDS.z1 - BOUNDS.z0), b = bld(x, z); if (isGrass(x, z, .9) && b > 1.1 && (b < 3 || wood(x, z) < 0 || r() < .12) && !(x < -485 && z < 250)) put(b > 2.6 && r() < .22 ? 'juniper' : 'bush', x, z, .6 + r() * .9); }
+  const shaderSway = m => { m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wind;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2; float sw=position.y*.006; transformed.x+=sin(wind*1.1+ph)*sw+sin(wind*3.7+position.x*2.+position.y)*.025; transformed.z+=cos(wind*.9+ph)*sw+cos(wind*3.1+position.z*2.)*.02;\n#endif'); s.fragmentShader = s.fragmentShader.replace('#include <alphatest_fragment>', '{ vec2 a=dFdx(vMapUv*512.),b=dFdy(vMapUv*512.); diffuseColor.a*=1.+max(0.,.25*log2(max(dot(a,a)*dot(b,b),1e-6)))*.32; vec3 fc=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))); diffuseColor.a*=smoothstep(.12,.34,abs(dot(fc,normalize(vViewPosition))))*smoothstep(.5,1.3,length(vViewPosition)); }\n#include <alphatest_fragment>').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS>0\nreflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*pow(max(dot(-geometryViewDir,directionalLights[0].direction),0.),3.)*.22;\n#endif'); }; return m; };
+  const sets = [];
+  for (const k in T_) {
+    const sp = SPEC[k], list = T_[k]; if (!list.length) continue;
+    const lm = shaderSway(new T.MeshStandardMaterial({ map: photo['leaf_' + LEAF[k][0]], color: new T.Color(...LEAF[k].slice(1)), alphaTest: .35, side: T.DoubleSide, roughness: 1, vertexColors: true, envMapIntensity: .9 })), bm = new T.MeshStandardMaterial({ map: k === 'birch' ? barkTex(true) : photo.bark, color: k === 'birch' ? '#fff' : '#a08c74', roughness: 1 });
+    const mk = (g, m, n, sh) => { const M = new T.InstancedMesh(g, m, n); M.count = 0; M.frustumCulled = false; M.castShadow = sh; M.receiveShadow = true; M.setColorAt(0, new T.Color(1, 1, 1)); scene.add(M); return M; };
+    const nN = Math.min(list.length, mobile ? 60 : !sp.h ? 300 : 170);
+    sets.push({ list, nN, bush: !sp.h, nL: mk(leaves(sp, rng(9), mobile ? .7 : 1), lm, nN, true), nT: sp.h ? mk(trunk(sp, rng(8), true), bm, nN, true) : null, fL: mk(leaves(sp, rng(9), !sp.h ? .35 : .25), lm, list.length, false), fT: sp.h ? mk(trunk(sp, rng(8), false), bm, list.length, false) : null });
+  }
+  const o = new T.Object3D(), c = new T.Color(), last = new T.Vector2(1e9, 0); const D = mobile ? 38 : 72;
+  return (cam, dir) => { // choose detailed or cheap copies as the camera moves
+    if (Math.hypot(cam.x - last.x, cam.z - last.y) < 6) return; last.set(cam.x, cam.z);
+    for (const s of sets) {
+      let a = 0, b = 0; const lim = s.bush ? (mobile ? 90 : 190) : 1e9;
+      for (const t of s.list) { const d = Math.hypot(t.x - cam.x, t.z - cam.z); if (d > lim) continue; const nr = d < (s.bush ? D * .6 : D) && a < s.nN; o.position.set(t.x, 0, t.z); o.rotation.y = t.r; o.scale.set(t.s, t.s * (.92 + t.w * .2), t.s); o.updateMatrix(); c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); const i = nr ? a++ : b++, L = nr ? s.nL : s.fL, K = nr ? s.nT : s.fT; L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); K?.setMatrixAt(i, o.matrix); }
+      for (const [m, n] of [[s.nL, a], [s.nT, a], [s.fL, b], [s.fT, b]]) if (m) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+    }
+  };
+}
+export function createFluff(scene) { // "nyárfapihe": poplar seed drifting through the estate every May
+  const n = mobile ? 350 : 1100, r = rng(12), R = 26, p = new Float32Array(n * 3).map(() => r() * R * 2), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
+  const u = { cam: { value: new T.Vector3() }, tm: { value: 0 }, k: { value: 1 }, col: { value: new T.Color('#fff') } };
+  const m = new T.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, vertexShader: `uniform vec3 cam; uniform float tm,k; varying float a; void main(){ vec3 q=position; q.x+=tm*.7+sin(tm*.6+position.y)*.8; q.z+=tm*.25+cos(tm*.5+position.x)*.8; q.y=mod(position.y-tm*.16+sin(tm*.8+position.x)*.3,12.)+cam.y-1.6; q.xz=cam.xz+mod(q.xz-cam.xz,${R * 2}.)-${R}.; vec4 v=viewMatrix*vec4(q,1.); gl_Position=projectionMatrix*v; float d=-v.z; a=smoothstep(.4,1.5,d)*(1.-smoothstep(14.,${R}.,d)); gl_PointSize=clamp(k*(.018+.012*fract(position.x*7.))/d,1.,14.); }`, fragmentShader: 'uniform vec3 col; varying float a; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(col,smoothstep(.5,.1,d)*a*.8);\n#include <colorspace_fragment>\n}' });
+  const M = new T.Points(g, m); M.frustumCulled = false; scene.add(M); return (c, t, h, lum) => { u.cam.value.copy(c); u.tm.value = t; u.k.value = h; u.col.value.setScalar(lum); };
+}

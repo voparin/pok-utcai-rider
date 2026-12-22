@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b332c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23b02a20%27/%3E%3Cpath d=%27M7 7h7v7H7zM18 7h7v7h-7zM7 18h7v7H7zM18 18h7v7h-7z%27 fill=%27%23f6f2e8%27/%3E%3C/svg%3E">
+<title>Pók utcai lakótelep</title>
+<meta name="claude:search" content="A 3D first-person exploring game in the browser, set in the Pók utcai lakótelep housing estate in Budapest. Go on foot, with a pram, by bike, scooter, motorbike or car past panel blocks, deliver bakery orders, jump around on a map, and switch between afternoon, sunset and night. Hungarian and English. Similar to a city bike ride simulator.">
+<meta name="description" content="Járd be a Pók utcai lakótelepet gyalog, babakocsival, biciklivel, rollerrel, motorral vagy autóval. Explore a Budapest housing estate in your browser.">
+<style>
+:root{--ink:#f6f2e8;--panel:rgba(30,36,31,.84);--line:rgba(246,242,232,.16);--red:#b02a20;--amber:#ff9d2e}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#aebfc9;color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible,canvas:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;opacity:0;transition:opacity 1.2s}.ready #view{opacity:1}
+.layer{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+[data-state=intro] #intro,[data-state=ride] #hud,[data-state=pause] #pause,[data-state=map] #map{opacity:1;visibility:visible}
+#intro{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(20px,5vw,64px);padding-bottom:max(clamp(28px,6vw,64px),env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(20,26,22,.82),rgba(20,26,22,.12) 55%,transparent)}
+h1{font:600 clamp(44px,9vw,118px)/.9 "Barlow Condensed",sans-serif;letter-spacing:-.01em;text-wrap:balance;max-width:9em}
+#sub{font-size:clamp(17px,2vw,22px);margin:16px 0 26px;max-width:32em}
+.cta{background:var(--red);padding:14px 30px;font-weight:600;font-size:19px;border-radius:4px;transition:background .15s}.cta:hover{background:#c8362a}
+#start{display:none}.ready #start{display:block}#load{height:56px}.ready #load{display:none}#bar{width:min(320px,70vw);height:4px;background:var(--line);margin-top:10px}#bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
+#intro footer{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:14px;opacity:.85}.lang{text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+#hud{pointer-events:none;text-shadow:0 1px 5px rgba(0,0,0,.55)}#hud button,#mini{pointer-events:auto}
+#nav{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}#mini{width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 2px rgba(246,242,232,.7),0 4px 18px rgba(0,0,0,.35);cursor:pointer}
+#street b{display:block;font:600 27px/1.05 "Barlow Condensed",sans-serif}#street span{font-size:15px}
+#speed{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));font-size:16px}#speed b{font:600 60px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;margin-right:6px}
+#job{position:absolute;left:max(20px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));max-width:min(340px,calc(100vw - 190px));background:var(--panel);padding:11px 15px;border-radius:4px;text-shadow:none}#job p{line-height:1.3}#job div{font-size:14px;color:var(--amber);display:flex;gap:12px;margin-top:3px;font-variant-numeric:tabular-nums}#job em{font-style:normal}
+#tools{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));display:flex;gap:8px}#tools button{background:var(--panel);height:44px;padding:0 15px;border-radius:4px;text-shadow:none}#tools button:hover{background:rgba(30,36,31,.96)}#bpause{width:44px;padding:0!important;display:grid;place-items:center}
+#keys{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:16px;background:var(--panel);padding:9px 16px;border-radius:4px;text-shadow:none;transition:opacity .8s;white-space:nowrap}.learned #keys{opacity:0}i{font-style:normal}kbd{font:600 14px Barlow,sans-serif;background:var(--ink);color:#20261f;border-radius:3px;padding:2px 7px;margin-right:4px}
+#toast{position:fixed;left:50%;top:22%;transform:translate(-50%,8px);background:var(--panel);padding:12px 22px;border-radius:4px;font-size:19px;opacity:0;transition:.3s;pointer-events:none;text-align:center;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+.modes{display:flex;flex-wrap:wrap;gap:8px}#intro .modes{margin-bottom:20px}.modes button{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:9px 16px;min-height:44px}.modes button:hover{border-color:var(--ink)}.modes button[aria-pressed=true]{background:var(--ink);color:#20261f;font-weight:600}
+#pause{align-items:safe center}#pause,#map{background:rgba(24,30,25,.72);backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px;overflow:auto}.card{width:min(620px,100%);display:grid;gap:18px}.card h2{font:600 46px/1 "Barlow Condensed",sans-serif}.row{display:flex;gap:10px;flex-wrap:wrap}.opt{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 15px;min-height:44px;text-align:left}.opt:hover,#places button:hover{border-color:var(--ink)}.opt b{color:var(--amber);font-weight:600;margin-left:6px}
+#places{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}#places button{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 14px;min-height:44px;text-align:left}.help{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+#map>div{display:grid;gap:10px;justify-items:center;max-width:100%}#bigmap{max-width:100%;max-height:calc(100dvh - 120px);border-radius:4px;cursor:crosshair}#map .row{align-items:center;justify-content:space-between;width:100%}
+#touch{display:none}@media (pointer:coarse){#touch{display:block}#keys{display:none}#nav{bottom:auto;top:max(118px,calc(env(safe-area-inset-top) + 118px))}#mini{width:88px;height:88px}#street b{font-size:21px}#speed{bottom:auto;top:max(74px,calc(env(safe-area-inset-top) + 74px))}#speed b{font-size:44px}.desk{display:none}
+#stick{position:absolute;left:22px;bottom:max(34px,env(safe-area-inset-bottom));width:140px;height:74px;border-radius:37px;background:rgba(30,36,31,.5);border:1px solid var(--line);touch-action:none;pointer-events:auto;display:grid;place-items:center}#stick i{width:56px;height:56px;border-radius:50%;background:rgba(246,242,232,.85)}
+#pads{position:absolute;right:20px;bottom:max(30px,env(safe-area-inset-bottom));display:grid;grid-template-columns:64px 92px;gap:12px;align-items:end;justify-items:end}#pads button{padding:0}#pads button{border-radius:50%;background:rgba(30,36,31,.6);border:1px solid var(--line);width:64px;height:64px;font-size:14px;touch-action:none}#pads #go{width:92px;height:92px;background:rgba(176,42,32,.85);font-weight:600;font-size:16px}#pads .on{filter:brightness(1.4)}}
+@media (max-width:760px){#keys{display:none}#job{font-size:15px;max-width:calc(100vw - 175px)}#tools button{padding:0 11px}}
+@media (max-height:480px){#intro{padding-top:12px;padding-bottom:max(14px,env(safe-area-inset-bottom))}h1{font-size:44px}#sub{font-size:16px;margin:6px 0 10px}#intro .modes{margin-bottom:10px}.cta{padding:10px 26px}#intro footer{margin-top:8px;font-size:12px;gap:4px 14px}#load{height:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-state="intro">
+<canvas id="view"></canvas>
+<section id="intro" class="layer"><h1 data-t="title">Pók utcai lakótelep</h1><p id="sub" data-t="sub"></p><div class="modes" role="group"></div><button id="start" class="cta" data-t="start"></button><div id="load"><span data-t="loading"></span><div id="bar"><i></i></div></div><footer><button class="lang" data-t="lang"></button><span data-t="credit"></span></footer></section>
+<section id="hud" class="layer">
+<div id="job"><p></p><div><span></span><em></em></div></div>
+<div id="tools"><button id="bmap" data-t="map"></button><button id="bpause" data-a="pause"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg></button></div>
+<div id="nav"><canvas id="mini"></canvas><div id="street"><b></b><span></span></div></div><div id="speed"><b>0</b>km/h</div>
+<div id="keys"><span><kbd>W</kbd><i data-t="pedal"></i></span><span><kbd>A</kbd><kbd>D</kbd><i data-t="steer"></i></span><span><kbd>S</kbd><i data-t="brake"></i></span><span><kbd>Shift</kbd><i data-t="stand"></i></span></div>
+<div id="touch"><div id="stick"><i></i></div><div id="pads"><button id="run" data-t="fast" aria-pressed="false"></button><button id="bbell" data-t="bell"></button><button id="stop" data-t="brake"></button><button id="go" data-t="pedal"></button></div></div>
+</section>
+<section id="pause" class="layer"><div class="card"><h2 data-t="pause"></h2><div class="row"><button id="resume" class="cta" data-t="resume"></button><button id="pmap" class="opt" data-t="map"></button><button id="time" class="opt"><span data-t="time"></span><b></b></button><button id="sound" class="opt"><span data-t="sound"></span><b></b></button><button class="opt lang" data-t="lang"></button></div><h3 data-t="change"></h3><div class="modes" role="group"></div><h3 data-t="places"></h3><div id="places"></div><div class="help desk"><span><kbd>1</kbd>–<kbd style="margin-left:4px">6</kbd><i data-t="change"></i></span><span><kbd>Space</kbd><i data-t="bell"></i></span><span><kbd>M</kbd><i data-t="map"></i></span><span><kbd>T</kbd><i data-t="time"></i></span><span data-t="look"></span></div><small data-t="credit"></small></div></section>
+<section id="map" class="layer"><div><div class="row"><span data-t="mapHint"></span><button id="mclose" class="opt" data-t="close"></button></div><canvas id="bigmap"></canvas></div></section>
+<div id="toast" role="status"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

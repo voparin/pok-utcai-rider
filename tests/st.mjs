@@ -1,0 +1,4 @@
+import {PAGE} from './env.mjs';
+import {chromium} from 'playwright-core';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1280,height:720}});await p.goto(PAGE+'#debug');await p.waitForFunction(()=>document.body.classList.contains('ready'));
+console.log(await p.evaluate(()=>{const {bike:b,go}=__ride,P=[[-424,12],[-160,-90],[-75,-40],[85,-145],[-200,-293],[300,60],[395,30],[-452,170],[-205,60],[60,352]];return P.map(q=>{go(...q);const s=[b.x,b.z,b.a].map(v=>+v.toFixed(1));let hit=null,pv=0;for(let k=0;k<150;k++){b.update(.033,{go:1,turn:0,sprint:false,brake:false,movers:[]});if(b.v<pv-.4&&!hit)hit=+Math.hypot(b.x-s[0],b.z-s[1]).toFixed(1);pv=b.v}return JSON.stringify({to:q,start:s,hitAfter:hit})}).join('\n')}));await b.close();

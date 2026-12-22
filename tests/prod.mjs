@@ -1,0 +1,4 @@
+import {PAGE} from './env.mjs';
+import {chromium} from 'playwright-core';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1280,height:720}});const e=[],r=[];p.on('pageerror',x=>e.push(x.message));p.on('console',m=>m.type()=='error'&&e.push(m.text()));p.on('request',q=>/^http/.test(q.url())&&r.push(q.url()));
+await p.goto(PAGE);await p.waitForFunction(()=>document.body.classList.contains('ready'));await p.waitForTimeout(1300);await p.keyboard.press('Enter');await p.waitForFunction(()=>document.body.dataset.state=='ride');await p.keyboard.down('w');await p.waitForTimeout(2000);console.log('speed',await p.innerText('#speed'),'errors',e,'external requests',r);await b.close();

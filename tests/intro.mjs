@@ -1,0 +1,2 @@
+import {PAGE} from './env.mjs';
+import {chromium} from 'playwright-core';const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu']});for(const [n,w,h] of [['wide',1280,720],['port',390,844]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.goto(PAGE);await p.waitForFunction(()=>document.body.classList.contains('ready'));await p.waitForTimeout(500);await p.screenshot({path:`intro_${n}.png`});await p.close()}await b.close();
