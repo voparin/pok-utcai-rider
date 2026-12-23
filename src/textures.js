@@ -54,7 +54,7 @@ export function facadeAtlas({ wall, base, accent, shutter = '#8c4a34', seams = t
     g.globalAlpha = ground ? .45 : .8; const n = 9000 * grain;                      // exposed aggregate
     for (let k = 0; k < n; k++) { const v = r(); g.fillStyle = v < .45 ? 'rgba(40,30,22,.30)' : v < .8 ? 'rgba(255,244,224,.26)' : 'rgba(120,84,56,.4)'; const q = (.25 + r() * .5) * u; g.fillRect(r() * S, r() * S, q, q); }
     g.globalAlpha = 1;
-    if (seams && !ground) { const pale = shutter === '#5b3a28'; g.fillStyle = pale ? 'rgba(236,231,220,.95)' : 'rgba(214,203,180,.85)'; g.fillRect(0, 0, S, (pale ? 2.4 : 1.5) * u); g.fillRect(0, 0, (pale ? 2 : 1.1) * u, S); /* white joints on the pitched-roof blocks: photos 165,194; 229,190 */ g.fillStyle = 'rgba(60,50,40,.35)'; g.fillRect(0, 1.5 * u, S, .4 * u); g.fillStyle = 'rgba(40,34,28,.05)'; g.fillRect(0, 0, S, 9 * u); }
+    if (seams && !ground) { const pale = shutter === '#5b3a28'; g.fillStyle = pale ? 'rgba(236,231,220,.95)' : 'rgba(214,203,180,.85)'; g.fillRect(0, 0, S, (pale ? 2.4 : 1.5) * u); g.fillRect(0, 0, (pale ? 2 : 1.1) * u, S); /* white joints on the pitched-roof blocks: photos 165,194; 229,190 */ g.fillStyle = pale ? 'rgba(60,50,40,.35)' : 'rgba(60,50,40,.14)'; g.fillRect(0, 1.5 * u, S, .4 * u); g.fillStyle = 'rgba(40,34,28,.05)'; g.fillRect(0, 0, S, 9 * u); }
     fn && fn(); g.restore();
   };
   const C = CELL, white = '#e9e4d8'; if (key) accent = '#ff00ff'; const slab = key && seams && shutter !== '#5b3a28';
