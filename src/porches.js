@@ -13,7 +13,7 @@ const GREEN = '#2f6148', RED = '#a8352c', GREY = '#8b8f8c', DARK = '#3a3634';
 const STYLE = {
   64: { c: '#4a2a26', r: '#2b4a38' }, 65: { c: '#4a2a26', r: GREEN, l: GREEN }, 66: { c: '#3f7a3c', r: GREEN }, 67: { c: '#b5c4a6', r: GREEN }, 68: { c: '#5a332e', r: GREY }, 69: { c: '#553029', r: GREEN }, 70: { c: '#2f6b3c', r: GREEN, l: GREEN }, 71: { c: '#c9cfae', r: GREEN, l: GREEN }, 115: { c: '#4f9a4a', r: GREY },
   112: { c: '#e0d3b4', base: '#5a332a', r: '#5a332a', p: 1, roof: 'glass' }, 113: { c: '#cfa984', r: RED, t: GREEN, l: '#e4e0d6', p: 1, roof: 'glass' }, 114: { c: '#3f6b45', r: RED, l: '#8c3a30', p: 1, roof: 'glass' },
-  118: { c: '#dcdad0', r: GREEN, l: '#23483a', p: 1 }, 135: { r: GREY }, 136: { c: '#cf8544', r: '#b9804f', l: '#e4e0d6' },
+  118: { c: '#dcdad0', r: GREEN, l: '#23483a', p: 1, roof: 'tray' }, 135: { r: GREY }, 136: { c: '#cf8544', r: '#b9804f', l: '#e4e0d6' },
   145: { c: '#9cae98', r: RED, l: '#e4e0d6', p: 1, roof: 'glass' }, 146: { c: '#55843f', r: RED, p: 1, roof: 'glass' }, 148: { c: '#4a7a3f', r: GREY, l: '#e4e0d6', p: 1, roof: 'glass' }, 149: { c: '#3f7d3a', r: GREEN, p: 1 },
 };
 // Names painted on the gables where a photo shows them, or the door's house number is in OpenStreetMap
@@ -40,6 +40,7 @@ function porch(e, side) {
   for (const s of sides) if (S.p) { out.push(tint(plate([[0, -.6], [DEEP, -.6], [DEEP, .85], [LAND, Y + .85], [0, Y + .85]], .12, s * (HALF + .06)), S.c || '#b3aa9b')); const x = s * (HALF + .06); out.push(tint(tube([x, Y + .93, 0], [x, Y + .93, LAND], .035), S.r), tint(tube([x, Y + .93, LAND], [x, .93, DEEP], .035), S.r), tint(tube([x, 0, DEEP + .04], [x, .93, DEEP + .04], .035), S.r)); } else rail(out, s * HALF, S.r || GREY);
   const top = Y + 2.35;
   if (S.roof === 'glass') { out.push(tint(box(2.6, .05, 1.5).rotateX(.09).translate(0, top, .75), '#9aa3a0')); const c = S.r; for (const z of [0, 1.45]) out.push(tint(box(2.66, .05, .05, 0, top + (z ? -.07 : .07), z), c)); for (const x of [-far * 1, far * 1.28]) out.push(tint(tube([x, x * side > 0 ? 2.95 : Y + .9, 1.05], [x, top - .04, 1.05]), c)); }
+  else if (S.roof === 'tray') { for (const x of [-1, 1]) out.push(tint(box(1.25, .06, 1.25).rotateZ(x * .045).translate(x * .62, top - .02, .68), S.r)); out.push(tint(box(2.1, .16, .06, 0, top - .14, .04), S.r)); } // two shallow wings in a green frame
   else { const g = new T.CylinderGeometry(1.35, 1.35, 1.1, 10, 1, true, -.75, 1.5).rotateX(-Math.PI / 2).toNonIndexed(); out.push(tint(g.translate(0, top - 1.05, .55), S.p ? S.r : '#8d9490')); for (const x of [-.85, .85]) out.push(tint(tube([x, top - .35, .02], [x, top - .06, 1.05], .02), S.r || GREY)); }
   return out;
 }

@@ -3,7 +3,8 @@ Usage: python facades.py <building index> <edge index> [max photos]   (needs pho
 import sys, json, os, math, urllib.request, concurrent.futures as cf
 import numpy as np, cv2
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
-TOKEN = [l for l in open(R + '.env').read().splitlines() if l.startswith('MAPILLARY_TOKEN=')][0].split('=', 1)[1].strip().strip('"\'')
+TOKEN = ([l for l in (open(R + '.env').read().splitlines() if os.path.exists(R + '.env') else []) if l.startswith('MAPILLARY_TOKEN=')] or ['='])[0]  # a street worktree has none and works from the photos already here
+TOKEN = TOKEN.split('=', 1)[1].strip().strip('"\'')
 KX, KZ, LON, LAT = 75108, 111180, 19.0554418, 47.5686801
 OUT, META = R + 'photos/ortho/', R + 'photos/orig/'
 os.makedirs(OUT, exist_ok=True); os.makedirs(META, exist_ok=True)
@@ -11,6 +12,7 @@ MAP = json.load(open(R + 'src/map.json')); POOL = [m for m in json.load(open(R +
 POLY = [np.array(b['p']).reshape(-1, 2) for b in MAP['b']]
 
 def get(url, auth=False):
+    if not TOKEN: raise OSError('no token here: only photos already downloaded')
     q = urllib.request.Request(url, headers={'Authorization': 'OAuth ' + TOKEN} if auth else {})
     return urllib.request.urlopen(q, timeout=25).read()
 def meta(i):
