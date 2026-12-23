@@ -12,12 +12,12 @@ import { createPorches, Y as HALL } from './porches.js';
 const FH = 2.8;
 export const uNight = { value: 0 };
 const WHITE = [.8, .79, .74];
-const STYLES = [ // colours read off photographs of the estate
-  { wall: '#c3b5a1', base: '#ffffff', accent: '', shutter: '#e6e2d8', grain: .1, key: true },   // 0 ten-storey blocks; ground floor and paint come from looks.js
-  { wall: '#b9ab96', base: '#ffffff', accent: '', shutter: '#e6e2d8', grain: .1, key: true },   // 1-4 five-storey blocks: slightly different batches of aggregate
-  { wall: '#bfb09a', base: '#ffffff', accent: '', shutter: '#dcd6c8', grain: .1, key: true },
-  { wall: '#b4a792', base: '#ffffff', accent: '', shutter: '#e6e2d8', grain: .1, key: true },
-  { wall: '#beb29f', base: '#ffffff', accent: '', shutter: '#8c4a34', grain: .1, key: true },
+const STYLES = [ // colours read off photographs of the estate; panel blocks: red to blue 1.12, median of 268 photographed walls of 32 blocks
+  { wall: '#bfb6aa', base: '#ffffff', accent: '', shutter: '#e6e2d8', grain: .1, key: true },   // 0 ten-storey blocks; ground floor and paint come from looks.js
+  { wall: '#b5ac9f', base: '#ffffff', accent: '', shutter: '#e6e2d8', grain: .1, key: true },   // 1-4 five-storey blocks: slightly different batches of aggregate
+  { wall: '#bab1a4', base: '#ffffff', accent: '', shutter: '#dcd6c8', grain: .1, key: true },
+  { wall: '#b1a89b', base: '#ffffff', accent: '', shutter: '#e6e2d8', grain: .1, key: true },
+  { wall: '#bbb3a7', base: '#ffffff', accent: '', shutter: '#8c4a34', grain: .1, key: true },
   { wall: '#bfb5a6', base: '#b8ae9f', accent: '#9a4a25', shutter: '#5b3a28', grain: .12, key: true }, // 5 tiled three-storey blocks: smooth plaster
   { wall: '#d9ceb4', base: '#c5b89c', accent: '#5f4a36', grain: .12, seams: false },       // 6 family houses
   { wall: '#b3352a', base: '#a92d24', accent: '#1f8a86', grain: .05, seams: false },       // 7 pavilions on Romai ter: red with turquoise
@@ -148,7 +148,7 @@ export function createBuildings(scene, noise) {
     m.onBeforeCompile = s => { s.uniforms.uNight = uNight; s.uniforms.tD = { value: photo.pebble }; s.uniforms.tDn = { value: photo.pebble_n }; s.uniforms.nz = { value: noise }; s.uniforms.uD = { value: i < 5 ? 1 : i === 9 ? .12 : .28 }; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float lit, gb; attribute vec3 ac; varying vec3 vA; varying float vL; varying float vY; varying vec2 wu; varying vec3 wT;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=lit; vA=ac; vY=position.y-gb; wT=vec3(normal.z,0.,-normal.x); wu=vec2(dot(position,wT),position.y);'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vA; varying float vL; varying float vY; varying vec2 wu; varying vec3 wT; uniform float uNight,uD; uniform sampler2D tD,tDn,nz; float wallK,glassK;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance*=vL*uNight*1.5;').replace('#include <color_fragment>', `#include <color_fragment>
 diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,1.4,vY)); { vec4 rm=texture2D(roughnessMap,vRoughnessMapUv); float rg=rm.g; diffuseColor.rgb=mix(diffuseColor.rgb,dot(texture2D(map,vMapUv).rgb,vec3(.333))*vA,rm.r); wallK=smoothstep(.75,.88,rg)*(1.-rm.r); glassK=1.-smoothstep(.2,.5,rg); }
 vec3 dt=texture2D(tD,wu/1.15).rgb/vec3(.315,.288,.243); float w1=texture2D(nz,vec2(wu.x*.021,wu.y*.004)).b, w2=texture2D(nz,wu*vec2(.16,.012)+.3).g;
-diffuseColor.rgb*=mix(vec3(1.),mix(vec3(1.),dt,uD)*mix(1.,(.8+.4*w1)*(1.-.22*smoothstep(.5,.75,w2)),smoothstep(-.2,.9,uD)),wallK);`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+diffuseColor.rgb*=mix(vec3(1.),mix(vec3(1.),dt,uD)*mix(1.,(.9+.2*w1)*(1.-.09*smoothstep(.5,.75,w2)),smoothstep(-.2,.9,uD)),wallK);`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 { vec2 q=texture2D(tDn,wu/1.15).rg*2.-1.; vec2 gq=vec2(sin(wu.x*1.9+floor(wu.y/2.8)*4.),cos(wu.y*1.7+wu.x*.6))*.02; q=q*uD*wallK*.8+gq*glassK; normal=normalize(normal+(viewMatrix*vec4(wT*q.x+vec3(0.,q.y,0.),0.)).xyz); }`).replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColorBlended=mix(material.specularColorBlended,vec3(.2),glassK); material.roughness=mix(material.roughness,.045,glassK);'); };
     const M = new T.Mesh(geo(B, 1), m); M.castShadow = M.receiveShadow = true; scene.add(M);
   });
