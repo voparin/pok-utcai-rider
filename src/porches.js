@@ -47,7 +47,7 @@ export function createPorches(scene, list, grounds) { // list: stair entrances, 
   const walls = new Map(), names = []; for (const e of [...list, ...grounds]) { const k = e.id + '_' + e.e; if (!walls.has(k)) walls.set(k, []); walls.get(k).push(e); }
   const geo = []; for (const [k, W] of walls) W.sort((a, b) => a.t - b.t).forEach((e, i) => {
     const c = (SIDE[k] || 'R')[i] ?? '-', side = e.ground || e.pitched || e.low ? 0 : c === 'R' ? 1 : c === 'L' ? -1 : 0, put = g => g.rotateY(Math.atan2(e.nx, e.nz)).translate(e.x, e.y, e.z); e.side = side;
-    const parts = e.ground ? gable(2.4, 1.2, k === '49_6' ? '#3b302b' : undefined) : porch(e, side); geo.push(...parts.map(put)); const at = (x, z) => [e.x + e.nx * z + e.nz * x, e.z + e.nz * z - e.nx * x];
+    const parts = e.ground ? gable(2.4, 1.2, e.id === 49 ? '#3b302b' : undefined) : porch(e, side); geo.push(...parts.map(put)); const at = (x, z) => [e.x + e.nx * z + e.nz * x, e.z + e.nz * z - e.nx * x];
     if (!e.ground) for (const z of e.low ? [.5, 1.4] : [.6, 1.8, 3]) addObstacle(...at(0, z), .85, 'stair'); if (side) for (const z of [.7, 1.5]) addObstacle(...at(side * 1.52, z), .8, 'stair');
     const n = NAMES[k]?.[i]; if (n) names.push([n, e]);
   });
