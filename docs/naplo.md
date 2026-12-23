@@ -58,3 +58,8 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - A lakóházak magassága mért (négyszintes kb. 13,3 m, toronyház kb. 33 m).
 - Hiányzik: a házak közti kis zöld kukatároló házikók, a 80 803 síkfotó feldolgozása.
 9. Új járművek és testrészek mind a hat módban (`src/rides.js`, `src/body.js`); a kézmodell forrása a `docs/licenses` mappában.
+
+10. **Valóságellenőrzés (2026-12-23).** `tests/physical.mjs` az egész telepen megszámolja a lehetetlen dolgokat (bokor a járdán, autó a füvön, bármi a falban). Első futás: 3268 hiba, most 0. `tests/photo.mjs` és `tools/compare.py` 1956 fotó helyéről hasonlítja össze a játékot a fotóval. `tools/release-check.sh` nélkül nincs kiadás.
+11. **Talaj a fotókról.** `tools/surface.py` 8840 fotóból leolvassa, hol út, járda vagy fű a talaj; `tools/ground.py` ez alapján 84 járdát a helyére tolt, és 291 parkolófoltot adott hozzá. 144 autó kimaradt, mert alatta fű vagy nem látható talaj van, 53 pedig falba ért volna.
+12. **Fakoronák.** A lombos fák koronája 1,5-szer szélesebb lett, mert a fotókkal így egyezik jobban (kilenc beállítást próbáltam ki).
+13. **Két fitneszpálya** (`src/fitness.js`) felülnézeti képről (`tools/topview.py`) és fotókról. Az eszközök helye kb. 1 m pontos, a formájuk egyszerűsített.

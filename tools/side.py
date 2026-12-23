@@ -1,0 +1,13 @@
+"""The real photo and the game from the very same spot and direction, one above the other: python tools/side.py out.jpg x,z,yaw ... (yaw 0 north, 90 east). Needs the dev server on 5199."""
+import sys, os, subprocess, tempfile, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np, cv2, crops as C
+P = []; L = []
+for a in sys.argv[2:]:
+    x, z, h = map(float, a.split(',')); ids = [i for i in C.V if C.V[i][3] > 1.1]; V = np.array([C.V[i][:4] for i in ids]); d = np.hypot(V[:, 0] - x, V[:, 1] - z) - V[:, 3] * 2; dates = [C.F.meta(ids[k]).get('captured', '')[:10] for k in np.argsort(d)[:12]]; o = [k for k, t in zip(np.argsort(d)[:12], dates) if t[5:7] in ('05', '06', '07', '08', '09')] or [int(d.argmin())]; k = o[0]; v = V[k]; r = math.radians(h)
+    im, _ = C.crop(ids[k], v[0] + math.sin(r) * 10, v[1] - math.cos(r) * 10, 1.8, 90, (640, 400)); cv2.putText(im, f'{v[0]:.0f},{v[1]:.0f} {C.F.meta(ids[k]).get("captured", "")[:10]}', (6, 18), 0, .5, (0, 255, 255), 1, cv2.LINE_AA); P.append(im); L.append([float(v[0]), float(v[1]), h])
+JS = """import{chromium}from'playwright-core';const L=JSON.parse(process.argv[2]),b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:640,height:400}});await p.goto('http://localhost:5199/#debug');await p.waitForFunction(()=>document.body.classList.contains('ready'),null,{timeout:40000});await p.addStyleTag({content:'body>*:not(#view):not(canvas){visibility:hidden!important}'});
+for(let i=0;i<L.length;i++){const u=await p.evaluate(async([x,z,h])=>{const R=__ride,{height}=await import('/src/terrain.js');R.set('pause');R.near(x,z);R.bike.setMode('walk');R.bike.place(x,z,Math.PI-h*Math.PI/180);await new Promise(r=>setTimeout(r,500));for(const o of R.scene.children)if(o.userData.rig)o.visible=false;const c=R.camera;c.position.set(x,height(x,z)+1.8,z);c.rotation.set(0,-h*Math.PI/180,0);c.fov=2*Math.atan(400/640)*180/Math.PI;c.aspect=1.6;c.updateProjectionMatrix();c.updateMatrixWorld();R.renderer.render(R.scene,c);return R.renderer.domElement.toDataURL('image/png')},L[i]);(await import('fs')).writeFileSync(process.argv[3]+i+'.png',Buffer.from(u.split(',')[1],'base64'))}await b.close();"""
+import json; f = C.A.R + 'tests/out/side.mjs'; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(JS); T = tempfile.mkdtemp() + '/'; subprocess.run(['node', f, json.dumps(L), T], check=True, timeout=80)
+cols = [np.vstack([p, cv2.resize(cv2.imread(T + f'{i}.png'), (640, 400))]) for i, p in enumerate(P)]
+while len(cols) % 3: cols.append(cols[0] * 0)
+cv2.imwrite(sys.argv[1], np.vstack([np.hstack(cols[k:k + 3]) for k in range(0, len(cols), 3)]), [1, 84])

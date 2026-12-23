@@ -2,7 +2,7 @@
 import sys, os, json, base64; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2, place as A
 from scipy import ndimage as nd
-L = json.load(open(A.R + 'photos/ref.json')); G = json.load(open(A.R + 'photos/game.json')); D = lambda s: np.frombuffer(base64.b64decode(s), np.uint8).reshape(90, 360)
+L = json.load(open(A.R + 'photos/ref.json')); G = json.load(open(sys.argv[1] if len(sys.argv) > 1 else A.R + 'photos/game.json')); TRY = len(sys.argv) > 1; D = lambda s: np.frombuffer(base64.b64decode(s), np.uint8).reshape(90, 360)
 CL = {'greenery': (1,), 'building': (4, 6), 'sky': (3,)}; rows = []; S = 2; W, H = 1080 * S, 860 * S; surf = np.zeros((2, 3, H, W), np.float32); tot = {k: [0, 0, 0] for k in CL}; conf = np.zeros((3, 3))
 low = slice(0, 28); d = 1.8 / np.tan(np.radians(-A.EL[low])); near = d < 14
 for i, g in G:
@@ -17,6 +17,7 @@ for i, g in G:
 R = np.array(rows); print(len(R), 'places'); score = {}
 for k, (a, m, e) in tot.items(): score[k] = round(float(100 * a / (a + m + e)), 1); print(f'{k:9} agrees {score[k]:5.1f} %   missing {100 * m / (a + m + e):5.1f} %   too much {100 * e / (a + m + e):5.1f} %')
 score['ground'] = round(float(100 * np.trace(conf) / conf.sum()), 1); print(f"ground    agrees {score['ground']:5.1f} %"); print('photo says (rows) / game says (columns): road pavement lawn, % of all\n', (100 * conf / conf.sum()).round(1))
+if TRY: sys.exit()
 np.savez_compressed(A.R + 'photos/surface.npz', s=surf); names = ['greenery missing', 'greenery too much', 'building missing', 'building too much', 'sky missing', 'sky too much', 'ground wrong']; out = {}
 for j, n in enumerate(names): o = np.argsort(-R[:, 3 + j])[:40]; out[n] = [[round(float(R[k, 0]), 1), round(float(R[k, 1]), 1), round(float(R[k, 3 + j]), 2), int(R[k, 2])] for k in o]; print(n.ljust(18), '  '.join(f'{a:.0f},{b:.0f} ({v})' for a, b, v, _ in out[n][:6]))
 json.dump({'score': score, 'worst': out}, open(A.R + 'photos/gaps.json', 'w')); im = np.full((H // 2, W // 2, 3), 40, np.uint8)

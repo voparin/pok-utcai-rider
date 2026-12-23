@@ -36,3 +36,7 @@ To publish, upload `dist/` to any static host (e.g. drag it onto Netlify).
 - `docs/naplo.md` is the work log (Hungarian).
 - `tools/fetch-all.py` and `fetch-poles.py` get the outlines of everything recognised in all 18,448 usable panoramas; `tools/place.py` fits the photos to the map. `tools/species.py` holds the tree kinds read off photos, sheet by sheet (`treesheets.py`).
 - `tools/fetch-canopy.py`, `fetch-masks.py`, `carve.py`, `contacts.py`, `trees.py` and `plant.py` make `src/trees.json`; `tools/parked.py` makes `src/parked.json`. Tree canopy heights: Meta and World Resources Institute, High Resolution Canopy Height Maps, CC BY 4.0. Everything else in them is derived from Mapillary photos (CC BY-SA 4.0).
+
+## Keeping it real
+
+`CLAUDE.md` holds the working rules. `tools/release-check.sh` runs before every release: `tests/physical.mjs` counts things that cannot be true (a shrub over a pavement, a car on lawn), and `tests/photo.mjs` with `tools/compare.py` compares the game with 1956 street photos from the same spots. `docs/hianyzik.md` lists what photos show and the game still lacks. `tools/surface.py` and `tools/ground.py` read pavements and parking places off the photos, `tools/topview.py` draws the ground from above, `tools/side.py` puts a photo beside the game.

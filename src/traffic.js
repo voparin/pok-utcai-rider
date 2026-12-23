@@ -1,7 +1,6 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import parked from './parked.json';
-import { seenCars, map, pts, rng, road, path, bld, parking, graph, DRIVE, addObstacle, placed, polySD, mobile, BOUNDS } from './geo.js';
+import { seenCars, map, pts, rng, road, path, bld, parking, graph, DRIVE, addObstacle, placed, parkedCars, polySD, mobile, BOUNDS } from './geo.js';
 import { box, tint, instanced } from './buildings.js';
 const inB = (x, z, m = 0) => x > BOUNDS.x0 - m && x < BOUNDS.x1 + m && z > BOUNDS.z0 - m && z < BOUNDS.z1 + m;
 // side profiles: [z, y] going front to back; z+ is the nose
@@ -57,7 +56,7 @@ export function createTraffic(scene) {
   const r = rng(31), pm = new T.MeshPhysicalMaterial({ roughness: .42, metalness: .3, clearcoat: 1, clearcoatRoughness: .05 }), dm = new T.MeshStandardMaterial({ vertexColors: true, roughness: .22, metalness: .1 }), G = MODELS.map(m => carGeo(m)), CP = MODELS.map(m => carPaint(m, pm)), lists = MODELS.map(() => []), all = [];
   const pickM = () => { const v = r(); return v < .4 ? 0 : v < .52 ? 1 : v < .66 ? 2 : v < .67 ? 3 : v < .75 ? 4 : 5; };
   const put = (x, z, a, real) => { if (!inB(x, z, 40) || bld(x, z) < 1.6 || path(x, z) < (real ? .2 : .9) || (!real && seenCars.has(Math.floor(x / 8) + ',' + Math.floor(z / 8))) || all.some(c => Math.hypot(c[0] - x, c[1] - z) < 2.35)) return; const m = pickM(); all.push([x, z]); placed.push(['car', x, z, a, MODELS[m].L, MODELS[m].W]); lists[m].push({ x, z, r: a, c: MODELS[m].trabi ? ['#a9c0c9', '#d8cfa9', '#8fae9a'][(r() * 3) | 0] : MODELS[m].van && r() < .75 ? '#eeeeeb' : PAINT[(r() * PAINT.length) | 0] }); for (const o of [-1.3, 0, 1.3]) addObstacle(x + Math.sin(a) * o, z + Math.cos(a) * o, .88, 'car'); };
-  for (const [x, z, h, nose] of parked.cars) put(x + (r() - .5) * .2, z + (r() - .5) * .2, h * Math.PI / 180 + (r() < (nose ? .4 : .15) ? Math.PI : 0) + (r() - .5) * .07, true); // only where street photos show them (tools/parked.py)
+  for (const [x, z, h, nose] of parkedCars) put(x + (r() - .5) * .2, z + (r() - .5) * .2, h * Math.PI / 180 + (r() < (nose ? .4 : .15) ? Math.PI : 0) + (r() - .5) * .07, true); // only where street photos show them (tools/parked.py)
   const lots = lists.map((l, i) => { // full detail only for the cars close by
     const g2 = carGeo(MODELS[i], true), nN = Math.min(l.length, mobile ? 24 : 60), mk = (g, m, n, sh) => { const M = new T.InstancedMesh(g, m, Math.max(1, n)); M.count = 0; M.frustumCulled = false; M.castShadow = sh; M.receiveShadow = true; scene.add(M); return M; };
     return { l, nN, a: mk(G[i][0], CP[i], nN, true), b: mk(G[i][1], dm, nN, true), c: mk(g2[0], CP[i], l.length, !mobile), d: mk(g2[1], dm, l.length, false) };

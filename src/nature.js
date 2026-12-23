@@ -34,22 +34,27 @@ function trunk(sp, r, near) {
   if (near) for (let i = 0; i < 9; i++) { const t = r() * .75, a = mid.clone().lerp(top, t), an = r() * 6.28, l = sp.rx * (.5 + r() * .45); g.push(limb(a, a.clone().add(new T.Vector3(Math.cos(an) * l, l * (sp.rx < 2 ? 1.6 : .75), Math.sin(an) * l)), sp.trunk * .42 * (1 - t * .5), .02, 5)); }
   return mergeGeometries(g);
 }
+const Q = new URLSearchParams(location.search), CROWN = +(Q.get('crown') || 1.5), TALL = +(Q.get('tall') || 1), BUSHY = +(Q.get('bushy') || 1.2); // sizes tried against the photos with tests/photo.mjs
 export function createNature(scene) {
   const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], spruce: [], thuja: [], plum: [], golden: [], willow: [], juniper: [], bush: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
   const near = (x, z, d) => { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const t of grid.get(((x / 4 | 0) + i) + ',' + ((z / 4 | 0) + j)) || []) if (Math.hypot(t[0] - x, t[1] - z) < d) return true; return false; };
   const put = (k, x, z, s = .8 + r() * .45) => { placed.push([SPEC[k].h ? 'tree' : 'bush', x, z, SPEC[k].h ? SPEC[k].trunk * s : SPEC[k].rx * s * .9]); T_[k].push({ x, z, s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
+  // a shrub stays clear of pavements, roads and parked cars: moved back a little and made narrower, never lower; left out where there is no room
+  const cars = new Map(); for (const q of placed) if (q[0] === 'car') { const k = (q[1] >> 3) + ',' + (q[2] >> 3); if (!cars.has(k)) cars.set(k, []); cars.get(k).push(q); }
+  const free = (x, z) => { let d = Math.min(path(x, z), road(x, z), parking(x, z), bld(x, z)); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const [, a, b, h, L, W] of cars.get(((x >> 3) + i) + ',' + ((z >> 3) + j)) || []) { const e = x - a, f = z - b, u = Math.max(0, Math.abs(e * Math.sin(h) + f * Math.cos(h)) - L / 2), v = Math.max(0, Math.abs(e * Math.cos(h) - f * Math.sin(h)) - W / 2); d = Math.min(d, Math.hypot(u, v)); } return d; };
+  const shrub = (x, z, s) => { if (x > 2 && x < 25 && z > -136 && z < -93) return; /* the garden between the gyms has only grasses (fitness.js) */ let d = free(x, z); for (let k = 0; k < 5 && d < s * .9 - .1; k++) { const e = .3, gx = free(x + e, z) - free(x - e, z), gz = free(x, z + e) - free(x, z - e), l = Math.hypot(gx, gz); if (l < .05) break; const X = x + gx / l * .25, Z = z + gz / l * .25, n = free(X, Z); if (n <= d) break; x = X; z = Z; d = n; } const w = Math.min(s, (d + .1) / .9); if (w < .47) return; put('bush', x, z, w); T_.bush.at(-1).h = s; return [x, z]; };
   const pick = (x, z) => { const q = r(), p = Math.sin(x * .011) + Math.cos(z * .013); return p > 1.4 && q < .3 ? 'poplar' : q < .66 ? 'broad' : q < .78 ? 'birch' : q < .9 ? 'pine' : q < .97 ? 'willow' : 'poplar'; };
   const calm = (k, x, z) => (k === 'pine' || k === 'willow') && Math.min(path(x, z), road(x, z), dirt(x, z)) < (k === 'pine' ? 3.7 : 5.5) ? 'birch' : k;   // no low branches over paths
   const ok = (x, z) => road(x, z) > .5 && path(x, z) > .35 && bld(x, z) > 1.8 && parking(x, z) > .4;
-  for (const [k, x, z, s] of PLANTS) if (road(x, z) > 0 && bld(x, z) > .8) put(k, x, z, s);
-  for (const [h, ...f] of HEDGES) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += .8) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (road(x, z) > .4 && path(x, z) > .3 && bld(x, z) > .5) { put('bush', x, z, h * .8 + r() * .15); addObstacle(x, z, .5, 'hedge'); } } } }
+  for (const [k, x, z, s] of PLANTS) if (road(x, z) > 0 && bld(x, z) > .8) { if (SPEC[k].h) { let X = x, Z = z; for (let i = 0; i < 6 && path(X, Z) < .25; i++) { const gx = path(X + .3, Z) - path(X - .3, Z), gz = path(X, Z + .3) - path(X, Z - .3), l = Math.hypot(gx, gz) || 1; X += gx / l * .25; Z += gz / l * .25; } put(k, X, Z, s); } else shrub(x, z, s); }
+  for (const [h, ...f] of HEDGES) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += .8) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (road(x, z) > .4 && path(x, z) > .3 && bld(x, z) > .5) { const q = shrub(x, z, h * .8 + r() * .15); if (q) addObstacle(...q, .4, 'hedge'); } } } }
   for (const [x, z] of map.trees) if (ok(x, z) && !near(x, z, 3.5)) put('broad', x, z);
   for (const f of map.rows) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += 7) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (ok(x, z) && !near(x, z, 4)) put('broad', x, z); } } }
-  for (let a = -.2; a < 2.6; a += .2) { const x = -400 + Math.cos(a - .9) * 9.5, z = -82 - Math.abs(Math.sin(a - .9)) * 0 + Math.sin(a - .9) * 9.5; if (ok(x, z)) put('juniper', x, z, 1.1 + r() * .4); }
+  for (let a = -.2; a < 2.6; a += .2) { const x = -400 + Math.cos(a - .9) * 9.5, z = -82 - Math.abs(Math.sin(a - .9)) * 0 + Math.sin(a - .9) * 9.5; if (ok(x, z)) { const s = Math.min(1.1 + r() * .4, (free(x, z) + .15) / 1.71); if (s > .35) put('juniper', x, z, s); } }
   for (const [k, x, z, s] of [['pine', -386, -97, .8], ['pine', -391, -100, .9], ['poplar', -384, -104, 1.05], ['willow', -388, -45, .95]]) if (ok(x, z)) put(k, x, z, s);
   // Measured trees (tools/plant.py): place and size are real; the kind (5th value) was read off photos, without it the tree is an ordinary broadleaf.
   for (const [x, z, h, , kind] of TREES) {
-    if (h < 0) { if (road(x, z) > .35 && path(x, z) > -.1 && parking(x, z) > .2 && dirt(x, z) > -.4 && play(x, z) > -.5 && bld(x, z) > .6 && !(mobile && r() < .4)) put('bush', x, z, -h * .62 + r() * .15); continue; }
+    if (h < 0) { if (road(x, z) > -.6 && path(x, z) > -.6 && parking(x, z) > -.6 && dirt(x, z) > -.4 && play(x, z) > -.5 && bld(x, z) > .3 && !(mobile && r() < .4)) shrub(x, z, -h * .62 + r() * .15); continue; }
     if (!ok(x, z) || near(x, z, h > 8 ? 3.2 : 2.6) || CLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) || (mobile && r() < .25)) continue;
     const K = KINDS[kind || 0];
     put(K, x, z, Math.min(1.7, Math.max(.42, h / SPEC[K].h)));
@@ -67,14 +72,14 @@ export function createNature(scene) {
     const lm = shaderSway(new T.MeshStandardMaterial({ map: photo['leaf_' + LEAF[k][0]], color: new T.Color(...LEAF[k].slice(1)), alphaTest: .35, side: T.DoubleSide, roughness: 1, vertexColors: true, envMapIntensity: .9 })), bm = new T.MeshStandardMaterial({ map: k === 'birch' ? barkTex(true) : photo.bark, color: k === 'birch' ? '#fff' : '#a08c74', roughness: 1 });
     const mk = (g, m, n, sh) => { const M = new T.InstancedMesh(g, m, n); M.count = 0; M.frustumCulled = false; M.castShadow = sh; M.receiveShadow = true; M.setColorAt(0, new T.Color(1, 1, 1)); scene.add(M); return M; };
     const nN = Math.min(list.length, mobile ? 60 : !sp.h ? 300 : 170);
-    sets.push({ list, nN, bush: !sp.h, nL: mk(leaves(sp, rng(9), mobile ? .7 : 1), lm, nN, true), nT: sp.h ? mk(trunk(sp, rng(8), true), bm, nN, true) : null, fL: mk(leaves(sp, rng(9), !sp.h ? .35 : .25), lm, list.length, false), fT: sp.h ? mk(trunk(sp, rng(8), false), bm, list.length, false) : null });
+    sets.push({ wide: !sp.h ? 1 : sp.cone || k === 'thuja' || k === 'poplar' ? 1.15 : CROWN, list, nN, bush: !sp.h, nL: mk(leaves(sp, rng(9), mobile ? .7 : 1), lm, nN, true), nT: sp.h ? mk(trunk(sp, rng(8), true), bm, nN, true) : null, fL: mk(leaves(sp, rng(9), !sp.h ? .35 : .25), lm, list.length, false), fT: sp.h ? mk(trunk(sp, rng(8), false), bm, list.length, false) : null });
   }
   const o = new T.Object3D(), c = new T.Color(), last = new T.Vector2(1e9, 0); const D = mobile ? 38 : 72;
   return (cam, dir) => { // choose detailed or cheap copies as the camera moves
     if (Math.hypot(cam.x - last.x, cam.z - last.y) < 6) return; last.set(cam.x, cam.z);
     for (const s of sets) {
       let a = 0, b = 0; const lim = s.bush ? (mobile ? 90 : 190) : 1e9;
-      for (const t of s.list) { const d = Math.hypot(t.x - cam.x, t.z - cam.z); if (d > lim) continue; const nr = d < (s.bush ? D * .6 : D) && a < s.nN; o.position.set(t.x, 0, t.z); o.rotation.y = t.r; o.scale.set(t.s, t.s * (.92 + t.w * .2), t.s); o.updateMatrix(); c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); const i = nr ? a++ : b++, L = nr ? s.nL : s.fL, K = nr ? s.nT : s.fT; L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); K?.setMatrixAt(i, o.matrix); }
+      for (const t of s.list) { const d = Math.hypot(t.x - cam.x, t.z - cam.z); if (d > lim) continue; const nr = d < (s.bush ? D * .6 : D) && a < s.nN; o.position.set(t.x, 0, t.z); o.rotation.y = t.r; o.scale.set(t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.s * s.wide); o.updateMatrix(); c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); const i = nr ? a++ : b++, L = nr ? s.nL : s.fL, K = nr ? s.nT : s.fT; L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); K?.setMatrixAt(i, o.matrix); }
       for (const [m, n] of [[s.nL, a], [s.nT, a], [s.fL, b], [s.fT, b]]) if (m) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     }
   };

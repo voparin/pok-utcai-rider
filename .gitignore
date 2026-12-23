@@ -6,3 +6,4 @@ photos
 .claude
 .DS_Store
 tests/out
+__pycache__/

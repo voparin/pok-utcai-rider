@@ -4,13 +4,14 @@ import { map, pts, rng, isGrass, road, path, bld, parking, play, addObstacle, DR
 import { box, tint, instanced } from './buildings.js';
 import { canvas, tex } from './textures.js';
 import { createPlaces, paintedBench } from './places.js';
+import { NO_POSTS } from './plants.js';
 import { createStreet, things, settle, facing, orangeBench, bollards } from './street.js';
 const cyl = (r, h, x = 0, y = 0, z = 0, s = 8) => new T.CylinderGeometry(r, r, h, s).translate(x, y + h / 2, z);
 const pipe = (a, b, r) => { const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), l = d.length(); return new T.CylinderGeometry(r, r, l, 7).translate(0, l / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(...a); };
 export function createProps(scene) {
   const r = rng(99), vc = new T.MeshStandardMaterial({ vertexColors: true, roughness: .7 }), inB = (x, z) => x > BOUNDS.x0 && x < BOUNDS.x1 && z > BOUNDS.z0 && z < BOUNDS.z1;
   // Lamps where the photos show them
-  const lamps = things.lamps.map(([x, z, h, a]) => { const q = settle(x, z, { rd: .3, wall: .6, walk: .05 }); return q && { x: q[0], z: q[1], h, r: a === null ? facing(...q) : a * Math.PI / 180 }; }).filter(Boolean); // measured height, and the way the arm points
+  const lamps = [...things.lamps.filter(l => !NO_POSTS.some(q => Math.hypot(q[0] - l[0], q[1] - l[1]) < .3)), [13, -88.5, 4.9, null]].map(([x, z, h, a]) => { const q = settle(x, z, { rd: .3, wall: .6, walk: .05 }); return q && { x: q[0], z: q[1], h, r: a === null ? facing(...q) : a * Math.PI / 180 }; }).filter(Boolean); // measured height, and the way the arm points
   lamps.forEach(l => { l.big = l.h > 6.2; l.s = [1, l.h / (l.big ? 7.5 : 4.9), 1]; addObstacle(l.x, l.z, .12, 'post'); });
   const big = lamps.filter(l => l.big), small = lamps.filter(l => !l.big), post = new T.MeshStandardMaterial({ color: '#a19d94', roughness: .9 }), glow = new T.MeshStandardMaterial({ color: '#e9e6da', emissive: '#ffcf8a', emissiveIntensity: 0 });
   instanced(scene, mergeGeometries([new T.CylinderGeometry(.11, .19, 7.4, 4).rotateY(Math.PI / 4).toNonIndexed().translate(0, 3.7, 0), pipe([0, 7.3, 0], [0, 7.44, 1.4], .035).toNonIndexed(), box(.26, .14, .62, 0, 7.47, 1.6).toNonIndexed()]), post, big); instanced(scene, box(.2, .04, .5, 0, 7.37, 1.6), glow, big, { shadow: false });

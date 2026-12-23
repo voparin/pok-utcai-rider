@@ -2,8 +2,10 @@
 import raw from './map.json';
 import parked from './parked.json';
 import { WALLS, bays } from './layouts.js';
+import fix from './ground.json';
 export const map = raw;
 export const pts = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
+{ const to = new Map(fix.moves.map(([a, b, c, d]) => [a + ',' + b, [c, d]])); for (const r of raw.roads) { const w = fix.widths[r.p[0] + ',' + r.p[1]]; if (w && r.k === 'footway') r.w = w; if (r.k === 'footway' || r.k === 'path') for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } } } // footways where photos show them (tools/ground.py)
 export const SIZE = 1280, OX = -680, OZ = -660;           // field covers OX..OX+SIZE, OZ..OZ+SIZE
 export const BOUNDS = { x0: -585, x1: 505, z0: -545, z1: 415 };
 map.areas.push({ k: 'plaza', p: Array.from({ length: 16 }, (_, i) => i % 2 ? -82.2 + 7.6 * Math.sin((i >> 1) * Math.PI / 4 + .39) : -400.2 + 7.6 * Math.cos((i >> 1) * Math.PI / 4 + .39)) }); // paving round the fountain
@@ -29,6 +31,12 @@ for (const r of map.roads) if (r.k === 'living_street' && r.p[0] === 54.9 && r.p
   cut('Sulyok utca', null, 78, 27.8); cut('Sulyok utca', null, null, 75.5); cut('Őrlő köz', 12, null, 27.8); cut('Tóga utca', 90, null, 75.5); }
 export const seenCars = new Set(parked.seen.map(c => c.join())); // 8 m cells where photos show which cars stand there
 for (const [x0, z0, x1, z1, nx, nz, d] of parked.bays) map.areas.push({ k: 'parking', bay: 1, p: [x0, z0, x1, z1, x1 + nx * d, z1 + nz * d, x0 + nx * d, z0 + nz * d] });
+if (!location.search.includes('nobays')) for (const p of fix.bays) map.areas.push({ k: 'parking', bay: 1, p }); // asphalt photos show round parked cars
+const gone = new Set(fix.drop.map(c => c.join())); export const parkedCars = parked.cars.filter(c => !gone.has(c[0] + ',' + c[1]));
+// the two outdoor gyms by the school and the garden path between them (src/fitness.js)
+export const FIT = { black: [5.4, -130, 8, -131.6, 9.6, -134, 18, -134.2, 21, -131, 22.4, -125.5, 21.6, -120.6, 17.2, -120.6, 15.6, -122.8, 8.6, -122.8, 5.4, -124], red: [13.6, -93.6, 24.3, -93, 24.6, -86.4, 14, -86.2],
+  beds: [[12.6, -136.6, 20.6, -136.6, 22.6, -132, 21.4, -131.4, 18.4, -134.6, 12.6, -134.6], [2.6, -133.4, 7, -133, 7.4, -131.8, 5, -130.4, 2.8, -130.6], [7.4, -122.4, 15.4, -122.4, 16.6, -120.2, 15, -116.6, 9, -118.6], [11.6, -111, 13.6, -111, 15.4, -106.4, 17, -102, 15.2, -101.6, 13, -106], [17, -112, 19, -111, 19, -106.6, 21.4, -103.4, 20, -103.4, 17.8, -107.6], [21.8, -101, 23.4, -101, 23, -95, 21.4, -95]] };
+map.areas.push({ k: 'play', open: 1, p: FIT.black }, { k: 'play', open: 1, p: FIT.red }); map.roads.push({ k: 'footway', w: 2.2, p: [19.4, -121, 17.6, -115.4, 15.2, -112, 16.7, -107.6, 18.6, -103, 19.6, -98, 19.4, -93.2] }, { k: 'footway', w: 2.4, p: [7.6, -141.4, 10.8, -134] }, { k: 'footway', w: 1.6, p: [1.2, -129.2, 5.6, -128.6] });
 const RANGE = 4;                                            // metres either side stored in a byte
 export const mobile = matchMedia('(pointer:coarse)').matches;
 export const N = mobile ? 2048 : 3072;
@@ -80,6 +88,7 @@ export function buildFields() {
   }
   const ch = { parking: 0, pitch: 1, play: 2, wood: 3 };
   for (const a of map.areas) { const p = pts(a.p); if (a.k === 'plaza') stampPoly(A, 1, p); else if (a.k in ch) stampPoly(B, ch[a.k], p); }
+  for (const [x, z, r] of [[6.6, -188.6, 1.3], [17.6, -179.4, 1.5], [11.6, -175.6, 1.3]]) for (let j = Math.floor((z - r - 2 - OZ) / PX); j < (z + r + 2 - OZ) / PX; j++) for (let i = Math.floor((x - r - 2 - OX) / PX); i < (x + r + 2 - OX) / PX; i++) { const k = (j * N + i) * 4 + 1; A[k] = Math.max(A[k], enc(r - Math.hypot(OX + (i + .5) * PX - x, OZ + (j + .5) * PX - z))); } // earth round the trees of the school yard
   for (const b of map.b) stampPoly(A, 3, b.poly = pts(b.p));
 }
 // Signed distance (m, clamped to ±4) to a surface; negative means inside.

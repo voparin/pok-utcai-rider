@@ -1,0 +1,5 @@
+// Saves what the game's ground is made of (without src/ground.json bays), per half metre: 0 lawn/other 1 road/parking 2 pavement 3 building -> photos/gameground.bin (2160 x 1720)
+import { chromium } from 'playwright-core'; import fs from 'fs';
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage(); await p.goto('http://localhost:5199/?nobays#debug'); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 });
+const s = await p.evaluate(async () => { const g = await import('/src/geo.js'), o = new Uint8Array(2160 * 1720); for (let j = 0; j < 1720; j++) for (let i = 0; i < 2160; i++) { const x = -560 + i / 2 + .25, z = -470 + j / 2 + .25; o[j * 2160 + i] = g.bld(x, z) < 0 ? 3 : g.road(x, z) < 0 || g.parking(x, z) < 0 ? 1 : g.path(x, z) < 0 ? 2 : 0; } let s = ''; for (let k = 0; k < o.length; k += 8192) s += String.fromCharCode(...o.subarray(k, k + 8192)); return btoa(s); });
+fs.writeFileSync('photos/gameground.bin', Buffer.from(s, 'base64')); await b.close();
