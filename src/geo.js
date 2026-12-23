@@ -3,6 +3,7 @@ import raw from './map.json';
 import parked from './parked.json';
 import { WALLS, bays } from './layouts.js';
 export const map = raw;
+export const pts = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
 export const SIZE = 1280, OX = -680, OZ = -660;           // field covers OX..OX+SIZE, OZ..OZ+SIZE
 export const BOUNDS = { x0: -585, x1: 505, z0: -545, z1: 415 };
 map.areas.push({ k: 'plaza', p: Array.from({ length: 16 }, (_, i) => i % 2 ? -82.2 + 7.6 * Math.sin((i >> 1) * Math.PI / 4 + .39) : -400.2 + 7.6 * Math.cos((i >> 1) * Math.PI / 4 + .39)) }); // paving round the fountain
@@ -23,6 +24,9 @@ for (const key in WALLS) {
   for (const [s, t] of g) { if (run && s - run[1] < 3.2) run[1] = t; else { flush(); run = [s, t]; } } flush();
 }
 for (const r of map.roads) if (r.k === 'living_street' && r.p[0] === 54.9 && r.p[1] === 217.6 && r.p[2] === 56.4) { r.w = 2.8; r.lane = 1; } // the link to the lane is just a footpath's width
+// Sulyok utca opens into a small park closed by stone bollards: inside, only footpaths
+{ const cut = (n, x0, x1, k) => { for (const r of map.roads.filter(r => r.n === n && r.k === 'living_street' && r.p.includes(k))) { const p = pts(r.p), q = []; p.forEach((a, i) => { q.push(a); const b = p[i + 1]; if (b) for (const [v, ax] of [[x0, 0], [x1, 1]].filter(e => e[0] !== null)) if ((a[ax] - v) * (b[ax] - v) < 0) { const t = (v - a[ax]) / (b[ax] - a[ax]); q.push([+(a[0] + (b[0] - a[0]) * t).toFixed(1), +(a[1] + (b[1] - a[1]) * t).toFixed(1)]); } }); const inn = ([x, z]) => x > 11.9 && x < 90.1 && z > 77.9 && z < 129.1; map.roads.splice(map.roads.indexOf(r), 1); let run = [q[0]]; for (let i = 1; i < q.length; i++) { const m = inn([(q[i - 1][0] + q[i][0]) / 2, (q[i - 1][1] + q[i][1]) / 2]); if (run.in === undefined) run.in = m; else if (run.in !== m) { map.roads.push({ ...r, ...(run.in ? { k: 'footway', w: 3.2, n: '' } : {}), p: run.flat() }); run = [q[i - 1]]; run.in = m; } run.push(q[i]); } map.roads.push({ ...r, ...(run.in ? { k: 'footway', w: 3.2, n: '' } : {}), p: run.flat() }); } };
+  cut('Sulyok utca', null, 78, 27.8); cut('Sulyok utca', null, null, 75.5); cut('Őrlő köz', 12, null, 27.8); cut('Tóga utca', 90, null, 75.5); }
 export const seenCars = new Set(parked.seen.map(c => c.join())); // 8 m cells where photos show which cars stand there
 for (const [x0, z0, x1, z1, nx, nz, d] of parked.bays) map.areas.push({ k: 'parking', bay: 1, p: [x0, z0, x1, z1, x1 + nx * d, z1 + nz * d, x0 + nx * d, z0 + nz * d] });
 const RANGE = 4;                                            // metres either side stored in a byte
@@ -31,7 +35,6 @@ export const N = mobile ? 2048 : 3072;
 const PX = SIZE / N;
 export const A = new Uint8Array(N * N * 4).fill(255);      // road, paved path, dirt path, building
 export const B = new Uint8Array(N * N * 4).fill(255);      // parking, pitch, playground, wood
-export const pts = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
 const enc = d => d <= -RANGE ? 0 : d >= RANGE ? 255 : (d / RANGE * .5 + .5) * 255;
 
 function stampSeg(buf, ch, ax, az, bx, bz, hw) {

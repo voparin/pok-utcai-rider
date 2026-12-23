@@ -3,7 +3,7 @@ Writes photos/carve.npz: per height layer the share of 'yes' and the number of l
 import sys, os, glob, math, time, multiprocessing as mp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2, facades as F
-X0, Z0, W, H = -560, -470, 1080, 860; LAY = [.7, 1.6, 3, 5, 7.5, 10.5, 14, 18]; CAM = 2.0; FAR = 34
+X0, Z0, W, H = -560, -470, 1080, 860; LAY = [.7, 1.6, 3, 5, 7.5, 10.5, 14, 18]; CAM = 1.8; FAR = 34
 bld = np.zeros((H, W), np.uint8)
 for p in F.POLY: cv2.fillPoly(bld, [np.round(p - [X0, Z0]).astype(np.int32)], 1)
 yy, xx = np.mgrid[-FAR:FAR + 1, -FAR:FAR + 1]; DD = np.hypot(xx, yy); AZ = (np.degrees(np.arctan2(xx, -yy)) % 360)
@@ -26,7 +26,7 @@ def part(files):
                 if k == 0: car[sl] += w * (v == 2); lookc[sl] += w
     return veg, look, car, lookc, n
 if __name__ == '__main__':
-    t = time.time(); L = sorted(glob.glob(F.R + 'photos/masks/*.npz')); K = 8
+    t = time.time(); L = sorted(glob.glob(F.R + 'photos/spots/*.npz')); K = 8
     with mp.get_context('fork').Pool(K) as p: R = p.map(part, [L[i::K] for i in range(K)])
     veg, look, car, lookc = (sum(r[i] for r in R) for i in range(4)); print(sum(r[4] for r in R), 'photos', round(time.time() - t), 's')
     np.savez_compressed(F.R + 'photos/carve.npz', veg=veg, look=look, car=car, lookc=lookc)

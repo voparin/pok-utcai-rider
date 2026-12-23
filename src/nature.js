@@ -9,7 +9,8 @@ import TREES from './trees.json';
 export const wind = { value: 0 };
 const SPEC = { // unit trees are built at real size, then scaled a little per instance
   broad: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 2.05 }, birch: { h: 11, trunk: .13, y: 6.6, rx: 2.3, ry: 4.4, n: 140, s: 1.7 },
-  poplar: { h: 21, trunk: .24, y: 11.6, rx: 1.75, ry: 9.6, n: 210, s: 1.9, lob: 24 }, pine: { h: 12, trunk: .18, y: 6.4, rx: 2.7, ry: 5.8, n: 140, s: 2, cone: 1, flat: 1, lob: 20 }, willow: { h: 12, trunk: .42, y: 6.6, rx: 5, ry: 5.4, n: 220, s: 2.2, weep: 1, lob: 18 }, juniper: { h: 0, trunk: 0, y: .7, rx: 1.9, ry: .8, n: 40, s: 1.3, flat: 1 }, bush: { h: 0, trunk: 0, y: .75, rx: 1, ry: .8, n: 24, s: 1.1 },
+  poplar: { h: 21, trunk: .24, y: 11.6, rx: 1.75, ry: 9.6, n: 210, s: 1.9, lob: 24 }, pine: { h: 12, trunk: .18, y: 6.4, rx: 2.7, ry: 5.8, n: 140, s: 2, cone: 1, flat: 1, lob: 20 }, spruce: { h: 14, trunk: .2, y: 7.4, rx: 2.9, ry: 7.2, n: 190, s: 1.7, cone: 1, flat: 1, lob: 26 }, thuja: { h: 8, trunk: .12, y: 4.2, rx: 1.25, ry: 4.1, n: 130, s: 1.15, lob: 18 }, plum: { h: 6, trunk: .13, y: 4, rx: 2.4, ry: 2.2, n: 130, s: 1.45 }, golden: { h: 7, trunk: .15, y: 4.9, rx: 2.9, ry: 2.4, n: 140, s: 1.6 },
+  willow: { h: 12, trunk: .42, y: 6.6, rx: 5, ry: 5.4, n: 220, s: 2.2, weep: 1, lob: 18 }, juniper: { h: 0, trunk: 0, y: .7, rx: 1.9, ry: .8, n: 40, s: 1.3, flat: 1 }, bush: { h: 0, trunk: 0, y: .75, rx: 1, ry: .8, n: 24, s: 1.1 },
 };
 function leaves(sp, r, dens) { // photographed sprigs hung on a dozen or so boughs, so the crown gets gaps and a broken outline
   const P = [], N = [], U = [], I = [], C = [], v = new T.Vector3(), q = new T.Quaternion(), e = new T.Euler(), n = Math.round(sp.n * dens), sz = sp.s * (dens < 1 ? 1.55 : 1), rb = rng(21), B = [], nb = sp.h ? sp.lob || 15 : 5;
@@ -24,8 +25,9 @@ function leaves(sp, r, dens) { // photographed sprigs hung on a dozen or so boug
   }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); return g;
 }
+const KINDS = ['broad', 'willow', 'birch', 'spruce', 'pine', 'thuja', 'poplar', 'plum', 'golden']; // order of tools/plant.py
 const LEAF = { // photo sprig and colour correction per species
-  broad: ['broad', 1.0, 1.12, .8], birch: ['birch', 1.25, 1.35, .85], poplar: ['poplar', 1.25, 1.32, .95], pine: ['pine', .85, .95, .8], willow: ['willow', 1.0, 1.1, .75], juniper: ['pine', 1.05, 1.15, 1.15], bush: ['poplar', 1.05, 1.2, .8] };
+  broad: ['broad', 1.0, 1.12, .8], birch: ['birch', 1.25, 1.35, .85], poplar: ['poplar', 1.25, 1.32, .95], pine: ['pine', .85, .95, .8], willow: ['willow', 1.0, 1.1, .75], spruce: ['pine', .72, .92, .86], thuja: ['pine', .9, 1.2, .7], plum: ['broad', 1.15, .42, .5], golden: ['broad', 1.2, 1.2, .72], juniper: ['pine', 1.05, 1.15, 1.15], bush: ['poplar', 1.05, 1.2, .8] };
 function limb(a, b, r0, r1, seg = 7) { const d = b.clone().sub(a), g = new T.CylinderGeometry(r1, r0, d.length(), seg, 1, true).translate(0, d.length() / 2, 0); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, u.getY(i) * d.length() / 2); return g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(a.x, a.y, a.z); }
 function trunk(sp, r, near) {
   const top = new T.Vector3((r() - .5) * .5, sp.h * .82, (r() - .5) * .5), mid = new T.Vector3((r() - .5) * .3, sp.h * .3, (r() - .5) * .3), g = [limb(new T.Vector3(0, -.1, 0), new T.Vector3(0, .35, 0), sp.trunk * 1.45, sp.trunk * 1.1), limb(new T.Vector3(0, .3, 0), mid, sp.trunk * 1.1, sp.trunk * .8), limb(mid, top, sp.trunk * .8, sp.trunk * .2)];
@@ -33,7 +35,7 @@ function trunk(sp, r, near) {
   return mergeGeometries(g);
 }
 export function createNature(scene) {
-  const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], willow: [], juniper: [], bush: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
+  const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], spruce: [], thuja: [], plum: [], golden: [], willow: [], juniper: [], bush: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
   const near = (x, z, d) => { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const t of grid.get(((x / 4 | 0) + i) + ',' + ((z / 4 | 0) + j)) || []) if (Math.hypot(t[0] - x, t[1] - z) < d) return true; return false; };
   const put = (k, x, z, s = .8 + r() * .45) => { T_[k].push({ x, z, s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
   const pick = (x, z) => { const q = r(), p = Math.sin(x * .011) + Math.cos(z * .013); return p > 1.4 && q < .3 ? 'poplar' : q < .66 ? 'broad' : q < .78 ? 'birch' : q < .9 ? 'pine' : q < .97 ? 'willow' : 'poplar'; };
@@ -45,11 +47,11 @@ export function createNature(scene) {
   for (const f of map.rows) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += 7) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (ok(x, z) && !near(x, z, 4)) put('broad', x, z); } } }
   for (let a = -.2; a < 2.6; a += .2) { const x = -400 + Math.cos(a - .9) * 9.5, z = -82 - Math.abs(Math.sin(a - .9)) * 0 + Math.sin(a - .9) * 9.5; if (ok(x, z)) put('juniper', x, z, 1.1 + r() * .4); }
   for (const [k, x, z, s] of [['pine', -386, -97, .8], ['pine', -391, -100, .9], ['poplar', -384, -104, 1.05], ['willow', -388, -45, .95]]) if (ok(x, z)) put(k, x, z, s);
-  // Measured trees (tools/plant.py): place and size are real, the species is a guess from height and crown.
-  for (const [x, z, h, R] of TREES) {
-    if (h < 0) { if (isGrass(x, z, .3) && bld(x, z) > .7 && !(mobile && r() < .4)) put('bush', x, z, -h * .62 + r() * .15); continue; }
+  // Measured trees (tools/plant.py): place and size are real; the kind (5th value) was read off photos, without it the tree is an ordinary broadleaf.
+  for (const [x, z, h, , kind] of TREES) {
+    if (h < 0) { if (road(x, z) > .35 && path(x, z) > -.1 && parking(x, z) > .2 && dirt(x, z) > -.4 && play(x, z) > -.5 && bld(x, z) > .6 && !(mobile && r() < .4)) put('bush', x, z, -h * .62 + r() * .15); continue; }
     if (!ok(x, z) || near(x, z, h > 8 ? 3.2 : 2.6) || CLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) || (mobile && r() < .25)) continue;
-    const q = r(), k = h > 17 && R < 4.5 && q < .6 ? 'poplar' : R > 4 && q > .94 ? 'willow' : q < .7 ? 'broad' : q < .84 ? 'birch' : 'pine', K = calm(k, x, z);
+    const K = KINDS[kind || 0];
     put(K, x, z, Math.min(1.7, Math.max(.42, h / SPEC[K].h)));
   }
   // The canopy map ends at the edge of the estate; beyond it woods are filled loosely
@@ -57,7 +59,7 @@ export function createNature(scene) {
     const x = gx + r() * 7, z = gz + r() * 7, w = wood(x, z) < 0; if (x > -558 && x < 518 && z > -468 && z < 388) continue;
     if (isGrass(x, z, .9) && bld(x, z) > 3.4 && !near(x, z, w ? 3.5 : 6) && r() < (w ? .85 : .4)) put(w && r() < .4 ? 'poplar' : calm(pick(x, z), x, z), x, z);
   }
-  for (let i = 0; i < (mobile ? 1500 : 4200); i++) { const x = BOUNDS.x0 + r() * (BOUNDS.x1 - BOUNDS.x0), z = BOUNDS.z0 + r() * (BOUNDS.z1 - BOUNDS.z0), b = bld(x, z); if (isGrass(x, z, .9) && b > 1.1 && ((b < 3 && r() < .5) || wood(x, z) < 0 || r() < .02) && !(x < -485 && z < 250)) put(b > 2.6 && r() < .22 ? 'juniper' : 'bush', x, z, .6 + r() * .9); }
+  for (let i = 0; i < (mobile ? 1500 : 4200); i++) { const x = BOUNDS.x0 + r() * (BOUNDS.x1 - BOUNDS.x0), z = BOUNDS.z0 + r() * (BOUNDS.z1 - BOUNDS.z0), b = bld(x, z); if (!(x > -558 && x < 518 && z > -468 && z < 388) && isGrass(x, z, .9) && b > 1.1 && ((b < 3 && r() < .5) || wood(x, z) < 0 || r() < .02) && !(x < -485 && z < 250)) put(b > 2.6 && r() < .22 ? 'juniper' : 'bush', x, z, .6 + r() * .9); }
   const shaderSway = m => { m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wind;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2; float sw=position.y*.006; transformed.x+=sin(wind*1.1+ph)*sw+sin(wind*3.7+position.x*2.+position.y)*.025; transformed.z+=cos(wind*.9+ph)*sw+cos(wind*3.1+position.z*2.)*.02;\n#endif'); s.fragmentShader = s.fragmentShader.replace('#include <alphatest_fragment>', '{ vec2 a=dFdx(vMapUv*512.),b=dFdy(vMapUv*512.); diffuseColor.a*=1.+max(0.,.25*log2(max(dot(a,a)*dot(b,b),1e-6)))*.32; vec3 fc=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))); diffuseColor.a*=smoothstep(.12,.34,abs(dot(fc,normalize(vViewPosition))))*smoothstep(.5,1.3,length(vViewPosition)); }\n#include <alphatest_fragment>').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS>0\nreflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*pow(max(dot(-geometryViewDir,directionalLights[0].direction),0.),3.)*.22;\n#endif'); }; return m; };
   const sets = [];
   for (const k in T_) {
