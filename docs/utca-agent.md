@@ -33,6 +33,7 @@ Koordináták: méter, x kelet, z dél. Vetítés: `d = 1,8·f/(y−horizont)`; 
 export default ({ on }) => ({          // on(way, s, v) -> [x, z]
   ground: [{ way, patch: [[s0, s1, v0, v1, 1 világosabb | 0 sötétebb]], seam: [[s0, v0, s1, v1]], grate: [[s, v]],
              line: [[s0, s1, v0, v1]] /* fehér festés */, pave: [[s0, s1, v0, v1]] /* kis térkő */, kerb: [[s0, s1, v, magasság?]] /* kiemelt szegély */ }],
+  roads: [[way, x, z, w, x, z, w, …]],           // az úttest mért középvonala és szélessége, ha a gépi mérés (src/roadfit.json) rossz; a teljes vonalat add meg, a csatlakozó végpontok maradjanak a szomszéd utcánál
   walks: [[szélesség, x, z, x, z, …]],           // járda, kapuhoz vezető út
   bays: [[x, z, x, z, …]],                       // aszfaltos parkoló sokszögként
   area: [[x, z, …]], cars: [[x, z, irányfok, 1 merőleges | 0 hosszanti]], // az area sokszögön belül csak a cars autói állnak
@@ -49,7 +50,7 @@ export default ({ on }) => ({          // on(way, s, v) -> [x, z]
 
 Minden mező elhagyható. Egyedi házhoz, kapuhoz minta: `src/lopormalom.js`, `src/southrow.js`.
 
-**Közös fájl csak akkor,** ha a hiba ott van, és csak a saját házad, utcád sora: `src/layouts.js` (ablak- és kapurend falanként), `src/looks.js` (színek), `src/porches.js` (kapuk, STYLE), `src/signs.js` (leolvasott táblák), `tools/streets.py` és `src/streets.json` ne. A `docs/hianyzik.md`-hez, `docs/naplo.md`-hez, `src/map.json`-hoz, `src/trees.json`-hoz ne nyúlj.
+**Közös fájl csak akkor,** ha a hiba ott van, és csak a saját házad, utcád sora: `src/layouts.js` (ablak- és kapurend falanként), `src/looks.js` (színek), `src/porches.js` (kapuk, STYLE), `src/signs.js` (leolvasott táblák), `tools/streets.py` és `src/streets.json` ne. A `docs/hianyzik.md`-hez, `docs/naplo.md`-hez, `src/map.json`-hoz, `src/trees.json`-hoz, `src/roadfit.json`-hoz ne nyúlj.
 
 ## A munka sorrendje
 

@@ -16,7 +16,7 @@ export const onGrid = (x, z) => map.areas.some(a => a.grid && !a.gut && within(a
 export const pts = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
 const within = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; };
 { // every other street, measured the same way by machine (tools/streetfit.py): the line and the width where photos show them, crossings kept together
-  const to = new Map(roadfit.move.map(([a, b, c, d]) => [a + ',' + b, [c, d]])), by = new Map(roadfit.roads.map(([i, ...p]) => [map.roads[i], p])), out = []; for (const [i, w, ...p] of roadfit.paths) Object.assign(map.roads[i], { w, p, set: 1 }); // set: already where the photos show it
+  const to = new Map(roadfit.move.map(([a, b, c, d]) => [a + ',' + b, [c, d]])), by = new Map([...roadfit.roads, ...all('roads')].map(([i, ...p]) => [map.roads[i], p])) /* a street file's own row wins over the machine's */, out = []; for (const [i, w, ...p] of roadfit.paths) Object.assign(map.roads[i], { w, p, set: 1 }); // set: already where the photos show it
   for (const r of map.roads) { const m = by.get(r); if (r.set) { out.push(r); continue; } if (!m) { for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } out.push(r); continue; }
     for (let i = 3; i < m.length; i += 3) out.push({ ...r, w: +((m[i - 1] + m[i + 2]) / 2).toFixed(2), p: [m[i - 3], m[i - 2], m[i], m[i + 1]] }); }
   map.roads = out; }
