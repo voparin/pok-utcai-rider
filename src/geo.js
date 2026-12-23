@@ -1,13 +1,16 @@
 // Map data, distance fields and road graph. Everything else asks this module "what is here?".
 import raw from './map.json';
 import parked from './parked.json';
-import { WALLS, bays } from './layouts.js';
+import { WALLS, SIDE, bays } from './layouts.js';
 import fix from './ground.json';
 import { bankY, TUNNELS } from './bank.js';
 import { height } from './terrain.js';
 export const map = raw;
 export const pts = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
 { const to = new Map(fix.moves.map(([a, b, c, d]) => [a + ',' + b, [c, d]])); for (const r of raw.roads) { const w = fix.widths[r.p[0] + ',' + r.p[1]]; if (w && r.k === 'footway') r.w = w; if (r.k === 'footway' || r.k === 'path') for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } } } // footways where photos show them (tools/ground.py)
+{ // four drives where the map's centre line runs up to 5 m off the track the 360-degree cameras really followed, into the steps of the houses
+  const to = new Map([[-130.7, -254.1, -135.9, -253], [-130.6, -250.3, -135.5, -248.5], [-132.9, -257.4, -137, -256.6], [-134.9, -259.1, -139.5, -258.9], [-132.1, -244.6, -134.9, -243.5], [-186.3, -250.5, -187.6, -250.5], [-185, -217.7, -185.6, -217.7], [215.8, -3.7, 217, -3.7], [210.3, 40.7, 211.4, 40.7]].map(([a, b, c, d]) => [a + ',' + b, [c, d]]));
+  for (const r of raw.roads) { if (r.k === 'living_street' && (r.p.includes(-250.5) && r.p.includes(-217.7))) r.w = 4.6; if (r.k === 'living_street' && r.p.includes(-286.2) && r.p.includes(-114.4)) r.w = 5.4; for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } } }
 export const SIZE = 1280, OX = -680, OZ = -660;           // field covers OX..OX+SIZE, OZ..OZ+SIZE
 export const BOUNDS = { x0: -585, x1: 505, z0: -545, z1: 415 };
 map.areas.push({ k: 'plaza', p: Array.from({ length: 16 }, (_, i) => i % 2 ? -82.2 + 7.6 * Math.sin((i >> 1) * Math.PI / 4 + .39) : -400.2 + 7.6 * Math.cos((i >> 1) * Math.PI / 4 + .39)) }); // paving round the fountain
@@ -20,12 +23,15 @@ const laneZ = x => { for (let i = 2; i < LANE.length; i += 2) if (x <= LANE[i]) 
 for (const r of map.roads) if (r.k === 'living_street' && r.p.length > 3 && Math.abs(laneZ(r.p[0]) - r.p[1]) < .5 && Math.abs(laneZ(r.p.at(-2)) - r.p.at(-1)) < .5) { r.w = 3.4; r.lane = 1; }
 for (const i of [55, 57, 58, 59, 61, 63]) { const p = map.b[i].p, a = [p[16], p[17]], b = [p[4], p[5]]; map.areas.push({ k: 'plaza', grid: 1, p: [...a, ...b, b[0] - 1, laneZ(b[0] - 1), (a[0] + b[0]) / 2, laneZ((a[0] + b[0]) / 2), a[0] - 1, laneZ(a[0] - 1)] }); }
 // every garage has a paved way out: from the doors to the nearest road (within 15 m) or service path (11 m); grass pavers at the pitched-roof houses
-const PAVERS = new Set([47, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]);
+const STRIPS = new Set([112, 113, 114, 118, 145, 146, 148, 149]); // concrete wheel tracks with grass pavers between them, square to the wall (360-degree photos)
+const PAVERS = new Set([47, 48, 49, 50, 84, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]);
 for (const key in WALLS) {
   const [b, e] = key.split('_').map(Number), p = map.b[b].p, n = p.length / 2, ax = p[2 * e], az = p[2 * e + 1], dx = p[(2 * e + 2) % (2 * n)] - ax, dz = p[(2 * e + 3) % (2 * n)] - az, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, nx = uz, nz = -ux; let run = null;
   const g = bays(key, L)[1].filter(q => q[2] === 'g').sort((s, t) => s[0] - t[0]), reach = (x, z, foot) => { for (let d = 1; d < (foot ? 11 : 15); d += .5) { const X = x + nx * d, Z = z + nz * d; for (const r of map.roads) if (foot ? r.k === 'footway' : r.w > 3 && r.k !== 'footway' && r.k !== 'path') for (let i = 0; i + 3 < r.p.length; i += 2) { const vx = r.p[i + 2] - r.p[i], vz = r.p[i + 3] - r.p[i + 1], t = Math.max(0, Math.min(1, ((X - r.p[i]) * vx + (Z - r.p[i + 1]) * vz) / (vx * vx + vz * vz || 1))); if (Math.hypot(X - r.p[i] - vx * t, Z - r.p[i + 1] - vz * t) < r.w / 2) return d + .6; } } return 0; }, out = (x, z) => reach(x, z) || reach(x, z, 1);
-  const flush = () => { if (!run) return; const [s, t] = run, q = v => [ax + ux * v, az + uz * v], S = q(s), E = q(t), ds = out(...S), dt = out(...E); run = null; if (ds && dt) map.areas.push({ ...(PAVERS.has(b) ? { k: 'plaza', grid: 1 } : { k: 'parking', bay: 1 }), p: [...S, ...E, E[0] + nx * dt, E[1] + nz * dt, S[0] + nx * ds, S[1] + nz * ds] }); };
+  const flush = () => { if (!run) return; const [s, t] = run, q = v => [ax + ux * v, az + uz * v], S = q(s), E = q(t), ds = out(...S), dt = out(...E); run = null; if (ds && dt) map.areas.push({ ...(PAVERS.has(b) ? { k: 'plaza', grid: 1 } : { k: 'parking', bay: 1, strips: STRIPS.has(b) ? (Math.abs(nx) > Math.abs(nz) ? 1 : 2) : 0 }), p: [...S, ...E, E[0] + nx * dt, E[1] + nz * dt, S[0] + nx * ds, S[1] + nz * ds] }); };
   for (const [s, t] of g) { if (run && s - run[1] < 3.2) run[1] = t; else { flush(); run = [s, t]; } } flush();
+  // asphalt from the road to the foot of the hall steps, and to the street doors of the pitched-roof houses
+  bays(key, L)[1].filter(q => q[2] === 'e' || q[2] === 'd' && b >= 47 && (b <= 54 || b === 84)).sort((s, t) => s[0] - t[0]).forEach((q, i) => { const m = (q[0] + q[1]) / 2, c = q[2] === 'e' ? (SIDE[key] || 'R')[i] : '-', A = Math.max(0, m - (c === 'L' ? .9 : c === 'R' ? 2.5 : .9)), E = Math.min(L, m + (c === 'L' ? 2.5 : .9)), S = [ax + ux * A, az + uz * A], F = [ax + ux * E, az + uz * E], ds = out(...S), dt = out(...F); if (ds && dt) map.areas.push({ k: 'parking', bay: 1, walk: 1, p: [...S, ...F, F[0] + nx * dt, F[1] + nz * dt, S[0] + nx * ds, S[1] + nz * ds] }); });
 }
 for (const r of map.roads) if (r.k === 'living_street' && r.p[0] === 54.9 && r.p[1] === 217.6 && r.p[2] === 56.4) { r.w = 2.8; r.lane = 1; } // the link to the lane is just a footpath's width
 // Sulyok utca opens into a small park closed by stone bollards: inside, only footpaths

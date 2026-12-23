@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { map, pts, rng, road, path, bld, parking, play, obstacles, addObstacle, BOUNDS, DRIVE, polySD, inBank } from './geo.js';
-import { box, tint, instanced } from './buildings.js';
+import { box, tint, instanced, stepsAt } from './buildings.js';
 import { canvas, tex } from './textures.js';
 import things from './things.json';
 export { things };
@@ -11,7 +11,7 @@ const inB = (x, z) => x > BOUNDS.x0 && x < BOUNDS.x1 && z > BOUNDS.z0 && z < BOU
 const RAIL = map.rail.filter(w => w.k === 'light_rail').flatMap(w => { const p = pts(w.p); return p.slice(1).map((q, i) => [...p[i], ...q]); }).filter(s => Math.min(s[1], s[3]) < 460 && Math.max(s[1], s[3]) > -600);
 const rails = (x, z) => { let d = 9; for (const [a, b, c, e] of RAIL) { const u = c - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); d = Math.min(d, Math.hypot(x - a - u * t, z - b - v * t)); } return d; };
 export function settle(x, z, { rd = .45, wall = .5, walk = -9 } = {}) {
-  if (!inB(x, z) || inBank(x, z, .2)) return null; const e = .5, f = (X, Z) => Math.min(road(X, Z) - rd, bld(X, Z) - wall, path(X, Z) - walk, rails(X, Z) - 2.7);
+  if (!inB(x, z) || inBank(x, z, .2)) return null; const e = .5, f = (X, Z) => Math.min(road(X, Z) - rd, bld(X, Z) - wall, path(X, Z) - walk, rails(X, Z) - 2.7, stepsAt(X, Z) - .42);
   for (let i = 0; i < 26; i++) { const v = f(x, z); if (v >= 0) return [x, z]; const gx = f(x + e, z) - f(x - e, z), gz = f(x, z + e) - f(x, z - e), l = Math.hypot(gx, gz); if (l < 1e-3) return null; const s = Math.min(.6, -v + .05); x += gx / l * s; z += gz / l * s; } return null;
 }
 const toward = (x, z, fn) => { let b = [1e9, 0]; for (let a = 0; a < 6.28; a += .26) { const d = fn(x + Math.sin(a) * 2.4, z + Math.cos(a) * 2.4); if (d < b[0]) b = [d, a]; } return b[1]; };

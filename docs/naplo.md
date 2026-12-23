@@ -71,3 +71,11 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - Az állomás felső szintű járdáit a játék eddig a földre rajzolta, a perontetőt pedig háznak; ez megszűnt.
 18. **Új szabályok a fizikai tesztben**, az első futás hibaszámával: út, járda, ház vagy oszlop a töltésben (6 + 114 + 28 + 19), növény a sínen (72 fa, 69 bokor), oszlop vagy kuka az úttesten (12, ebből 9 valódi kőgomba, ezek külön fajtát kaptak). Most mind 0.
 - A második távvezetékoszlop 2,4 m-rel északabbra került (két 360°-os kép alapján). Négy tűzcsap a térképről, mind látszik fotón is.
+19. **Lépcsőfeljárók és garázs előtti burkolat** (`src/porches.js`, `src/layouts.js`, `src/ground.js`). Az egyforma sablon helyett 76 feljáró házankénti színnel, bódéval, korláttal, tetővel; 1,75 m magas, tízfokos lépcső. A nyeregtetős házak utcai kapui oromzatot kaptak.
+- Forrás: 360°-os képek szemből (`tools/fronts.py`). A kapuk száma falanként az OpenStreetMap házszámaival ellenőrizve: a 66 m-es falakon négy kapu van, a játékban öt volt.
+- Pontosság: a kapu helye a falon kb. 1-2 m. Ikerházaknál a mért értékek átlaga, mert egyes képsorozatok 3-7 m-rel elcsúsztak a fal mentén. Magasság, lépcsőszám: képről számolva, nem mérve.
+- A 112-es ház (280, 57 körüli) második kapujának bódéoldala az azonos alaprajzú 113-as és 118-as ház alapján készült, mert bokor takarja. A garázsok nyomsávjainak kiosztása (1,3 m) képről becsült.
+- Négy út tengelye 1-5 m-rel a kamerák nyomvonalához igazítva (-135, -253; -187, -250; 217, -4; -286, -114), kettő 6 m helyett 4,6, illetve 5,4 m széles, mert a lépcsők az úttestbe lógtak.
+- Szabály szerint odarakott kapuk megszűntek. Garázs- és korlátszín javítva: 68, 69, 70, 112, 114, 115, 136, 145, 146, 148, 149.
+- Új szabályok, első futás hibaszámával: lépcső az úton (6), lépcső falban (0), két lépcső egymásban (0), bokor (8), fa (2), autó (2), kuka (19), oszlop (1) a lépcsőn. Most mind 0. Fényképezett fa, ami lépcsőre esett, a lépcső elé került.
+- Változatlanul véletlen: a klímák, a garázsajtók színének sorrendje.

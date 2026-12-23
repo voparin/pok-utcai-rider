@@ -3,10 +3,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { map, rng, addObstacle, road, parking, path, polySD, bld, mobile, streets } from './geo.js';
 import { facadeAtlas, CELL as C, canvas, tex } from './textures.js';
 import { lookFor, MARKET, OWN } from './looks.js';
-import { shed, bays, storeys, FLATS } from './layouts.js';
+import { bays, storeys, FLATS } from './layouts.js';
 import { height, standalone } from './terrain.js';
 import things from './things.json';
 import { photo } from './photos.js';
+import { createPorches, Y as HALL } from './porches.js';
 const FH = 2.8;
 export const uNight = { value: 0 };
 const STYLES = [ // colours read off photographs of the estate
@@ -24,6 +25,10 @@ const STYLES = [ // colours read off photographs of the estate
 export const box = (w, h, d, x = 0, y = 0, z = 0) => new T.BoxGeometry(w, h, d).translate(x, y, z);
 export function tint(g, c) { const k = new T.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); return g; }
 const cellOf = { off: false };
+export const entries = []; // every stair entrance, for the checks
+export const onSteps = (x, z, m) => entries.find(e => { const u = (x - e.x) * e.nz - (z - e.z) * e.nx, v = (x - e.x) * e.nx + (z - e.z) * e.nz; return v > -.5 && v < (e.low ? 2.1 : 3.8) + m && u > (e.side < 0 ? -2.4 : -.9) - m && u < (e.side > 0 ? 2.4 : .9) + m; }); // is this spot under a flight of steps or its shed?
+export const stepsAt = (x, z) => { let d = 9; for (const e of entries) { if (Math.abs(x - e.x) + Math.abs(z - e.z) > 14) continue; const u = (x - e.x) * e.nz - (z - e.z) * e.nx, v = (x - e.x) * e.nx + (z - e.z) * e.nz, a = e.side < 0 ? -2.4 : -.9, b = e.side > 0 ? 2.4 : .9, p = Math.abs(u - (a + b) / 2) - (b - a) / 2, q = Math.abs(v - 1.9) - 1.9; d = Math.min(d, Math.hypot(Math.max(p, 0), Math.max(q, 0)) + Math.min(Math.max(p, q), 0)); } return d; }; // metres to the nearest hall steps or bin shed
+const GATED = new Set([47, 48, 49, 50, 51, 52, 53, 54, 84]); // street doors under a small gable, by photo
 export function instanced(scene, geo, mat, list, { shadow = true } = {}) { // list: {x,y,z,r,s:[x,y,z]|n,c}
   if (!list.length) return null;
   if (list.length > 60 && !cellOf.off) { // split into map cells so the camera and shadow frusta can cull them
@@ -50,8 +55,8 @@ const norm = (b, a) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypo
 const DOORS = ['#7d8054', '#6b4426', '#1f4f3b', '#d9d4c5', '#4d6468'].map(c => { const q = new T.Color(c); return [q.r, q.g, q.b]; }); // olive, wood brown, dark green, cream, slate
 export function createBuildings(scene, noise) {
   const S = STYLES.map(() => ({ p: [], n: [], u: [], c: [], l: [], a: [], g: [], i: [] })), roof = { p: [], n: [], c: [], i: [] }, tile = { p: [], n: [], c: [], i: [] };
-  const slabs = [], rails = [], sides = [], canopies = [], steps = [], lift = [], vents = [], ac = [], dishes = [], laundry = [], flowers = [], gutters = [], gables = [], stairs = [], sheds = [], lids = [], ivy = { p: [], n: [], u: [], c: [], i: [] }, cols = [], slats = [], para = [], peaks = [];
-  const own0 = new Set(scene.children), items = [slabs, rails, sides, canopies, steps, lift, vents, ac, dishes, laundry, flowers, gutters, gables, stairs, sheds, lids, cols, slats, para, peaks], solids = [...S, roof, tile, ivy];
+  const slabs = [], rails = [], sides = [], canopies = [], steps = [], lift = [], vents = [], ac = [], dishes = [], laundry = [], flowers = [], gutters = [], gables = [], grounds = [], ivy = { p: [], n: [], u: [], c: [], i: [] }, cols = [], slats = [], para = [], peaks = [];
+  const own0 = new Set(scene.children), items = [slabs, rails, sides, canopies, steps, lift, vents, ac, dishes, laundry, flowers, gutters, gables, cols, slats, para, peaks], solids = [...S, roof, tile, ivy];
   const shops = map.shops.filter(s => !(s.n === 'Lipóti Pékség')).map(s => ({ ...s, n: s.n === 'Pók Pék' ? 'Lipóti Pékség' : s.n, best: null }));
   for (const s of shops) for (const b of map.b) if (polySD(b.poly, ...s.p) < 6) for (let i = 0; i < b.poly.length; i++) {
     const a = b.poly[i], e = b.poly[(i + 1) % b.poly.length], dx = e[0] - a[0], dz = e[1] - a[1], L = Math.hypot(dx, dz); if (L < 2.2) continue;
@@ -79,10 +84,10 @@ export function createBuildings(scene, noise) {
       for (let j = 0; j < todo.length; j++) { const [t0, t1, code, part] = todo[j], w = t1 - t0;
         run++; if (garages) paintC = PG[(r() * PG.length) | 0]; const bx = a[0] + ux * (t0 + w / 2), bz = a[1] + uz * (t0 + w / 2), slim = !code && w < 2.1;
         const pat = code ? UP[code] : L >= 10 ? ['wide', 'narrow', 'balcony', 'balcony', 'narrow', 'wide'][run % 6] : style === 5 ? ['balcony', 'narrow', 'wide', 'pair', 'narrow', 'balcony', 'wide', 'narrow'][run % 8] : style <= 4 && toRoad ? ['narrow', 'wide', 'narrow2', 'house', 'narrow2', 'wide', 'narrow', 'wide'][run % 8] : ['wide', 'balcony', 'narrow', 'narrow2', 'wide', 'balcony', 'narrow', 'wide'][run % 8];
-        const free = bld(bx + nx * 1.7, bz + nz * 1.7) > 1.3, up = code === 'e' && part === 0 && road(bx + nx * 3.6, bz + nz * 3.6) > .2 && parking(bx + nx * 3.2, bz + nz * 3.2) > 0 && bld(bx + nx * 3.4, bz + nz * 3.4) > 2.5, door = code ? code === 'd' || code === 'e' : big && !slim && run % 8 === 3 && (toPath || toRoad), raised = up || !code && door && panel && L < 10 && !toRoad && bld(bx + nx * 3.4, bz + nz * 3.4) > 2.5, nearShop = (!code || code === 's') && shops.some(s => s.best && Math.hypot(s.best.x - bx, s.best.z - bz) < 2.4);
+        const free = bld(bx + nx * 1.7, bz + nz * 1.7) > 1.3, door = code === 'd' || code === 'e', raised = code === 'e' && part === 0, pitchedRoof = style === 5, nearShop = (!code || code === 's') && shops.some(s => s.best && Math.hypot(s.best.x - bx, s.best.z - bz) < 2.4);
         for (let f = part === 1 ? 1 : 0; f < (part === 0 ? 1 : L); f++) {
           let c, kf = f ? k : kg; const gym = b.k === 'school' && (a[1] + e[1]) / 2 > -177;
-          if (code === 'e' && f === 0) c = raised ? C.gblank : C.door; else if (code && f === 0) c = GR[code] ?? C[UP[code]] ?? C.gblank; else if (code) { c = C[pat]; if (c === C.wide) c = [C.wide, C.wide, C.wide2, C.wide3][(r() * 4) | 0]; } else if (f === 0) c = market ? (slim ? C.gblank : C.shop) : nearShop ? C.shop : raised ? C.gblank : door ? C.door : garages ? C.garage : slim ? C.gblank : L >= 10 ? [C.garage, C.garage, C.gwin, C.garage, C.gvent][run % 5] : edu ? (run % 4 && !(b.k === 'school' && (a[1] + e[1]) / 2 > -177) ? C.wide : C.gblank) : big ? (toRoad ? [C.garage, C.garage, C.gwin, C.gvent][run % 4] : [C.gwin, C.gblank, C.gwin, C.gvent][run % 4]) : b.a < 30 ? C.gblank : style === 6 ? (run % 3 ? C.house : C.blank) : C.gwin;
+          if (code === 'e' && f === 0) c = C.gblank; else if (code && f === 0) c = GR[code] ?? C[UP[code]] ?? C.gblank; else if (code) { c = C[pat]; if (c === C.wide) c = [C.wide, C.wide, C.wide2, C.wide3][(r() * 4) | 0]; } else if (f === 0) c = market ? (slim ? C.gblank : C.shop) : nearShop ? C.shop : raised ? C.gblank : door ? C.door : garages ? C.garage : slim ? C.gblank : L >= 10 ? [C.garage, C.garage, C.gwin, C.garage, C.gvent][run % 5] : edu ? (run % 4 && !(b.k === 'school' && (a[1] + e[1]) / 2 > -177) ? C.wide : C.gblank) : big ? (toRoad ? [C.garage, C.garage, C.gwin, C.gvent][run % 4] : [C.gwin, C.gblank, C.gwin, C.gvent][run % 4]) : b.a < 30 ? C.gblank : style === 6 ? (run % 3 ? C.house : C.blank) : C.gwin;
           else if (slim) c = w > 1.3 && run % 2 ? C.narrow : C.blank;
           else if (gym) c = f === L - 1 ? C.gwin : C.blank; else if (edu) c = run % 5 ? C.wide : C.blank; else if (!big) c = run % 3 ? C.house : C.blank;
           else { c = C[pat]; if (c === C.balcony && !free) c = C.wide; if (c === C.wide) c = [C.wide, C.wide, C.wide2, C.wide3][(r() * 4) | 0]; if (c === C.narrow && style === 5 && r() < .4) c = C.narrow2; if (c === C.blank && r() < .4) c = C.stain; }
@@ -99,17 +104,13 @@ export function createBuildings(scene, noise) {
             if (v < .16) laundry.push({ x: bx + nx * .95 + ux * sx, z: bz + nz * .95 + uz * sx, y: y0 + 1.95, r: rot, c: ['#e8e6e0', '#5e86b0', '#c65a4a', '#e3c25a', '#7aa07a'][(r() * 5) | 0], s: [.6 + r() * .6, .5 + r() * .4, 1] });
             else if (v < .4) flowers.push({ x: bx + nx * 1.33 + ux * sx, z: bz + nz * 1.33 + uz * sx, y: y0 + 1, r: rot, c: ['#d5303a', '#e55a8a', '#f0e6f0', '#9b4fc0'][(r() * 4) | 0] });
             else if (v < .5) dishes.push({ x: bx + nx * 1.4 + ux * sx, z: bz + nz * 1.4 + uz * sx, y: y0 + 1.25, r: Math.PI * .85, rx: -.5 });
-          } else if (big && f > 0 && c >= 1 && c !== C.stain && r() < .2) ac.push({ x: bx + nx * .18 + ux * w * .36, z: bz + nz * .18 + uz * w * .36, y: y0 + .55, r: rot });
-          if (f === 0 && raised) { // flight of steps with red rails up to a raised hall door
-            const Y = 1.12, h = 2.15, q2 = B.p.length / 3, o = .03, dw = Math.min(w, 2.7); B.p.push(bx + ux * dw / 2 + nx * o, Y, bz + uz * dw / 2 + nz * o, bx - ux * dw / 2 + nx * o, Y, bz - uz * dw / 2 + nz * o, bx - ux * dw / 2 + nx * o, Y + h, bz - uz * dw / 2 + nz * o, bx + ux * dw / 2 + nx * o, Y + h, bz + uz * dw / 2 + nz * o);
-            const U = (C.door % 4) / 4, V1 = 1 - (C.door >> 2) / 4; B.u.push(U + .04, V1 - .2495, U + .21, V1 - .2495, U + .21, V1 - .02, U + .04, V1 - .02); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kg); B.l.push(1); B.a.push(...paintC); } B.i.push(q2, q2 + 1, q2 + 2, q2, q2 + 2, q2 + 3);
-            stairs.push({ x: bx, z: bz, r: rot }); addObstacle(bx + nx * 1, bz + nz * 1, 1.1, 'wall'); addObstacle(bx + nx * 2.4, bz + nz * 2.4, .9, 'wall'); canopies.push({ x: bx + nx * .6, z: bz + nz * .6, y: 3.4, r: rot, c: LK?.u ?? LK.g, s: [2.7, 1, 1] }); b.door ??= { x: bx + nx * 4, z: bz + nz * 4, n: [nx, nz] };
+          } else if (big && f > 0 && code !== 'H' && c >= 1 && c !== C.stain && r() < .2) ac.push({ x: bx + nx * .18 + ux * w * .36, z: bz + nz * .18 + uz * w * .36, y: y0 + .55, r: rot });
+          if (f === 0 && raised) { // hall door at the top of the steps; the steps, shed and porch roof come from src/porches.js
+            const low = id - 1 === 135, y = low ? .7 : HALL, h = 2.1, q2 = B.p.length / 3, o = .03, dw = 1.35; B.p.push(bx + ux * dw / 2 + nx * o, y, bz + uz * dw / 2 + nz * o, bx - ux * dw / 2 + nx * o, y, bz - uz * dw / 2 + nz * o, bx - ux * dw / 2 + nx * o, y + h, bz - uz * dw / 2 + nz * o, bx + ux * dw / 2 + nx * o, y + h, bz + uz * dw / 2 + nz * o);
+            const U = (C.door % 4) / 4, V1 = 1 - (C.door >> 2) / 4; B.u.push(U + .04, V1 - .2495, U + .21, V1 - .2495, U + .21, V1 - .02, U + .04, V1 - .02); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kg); B.l.push(1); B.a.push(...(pitchedRoof ? paintC : [.8, .79, .74])); } B.i.push(q2, q2 + 1, q2 + 2, q2, q2 + 2, q2 + 3);
+            entries.push({ id: id - 1, e: i, t: t0 + w / 2, x: bx, z: bz, nx, nz, pitched: pitchedRoof, low, b }); b.door ??= { x: bx + nx * 4.4, z: bz + nz * 4.4, n: [nx, nz] };
           }
-          if (f === 0 && code === 'e') { // the bin shed stands on the far side of the steps
-            const S = [-1, 1].map(q => [q, bx + nx * 1.25 + ux * q * 2.9, bz + nz * 1.25 + uz * q * 2.9]).find(q => road(q[1] + nx * 1.4, q[2] + nz * 1.4) > .2 && path(q[1], q[2]) > .3 && bld(q[1] + ux * q[0] * 1.6, q[2] + uz * q[0] * 1.6) > .7 && !LAY[1].some(g => g[2] === 'g' && Math.abs((g[0] + g[1]) / 2 - (t0 + w / 2) - q[0] * 2.9) < 2.2));
-            if (S) { sheds.push({ x: S[1], z: S[2], y: 1.05, r: rot, s: [2.6, 2.1, 2], c: shed(id - 1) }); lids.push({ x: S[1], z: S[2], y: 2.14, r: rot, s: [2.8, .1, 2.2], c: shed(id - 1) }); for (const o of [-.7, .7]) addObstacle(S[1] + ux * o, S[2] + uz * o, 1.05, 'wall'); }
-          }
-          if (f === 0 && door && c === C.door) { canopies.push({ x: bx + nx * .75, z: bz + nz * .75, y: 2.72, r: rot, c: LK?.u ?? LK.g, s: [w * .95, 1, 1] }); steps.push({ x: bx + nx * .7, z: bz + nz * .7, r: rot, s: [w * .85, 1, 1] }); b.door ??= { x: bx + nx * 1.6, z: bz + nz * 1.6, n: [nx, nz] }; }
+          if (f === 0 && door && c === C.door) { if (pitchedRoof && GATED.has(id - 1)) grounds.push({ id: id - 1, e: i, t: t0 + w / 2, x: bx, z: bz, nx, nz, ground: 1, b }); else canopies.push({ x: bx + nx * .75, z: bz + nz * .75, y: 2.72, r: rot, c: LK?.u ?? LK.g, s: [w * .95, 1, 1] }); steps.push({ x: bx + nx * .7, z: bz + nz * .7, r: rot, s: [w * .85, 1, 1] }); b.door ??= { x: bx + nx * 1.6, z: bz + nz * 1.6, n: [nx, nz] }; }
         }
         if (j === 0 && panel && L < 10 && len > 5 && !toRoad && r() < .025) { const e0 = ivy.p.length / 3, hh2 = H * (.55 + r() * .45), O = .07; for (const [t, y] of [[len, 0], [0, 0], [0, hh2], [len, hh2]]) { ivy.p.push(a[0] + ux * t + nx * O, y, a[1] + uz * t + nz * O); ivy.n.push(nx, .3, nz); ivy.c.push(1, 1, 1); ivy.u.push((len - t) / 1.5, y / 1.5); } ivy.i.push(e0, e0 + 1, e0 + 2, e0, e0 + 2, e0 + 3); }
         if (big && r() < .1) gutters.push({ x: a[0] + ux * t0 + nx * .08, z: a[1] + uz * t0 + nz * .08, y: 0, s: [1, H, 1] });
@@ -155,11 +156,11 @@ diffuseColor.rgb*=mix(vec3(1.),mix(vec3(1.),dt,uD)*mix(1.,(.8+.4*w1)*(1.-.22*smo
   instanced(scene, mergeGeometries([box(1, .8, .07, 0, .5, 0), box(1, .05, .1, 0, 1.04, 0), ...posts]), paint, para);
   instanced(scene, mergeGeometries([.17, .3, .43, .56, .69, .82, .95].map(y => box(1, .1, .04, 0, y, 0)).concat([box(1, .05, .12, 0, 1.05, 0)], posts)), paint, slats);
   { const g = new T.BufferGeometry(), F = [[-.5, 0, 1.45], [.5, 0, 1.45], [0, 1.25, 1.45]], R = [[-.5, 0, -2.6], [.5, 0, -2.6], [0, 1.25, -2.6]], P = [...F, F[0], F[2], R[2], F[0], R[2], R[0], F[2], F[1], R[1], F[2], R[1], R[2]].flat(), br = [.07, .035, .02], or = [.29, .1, .055]; g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute([...Array(3)].flatMap(() => br).concat([...Array(12)].flatMap(() => or)), 3)); g.computeVertexNormals(); instanced(scene, g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, side: T.DoubleSide }), gables); }
-  { const st = [], rl = []; for (let i = 0; i < 6; i++) st.push(box(1.7, 1.12 - i * .18, .34, 0, (1.12 - i * .18) / 2, 1.27 + i * .32)); st.push(box(2.3, 1.12, 1.1, 0, .56, .55)); for (const s of [-1, 1]) { for (const y of [.45, .9]) rl.push(box(.05, .05, 2.2).rotateX(.51).translate(s * .9, 1.12 + y - .55, 2.1), box(.05, .05, 1.1, s * 1.1, 1.12 + y, .55)); for (const [z, y] of [[1.1, 1.12], [2.1, .56], [3, .06]]) rl.push(box(.05, .95, .05, s * .9, y + .47, z)); } instanced(scene, mergeGeometries(st), con, stairs); instanced(scene, mergeGeometries(rl), new T.MeshStandardMaterial({ color: '#a32d22', roughness: .5 }), stairs); }
+  for (const e of [...entries, ...grounds]) e.y = e.b.base; createPorches(scene, entries, grounds);
   if (ivy.p.length) { const t = photo.leaf_ivy; const M = new T.Mesh(geo({ ...ivy, l: ivy.p.filter((_, i) => i % 3 === 0) }, 1), new T.MeshStandardMaterial({ map: t, alphaTest: .12, color: '#c8d8a8', roughness: .9, side: T.DoubleSide })); M.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 i1=texture2D(map,vMapUv),i2=texture2D(map,vMapUv*.83+vec2(.47,.55)),i3=texture2D(map,vMapUv.yx*1.13+vec2(.2,.71)); i2.rgb*=.8; i3.rgb*=.62; diffuseColor*=i1.a>.4?i1:i2.a>.4?i2:i3; diffuseColor.rgb*=.75+.25*fract(vMapUv.y);'); }; M.receiveShadow = true; scene.add(M); }
   instanced(scene, box(.3, 1, .3, 0, .5, 0), paint, cols);
   instanced(scene, box(.09, 2.8, 1.2, 0, 1.4, 0), paint, sides);
-  instanced(scene, box(1, 1, 1), paint, sheds); instanced(scene, box(1, 1, 1), paint, lids); instanced(scene, box(1, .14, 1.5), paint, canopies); instanced(scene, mergeGeometries([box(1, .14, 1.4, 0, .07, 0), box(1, .12, 1, 0, .2, -.2)]), con, steps);
+  instanced(scene, box(1, .14, 1.5), paint, canopies); instanced(scene, mergeGeometries([box(1, .14, 1.4, 0, .07, 0), box(1, .12, 1, 0, .2, -.2)]), con, steps);
   instanced(scene, mergeGeometries([box(6.5, 3, 5, 0, 1.5, 0), box(7, .2, 5.5, 0, 3.1, 0)]), con, lift); instanced(scene, box(1, 1, 1, 0, .5, 0), paint, vents);
   instanced(scene, mergeGeometries([box(.8, .55, .3), new T.CylinderGeometry(.2, .2, .02, 12).rotateX(Math.PI / 2).translate(-.12, 0, .16)]), new T.MeshStandardMaterial({ color: '#d9d9d4', roughness: .5 }), ac);
   instanced(scene, new T.SphereGeometry(.5, 14, 6, 0, 6.3, 0, .75).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#cfcfca', side: T.DoubleSide, roughness: .5 }), dishes);

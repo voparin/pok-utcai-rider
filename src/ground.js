@@ -13,6 +13,8 @@ let shadeT; function shadeMap() {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 860; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 860); g.globalCompositeOperation = 'lighter';
   for (const [x, z, h, r] of TREES) { const R = h < 0 ? 1.5 : r * 1.35 + 1.4, q = g.createRadialGradient(x + 560, z + 470, 0, x + 560, z + 470, R); q.addColorStop(0, h < 0 ? '#500' : '#900'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(x + 560 - R, z + 470 - R, 2 * R, 2 * R); }
   g.fillStyle = '#0f0'; for (const a of map.areas) if (a.grid) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); } // green: grass pavers
+  for (const a of map.areas) if (a.strips) { g.fillStyle = a.strips === 1 ? '#008' : '#00f'; g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); } // blue: concrete wheel tracks, half for walls facing east or west
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = '#ff0'; for (const a of map.areas) if (a.walk) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); }
   const t = new T.CanvasTexture(c); t.flipY = false; t.colorSpace = T.NoColorSpace; return shadeT = t;
 }
 export function createGround(scene, noise) {
@@ -49,6 +51,8 @@ float pk=IN(a.y); { float gp=smoothstep(.35,.6,texture2D(tC,cu0).g); vec2 q=vec2
 float rd=min(a.x,b.x), rk=IN(rd)*(1.-fc*pk); vec3 a1=texture2D(tA,wp/2.6).rgb, a2=texture2D(tA,rot(wp)/7.1).rgb; vec3 as=mix(a1,a2,.35+.3*far)*mix(.62,.98,n3.b*.6+n2.g*.4)*vec3(1.13,1.02,.87); float patchk=smoothstep(.615,.625,texture2D(nz,wp*.021+.37).b); as=mix(as,as*.5,patchk*.8);
 float crack=1.-texture2D(nz,wp*.083).a; as*=1.-crack*.42*(1.-far); as*=1.-.18*smoothstep(.35,.1,abs(abs(a.x+1.9)-.7))*n2.g;
 float gut=smoothstep(-.75,-.05,rd)*smoothstep(.38,.62,n2.g*.6+n1.g*.45); as=mix(as,vec3(.6,.58,.52),gut*.3); as=mix(as,vec3(.09,.08,.065),smoothstep(-.35,0.,rd)*.35);
+{ float sb=texture2D(tC,cu0).b, on=smoothstep(.2,.35,sb)*IN(b.x)*smoothstep(-.1,.1,a.x); if(on>0.){ vec2 q=vec2(wp.x*.992+wp.y*.124,wp.y*.992-wp.x*.124); if(sb>.75) q=q.yx; float t=abs(fract(q.y/1.3)-.5)*1.3; vec2 h=abs(fract(vec2(q.x/.4,q.y/.2))-.5); float hole=(1.-smoothstep(.3,.4,h.x))*(1.-smoothstep(.2,.32,h.y))*(1.-far*.6), jt=smoothstep(.485,.497,abs(fract(q.x/2.)-.5));
+vec3 slab=vec3(.36,.335,.29)*ph*(.75+.45*n2.g)*(1.-.45*jt), fill=mix(vec3(.27,.25,.21)*ph,mix(soil,grass,smoothstep(.35,.6,n2.b)),max(hole,smoothstep(.5,.66,n1.g*.5+n2.b*.5))); as=mix(as,mix(slab,fill,smoothstep(.33-aa,.33+aa,t)),on); } }
 col=mix(col,as,rk); gR=mix(gR,.82,rk); gK=max(max(pk,rk),max(dk,IN(b.y)));
 gB=mix(.42,1.,smoothstep(-.1,2.6,a.w)); col*=gB; diffuseColor.rgb=col;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')

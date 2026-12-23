@@ -7,7 +7,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Kék oszlopos kerítés vagy sportpálya a piros pályától keletre: kb. 27, -93 (pontosítandó)
 - [ ] Fedett pihenő a piros pálya mellett: kb. 30, -97 (pontosítandó)
 - [ ] Kis zöld kukatároló házikók barna tetővel a házak között, Lőpormalom utca: kb. 30, 187 és 115, 200 (pontosítandó)
-- [ ] Parkolóhelyek részletei: felfestés, szegély, gyephézagos vagy kavicsos burkolat (most mind sima aszfalt)
+- [ ] Parkolóhelyek részletei: felfestés, szegély, kavicsos burkolat; a garázsok előtti beton nyomsávok a 112-114, 118, 145, 146, 148, 149-es házon kívül
 - [ ] 197 autó, amelynek a helyét a fotók mutatják, de a parkolóhelyét nem: kihagyva (`src/ground.json`, `drop`)
 
 ## Hagyományos fotókon látszik (a hely csak kb. 2–7 m pontos, építés előtt 360°-os képen vagy térképen pontosítandó)
@@ -74,7 +74,6 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Vérszilvák: kb. -314, 208 és -321, 221
 - [ ] Gyeprácsos parkoló: kb. -328, 123
 - [ ] Utcanévtábla fehér csőkereten („Amfiteátrum utca”): kb. -248, -111; fa keretes tábla: kb. -289, 9
-- [ ] Redőnyös garázssor és narancssárga lépcsőházi oldalfal korláttal: kb. -313, -133 és -317, -151
 - [ ] Díszfüves-virágos ágyás: kb. -245, -40
 - [ ] Piros tűzcsap: kb. -251, -133
 - [ ] Zöld pollersor a megálló mellett: kb. -125, -298
@@ -83,7 +82,6 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Hosszú betonfolyóka a füvön, padokkal: kb. -302, -365; -297, -387; -291, -417
 - [ ] Barna fa kertfal (deszkapalánk) a földszinti kerteknél: kb. -248, -235 és -265, -202
 - [ ] Jukkasor a parkoló szélén: kb. -257, -237 és -276, -237
-- [ ] Zöld-fehér szeméttároló bódé a lépcső mellett, zöld korlát: kb. -240, -215; -235, -185; -184, -253; -148, -255
 - [ ] Barna garázskapus ház (Őrlő utca) nyeregtetős kapuelőtetővel és barna lépcsőkorláttal: kb. -121, 168 és -103, 170
 - [ ] Fehér betonpollerek a járda elején: kb. -100, 159
 - [ ] Kék lábú, háttámla nélküli padok díszfüves ágyás előtt: kb. -232, -52
@@ -103,7 +101,6 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Zöld, gömbfejű pollerek: kb. -48, -165; 1, -106; 15, -90
 - [ ] Piros-fehér parkolásgátló korlát: kb. -1, -173
 - [ ] Fehér pálcás-mintás betonkerítés a lejtő szélén: kb. -71, 199; -61, 194; -10, 206
-- [ ] Barna fa erkélymellvédes, garázsos házak nyeregtetős kapuelőtetővel, előttük gyeprács: kb. -8, 60; 52, 134; 51, 58; 72, 49
 - [ ] Fekete pálcás iskolakerítés zöld hálóval, sportpályával: kb. 33, -146; 59, -145; 73, -144; 48, -267
 - [ ] Iskola tornaterme üvegsávos fallal: kb. 43, -147
 - [ ] Piros-kék hinta a füves játszótéren: kb. 69, -160
@@ -113,8 +110,8 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Fehér deszkás pad: kb. 72, 102
 - [ ] Kertes házak kerítései: kb. -114, -395; -122, -403; 9, -340; 21, -358; 39, -271; 148, -395; 136, -385; 138, -340
 - [ ] X-mintás alacsony barna fakerítés a Lőpormalom utcánál: kb. 216, 77; 237, 87; 231, 93; rövid darab: 221, -58
-- [ ] Piros háromszög oromzatú kapuelőtető („3. Vízimolnár köz”): kb. 231, 176; piros előtetők: 219, -221; 210, -164; 288, -213
-- [ ] Szeméttároló bódék a lépcsők mellett, házanként más színnel (bézs, zöld, barna): kb. 209, -8; 171, -73; 270, -113; 282, -94; 284, 23; 224, -177; 234, -111
+- [ ] Piros kapuelőtetők: kb. 219, -221; 210, -164; 288, -213
+- [ ] Szeméttároló bódék a lépcsők mellett, ahol még nincs megépítve: kb. 270, -113; 224, -177; 234, -111
 - [ ] Világoszöld garázskapu: kb. 207, 11; piros garázssorok: kb. 232, 88; 251, -244; 165, -175; zöldek: 278, 67; 275, 85
 - [ ] Zöld szellőzőoszlop (magas zöld cső): kb. 208, 17; 87, -83; 287, -71; -105, -99; 75, -68
 - [ ] Nyírt sövények: kb. 129, -100; 146, -78; 288, -141; 297, -185; 292, 165; 291, -157
@@ -136,7 +133,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Barna léckerítés a földszinti kerteknél: kb. 331, -72; 383, -42; 401, -51
 - [ ] Sárgás ház kék-narancs csíkokkal, szürke erkélytömbökkel: kb. 372, 81; 384, 84; 428, 142; 435, 106
 - [ ] Zöld korlátos kettős lépcső: kb. 368, 64 és 376, 62; piros korlátos lépcsők: kb. 427, -194; 424, -171; 421, -148
-- [ ] Zöld bódék a lépcsők mellett: kb. 360, -70; 360, -111; 360, -122; 357, -95; 350, -161
+- [ ] Zöld bódé a lépcső mellett: kb. 350, -161
 - [ ] Trafóház plakáttal: kb. 445, 48
 - [ ] Narancssárga sorompó, sövénnyel szegett parkoló a Nánási út keleti oldalán: kb. 456, -142
 - [ ] Fehér kövek az út szélén: kb. 447, 307; 452, 279; 456, 294
@@ -152,3 +149,8 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Állomási lámpák és jelzők, amelyek a töltésen állnak (kb. -526, 269; -509, 280; -433, 294; -418, 296): a helyük a talajszintre volt számolva, ezért most nem látszanak
 - [ ] Térképen szereplő, fotón nem látott tűzcsapok: -32, -157; -327, -66; 430, 163; fotó nélkül: 120, -117
 - [ ] Két kőgomba az Őrlő utcánál: kb. 92, 228 és kerítés fekete pálcákkal a -391, 330 környékén (a játékban drótháló)
+- [ ] Lépcsőfeljáró, aminek a bódéja egy képen sem látszik (a játékban bódé nélkül áll): 291, 137; 353, -97. A 114-es ház (291, 137) feljáróját csak a házszám igazolja, a pontos helye nem mért
+- [ ] Takarásban lévő kapu: kb. -409, -141 (135-ös ház); kapuk azokon a falakon, amelyekről nincs leolvasott ablakkiosztás (a szabály szerint odarakott kapuk megszűntek)
+- [ ] Házszámtábla a kapuk fölött; repkény a kapu körül: kb. 288, -101; virág a bódé tetején: -128, -255 és 204, -113; virágláda a kapu előtt: 127, 8
+- [ ] Két fenyő a kapu két oldalán: 212, 129; két tuja: kb. 156, 181; keskeny rácsos járdaszegély-sor az út és a házak előtti burkolat között: -180, -231
+- [ ] Földszinti üvegezett kétszárnyú ajtók a feljárók mellett (a játékban rácsos ablak): 112, 113, 118, 146-os ház

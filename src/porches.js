@@ -1,0 +1,57 @@
+// Stair entrances of the panel blocks: ten steps up to the hall door, the bin shed built against them, parapet or tube rail, porch roof.
+// Colours, sides and shapes read off 360-degree street photos (tools/fronts.py); the number of doors per wall checked against OpenStreetMap house numbers.
+import * as T from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { addObstacle } from './geo.js';
+import { SIDE } from './layouts.js';
+import { canvas, tex } from './textures.js';
+const box = (w, h, d, x = 0, y = 0, z = 0) => new T.BoxGeometry(w, h, d).translate(x, y, z).toNonIndexed();
+const tint = (g, c) => { const k = new T.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g; };
+export const Y = 1.75, N = 10, TREAD = .3, LAND = 1.1, DEEP = LAND + (N - 1) * TREAD, HALF = .75;
+// c shed, l louvres, r rail, t lid, p solid parapet, roof: metal (small) or glass (framed screen), base: darker foot of the shed
+const GREEN = '#2f6148', RED = '#a8352c', GREY = '#8b8f8c', DARK = '#3a3634';
+const STYLE = {
+  64: { c: '#4a2a26', r: '#2b4a38' }, 65: { c: '#4a2a26', r: GREEN, l: GREEN }, 66: { c: '#3f7a3c', r: GREEN }, 67: { c: '#b5c4a6', r: GREEN }, 68: { c: '#5a332e', r: GREY }, 69: { c: '#553029', r: GREEN }, 70: { c: '#2f6b3c', r: GREEN, l: GREEN }, 71: { c: '#c9cfae', r: GREEN, l: GREEN }, 115: { c: '#4f9a4a', r: GREY },
+  112: { c: '#e0d3b4', base: '#5a332a', r: '#5a332a', p: 1, roof: 'glass' }, 113: { c: '#cfa984', r: RED, t: GREEN, l: '#e4e0d6', p: 1, roof: 'glass' }, 114: { c: '#3f6b45', r: RED, l: '#8c3a30', p: 1, roof: 'glass' },
+  118: { c: '#dcdad0', r: GREEN, l: '#23483a', p: 1 }, 135: { r: GREY }, 136: { c: '#cf8544', r: '#b9804f', l: '#e4e0d6' },
+  145: { c: '#9cae98', r: RED, l: '#e4e0d6', p: 1, roof: 'glass' }, 146: { c: '#55843f', r: RED, p: 1, roof: 'glass' }, 148: { c: '#4a7a3f', r: GREY, l: '#e4e0d6', p: 1, roof: 'glass' }, 149: { c: '#3f7d3a', r: GREEN, p: 1 },
+};
+// Names painted on the gables where a photo shows them, or the door's house number is in OpenStreetMap
+const NAMES = { '48_7': ['5. VÍZIMOLNÁR KÖZ', '7. VÍZIMOLNÁR KÖZ'], '48_6': ['1. VÍZIMOLNÁR KÖZ', '3. VÍZIMOLNÁR KÖZ'], '52_6': ['9. TÓGA UTCA'], '53_6': ['ŐRLŐ U. 21'], '53_7': ['VÍZIMOLNÁR U. 33'], '54_6': ['VÍZIMOLNÁR U. 35'], '54_7': ['TÓGA U. 14'], '84_6': ['TÓGA U. 6'] };
+const slope = z => Y * (1 - Math.max(0, Math.min(1, (z - LAND) / (DEEP - LAND))));
+const tube = (a, b, r = .025) => { const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), l = d.length(); return new T.CylinderGeometry(r, r, l, 6).translate(0, l / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(...a).toNonIndexed(); };
+const plate = (pts, w, x) => { const s = new T.Shape(pts.map(p => new T.Vector2(-p[0], p[1]))); return new T.ExtrudeGeometry(s, { depth: w, bevelEnabled: false }).rotateY(Math.PI / 2).translate(x - w / 2, 0, 0).toNonIndexed(); }; // outline in z,y, thickness along x
+function rail(out, x, c) { for (const h of [.5, .95]) out.push(tint(tube([x, Y + h, .05], [x, Y + h, LAND]), c), tint(tube([x, Y + h, LAND], [x, h, DEEP]), c)); for (const z of [.06, LAND, 2.45, DEEP]) out.push(tint(tube([x, slope(z) - .05, z], [x, slope(z) + .95, z]), c)); }
+function gable(y, deep) { // brown board front under a small tiled saddle roof
+  const w = 1.45, h = .95, P = [[-w, y, deep], [w, y, deep], [0, y + h, deep]], B = [0, y + h, 0], g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([...P, P[0], P[2], B, P[0], B, [-w, y, 0], P[2], P[1], [w, y, 0], P[2], [w, y, 0], B].flat(), 3)); g.computeVertexNormals();
+  const n = 15, col = []; for (let i = 0; i < n; i++) { const c = new T.Color(i < 3 ? '#3a241c' : '#7d3a2a'); col.push(c.r, c.g, c.b); } g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); return [g, ...[-1, 1].map(s => tint(tube([s * (w - .15), y + .05, .02], [s * (w - .15), y + .05, deep - .05], .05), '#3a241c'))];
+}
+function steps(side) { const out = [tint(box(2 * HALF, Y + .6, LAND, 0, (Y - .6) / 2, LAND / 2), '#b3aa9b')];
+  for (let i = 1; i < N; i++) { const h = Y - i * Y / N, z0 = LAND + (i - 1) * TREAD, c = i % 2 ? '#b5ac9e' : '#aaa193'; out.push(tint(box(2 * HALF, h + .6, TREAD, 0, (h - .6) / 2, z0 + TREAD / 2), c)); const f = i - 6; if (f > 0 && side) out.push(tint(new T.CylinderGeometry(f * TREAD, f * TREAD, h + .6, 6, 1, false, side > 0 ? 0 : -Math.PI / 2, Math.PI / 2).translate(side * HALF, (h - .6) / 2, DEEP - 3 * TREAD).toNonIndexed(), c)); }
+  return out; }
+function porch(e, side) {
+  if (e.low) { const out = [], h = .7; for (let i = 0; i < 4; i++) out.push(tint(box(1.6, h - i * .175 + .6, i ? TREAD : LAND, 0, (h - i * .175 - .6) / 2, i ? LAND + (i - .5) * TREAD : LAND / 2), '#b3aa9b')); return out; }
+  const out = steps(side);
+  if (e.pitched) { for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const y = .12 + k * .15; out.push(tint(plate([[0, Y + y], [LAND, Y + y], [DEEP, y], [DEEP, y + .1], [LAND, Y + y + .1], [0, Y + y + .1]], .04, s * .8), '#3b2820')); } for (const s of [-1, 1]) for (const z of [.06, LAND, DEEP - .05]) out.push(tint(box(.08, 1.05, .08, s * .8, slope(z) + .5, z), '#3b2820')); return out.concat(gable(Y + 2.25, 1.45)); }
+  const S = STYLE[e.id] || {}, far = side || 1;
+  if (side) { const x = side * (HALF + .775), H = 2.95; out.push(tint(box(1.55, H + .6, 2.2, x, (H - .6) / 2, 1.1), S.c)); if (S.base) out.push(tint(box(1.57, 1.1, 2.22, x, -.05, 1.11), S.base)); out.push(tint(box(1.72, .1, 2.42).rotateX(.05).translate(x, H + .1, 1.18), S.t || DARK));
+    const o = side * (HALF + 1.56), l = S.l || S.c; out.push(tint(box(.05, 2.2, 1.5, o, 1.2, 1.15), l)); const d = '#' + new T.Color(l).multiplyScalar(.6).getHexString(); for (let k = 0; k < 11; k++) out.push(tint(box(.04, .05, 1.4, o + side * .03, .25 + k * .19, 1.15), d)); }
+  const sides = side ? [-side] : [-1, 1];
+  for (const s of sides) if (S.p) { out.push(tint(plate([[0, -.6], [DEEP, -.6], [DEEP, .85], [LAND, Y + .85], [0, Y + .85]], .12, s * (HALF + .06)), S.c || '#b3aa9b')); const x = s * (HALF + .06); out.push(tint(tube([x, Y + .93, 0], [x, Y + .93, LAND], .035), S.r), tint(tube([x, Y + .93, LAND], [x, .93, DEEP], .035), S.r), tint(tube([x, 0, DEEP + .04], [x, .93, DEEP + .04], .035), S.r)); } else rail(out, s * HALF, S.r || GREY);
+  const top = Y + 2.35;
+  if (S.roof === 'glass') { out.push(tint(box(2.6, .05, 1.5).rotateX(.09).translate(0, top, .75), '#9aa3a0')); const c = S.r; for (const z of [0, 1.45]) out.push(tint(box(2.66, .05, .05, 0, top + (z ? -.07 : .07), z), c)); for (const x of [-far * 1, far * 1.28]) out.push(tint(tube([x, x * side > 0 ? 2.95 : Y + .9, 1.05], [x, top - .04, 1.05]), c)); }
+  else { const g = new T.CylinderGeometry(1.35, 1.35, 1.1, 10, 1, true, -.75, 1.5).rotateX(-Math.PI / 2).toNonIndexed(); out.push(tint(g.translate(0, top - 1.05, .55), S.p ? S.r : '#8d9490')); for (const x of [-.85, .85]) out.push(tint(tube([x, top - .35, .02], [x, top - .06, 1.05], .02), S.r || GREY)); }
+  return out;
+}
+export function createPorches(scene, list, grounds) { // list: stair entrances, grounds: street-level doors of the pitched-roof houses
+  const walls = new Map(), names = []; for (const e of [...list, ...grounds]) { const k = e.id + '_' + e.e; if (!walls.has(k)) walls.set(k, []); walls.get(k).push(e); }
+  const geo = []; for (const [k, W] of walls) W.sort((a, b) => a.t - b.t).forEach((e, i) => {
+    const c = (SIDE[k] || 'R')[i] ?? '-', side = e.ground || e.pitched || e.low ? 0 : c === 'R' ? 1 : c === 'L' ? -1 : 0, put = g => g.rotateY(Math.atan2(e.nx, e.nz)).translate(e.x, e.y, e.z); e.side = side;
+    const parts = e.ground ? gable(2.4, 1.2) : porch(e, side); geo.push(...parts.map(put)); const at = (x, z) => [e.x + e.nx * z + e.nz * x, e.z + e.nz * z - e.nx * x];
+    if (!e.ground) for (const z of e.low ? [.5, 1.4] : [.6, 1.8, 3]) addObstacle(...at(0, z), .85, 'stair'); if (side) for (const z of [.7, 1.5]) addObstacle(...at(side * 1.52, z), .8, 'stair');
+    const n = NAMES[k]?.[i]; if (n) names.push([n, e]);
+  });
+  const M = new T.Mesh(mergeGeometries(geo), new T.MeshStandardMaterial({ vertexColors: true, roughness: .75, side: T.DoubleSide })); M.castShadow = M.receiveShadow = true; scene.add(M);
+  if (names.length) { const H = 48, [c, g] = canvas(512, H * names.length); g.clearRect(0, 0, 512, H * names.length); g.fillStyle = '#ece6d8'; g.textAlign = 'center'; g.font = '700 38px Barlow'; names.forEach(([n], i) => g.fillText(n, 256, i * H + 38, 500)); const t = tex(c);
+    const q = names.map(([, e], i) => { const p = new T.PlaneGeometry(1.5, .16), u = p.attributes.uv; for (let j = 0; j < 4; j++) u.setY(j, 1 - (i + 1 - u.getY(j)) / names.length); const [y, z] = e.ground ? [2.55, 1.22] : [Y + 2.4, 1.47]; return p.translate(0, y, z).rotateY(Math.atan2(e.nx, e.nz)).translate(e.x, e.y, e.z); }); scene.add(new T.Mesh(mergeGeometries(q), new T.MeshStandardMaterial({ map: t, transparent: true, roughness: .8 }))); }
+}
