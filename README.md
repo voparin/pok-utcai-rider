@@ -31,6 +31,7 @@ To publish, upload `dist/` to any static host (e.g. drag it onto Netlify).
 - `tools/fetch-pool.mjs` lists every Mapillary photo of the estate, `tools/fetch-sfm.mjs` gets the 3D point clouds made from them.
 - `tools/align.py` and `tools/align2.py` move those clouds onto the OpenStreetMap outlines; `tools/facades.py` and `tools/walls.py` then project panoramas onto the walls. They need Python with numpy, scipy and opencv.
 - What was read off the pictures is in `src/layouts.js` (walls), `src/places.js` (playgrounds, school forecourt) and `src/plants.js` (known trees and hedges).
+- `src/hand.json`: the rider's hands are the rigged `generic-hand` model from the npm package `@webxr-input-profiles/assets` 1.0.20 (MIT, © 2019 Amazon; notice in `docs/licenses/webxr-input-profiles.md`), closed round bars of the right thickness by `python3 -I tools/hand.py <right.glb> src/hand.json`. Clothes, shoes and all six vehicles are drawn by `src/body.js` and `src/rides.js`; the pictures in the mirrors are painted, not real reflections.
 - `src/photo/mural.webp` is made from four Mapillary photos, so it is CC BY-SA 4.0, © Mapillary contributors.
 - `docs/naplo.md` is the work log (Hungarian).
 - `tools/fetch-canopy.py`, `fetch-masks.py`, `carve.py`, `contacts.py`, `trees.py` and `plant.py` make `src/trees.json`; `tools/parked.py` makes `src/parked.json`. Tree canopy heights: Meta and World Resources Institute, High Resolution Canopy Height Maps, CC BY 4.0. Everything else in them is derived from Mapillary photos (CC BY-SA 4.0).
