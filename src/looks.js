@@ -15,7 +15,7 @@ export const LOOKS = {
 // Buildings round the clock square: the green-roofed arcade and the orange pharmacy
 export const MARKET = { 124: { wall: '#d8c8a4', roof: '#4c6a4c', trim: '#24402f', peaks: 1 }, 138: { wall: '#b9763f', roof: '#7a4a3a', trim: '#5a3322', L: 2 } };
 // Single buildings that differ from the rule for their kind
-export const OWN = { 119: { L: 1, wall: '#7a4038', roof: '#5b4a42' } }; // the playground's wooden house
+export const OWN = { 91: { L: 2, wall: '#cfd0cb', roof: '#6b6864' }, 92: { L: 1, wall: '#dedcd4', roof: '#4a4a4c' }, 94: { L: 1, wall: '#dcd8cc', roof: '#6f675c' }, 96: { L: 2, wall: '#e8e8e4', roof: '#6b6864' }, 119: { L: 1, wall: '#7a4038', roof: '#5b4a42' } }; // the playground's wooden house
 export function lookFor(b, i, list) { // unphotographed neighbours borrow from the closest block of the same kind
   if (LOOKS[i]) return LOOKS[i]; if (!b.c) return brown; let best = [1e9, red];
   for (const k in LOOKS) { const o = list[k]; if (!o || !o.c || (o.l >= 10) !== (b.l >= 10)) continue; const d = Math.hypot(o.p[0] - b.p[0], o.p[1] - b.p[1]); if (d < best[0]) best = [d, LOOKS[k]]; } return best[1];
@@ -24,5 +24,6 @@ export function lookFor(b, i, list) { // unphotographed neighbours borrow from t
 const DK = '#1f4f3b', KH = '#7d8054', OL = '#3f4a33', GN = '#5b8f4c';
 export const GARAGE_DOORS = {
   '118_34': [null, DK, '#6f8a3e', '#9a9365', '#86a877', '#2ba3ad', '#a9bdb8', '#3f6470', DK, '#9a9365', DK, OL, GN, DK, KH, KH], // Malomkerék utca, photos of 2025-26
+  '84_6': Array(15).fill('#7c3a30'), '47_7': [...Array(4).fill('#8a5a38'), ...Array(11).fill('#6e3a30')], '47_8': Array(4).fill('#3c2822'), // Tóga utca: every door the same red-brown, photos of 2025-26
   '113_4': [DK, KH, DK, KH, KH, '#6b4426', KH, KH],
 };
