@@ -39,6 +39,8 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 
 Egy utca akkor kész, ha mind a 11 pont megvan. „Az út és az autók stimmelnek” nem jelenti azt, hogy az utca kész.
 
+Agenteknek a részletes munkarend: `docs/utca-agent.md`. Utcánként egy adatfájl: `src/streets/`.
+
 ## Ha a felhasználó hibát jelez
 
 Nem a megnevezett helyet javítjuk először: a hibafajtára írunk szabályt, megszámoljuk az egész telepen, mindet javítjuk, és új sort írunk ebbe a táblázatba.

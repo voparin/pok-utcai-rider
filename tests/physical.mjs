@@ -1,7 +1,7 @@
 // Things that cannot be true anywhere: greenery over a pavement or road, cars on lawn, things inside walls or each other. Prints the count per rule and the worst spots; exits 1 when a rule is above its limit.
 import { chromium } from 'playwright-core'; import fs from 'fs';
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 500, height: 320 } });
-await p.goto('http://localhost:5199/#debug'); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 });
+await p.goto(`http://localhost:${process.env.PORT||5199}/#debug`); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 });
 const cams = JSON.parse(fs.readFileSync('photos/cams.json'));   // where the photographers stood (tools/crowns.py photos)
 const R = await p.evaluate(async cams => {
   const g = await import('/src/geo.js'), IN = (x, z) => x > -500 && x < 460 && z > -420 && z < 310, out = {}, add = (k, x, z) => (out[k] ||= []).push([Math.round(x), Math.round(z)]), P0 = g.placed, P = g.placed.filter(q => IN(q[1], q[2])), n = {};

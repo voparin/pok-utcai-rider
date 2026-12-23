@@ -1,7 +1,7 @@
 // Every stair entrance and street door must be reachable on foot from a street, along something paved. Counts the doors that are not; the list goes to tests/out/doors.json.
 import { chromium } from 'playwright-core'; import fs from 'fs';
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 500, height: 320 } });
-await p.goto('http://localhost:5199/#debug'); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 });
+await p.goto(`http://localhost:${process.env.PORT||5199}/#debug`); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 });
 const R = await p.evaluate(async () => {
   const g = await import('/src/geo.js'), { doors } = await import('/src/buildings.js'), S = .25, FOOT = .3;
   // .3 m: a kerb or gutter strip between two pavings is not a gap

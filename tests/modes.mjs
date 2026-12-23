@@ -1,7 +1,7 @@
 import './env.mjs';
 import {chromium} from 'playwright-core';
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1000,height:640},locale:'hu-HU'});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()=='error'&&errs.push(m.text().slice(0,500)));
-await p.goto('http://localhost:5199/#debug');await p.waitForFunction(()=>document.body.classList.contains('ready'),null,{timeout:25000});await p.waitForTimeout(600);await p.screenshot({path:'md/0_intro.png'});
+await p.goto(`http://localhost:${process.env.PORT||5199}/#debug`);await p.waitForFunction(()=>document.body.classList.contains('ready'),null,{timeout:25000});await p.waitForTimeout(600);await p.screenshot({path:'md/0_intro.png'});
 await p.click('#start');await p.waitForFunction(()=>__ride.state()=='ride',null,{timeout:15000});let i=0;
 for(const m of ['walk','pram','bike','scooter','moto','car','dog','cat','gecko']){i++;await p.keyboard.press(String(i));await p.waitForTimeout(300);await p.evaluate(()=>{__ride.go(-200,-293);__ride.bike.bag.visible=true});await p.keyboard.down('w');await p.waitForTimeout(1500);await p.keyboard.down('d');await p.waitForTimeout(250);await p.screenshot({path:`md/${i}_${m}.png`});await p.keyboard.up('d');await p.keyboard.up('w');
 const r=await p.evaluate(async()=>{const {bike:b,go,jobs}=__ride,g=await import('/src/geo.js'),I={go:1,turn:0,brake:false,sprint:false,movers:[]};

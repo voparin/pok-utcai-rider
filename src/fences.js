@@ -1,6 +1,6 @@
 // Fences along the lines of OpenStreetMap; every kind was read off a 360 photo of that side (tools/fences.py). Heights are judged from the photos, good to about 0.2 m.
 import * as T from 'three';
-import LINES from './fences.json';
+import LINES from './fences.json'; import { all } from './streets/index.js';
 import { road, path, bld, track, parking, addObstacle, HOUSEFENCE } from './geo.js';
 import { bankY } from './bank.js'; import { height } from './terrain.js';
 // h top, n colour of posts, e distance between posts, w post width; p upright: width, gap, colour; b level boards: height, gap, colour; s solid: colour; g wire: colour; r rails: heights; f footing: height, colour
@@ -15,7 +15,7 @@ const K = {
 export const laid = [];   // [kind, x, z, angle, length] of every panel, for tests/physical.mjs
 export function createFences(scene, inB) {
   const box = [], net = {}, add = (x, y, z, a, sx, sy, sz, c) => box.push([x, y, z, a, sx, sy, sz, c]);
-  for (const [kind, ...v] of [...LINES, ...HOUSEFENCE]) { const k = K[kind];
+  for (const [kind, ...v] of [...LINES, ...HOUSEFENCE, ...all('fences')]) { const k = K[kind];
     for (let i = 2; i < v.length; i += 2) {
       const ax = v[i - 2], az = v[i - 1], dx = v[i] - ax, dz = v[i + 1] - az, L = Math.hypot(dx, dz); if (L < .3) continue; const n = Math.max(1, Math.round(L / k.e)), l = L / n, a = Math.atan2(-dz, dx), ux = dx / L, uz = dz / L; let last = -2;
       for (let j = 0; j < n; j++) {

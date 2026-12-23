@@ -8,6 +8,7 @@ import { WALLS, SIDE, bays } from './layouts.js';
 import fix from './ground.json';
 import { bankY, TUNNELS } from './bank.js';
 import { height } from './terrain.js';
+import { all, STREETS } from './streets/index.js';
 export const map = raw;
 export const DRIVE = new Set(['primary', 'primary_link', 'secondary', 'tertiary', 'residential', 'living_street', 'service']);
 // grass pavers in front of the garages are parking places, though the ground treats them like paving
@@ -86,7 +87,8 @@ for (const st of streets_) { // measured bays replace the paving laid by rule fr
   map.areas = map.areas.filter(a => !out.has(a) && !(a.bay && !a.walk && a.p.length === 8 && within(st.area, (a.p[0] + a.p[2] + a.p[4] + a.p[6]) / 4, (a.p[1] + a.p[3] + a.p[5] + a.p[7]) / 4)));
   for (const p of st.bays) map.areas.push({ k: 'parking', bay: 1, p }); for (const p of st.gut) map.areas.push({ k: 'plaza', gut: 1, p }); }
 export const POCKETS = streets_.flatMap(s => s.pock.map(pts)), DRIVES = streets_.flatMap(s => s.drv.map(pts)), GUTTERS = streets_.flatMap(s => s.gut.map(pts)); // src/pockets.js
-const measured = (x, z) => streets_.some(st => within(st.area, x, z));
+const measured = (x, z) => streets_.some(st => within(st.area, x, z)) || all('area').some(p => within(p, x, z)); // area: polygons in which a street file lists every parked car itself
+for (const p of all('bays')) map.areas.push({ k: 'parking', bay: 1, p }); for (const [w, ...p] of all('walks')) map.roads.push({ k: 'footway', w, set: 1, p });
 if (!location.search.includes('nobays')) for (const p of fix.bays) if (!measured(pts(p).reduce((s, q) => s + q[0], 0) / p.length * 2, pts(p).reduce((s, q) => s + q[1], 0) / p.length * 2)) map.areas.push({ k: 'parking', bay: 1, p }); // asphalt photos show round parked cars
 // a mapped fence ends the parking: bays stop .3 m before it on the side of the road, and cars measured on the line stand in front of it
 const FENCES = fenceLines.flatMap(([, ...v]) => { const o = []; for (let i = 2; i < v.length; i += 2) { const dx = v[i] - v[i - 2], dz = v[i + 1] - v[i - 1], L = Math.hypot(dx, dz); if (L > .3) o.push([v[i - 2], v[i - 1], dx / L, dz / L, L]); } return o; });
@@ -100,7 +102,7 @@ map.areas = map.areas.filter(a => a.p.length > 5);
 map.areas.push({ k: 'parking', bay: 1, p: [-91.5, -98.6, -75.5, -96.6, -76, -92.6, -92, -94.4] }); // the row at the start of Vízimalom sétány stands on asphalt
 const gone = new Set(fix.drop.map(c => c.join())); for (const c of parked.cars) if (Math.hypot(c[0] + 391.5, c[1] + 252) < 1.5 || Math.hypot(c[0] + 30.7, c[1] + 88.5) < 1.5) gone.add(c[0] + ',' + c[1]); // measured in the middle of the lane: a passing car
  
-export const parkedCars = [...parked.cars.filter(c => !gone.has(c[0] + ',' + c[1]) && !measured(c[0], c[1])), ...streets_.flatMap(s => s.cars)];
+export const parkedCars = [...parked.cars.filter(c => !gone.has(c[0] + ',' + c[1]) && !measured(c[0], c[1])), ...streets_.flatMap(s => s.cars), ...all('cars')];
 { // where a car square to the road has no room between fence and road, the photos show them along the kerb
   const turned = []; const settle = c => { let [x, z, h, n] = c; for (let again = 0; again < 3; again++) {
     const a = h * Math.PI / 180, near = FENCES.map(([fx, fz, ux, uz, L]) => { const t = (x - fx) * ux + (z - fz) * uz, v = (x - fx) * uz - (z - fz) * ux, k = Math.abs(Math.sin(a) * uz - Math.cos(a) * ux), need = .95 * Math.sqrt(1 - Math.min(1, k * k)) + 2.3 * k + .2; return { fx, fz, ux, uz, t, v, k, need, on: t > -.5 && t < L + .5 && Math.abs(v) < need }; }).filter(f => f.on).sort((p, q) => p.k - q.k); if (!near.length) break;
@@ -109,7 +111,7 @@ export const parkedCars = [...parked.cars.filter(c => !gone.has(c[0] + ',' + c[1
     x += f.uz * g; z -= f.ux * g; } return [x, z, h, n]; };
   parkedCars.splice(0, parkedCars.length, ...parkedCars.map(settle).filter(Boolean)); }
 { // the mapped line can be a few metres off the real street: a row measured on it stands along its own kerb, not in the middle of the road
-  const own = new Set(streets_.flatMap(q => q.cars.map(c => c[0] + ',' + c[1]))), L = map.roads.filter(r => DRIVE.has(r.k) && r.w >= 5).flatMap(r => pts(r.p).slice(1).map((q, i) => [r.p[2 * i], r.p[2 * i + 1], q[0], q[1], r.w]));
+  const own = new Set([...streets_.map(q => q.cars), all('cars')].flatMap(q => q.map(c => c[0] + ',' + c[1]))), L = map.roads.filter(r => DRIVE.has(r.k) && r.w >= 5).flatMap(r => pts(r.p).slice(1).map((q, i) => [r.p[2 * i], r.p[2 * i + 1], q[0], q[1], r.w]));
   for (const c of parkedCars.filter(c => !own.has(c[0] + ',' + c[1]))) for (let go = 0; go < 4; go++) { let hit = 0; for (const [ax, az, bx, bz, w] of L) { const dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, t = (c[0] - ax) * ux + (c[1] - az) * uz, v = (c[0] - ax) * uz - (c[1] - az) * ux; if (t < 0 || t > l || Math.abs(v) > w / 2 - 1.1) continue;
     const a = c[2] * Math.PI / 180, along = Math.abs(Math.sin(a) * ux + Math.cos(a) * uz) > .7, g = (along ? w / 2 - 1 : w / 2 + 1.2) * (Math.sign(v) || 1) - v; c[0] += uz * g; c[1] -= ux * g; c[4] = go > 2 ? 2 : 1; hit = 1; break; } if (!hit) break; } }
 // the two outdoor gyms by the school and the garden path between them (src/fitness.js)

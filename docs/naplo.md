@@ -139,3 +139,7 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - **Autók (egész telep):** lencsés fényszóró, hűtőrács, alsó légbeömlő, hátsó lámpa, csomagtérajtó, él az oldalon, két új forma (kisautó, családi egyterű). A formák arányát a fotókról becsültem, nem számoltam meg.
 - **Elavult listatételek:** a fehér korlát az alsó útnál és a P tábla már korábban megépült. Tanulság: a hiánylistát a játékban is ellenőrizni kell, mielőtt a felhasználónak felsorolom.
 - **Pontszám:** növényzet 71,2 → 71,2; ház 52,6 → 52,5; ég 48,8 → 48,9; talaj 75,8 → 75,8. Fa 4045 → 4052, bokor 9868 → 9849.
+
+## 26. Alap az utcánkénti munkához (2026-12-23)
+
+Minden utca saját fájlt kap (`src/streets/`), a közös rajzoló a `src/streetkit.js`, a rács bármely utcára a `src/grid.js` és a `tools/gridview.py`. Az agentek munkarendje: `docs/utca-agent.md`; külön munkamásolatban, külön porton dolgoznak, a pontszámot és a kiadást csak a főmappa futtatja. Az átalakítás után a játék számai nem változtak (autó 1847, fa 4052, bokor 9850, bejárat 115 + 7).

@@ -2,8 +2,9 @@
 // node tests/photo.mjs [part of all photos, 0..1] ; then python tools/compare.py
 import { chromium } from 'playwright-core'; import fs from 'fs';
 const [, , , query = '', file = 'photos/game.json'] = process.argv, L = JSON.parse(fs.readFileSync('photos/ref.json')), part = +(process.argv[2] || 1), use = L.map((q, i) => [i, ...q.slice(1, 4)]).filter((_, i) => i % Math.round(1 / part) === 0);
+if (fs.lstatSync('photos').isSymbolicLink()) { console.log('photos/ is shared here: only the main folder may write it'); process.exit(4); }
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 400, height: 260 } }); p.on('pageerror', e => console.log('ERR', e.message));
-await p.goto('http://localhost:5199/' + query + '#debug'); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 }); await p.waitForTimeout(500);
+await p.goto(`http://localhost:${process.env.PORT||5199}/` + query + '#debug'); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 }); await p.waitForTimeout(500);
 await p.evaluate(async () => {
   const { T, scene, renderer, near } = __ride, g = await import('/src/geo.js'), { height } = await import('/src/terrain.js'), CODE = { ground: 0, grass: 0, veg: 1, car: 2, building: 4, other: 5 }, N = 120, rt = new T.WebGLRenderTarget(N, N * 2), cam = new T.PerspectiveCamera(2 * Math.atan(2) * 180 / Math.PI, .5, .3, 700), buf = new Uint8Array(N * N * 8), memo = new Map();
   const flat = (m, c, inst) => { const k = m.uuid + c; if (memo.has(k)) return memo.get(k); const f = new T.MeshBasicMaterial({ map: m.alphaTest ? m.map : null, alphaTest: m.alphaTest || 0, side: m.side, fog: false, toneMapped: false }); f.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `gl_FragColor=vec4(${(c * 20 / 255).toFixed(6)},0.,0.,1.);`).replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', ''); }; f.customProgramCacheKey = () => 'cls' + c; memo.set(k, f); return f; };

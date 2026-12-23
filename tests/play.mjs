@@ -2,7 +2,7 @@ import './env.mjs';
 import {chromium} from 'playwright-core';
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:{width:1280,height:720}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()=='error'&&errs.push(m.text()));
-await p.goto('http://localhost:5199/#debug');await p.waitForFunction(()=>document.body.classList.contains('ready'));
+await p.goto(`http://localhost:${process.env.PORT||5199}/#debug`);await p.waitForFunction(()=>document.body.classList.contains('ready'));
 await p.waitForTimeout(400);await p.click('#start');await p.waitForTimeout(2300);await p.screenshot({path:'s_fly.png'});await p.waitForTimeout(3200);
 const S=()=>p.evaluate(()=>{const b=__ride.bike;return{st:__ride.state(),x:+b.x.toFixed(1),z:+b.z.toFixed(1),a:+b.a.toFixed(2),v:+b.v.toFixed(2),s:b.surf,bag:b.bag.visible,job:document.querySelector('#job').innerText.replace(/\n/g,' ')}});
 console.log('landed',await S());
