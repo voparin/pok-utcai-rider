@@ -66,7 +66,7 @@ export const WALLS = {
   // school: rows of wide windows, blank end walls
   ...Object.fromEntries(['121_1', '121_6', '121_19'].map((k, i) => [k, i ? Array(2).fill('_.4' + ' W2.6 W2.6 N1.3 N1.3 W2.6'.repeat(4)) : ['_.6 W2.5 W2.6 W2.6 N1.3 N1.3 W2.6 W2.6 W2.6', '_.6 N1.3 N1.3 W2.6 W2.6 N1.3 N1.3 N1.3 N1.3 W2.6 W2.6']])), '121_5': ['_', '_'], '121_26': ['_', '_'],
   ...Object.fromEntries([48, 52, 54].map(b => [b + '_8', ['W3 N2 W2.6 W2.1 N1.9 _', 'g2.5 g2.3 d2 g2.3 g2.3 w2.3 _']])),
-  '47_8': ['W3 N2 W2.6 W2.1 N1.9 _', 'g2.5 g2.3 d2 g2.3 g2.3 w2.3 _'],
+  '47_8': ['_3.8 W3 N2 W2.6 W2.1 N1.9 _', '_3.8 g2.5 g2.3 d2 g2.3 g2.3 w2.3 _'],
   // south side: a row of identical houses on a raised ground floor
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].map(i => [i + '_11', south])),
 };
