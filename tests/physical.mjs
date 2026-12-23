@@ -2,7 +2,8 @@
 import { chromium } from 'playwright-core'; import fs from 'fs';
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 500, height: 320 } });
 await p.goto('http://localhost:5199/#debug'); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 });
-const R = await p.evaluate(async () => {
+const cams = JSON.parse(fs.readFileSync('photos/cams.json'));   // where the photographers stood (tools/crowns.py photos)
+const R = await p.evaluate(async cams => {
   const g = await import('/src/geo.js'), IN = (x, z) => x > -500 && x < 460 && z > -420 && z < 310, out = {}, add = (k, x, z) => (out[k] ||= []).push([Math.round(x), Math.round(z)]), P0 = g.placed, P = g.placed.filter(q => IN(q[1], q[2])), n = {};
   const grid = g.map.areas.filter(a => a.grid || a.k === 'plaza').map(a => g.pts(a.p)), paved = (x, z) => g.road(x, z) < .15 || g.parking(x, z) < .15 || grid.some(q => g.polySD(q, x, z) < .15);
   for (const [k, x, z, r, L, W] of P) { n[k] = (n[k] || 0) + 1;
@@ -26,7 +27,11 @@ const R = await p.evaluate(async () => {
   for (let x = -584; x < 290; x += 2) for (let z = 236; z < 414; z += 2) if (inBank(x, z) && !tunnel(x, z)) { if (g.road(x, z) < 0) add('ut a toltesben', x, z); if (g.path(x, z) < 0) add('jarda a toltesben', x, z); if (g.bld(x, z) < 0) add('haz a toltesben', x, z); }
   for (const [k, x, z] of P0) if (k === 'car' && inBank(x, z)) add('auto a toltesben', x, z);
   { const seen = new Set(); for (let x = -584; x < 290; x += 8) for (let z = 236; z < 414; z += 8) for (const o of g.obstacles(x, z)) if (!seen.has(o)) { seen.add(o); if (!['wall', 'fence', 'tree', 'bush'].includes(o.kind) && inBank(o.x, o.z)) add('targy a toltesben (' + o.kind + ')', o.x, o.z); } }
+  { // leaves where a photographer stood in the open; the two measured mounds must be there
+    const { planted, SPEC } = await import('/src/nature.js'), C = new Map(); for (const c of cams) { const k = (c[0] >> 3) + ',' + (c[1] >> 3); (C.get(k) || C.set(k, []).get(k)).push(c); }
+    for (const [k, x, z, , sx, sy, , fit] of planted) { const s = SPEC[k], [R, H, B] = fit || [s.rx * sx, (s.y + s.ry) * sy, (s.y - s.ry) * sy]; if (H < 1.6) continue; let hit = false; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const c of C.get(((x >> 3) + i) + ',' + ((z >> 3) + j)) || []) { const q = Math.hypot(c[0] - x, c[1] - z) / R; if (q < .8 && (H + B) / 2 - (H - B) / 2 * Math.sqrt(1 - q * q) < 1.7) hit = true; } if (hit) add('lomb a fotos helyen (' + (s.h ? 'fa' : 'bokor') + ')', x, z); }
+    for (const [x, z, x1, z1, h] of [[-133, -97, -165, -120, 2.4], [-382, 125, -384, 160, 2]]) if (height(x, z) - height(x1, z1) < h) add('hianyzo domb', x, z); }
   return { n, out };
-});
+}, cams);
 await b.close(); let bad = 0; if (!(R.n.bush > 100 && R.n.car > 100)) { console.log('nothing was checked: restart the dev server'); process.exit(2); } console.log(JSON.stringify(R.n)); const LIMIT = 0; for (const [k, v] of Object.entries(R.out).sort((a, b) => b[1].length - a[1].length)) { console.log(k.padEnd(18), String(v.length).padStart(5), ' pl.', v.slice(0, 4).map(q => q.join(',')).join('  ')); if (v.length > LIMIT) bad++; }
 fs.mkdirSync('tests/out', { recursive: true }); fs.writeFileSync('tests/out/physical.json', JSON.stringify(R)); process.exit(bad ? 1 : 0);

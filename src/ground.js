@@ -2,6 +2,7 @@
 import * as T from 'three';
 import { photo } from './photos.js';
 import TREES from './trees.json';
+import { HILLS } from './terrain.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { A, B, N, SIZE, OX, OZ, map, pts, road, path, parking, DRIVE, rng, mobile } from './geo.js';
 const field = d => { const t = new T.DataTexture(d, N, N); t.magFilter = T.LinearFilter; t.minFilter = T.LinearFilter; t.needsUpdate = true; return t; };
@@ -22,7 +23,7 @@ export function createGround(scene, noise) {
   const mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, uFields, { nz: { value: noise }, tG: { value: photo.grass }, tGn: { value: photo.grass_n }, tS: { value: photo.ground }, tA: { value: photo.asphalt }, tAn: { value: photo.asphalt_n }, tP: { value: photo.paving }, tC: { value: shadeMap() } });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 wp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nwp=(modelMatrix*vec4(position,1.)).xz;');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 wp;').replace('#include <beginnormal_vertex>', 'vec2 gp=(modelMatrix*vec4(position,1.)).xz; float g0=terrainH(gp); vec3 objectNormal=normalize(vec3(g0-terrainH(gp+vec2(1.,0.)),1.,g0-terrainH(gp+vec2(0.,1.))));').replace('#include <begin_vertex>', '#include <begin_vertex>\nwp=(modelMatrix*vec4(position,1.)).xz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 wp; uniform sampler2D nz,tG,tGn,tS,tA,tAn,tP,tC; float gR; float gB; float gK; vec2 rot(vec2 p){return vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8);} ${GLSL_FIELDS}`)
       .replace('#include <map_fragment>', `
 vec4 a=fld(fA,wp), b=fld(fB,wp); vec4 n1=texture2D(nz,wp*.55), n2=texture2D(nz,wp*.071), n3=texture2D(nz,wp*.0113);
@@ -58,7 +59,7 @@ gB=mix(.42,1.,smoothstep(-.1,2.6,a.w)); col*=gB; diffuseColor.rgb=col;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')
       .replace('#include <normal_fragment_maps>', `{ vec2 q=mix(texture2D(tGn,wp/1.9).rg*2.-1.,(texture2D(tAn,wp/2.6).rg*2.-1.)*.9,gK); normal=normalize(normal+(viewMatrix*vec4(q.x,0.,q.y,0.)).xyz*(1.-far*.7)); }`);
   };
-  const line = (a, b) => { const o = [a - 1900]; for (let v = a; v <= b; v += 10) o.push(v); o.push(b + 1900); return o; }, X = line(-700, 700), Z = line(-560, 560), P = [], Nn = [], I = [];
+  const line = (a, b) => { const o = [a - 1900]; for (let v = a; v <= b; v += 10) o.push(v); o.push(b + 1900); return o; }, fine = (L, k) => [...new Set([...L, ...HILLS.flatMap(q => { const o = [], n = Math.ceil(q.r / 2.5); for (let i = -n; i <= n; i++) o.push(Math.round((q[k] + i * 2.5) * 10) / 10); return o; })])].sort((a, b) => a - b), X = fine(line(-700, 700), 'x'), Z = fine(line(-560, 560), 'z'), P = [], Nn = [], I = [];
   Z.forEach((z, j) => X.forEach((x, i) => { P.push(x, 0, z); Nn.push(0, 1, 0); if (i && j) { const e = j * X.length + i, u = e - X.length; I.push(u - 1, e - 1, e, u - 1, e, u); } }));
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(Nn, 3)); g.setIndex(I); const m = new T.Mesh(g, mat); m.receiveShadow = true; scene.add(m);
   kerbsAndPaint(scene);

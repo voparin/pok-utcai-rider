@@ -10,6 +10,7 @@ import { photo } from './photos.js';
 import { createPorches, Y as HALL } from './porches.js';
 const FH = 2.8;
 export const uNight = { value: 0 };
+const WHITE = [.8, .79, .74];
 const STYLES = [ // colours read off photographs of the estate
   { wall: '#c3b5a1', base: '#ffffff', accent: '', shutter: '#e6e2d8', grain: .1, key: true },   // 0 ten-storey blocks; ground floor and paint come from looks.js
   { wall: '#b9ab96', base: '#ffffff', accent: '', shutter: '#e6e2d8', grain: .1, key: true },   // 1-4 five-storey blocks: slightly different batches of aggregate
@@ -92,7 +93,7 @@ export function createBuildings(scene, noise) {
           else if (gym) c = f === L - 1 ? C.gwin : C.blank; else if (edu) c = run % 5 ? C.wide : C.blank; else if (!big) c = run % 3 ? C.house : C.blank;
           else { c = C[pat]; if (c === C.balcony && !free) c = C.wide; if (c === C.wide) c = [C.wide, C.wide, C.wide2, C.wide3][(r() * 4) | 0]; if (c === C.narrow && style === 5 && r() < .4) c = C.narrow2; if (c === C.blank && r() < .4) c = C.stain; }
           if (b.k === 'school') kf = f === 0 ? lin('#dcae5e') : lin(cx > 0 && (a[0] + e[0]) / 2 > 20 && f === 2 ? '#d99a72' : '#cb9558'); if (gym && f === L - 1) kf = [.8, .8, .76];
-          const own1 = f === 0 && panel && L < 10 && style !== 5 && (code === 'g' || c === C.garage) ? (Math.abs(Math.sin(bx * 12.99 + bz * 78.2)) * 437.5) % 1 : 1, doorC = own1 < .42 ? DOORS[(own1 / .42 * DOORS.length) | 0] : railC && f > 0 ? railC : paintC; // many owners have repainted or replaced their garage door
+          const own1 = f === 0 && panel && L < 10 && style !== 5 && (code === 'g' || c === C.garage) ? (Math.abs(Math.sin(bx * 12.99 + bz * 78.2)) * 437.5) % 1 : 1, doorC = c === C.gwin && panel && style !== 5 ? WHITE : own1 < .42 ? DOORS[(own1 / .42 * DOORS.length) | 0] : railC && f > 0 ? railC : paintC; // many owners have repainted or replaced their garage door
           const y0 = f * hh, y1 = f === L - 1 ? H : y0 + hh, u0 = (c % 4) / 4 + .0008, v1 = 1 - (c >> 2) / 4 - .0008, s = .25 - .0016, lit = r() < .42 ? .6 + r() * .6 : 0, q = B.p.length / 3;
           B.p.push(a[0] + ux * t1, y0, a[1] + uz * t1, a[0] + ux * t0, y0, a[1] + uz * t0, a[0] + ux * t0, y1, a[1] + uz * t0, a[0] + ux * t1, y1, a[1] + uz * t1);
           B.u.push(u0, v1 - s, u0 + s, v1 - s, u0 + s, v1, u0, v1); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kf); B.l.push(lit); B.a.push(...doorC); } B.i.push(q, q + 1, q + 2, q, q + 2, q + 3);

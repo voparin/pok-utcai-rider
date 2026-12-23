@@ -153,4 +153,12 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Takarásban lévő kapu: kb. -409, -141 (135-ös ház); kapuk azokon a falakon, amelyekről nincs leolvasott ablakkiosztás (a szabály szerint odarakott kapuk megszűntek)
 - [ ] Házszámtábla a kapuk fölött; repkény a kapu körül: kb. 288, -101; virág a bódé tetején: -128, -255 és 204, -113; virágláda a kapu előtt: 127, 8
 - [ ] Két fenyő a kapu két oldalán: 212, 129; két tuja: kb. 156, 181; keskeny rácsos járdaszegély-sor az út és a házak előtti burkolat között: -180, -231
-- [ ] Földszinti üvegezett kétszárnyú ajtók a feljárók mellett (a játékban rácsos ablak): 112, 113, 118, 146-os ház
+- [ ] Lépcső az iskola melletti dombra: kb. -140, -115; sárga futóösvény a dombon át: -110, -125 felől
+- [ ] Két tuja vagy sövény a nyeregtetős házak kapuinál: 157, 181; 149, 180; 210, 142; 143, 77; 116, 85; 85, 172; 71, 170
+- [ ] Vörös bokros, sziromvirágos mályvacserje a kapunál: 309, 85; berkenye vagy csörgőfa: 16, 163
+- [ ] A gyephézagos burkolat a 47-es és 50-es háznál túl mély: a fotón 2-3 m a garázsok előtt, utána szegélyezett aszfaltbeállók (kb. 156, 181; 2, 162)
+- [ ] 51-es ház északi oldala: vörös keretes üvegezett bejáratok az első négy garázs helyén (kb. 294, 179), vörös kétszárnyú ajtó (335, 184)
+- [ ] A garázsok színe kapunként eltérő (fehér, szürke, barna); a játékban a sorrend véletlen
+- [ ] 135-ös ház belső oldala (-403, -160): 5 fokos alacsony lépcső bódé nélkül; a játékban bódés feljáró
+- [ ] Kapuk a nyeregtetős házakon: a fotón sötét, beugró kapualj; a játékban üvegezett ajtó
+- [ ] Bokrok és fák a kapuk előtt, amelyek a játékban hiányoznak: 377, -125; 281, 51; 207, -130; 208, -145 (gömbbokor és fenyő); 375, -104 (ferde fenyő)

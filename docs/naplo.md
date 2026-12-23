@@ -79,3 +79,13 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - Szabály szerint odarakott kapuk megszűntek. Garázs- és korlátszín javítva: 68, 69, 70, 112, 114, 115, 136, 145, 146, 148, 149.
 - Új szabályok, első futás hibaszámával: lépcső az úton (6), lépcső falban (0), két lépcső egymásban (0), bokor (8), fa (2), autó (2), kuka (19), oszlop (1) a lépcsőn. Most mind 0. Fényképezett fa, ami lépcsőre esett, a lépcső elé került.
 - Változatlanul véletlen: a klímák, a garázsajtók színének sorrendje.
+20. **Domborzat, fák, bejáratok** (`src/terrain.js`, `src/things.json` hills, `src/trees.json`, `tools/crowns.py`, `tools/crowns.c`, `tools/hills.py`, `tools/skyline.py`).
+- **Két domb.** Az iskola és a Római tér között 3,4 m magas (közép -133, -97), a Római tér és a vasút között 2,9 m magas, lapos tetejű (közép -382, 125). Forrás: ahol a gyep a horizont fölé ér a 360°-os képeken; a park dombját három, az iskoláét három próbából kettő adta ki ugyanoda. Az alakjuk végül szemmel is igazítva a fotókhoz. Pontosság: magasság kb. 0,5-1 m, hely kb. 5 m. Nyílt, részletes magyar domborzatmodell nincs (a DDM5 fizetős).
+- **1008 kimért fa hiányzott**, mert a mért helye 1-2 m-rel útra, járdára vagy fal mellé esett, és a játék eldobta. Most a legközelebbi szabad helyre kerül, ha az 2 m-en belül van.
+- **Minden kimért fa koronája a fotókhoz illesztve** (sugár, tető, alj). 3640 kép, a mérő 1956 kép egyike sincs köztük. Próba kihagyott területen: 61,5 -> 69,0 %.
+- **Új fa csak kettős bizonyítékkal**: legalább 6 fotó mellette és a műholdas lombtérkép is fát mutat. Az első változat csak a fotókra épült, szebb számot adott (72 %), de az új fák 36 %-ánál volt csak lomb a térképen (véletlen szabad ponton 52 %), ezért nem került be. Az új fák fajtája nem ismert (sima lombos), a törzs helye pár méterre pontos.
+- Bokrok magasságának illesztése: a nem látott területen nem javított, ezért nem került be.
+- **Mennyi a mérce teteje?** Két valódi fotó ugyanarról a helyről: 0,6 m-en belül zöld 88, ház 74, ég 75 %; 1,2-2,5 m-en belül 81, 64, 62 %.
+- A fotó-horizont hibája jelentősen szór: 31 kép adja a látszólagos emelkedők felét, mert rossz a dőlésadatuk. További dombot ezért nem rajzoltunk.
+- **Bejáratok:** mind a 154 fotózható hely összevetve a játékkal. Javítva: fehér üvegezett ajtók, vízszintes lamellás garázskapuk a nyeregtetős házakon, garázs nélküli fal a 135-ös háznál. Ahol a növény takar a fotón, ott nem ellenőrizhető.
+- Új szabályok: lomb ott, ahol a fotós szabadon állt (első futás 249), hiányzó domb. Most mind 0.
