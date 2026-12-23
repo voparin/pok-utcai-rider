@@ -1,7 +1,7 @@
 // The 132 kV line Kaszásdűlő-Angyalföld south of the estate. Tower positions: OpenStreetMap; shape and height (23 m) measured on two panoramas of tower 10.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { addObstacle, map } from './geo.js';
+import { addObstacle, map, road } from './geo.js';
 import { box, tint } from './buildings.js';
 export const TOWERS = [[-522.9, 257.6], [-393.1, 280.4], [-183.8, 295.7], [-21.4, 321.5], [166.9, 351.4], [335.1, 378.5], [552.8, 453.9]];
 const H = 23, ARMS = [[19.7, 2.7], [16.4, 3.3], [13.2, 2.7]], half = y => y < 11.5 ? 2.5 - 1.75 * y / 11.5 : .75 - .15 * (y - 11.5) / 11.5;
@@ -23,9 +23,14 @@ export function createPylons(scene) {
 
 // The two glass bus shelters the map marks as roofs; the long side open to the road, after panoramas of 2026.
 const SHELTERS = [[-418, 255.7, -418, 264, '#23292b'], [-448, 156, -460, 153, '#5d6460']]; // x, z, a point on the road side, frame colour
+// Shelters without an outline on the map: OpenStreetMap points, each seen on panoramas (Kadosa utca: no map point, read from three panoramas, about 1 m). x, z, frame colour; they face the nearest road.
+const POINTS = [[456, 160, '#7d8486'], [213, -242, '#23292b'], [-519, -125, '#7d8486'], [-102, -285.7, '#23292b']];
 export function createShelters(scene) {
-  for (const [x, z, rx, rz, c] of SHELTERS) {
-    const b = map.b.find(b => b.k === 'roof' && Math.hypot(b.p[0] - x, b.p[1] - z) < 6), [ax, az, bx, bz, cx, cz] = b.p, long = [cx - bx, cz - bz], L = Math.hypot(...long), a = Math.atan2(long[0], long[1]), X = (b.p[0] + b.p[4]) / 2, Z = (b.p[1] + b.p[5]) / 2, n = [Math.cos(a), -Math.sin(a)], side = Math.sign(n[0] * (rx - X) + n[1] * (rz - Z)) || 1, D = .72 * side, g = []; // z along the shelter, +D towards the road
+  const at = SHELTERS.map(([x, z, rx, rz, c]) => {
+    const b = map.b.find(b => b.k === 'roof' && Math.hypot(b.p[0] - x, b.p[1] - z) < 6), [ax, az, bx, bz, cx, cz] = b.p, long = [cx - bx, cz - bz], L = Math.hypot(...long), a = Math.atan2(long[0], long[1]), X = (b.p[0] + b.p[4]) / 2, Z = (b.p[1] + b.p[5]) / 2, n = [Math.cos(a), -Math.sin(a)], side = Math.sign(n[0] * (rx - X) + n[1] * (rz - Z)) || 1; return { X, Z, a, L, n, side, c };
+  }).concat(POINTS.map(([X, Z, c]) => { let r = 0, d = 9; for (let a = 0; a < 6.28; a += .05) { const q = road(X + Math.sin(a) * 2, Z + Math.cos(a) * 2); if (q < d) d = q, r = a; } const a = r - Math.PI / 2; return { X, Z, a, L: 4, n: [Math.cos(a), -Math.sin(a)], side: 1, c }; }));
+  for (const { X, Z, a, L, n, side, c } of at) {
+    const D = .72 * side, g = []; // z along the shelter, +D towards the road
     for (const t of [-.5, -.17, .17, .5]) g.push(tint(box(.09, 2.35, .09, -D, 1.17, t * L), c)); for (const e of [-.5, .5]) g.push(tint(box(1.44, .07, .07, 0, 2.3, e * L), c));
     g.push(tint(box(.07, .07, L, -D, 2.32, 0), c), tint(box(.4, .06, L * .34, -D * .55, .5, 0), '#6d4a34'), tint(box(.12, 1.95, 1.3, -D, 1.15, L * .33), c), tint(box(1.3, 2, .12, D * .05, 1.2, -L * .5), c)); // bench, two poster cases
     g.push(tint(box(.14, 1.7, 1.08, -D, 1.2, L * .33), '#b9c3cb'), tint(box(1.08, 1.75, .14, D * .05, 1.22, -L * .5), '#b9c3cb'));

@@ -1,6 +1,6 @@
 """Contact sheets of ordinary photos from places no panorama covers, for finding by eye what the game lacks (their position is only good to 2-7 m, so nothing is placed from them).
 python tools/gapsheets.py list            -> photos/gaplist.json: the best photo since 2023 of every 8 m cell without a placed panorama (exam photos left out)
-python tools/gapsheets.py sheets a b      -> photos/gapsheets/<n>.jpg, 20 photos each"""
+python tools/gapsheets.py sheets a b      (thin the list first if neighbours repeat) -> photos/gapsheets/<n>.jpg, 20 photos each"""
 import sys, os, json, math, importlib, concurrent.futures as cf; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2
 MODE, ARG = sys.argv[1], sys.argv[2:]; import match_flat as Q
