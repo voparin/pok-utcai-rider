@@ -1,4 +1,5 @@
 import { bankY } from './bank.js'; import { height } from './terrain.js';
+import { createFences } from './fences.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { map, pts, rng, isGrass, road, path, bld, parking, play, addObstacle, DRIVE, BOUNDS, polySD } from './geo.js';
@@ -38,10 +39,7 @@ export function createProps(scene) {
   // Playground kit
   createPlaces(scene); for (const a of map.areas)
     if (a.k === 'pitch' && a.sp === 'soccer') { const p = pts(a.p); let l = [0]; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length], d = Math.hypot(q[0] - p[i][0], q[1] - p[i][1]); if (d > l[0]) l = [d, (q[0] - p[i][0]) / d, (q[1] - p[i][1]) / d]; } const cx = p.reduce((s, q) => s + q[0], 0) / p.length, cz = p.reduce((s, q) => s + q[1], 0) / p.length; instanced(scene, mergeGeometries([pipe([-1.5, 0, 0], [-1.5, 2, 0], .05), pipe([1.5, 0, 0], [1.5, 2, 0], .05), pipe([-1.5, 2, 0], [1.5, 2, 0], .05)]), new T.MeshStandardMaterial({ color: '#e8e8e8' }), [-1, 1].map(s => ({ x: cx + l[1] * s * l[0] * .44, z: cz + l[2] * s * l[0] * .44, r: Math.atan2(l[1], l[2]) }))); }
-  // Wire fences
-  const [fc, fg] = canvas(128); fg.strokeStyle = '#8b938c'; fg.lineWidth = 3; for (let i = -4; i < 9; i++) { fg.beginPath(); fg.moveTo(i * 32, 0); fg.lineTo(i * 32 + 128, 128); fg.moveTo(i * 32 + 128, 0); fg.lineTo(i * 32, 128); fg.stroke(); } fg.fillStyle = '#5c6a5e'; fg.fillRect(0, 0, 128, 7); fg.fillRect(0, 0, 6, 128);
-  const fences = []; for (const f of map.fences) { const p = pts(f); for (let i = 1; i < p.length; i++) { const dx = p[i][0] - p[i - 1][0], dz = p[i][1] - p[i - 1][1], L = Math.hypot(dx, dz), n = Math.ceil(L / 2); for (let k = 0; k < n; k++) { const x = p[i - 1][0] + dx * (k + .5) / n, z = p[i - 1][1] + dz * (k + .5) / n; if (road(x, z) < 1 || path(x, z) < .8 || bld(x, z) < 0 || !inB(x, z)) continue; fences.push({ x, z, y: bankY(x, z, height(x, z)), r: Math.atan2(-dz, dx), s: [L / n, 1.3, 1] }); addObstacle(x, z, .8, 'fence'); } } }
-  instanced(scene, new T.PlaneGeometry(1, 1).translate(0, .5, 0), new T.MeshStandardMaterial({ map: tex(fc), alphaTest: .35, side: T.DoubleSide }), fences, { shadow: false });
+  createFences(scene, inB);
   // The octagonal fountain on Római sétány: pale stone rim, turquoise lining, dry most of the year
   { const P = [[3.55, 0], [3.55, .42], [3.72, .46], [3.72, .6], [3.15, .6], [3.15, .46], [2.95, .44], [2.95, .3], [2.75, .28], [2.75, .1], [0, .1]].map(p => new T.Vector2(...p)), col = ['#b3a48f', '#c4b6a2', '#d3c7b4', '#d3c7b4', '#bfb19c', '#3f9d94', '#4fb0a4', '#3f9d94', '#a79c8a', '#8b8478'];
     const g = mergeGeometries(col.map((c, i) => { const q = new T.LatheGeometry([P[i], P[i + 1]], 8).toNonIndexed(); q.computeVertexNormals(); return tint(q, c); }).concat([[0, 0], [1.6, .4], [-1.3, 1.1]].map(([x, z]) => tint(cyl(.03, .5, x, .1, z).toNonIndexed(), '#8f8a80')))), m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .9, side: T.DoubleSide })); m.position.set(-400.2, 0, -82.2); m.rotation.y = .39; m.castShadow = m.receiveShadow = true; scene.add(m); addObstacle(-400.2, -82.2, 3.6, 'wall'); }

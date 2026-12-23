@@ -96,7 +96,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Piros téglaburkolatú, kék-sárga loggiás négyemeletes házak: kb. -114, -362; -44, -353; -8, -390; kék korlátos ház: kb. -146, -329
 - [ ] Nyírt sövények a lapburkolatú járdák mellett: kb. -67, -363; -76, -342; -80, -320; -12, -403; 1, -106; -72, 75; -65, 90
 - [ ] Piros téglás kis műszaki épület: kb. -65, -250
-- [ ] Óvoda zöld pálcás kerítéssel, zöld árnyékolós tárolóval: kb. -53, -93; -30, -91
+- [ ] Zöld árnyékolós tároló az óvodánál: kb. -53, -93; -30, -91
 - [ ] Szintkülönbség miatti betonszegélyű ágyások a téren: kb. -25, -184; -1, -173
 - [ ] Zöld, gömbfejű pollerek: kb. -48, -165; 1, -106; 15, -90
 - [ ] Piros-fehér parkolásgátló korlát: kb. -1, -173
@@ -162,3 +162,9 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] 135-ös ház belső oldala (-403, -160): 5 fokos alacsony lépcső bódé nélkül; a játékban bódés feljáró
 - [ ] Kapuk a nyeregtetős házakon: a fotón sötét, beugró kapualj; a játékban üvegezett ajtó
 - [ ] Bokrok és fák a kapuk előtt, amelyek a játékban hiányoznak: 377, -125; 281, 51; 207, -130; 208, -145 (gömbbokor és fenyő); 375, -104 (ferde fenyő)
+- [ ] Utcafronti kerítések, amelyekhez nincs térképvonal: fehér fal -160, -421; kőlábas léc 24, -379; fehér pálcás 199, -331; pálcás lábazaton 297, -386 és 141, -339; fehér lábas fekete léc 425, -395 és 447, -399; piros ívelt léc 457, -364 és 460, -339; piros-barna deszka 151, -401
+- [ ] Óvoda melletti út: gyephézagos parkolósáv, szegély, majd kb. 3 m földes sáv a kerítésig; a játékban az út túl közel ér: kb. -82, -93
+- [ ] Tuja- és borostyánsövény a kerítések mögött: 144, -359; 141, -358; 393, -380
+- [ ] Kék csúszdás mászóvár a pálcás kerítés mögött: kb. 87, -250; sárga-kék tábla a léckerítésen: 47, -261
+- [ ] Fehér murvás beálló két autóval a deszkakerítés előtt: kb. -125, -404
+

@@ -1,4 +1,5 @@
 // Map data, distance fields and road graph. Everything else asks this module "what is here?".
+import fenceLines from './fences.json';
 import raw from './map.json';
 import parked from './parked.json';
 import { WALLS, SIDE, bays } from './layouts.js';
@@ -40,7 +41,23 @@ for (const r of map.roads) if (r.k === 'living_street' && r.p[0] === 54.9 && r.p
 export const seenCars = new Set(parked.seen.map(c => c.join())); // 8 m cells where photos show which cars stand there
 for (const [x0, z0, x1, z1, nx, nz, d] of parked.bays) map.areas.push({ k: 'parking', bay: 1, p: [x0, z0, x1, z1, x1 + nx * d, z1 + nz * d, x0 + nx * d, z0 + nz * d] });
 if (!location.search.includes('nobays')) for (const p of fix.bays) map.areas.push({ k: 'parking', bay: 1, p }); // asphalt photos show round parked cars
+// a mapped fence ends the parking: bays stop .3 m before it on the side of the road, and cars measured on the line stand in front of it
+const FENCES = fenceLines.flatMap(([, ...v]) => { const o = []; for (let i = 2; i < v.length; i += 2) { const dx = v[i] - v[i - 2], dz = v[i + 1] - v[i - 1], L = Math.hypot(dx, dz); if (L > .3) o.push([v[i - 2], v[i - 1], dx / L, dz / L, L]); } return o; });
+const roadSide = (x, z, ux, uz) => { let d = 1e9, s = 1; for (const r of map.roads) if (r.k !== 'footway' && r.k !== 'path') for (let i = 0; i + 3 < r.p.length; i += 2) { const vx = r.p[i + 2] - r.p[i], vz = r.p[i + 3] - r.p[i + 1], t = Math.max(0, Math.min(1, ((x - r.p[i]) * vx + (z - r.p[i + 1]) * vz) / (vx * vx + vz * vz || 1))), a = r.p[i] + vx * t - x, b = r.p[i + 1] + vz * t - z, e = Math.hypot(a, b); if (e < d) { d = e; s = Math.sign(a * uz - b * ux) || 1; } } return s; };
+for (const a of map.areas) if (a.bay) for (const [x, z, ux, uz, L] of FENCES) {
+  const P = pts(a.p), on = P.map(q => [(q[0] - x) * ux + (q[1] - z) * uz, (q[0] - x) * uz - (q[1] - z) * ux]), hit = []; P.forEach((q, i) => { const s = on[i], t = on[(i + 1) % on.length]; if (s[1] * t[1] < 0) hit.push(s[0] + (t[0] - s[0]) * s[1] / (s[1] - t[1])); });
+  if (hit.length < 2) continue; const lo = Math.max(0, Math.min(...hit)), hi = Math.min(L, Math.max(...hit)); if (hi - lo < 1.5 || hi - lo < .5 * (Math.max(...hit) - Math.min(...hit))) continue;
+  const m = (lo + hi) / 2, S = roadSide(x + ux * m, z + uz * m, ux, uz), q = []; P.forEach((p, i) => { const n = P[(i + 1) % P.length], s = on[i][1] * S - .3, t = on[(i + 1) % on.length][1] * S - .3; if (s >= 0) q.push(...p); if (s * t < 0) q.push(p[0] + (n[0] - p[0]) * s / (s - t), p[1] + (n[1] - p[1]) * s / (s - t)); }); a.p = q;
+}
+map.areas = map.areas.filter(a => a.p.length > 5);
 const gone = new Set(fix.drop.map(c => c.join())); export const parkedCars = parked.cars.filter(c => !gone.has(c[0] + ',' + c[1]));
+{ // where a car square to the road has no room between fence and road, the photos show them along the kerb
+  const turned = []; const settle = c => { let [x, z, h, n] = c; for (let again = 0; again < 3; again++) {
+    const a = h * Math.PI / 180, near = FENCES.map(([fx, fz, ux, uz, L]) => { const t = (x - fx) * ux + (z - fz) * uz, v = (x - fx) * uz - (z - fz) * ux, k = Math.abs(Math.sin(a) * uz - Math.cos(a) * ux), need = .95 * Math.sqrt(1 - Math.min(1, k * k)) + 2.3 * k + .2; return { fx, fz, ux, uz, t, v, k, need, on: t > -.5 && t < L + .5 && Math.abs(v) < need }; }).filter(f => f.on).sort((p, q) => p.k - q.k); if (!near.length) break;
+    const f = near[0], S = roadSide(f.fx + f.ux * f.t, f.fz + f.uz * f.t, f.ux, f.uz), g = f.need * S - f.v;
+    if (f.k > .7 && Math.abs(g) > 2.2) { if (turned.some(q => Math.hypot(q[0] - x, q[1] - z) < 5.6)) return null; turned.push([x, z]); h = Math.atan2(f.ux, f.uz) * 180 / Math.PI; continue; }
+    x += f.uz * g; z -= f.ux * g; } return [x, z, h, n]; };
+  parkedCars.splice(0, parkedCars.length, ...parkedCars.map(settle).filter(Boolean)); }
 // the two outdoor gyms by the school and the garden path between them (src/fitness.js)
 export const FIT = { black: [5.4, -130, 8, -131.6, 9.6, -134, 18, -134.2, 21, -131, 22.4, -125.5, 21.6, -120.6, 17.2, -120.6, 15.6, -122.8, 8.6, -122.8, 5.4, -124], red: [13.6, -93.6, 24.3, -93, 24.6, -86.4, 14, -86.2],
   beds: [[12.6, -136.6, 20.6, -136.6, 22.6, -132, 21.4, -131.4, 18.4, -134.6, 12.6, -134.6], [2.6, -133.4, 7, -133, 7.4, -131.8, 5, -130.4, 2.8, -130.6], [7.4, -122.4, 15.4, -122.4, 16.6, -120.2, 15, -116.6, 9, -118.6], [11.6, -111, 13.6, -111, 15.4, -106.4, 17, -102, 15.2, -101.6, 13, -106], [17, -112, 19, -111, 19, -106.6, 21.4, -103.4, 20, -103.4, 17.8, -107.6], [21.8, -101, 23.4, -101, 23, -95, 21.4, -95]] };

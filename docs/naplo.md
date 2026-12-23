@@ -89,3 +89,8 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - A fotó-horizont hibája jelentősen szór: 31 kép adja a látszólagos emelkedők felét, mert rossz a dőlésadatuk. További dombot ezért nem rajzoltunk.
 - **Bejáratok:** mind a 154 fotózható hely összevetve a játékkal. Javítva: fehér üvegezett ajtók, vízszintes lamellás garázskapuk a nyeregtetős házakon, garázs nélküli fal a 135-ös háznál. Ahol a növény takar a fotón, ott nem ellenőrizhető.
 - Új szabályok: lomb ott, ahol a fotós szabadon állt (első futás 249), hiányzó domb. Most mind 0.
+21. **Kerítések** (`tools/fences.py`, `src/fences.js`, `src/fences.json`). 66 kerítésvonal az OpenStreetMapről (ortofotó alapján rajzolták). 44 helyen 360°-os fotóról olvastam le a fajtát (léc, pálca, deszka, kőláb, zöld háló, fehér rács); 21 fajta. A magasság szemre, kb. 0,2 m pontos.
+- **Ahol nincs fotó az adott oldalról, sima drótháló áll** (kb. 4500 m, főleg a kertek közti határok, a telep szélén és azon kívül). A vonal valódi, a fajta nem ismert.
+- 9 helyen a fotón van utcafronti kerítés, de a térképen nincs hozzá vonal: ezek kimaradtak, a hiánylistán vannak.
+- Új szabályok: kerítés az úton (első futás 34), autó a kerítésben (7). A parkolók túl mélyek voltak: most a kerítés előtt 0,3 m-rel véget érnek. Ahol merőleges autó nem fér a kerítés és az út közé, ott a fotók szerint párhuzamosan állnak; emiatt 9 autóval kevesebb van. Most mind 0.
+- Ahol út, járda, ház vagy kocsibehajtó keresztezi a vonalat, ott nyitva marad; kapuszárny nincs.
