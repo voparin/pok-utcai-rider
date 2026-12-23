@@ -8,7 +8,7 @@ const SEAM = [[66, 2, 75, 1.9], [107, 2.6, 124, 2.6], [128, 1.9, 134.6, 2.3], [1
 const GRATE = [[24.2, 3.8], [101.2, 4.35], [235.6, -2.7], [259.8, -2.9]], BAYLINE = [180.6, 183.3, 186.6];
 export function createLopormalom(scene) {
   const r = rng(77), n0 = streets_[0].line[1], ang = Math.atan2(-n0[0], -n0[1]) + Math.PI, add = (g, m, o = {}) => { const M = new T.Mesh(g, m); M.receiveShadow = true; Object.assign(M, o); scene.add(M); return M; };
-  overlay(scene, onL, { patch: PATCH, seam: SEAM, grate: GRATE, line: BAYLINE.map(s => [s - .06, s + .06, 3, 7]), pave: [[75.3, 79.2, -.05, 4.35]] });
+  overlay(scene, onL, { patch: PATCH, seam: SEAM, grate: GRATE, line: BAYLINE.map(s => [s - .06, s + .06, 3, 7]), pave: [[75.3, 79.2, -.7, 4.35]] });
   { const G = []; let last = null; for (const [ax, az, bx, bz, w] of streets_[0].road) { const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L)), t = Math.atan2(-(bz - az), bx - ax); for (let i = 0; i < n; i++) { const q = (i + .5) / n, x = ax + (bx - ax) * q - n0[0] * (w / 2 + .06), z = az + (bz - az) * q - n0[1] * (w / 2 + .06), o = [x - n0[0] * 2.6, z - n0[1] * 2.6]; if (road(...o) < .6 || road(x - n0[0] * .2, z - n0[1] * .2) < -.1 || x > 200.6 && x < 203.4) continue; const v = .92 + r() * .14, k = new T.Color('#a09a8d').multiplyScalar(v); G.push(tint(box(L / n - .025, .17, .14, 0, .03, 0), '#' + k.getHexString()).rotateY(t).translate(x, 0, z)); } }
     add(mergeGeometries(G), new T.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), { castShadow: true }); } // concrete kerb stones, a metre each, 11 cm above the road; lowered before the gate of the family house
   // ---- things with their own height

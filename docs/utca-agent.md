@@ -49,7 +49,7 @@ export default ({ on }) => ({          // on(way, s, v) -> [x, z]
 })
 ```
 
-Minden mező elhagyható. Egyedi házhoz, kapuhoz minta: `src/lopormalom.js`, `src/southrow.js`.
+Gyephézagos kő: `gridStone(zöld)` a `build` készletéből, uv = méter / 1,11, a rések hossza észak-déli. Minden mező elhagyható. Egyedi házhoz, kapuhoz minta: `src/lopormalom.js`, `src/southrow.js`.
 
 **Közös fájl csak akkor,** ha a hiba ott van, és csak a saját házad, utcád sora: `src/layouts.js` (ablak- és kapurend falanként), `src/looks.js` (színek), `src/porches.js` (kapuk, STYLE), `src/signs.js` (leolvasott táblák), `tools/streets.py` és `src/streets.json` ne. A `docs/hianyzik.md`-hez, `docs/naplo.md`-hez, `src/map.json`-hoz, `src/trees.json`-hoz, `src/roadfit.json`-hoz ne nyúlj.
 
@@ -77,6 +77,9 @@ Garázskapuk színe balról jobbra, kívülről nézve: `GARAGE_DOORS` a `src/lo
 - A kapuhoz vezető út a valódi ajtóhoz menjen, ne a fal közepére.
 - Ami a hiánylistán van, lehet, hogy már megépült: előbb nézd meg a játékban.
 - Sövény, bokor, fa nem lóg járdára, útra, kapu elé. A törlőkör (`clear`) valódi fát is eltüntethet: számold meg utána.
+- Az autók és növények formája a helyükből számolt véletlen: ha a fizikai teszt messze az utcádtól jelez hibát, az közös hiba, írd meg.
+- Talajra fektetett saját lapnál a normális (0, 1, 0) legyen; a készlet fordítja felfelé a lapokat.
+- Fotóból olvasott színnél a napos és az árnyékos képet is nézd meg; a fal, a kő és az aszfalt egymáshoz viszonyított világossága a mérce.
 - Egy új tárgy először rossz magasságban vagy irányban szokott megjelenni: mindegyiket nézd meg közelről a játékban.
 - Előrehaladásnál ne állj meg az első 80%-nál: „az út és az autók stimmelnek” nem kész utca.
 
