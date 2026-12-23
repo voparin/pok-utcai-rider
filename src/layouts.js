@@ -62,11 +62,16 @@ export const WALLS = {
   // Lőpormalom utca, north side
   '50_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
   '47_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
-  '84_7': ['B3.5 N2 W2.8 W3.2 N2 B4 N1.6 B4 W3.2 N2 W3 _1.4 B4.2 N2 B3.9 W3 W3.1 N2.3 _1.2', 'w g g g g g g g g d g g g g g g g g'], '47_7': YARD, '48_6': [garden[0], 'w g g g g g g g d g g g d g g g g w'], '52_6': [garden[0], 'w g g g g g g d g g g g g g g g g w'],
+  '84_7': ['B3.5 N2 W2.8 W3.2 N2 B4 N1.6 B4 W3.2 N2 W3 _1.4 B4.2 N2 B3.9 W3 W3.1 N2.3 _1.2', 'w g g g g g g g g d g g g g g g g g'], '47_7': YARD, '52_6': [garden[0], 'w g g g g g g d g g g g g g g g g w'],
   // school: rows of wide windows, blank end walls
   ...Object.fromEntries(['121_1', '121_6', '121_19'].map((k, i) => [k, i ? Array(2).fill('_.4' + ' W2.6 W2.6 N1.3 N1.3 W2.6'.repeat(4)) : ['_.6 W2.5 W2.6 W2.6 N1.3 N1.3 W2.6 W2.6 W2.6', '_.6 N1.3 N1.3 W2.6 W2.6 N1.3 N1.3 N1.3 N1.3 W2.6 W2.6']])), '121_5': ['_', '_'], '121_26': ['_', '_'],
   ...Object.fromEntries([48, 52, 54].map(b => [b + '_8', ['W3 N2 W2.6 W2.1 N1.9 _', 'g2.5 g2.3 d2 g2.3 g2.3 w2.3 _']])),
   '47_8': ['W3 N2 W2.6 W2.1 N1.9 _', 'g2.5 g2.3 d2 g2.3 g2.3 w2.3 _'],
+  // Vízimolnár köz, read off wall pictures from 7-11 lean-corrected photos each: three doors on the west side of 48 (9, 7, 5), glazed garage doors marked w
+  '48_7': ['W2.7 _.6 N2 _.5 B3.8 N1.8 W3 N1.6 B3.8 W2.3 N2.3 W2.2 B2.4 B3.9 N1.3 W3 B3 N2 W3 N2 _', '_.2 w2.4 g2.8 d3.3 g2.7 g2.7 g2.9 g2.8 g2.1 d3.3 g1.9 g2.4 g2.5 g2.4 g2.4 g2.4 d3.3 g2.6 g2.9 g2.7 w2.3 _'],
+  '48_6': ['B1.7 N1.9 W2.6 W2.6 N1.5 B3.6 N1.4 B3.4 W2.9 N1.6 W1.9 B3.7 N1.7 _1.3 W2.9 B4.1 N1.9 W3.1 N2 _.4 B4 _1.5', '_1 w2.5 g2.6 g2.5 g2.5 g2.6 g2.8 g1.9 g2.9 d3.3 g3.2 g3.2 g3.2 g3.4 d3.3 g3 g3.1 g3 _1.7'],
+  '47_5': ['_5.3 N2.3 W3.2 N1.9 B4 W3.6 N1.2 B3.7 N2 W3 N2 _.7 B3.6 _1.8', 'w3 w2.7 g2.5 g2.5 d3.3 g3 g3.3 g2.1 g2.9 g2.1 g2.85 d3.3 g2.4 g2.35'],
+  '52_5': [P5[0], 'g g g d3.3 g g g g g d3.3 g g g'], '60_10': ['_', '_.9 g2 g2 _.9'],
   // south side: a row of identical houses on a raised ground floor
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].map(i => [i + '_11', south])),
 };
