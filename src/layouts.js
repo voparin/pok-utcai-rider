@@ -48,7 +48,10 @@ const FOUR = new Set([139, 140, 141, 142, 158]), PANEL = new Set(Object.keys(BLO
 const gate = 'w g g g g g g d g g g g g d g g g g', YARD = [garden[0], gate]; // two street-level doors on the yard side, measured on 360-degree photos of 48, 50, 52, 53, 54
 const P6 = ['_5.4 W2.8 W2.6 N1.8 W2.6 _.2 W2.6 N1.8 W2.8 H2.8 W2.8 N1.8 W2.6 _.3 W2.8 N2 W2.8 _.2 W2.8 _', '_2.4 g g g g g g g g e2.8 g g g g g g g g _.8'], P5 = ['B3.4 N2.2 W2.8 N2 B3.8 N2 _.8 W2.6 _.5 B3.8 N2 W2.8 N2 _.4 B3.4 _', 'g g g d2.6 g g g g g d2.6 g g g'], P8 = ['_.6 B3.6 _.4 N2 W2.8 N2 _.4 B3.6 _', 'g g g d2.4 g g _'], BARE = ['_', '_'];
 const PITCHED = Object.fromEntries([
-  ['51_7', garden], ...[48, 50, 52, 54].map(b => [b + '_7', YARD]), ['84_6', flip(YARD)], ...[51, 54].map(b => [b + '_6', P6]), ...[47, 50, 52, 54].map(b => [b + '_5', P5]), ...[49, 53].flatMap(b => [[b + '_6', flip(YARD)], [b + '_7', flip(P6)]]), ...[49, 53, 84].flatMap(b => [[b + '_8', flip(P5)], [b + '_5', P8]]), ['51_8', P8],
+  // Városfal köz, both sides, off straightened photos of 2025-26; the last 4.9 m of 51_7 are hidden by trees. Its garages are written w, not g: no pavement is laid by rule before them, trees and earth are there; the doors come from src/streets/varosfal-koz.js
+  ['49_6', ['_.6 N1.5 B2.9 _1.2 N1.8 W2.8 N1.6 B2.8 W2.9 N2.3 B2.9 _.7 W2.8 N1.9 W3.1 _.9 B2.9 N2.2 _.7 B2.8 N2 W2.9 W2.9 _5.9', '_2.5 g2.5 _.5 g2.6 g2.6 _.4 d2.1 g2.25 g2.75 g2.95 g2.75 g2.9 d2.4 g3.05 g2.85 g2.7 g2.95 g2.75 g2.8 g2.8 g2.95 g2.95']],
+  ['51_7', ['_5.9 W2.9 W2.9 N2 B2.8 _.7 N2.2 B2.9 _.9 W3.1 N1.9 W2.8 _.7 B2.9 N2.3 W2.9 B2.8 N1.6 W2.8 N1.8 _.9 N1.8 B2.9', 'w2.95 w2.95 w2.8 w2.8 w2.75 w2.95 w2.7 w2.85 w3.05 d2.4 w2.9 w2.75 w2.95 w2.75 w2.25 d2.2 _.3 w2.6 w2.6 _4.9']],
+  ...[48, 50, 52, 54].map(b => [b + '_7', YARD]), ['84_6', flip(YARD)], ...[51, 54].map(b => [b + '_6', P6]), ...[47, 50, 52, 54].map(b => [b + '_5', P5]), ['53_6', flip(YARD)], ...[49, 53].map(b => [b + '_7', flip(P6)]), ...[49, 53, 84].flatMap(b => [[b + '_8', flip(P5)], [b + '_5', P8]]), ['51_8', P8],
   ['51_5', ['_.4 N2 W2.8 N2 W2.8 _.6 B3.8 W2.8 N2 W2.8 _.6 W2.8 B3.8 N2 W2.8 B3.8 _.6 N2 W2.8 N2 _.6 B3.8 _', 'g g g g g g d2.6 g g g g g d2.6 g g g g']], ...[47, 48, 49, 50, 51, 52, 53, 54, 84].flatMap(b => [[b + '_4', BARE], [b + '_9', BARE]]),
   // blue four-storey blocks: flats down to the ground, wide loggias
   ...[185, 186, 187].flatMap(b => [[b + '_2', ['_.6 W2.8 N1.8 _.4 B5 _.4 W2.8 _.6 H2.8 _.6 W2.8 _.4 B5 _.4 N1.8 W2.8 _', '_.6 W2.8 N1.8 _.4 B5 _.4 W2.8 _.6 d2.8 _.6 W2.8 _.4 B5 _.4 N1.8 W2.8 _']], [b + '_0', Array(2).fill('_.6 W2.8 _.5 N1.8 W2.8 B5 N1.8 W2.8 _ W2.8 N1.8 B5 W2.8 N1.8 _.5 W2.8 _.6')], [b + '_1', BARE], [b + '_3', BARE]]),
@@ -62,11 +65,16 @@ export const WALLS = {
   // Lőpormalom utca, north side
   '50_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
   '47_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
-  '84_7': ['B3.5 N2 W2.8 W3.2 N2 B4 N1.6 B4 W3.2 N2 W3 _1.4 B4.2 N2 B3.9 W3 W3.1 N2.3 _1.2', 'w g g g g g g g g d g g g g g g g g'], '47_7': YARD, '48_6': [garden[0], 'w g g g g g g g d g g g d g g g g w'], '52_6': [garden[0], 'w g g g g g g d g g g g g g g g g w'],
+  '84_7': ['B3.5 N2 W2.8 W3.2 N2 B4 N1.6 B4 W3.2 N2 W3 _1.4 B4.2 N2 B3.9 W3 W3.1 N2.3 _1.2', 'w g g g g g g g g d g g g g g g g g'], '47_7': YARD, '52_6': [garden[0], 'w g g g g g g d g g g g g g g g g w'],
   // school: rows of wide windows, blank end walls
   ...Object.fromEntries(['121_1', '121_6', '121_19'].map((k, i) => [k, i ? Array(2).fill('_.4' + ' W2.6 W2.6 N1.3 N1.3 W2.6'.repeat(4)) : ['_.6 W2.5 W2.6 W2.6 N1.3 N1.3 W2.6 W2.6 W2.6', '_.6 N1.3 N1.3 W2.6 W2.6 N1.3 N1.3 N1.3 N1.3 W2.6 W2.6']])), '121_5': ['_', '_'], '121_26': ['_', '_'],
   ...Object.fromEntries([48, 52, 54].map(b => [b + '_8', ['W3 N2 W2.6 W2.1 N1.9 _', 'g2.5 g2.3 d2 g2.3 g2.3 w2.3 _']])),
   '47_8': ['_3.8 W3 N2 W2.6 W2.1 N1.9 _', '_3.8 g2.5 g2.3 d2 g2.3 g2.3 w2.3 _'],
+  // Vízimolnár köz, read off wall pictures from 7-11 lean-corrected photos each: three doors on the west side of 48 (9, 7, 5); the glazed garage doors are drawn in src/streets/vizimolnar-koz.js, w where no drive leads to them
+  '48_7': ['W2.7 _.6 N2 _.5 B3.8 N1.8 W3 N1.6 B3.8 W2.3 N2.3 W2.2 B2.4 B3.9 N1.3 W3 B3 N2 W3 N2 _', '_.2 g2.4 g2.8 d3.3 g2.7 g2.7 g2.9 g2.8 g2.1 d3.3 g1.9 g2.4 g2.5 g2.4 g2.4 g2.4 d3.3 g2.6 g2.9 g2.7 w2.3 _'],
+  '48_6': ['B1.7 N1.9 W2.6 W2.6 N1.5 B3.6 N1.4 B3.4 W2.9 N1.6 W1.9 B3.7 N1.7 _1.3 W2.9 B4.1 N1.9 W3.1 N2 _.4 B4 _1.5', '_1 g2.5 g2.6 g2.5 g2.5 g2.6 g2.8 g1.9 g2.9 d3.3 g3.2 g3.2 g3.2 g3.4 d3.3 g3 g3.1 g3 _1.7'],
+  '47_5': ['_5.3 N2.3 W3.2 N1.9 B4 W3.6 N1.2 B3.7 N2 W3 N2 _.7 B3.6 _1.8', 'w3 w2.7 g2.5 g2.5 d3.3 g3 g3.3 g2.1 g2.9 g2.1 g2.85 d3.3 g2.4 g2.35'],
+  '52_5': [P5[0], 'w w w d3.3 g g g g g d3.3 g g g'], '60_10': ['_', '_.9 g2 g2 _.9'],
   // south side: a row of identical houses on a raised ground floor
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].map(i => [i + '_11', south])),
 };

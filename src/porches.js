@@ -17,14 +17,14 @@ const STYLE = {
   145: { c: '#9cae98', r: RED, l: '#e4e0d6', p: 1, roof: 'glass' }, 146: { c: '#55843f', r: RED, p: 1, roof: 'glass' }, 148: { c: '#4a7a3f', r: GREY, l: '#e4e0d6', p: 1, roof: 'glass' }, 149: { c: '#3f7d3a', r: GREEN, p: 1 },
 };
 // Names painted on the gables where a photo shows them, or the door's house number is in OpenStreetMap
-const NAMES = { '48_7': ['5. VÍZIMOLNÁR KÖZ', '7. VÍZIMOLNÁR KÖZ'], '48_6': ['1. VÍZIMOLNÁR KÖZ', '3. VÍZIMOLNÁR KÖZ'], '52_6': ['9. TÓGA UTCA'], '53_6': ['ŐRLŐ U. 21'], '53_7': ['VÍZIMOLNÁR U. 33'], '54_6': ['VÍZIMOLNÁR U. 35'], '54_7': ['TÓGA U. 14'], '84_6': ['TÓGA U. 6', 'TÓGA U. 4'], '84_5': ['TÓGA U. 8'], '47_8': ['7. TÓGA UTCA'] };
+const NAMES = { '48_7': ['5. VÍZIMOLNÁR KÖZ', '7. VÍZIMOLNÁR KÖZ', '9. VÍZIMOLNÁR KÖZ'], '47_5': [null, '6. VÍZIMOLNÁR KÖZ'], '52_5': ['12. VÍZIMOLNÁR KÖZ'], '48_6': ['1. VÍZIMOLNÁR KÖZ', '3. VÍZIMOLNÁR KÖZ'], '52_6': ['9. TÓGA UTCA'], '49_5': ['1. VÁROSFAL KÖZ'], '49_6': ['3. VÁROSFAL KÖZ', '5. VÁROSFAL KÖZ'], '53_6': ['ŐRLŐ U. 21'], '53_7': ['VÍZIMOLNÁR U. 33'], '54_6': ['VÍZIMOLNÁR U. 35'], '54_7': ['TÓGA U. 14'], '84_6': ['TÓGA U. 6', 'TÓGA U. 4'], '84_5': ['TÓGA U. 8'], '47_8': ['7. TÓGA UTCA'] };
 const slope = z => Y * (1 - Math.max(0, Math.min(1, (z - LAND) / (DEEP - LAND))));
 const tube = (a, b, r = .025) => { const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), l = d.length(); return new T.CylinderGeometry(r, r, l, 6).translate(0, l / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(...a).toNonIndexed(); };
 const plate = (pts, w, x) => { const s = new T.Shape(pts.map(p => new T.Vector2(-p[0], p[1]))); return new T.ExtrudeGeometry(s, { depth: w, bevelEnabled: false }).rotateY(Math.PI / 2).translate(x - w / 2, 0, 0).toNonIndexed(); }; // outline in z,y, thickness along x
 function rail(out, x, c) { for (const h of [.5, .95]) out.push(tint(tube([x, Y + h, .05], [x, Y + h, LAND]), c), tint(tube([x, Y + h, LAND], [x, h, DEEP]), c)); for (const z of [.06, LAND, 2.45, DEEP]) out.push(tint(tube([x, slope(z) - .05, z], [x, slope(z) + .95, z]), c)); }
-export function gable(y, deep) { // brown board front under a small tiled saddle roof
+export function gable(y, deep, tile = '#7d3a2a') { // brown board front under a small tiled saddle roof
   const w = 1.45, h = .95, P = [[-w, y, deep], [w, y, deep], [0, y + h, deep]], B = [0, y + h, 0], g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([...P, P[0], P[2], B, P[0], B, [-w, y, 0], P[2], P[1], [w, y, 0], P[2], [w, y, 0], B].flat(), 3)); g.computeVertexNormals();
-  const n = 15, col = []; for (let i = 0; i < n; i++) { const c = new T.Color(i < 3 ? '#3a241c' : '#7d3a2a'); col.push(c.r, c.g, c.b); } g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); return [g, ...[-1, 1].map(s => tint(tube([s * (w - .15), y + .05, .02], [s * (w - .15), y + .05, deep - .05], .05), '#3a241c'))];
+  const n = 15, col = []; for (let i = 0; i < n; i++) { const c = new T.Color(i < 3 ? '#3a241c' : tile); col.push(c.r, c.g, c.b); } g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); return [g, ...[-1, 1].map(s => tint(tube([s * (w - .15), y + .05, .02], [s * (w - .15), y + .05, deep - .05], .05), '#3a241c'))];
 }
 function steps(side) { const out = [tint(box(2 * HALF, Y + .6, LAND, 0, (Y - .6) / 2, LAND / 2), '#b3aa9b')];
   for (let i = 1; i < N; i++) { const h = Y - i * Y / N, z0 = LAND + (i - 1) * TREAD, c = i % 2 ? '#b5ac9e' : '#aaa193'; out.push(tint(box(2 * HALF, h + .6, TREAD, 0, (h - .6) / 2, z0 + TREAD / 2), c)); const f = i - 6; if (f > 0 && side) out.push(tint(new T.CylinderGeometry(f * TREAD, f * TREAD, h + .6, 6, 1, false, side > 0 ? 0 : -Math.PI / 2, Math.PI / 2).translate(side * HALF, (h - .6) / 2, DEEP - 3 * TREAD).toNonIndexed(), c)); }
@@ -48,7 +48,7 @@ export function createPorches(scene, list, grounds) { // list: stair entrances, 
   const walls = new Map(), names = []; for (const e of [...list, ...grounds]) { const k = e.id + '_' + e.e; if (!walls.has(k)) walls.set(k, []); walls.get(k).push(e); }
   const geo = []; for (const [k, W] of walls) W.sort((a, b) => a.t - b.t).forEach((e, i) => {
     const c = (SIDE[k] || 'R')[i] ?? '-', side = e.ground || e.pitched || e.low ? 0 : c === 'R' ? 1 : c === 'L' ? -1 : 0, put = g => g.rotateY(Math.atan2(e.nx, e.nz)).translate(e.x, e.y, e.z); e.side = side;
-    const parts = e.ground ? gable(2.4, 1.2) : porch(e, side); geo.push(...parts.map(put)); const at = (x, z) => [e.x + e.nx * z + e.nz * x, e.z + e.nz * z - e.nx * x];
+    const parts = e.ground ? gable(2.4, 1.2, e.id === 49 ? '#3b302b' : undefined) : porch(e, side); geo.push(...parts.map(put)); const at = (x, z) => [e.x + e.nx * z + e.nz * x, e.z + e.nz * z - e.nx * x];
     if (!e.ground) for (const z of e.low ? [.5, 1.4] : [.6, 1.8, 3]) addObstacle(...at(0, z), .85, 'stair'); if (side) for (const z of [.7, 1.5]) addObstacle(...at(side * 1.52, z), .8, 'stair');
     const n = NAMES[k]?.[i]; if (n) names.push([n, e]);
   });

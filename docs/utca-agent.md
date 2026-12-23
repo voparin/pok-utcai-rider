@@ -32,8 +32,9 @@ Koordináták: méter, x kelet, z dél. Vetítés: `d = 1,8·f/(y−horizont)`; 
 // Utca neve: mi, milyen fotókról
 export default ({ on }) => ({          // on(way, s, v) -> [x, z]
   ground: [{ way, patch: [[s0, s1, v0, v1, 1 világosabb | 0 sötétebb]], seam: [[s0, v0, s1, v1]], grate: [[s, v]],
-             line: [[s0, s1, v0, v1]] /* fehér festés */, pave: [[s0, s1, v0, v1]] /* kis térkő */, kerb: [[s0, s1, v, magasság?]] /* kiemelt szegély */ }],
+             line: [[s0, s1, v0, v1]] /* fehér festés */, pave: [[s0, s1, v0, v1]] /* kis térkő */, tone: [r, g, b] /* a térkő színe a szürkéhez képest, alap: 20, 4, -10 */, kerb: [[s0, s1, v, magasság?]] /* kiemelt szegély */ }],
   roads: [[way, x, z, w, x, z, w, …]],           // az úttest mért középvonala és szélessége, ha a gépi mérés (src/roadfit.json) rossz; a teljes vonalat add meg, a csatlakozó végpontok maradjanak a szomszéd utcánál
+  gutters: [[x, z, …]],                          // betonkő folyóka: egyik széle végig, majd a másik széle visszafelé
   walks: [[szélesség, x, z, x, z, …]],           // járda, kapuhoz vezető út
   bays: [[x, z, x, z, …]],                       // aszfaltos parkoló sokszögként
   area: [[x, z, …]], cars: [[x, z, irányfok, 1 merőleges | 0 hosszanti]], // az area sokszögön belül csak a cars autói állnak
@@ -52,6 +53,8 @@ Minden mező elhagyható. Egyedi házhoz, kapuhoz minta: `src/lopormalom.js`, `s
 
 **Közös fájl csak akkor,** ha a hiba ott van, és csak a saját házad, utcád sora: `src/layouts.js` (ablak- és kapurend falanként), `src/looks.js` (színek), `src/porches.js` (kapuk, STYLE), `src/signs.js` (leolvasott táblák), `tools/streets.py` és `src/streets.json` ne. A `docs/hianyzik.md`-hez, `docs/naplo.md`-hez, `src/map.json`-hoz, `src/trees.json`-hoz, `src/roadfit.json`-hoz ne nyúlj.
 
+Garázskapuk színe balról jobbra, kívülről nézve: `GARAGE_DOORS` a `src/looks.js`-ben (kulcs: ház_fal, mint a `src/layouts.js`-ben).
+
 ## A munka sorrendje
 
 1. Hálós fotók a teljes hosszon, mindkét irányban, 20-25 méterenként, és ugyanonnan a játék. Írd össze az eltéréseket, a látványra gyakorolt hatás szerint.
@@ -69,6 +72,8 @@ Minden mező elhagyható. Egyedi házhoz, kapuhoz minta: `src/lopormalom.js`, `s
 
 - A fotósorozatok 1-6°-ot dőlnek, a helyük 1-4 m-t tévedhet: helyet két irányból, lehetőleg két sorozatból mérj. Ha a ház sarka a hálós képen nem a helyén van, a mérést a házhoz igazítsd.
 - A `streetstrip.py` 2026-12-23-ig nem javította a kamera dőlését, és 2-3 m-rel elcsúszott utat mutatott. A mostani javítja, de a `v` értékeket akkor is ellenőrizd egy házfalhoz mérve.
+- A kamera magassága nem mindig 1,8 m (a Malomkerék utcában 1,63 volt): ha a két házfal távolsága a hálón nem jön ki, a távolságokat arányosan javítsd.
+- Ha egy fotó hiányzik (üres kép), a főmappa letöltheti: írd a jelentésbe.
 - A kapuhoz vezető út a valódi ajtóhoz menjen, ne a fal közepére.
 - Ami a hiánylistán van, lehet, hogy már megépült: előbb nézd meg a játékban.
 - Sövény, bokor, fa nem lóg járdára, útra, kapu elé. A törlőkör (`clear`) valódi fát is eltüntethet: számold meg utána.
