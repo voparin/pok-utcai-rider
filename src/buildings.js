@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { SIGNS, EXTRA, NONE, paint as paintSign } from './signs.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { map, rng, addObstacle, road, parking, path, polySD, bld, mobile, streets } from './geo.js';
 import { facadeAtlas, CELL as C, canvas, tex } from './textures.js';
@@ -58,7 +59,7 @@ export function createBuildings(scene, noise) {
   const S = STYLES.map(() => ({ p: [], n: [], u: [], c: [], l: [], a: [], g: [], i: [] })), roof = { p: [], n: [], c: [], i: [] }, tile = { p: [], n: [], c: [], i: [] };
   const slabs = [], rails = [], sides = [], canopies = [], steps = [], lift = [], vents = [], ac = [], dishes = [], laundry = [], flowers = [], gutters = [], gables = [], grounds = [], ivy = { p: [], n: [], u: [], c: [], i: [] }, cols = [], slats = [], para = [], peaks = [];
   const own0 = new Set(scene.children), items = [slabs, rails, sides, canopies, steps, lift, vents, ac, dishes, laundry, flowers, gutters, gables, cols, slats, para, peaks], solids = [...S, roof, tile, ivy];
-  const shops = map.shops.filter(s => !(s.n === 'Lipóti Pékség')).map(s => ({ ...s, n: s.n === 'Pók Pék' ? 'Lipóti Pékség' : s.n, best: null }));
+  const shops = [...map.shops, ...EXTRA].filter(s => !(s.n === 'Lipóti Pékség')).map(s => ({ ...s, n: s.n === 'Pók Pék' ? 'Lipóti Pékség' : s.n, best: null }));
   for (const s of shops) for (const b of map.b) if (polySD(b.poly, ...s.p) < 6) for (let i = 0; i < b.poly.length; i++) {
     const a = b.poly[i], e = b.poly[(i + 1) % b.poly.length], dx = e[0] - a[0], dz = e[1] - a[1], L = Math.hypot(dx, dz); if (L < 2.2) continue;
     const t = Math.max(1.1 / L, Math.min(1 - 1.1 / L, ((s.p[0] - a[0]) * dx + (s.p[1] - a[1]) * dz) / L / L)), x = a[0] + dx * t, z = a[1] + dz * t, d = Math.hypot(x - s.p[0], z - s.p[1]), n = [dz / L, -dx / L];
@@ -168,7 +169,8 @@ diffuseColor.rgb*=mix(vec3(1.),mix(vec3(1.),dt,uD)*mix(1.,(.8+.4*w1)*(1.-.22*smo
   instanced(scene, new T.PlaneGeometry(1, 1).translate(0, -.5, 0), new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 1 }), laundry, { shadow: false });
   const fl = []; const fr = rng(4); for (let i = 0; i < 16; i++) fl.push(new T.OctahedronGeometry(.07 + fr() * .05).translate((fr() - .5) * .8, .1 + fr() * .16, (fr() - .5) * .16)); instanced(scene, mergeGeometries(fl), paint, flowers, { shadow: false }); instanced(scene, box(.85, .16, .2), new T.MeshStandardMaterial({ color: '#7a4a32' }), flowers.map(f => ({ ...f, c: null })), { shadow: false });
   instanced(scene, new T.CylinderGeometry(.05, .05, 1, 6).translate(0, .5, 0), con, gutters, { shadow: false });
-  { const g = new T.PlaneGeometry(1, 1.7).rotateX(-Math.PI / 2 + .25); instanced(scene, mergeGeometries([g.translate(0, 0, .8), new T.PlaneGeometry(1, .22).translate(0, -.3, 1.62)]), new T.MeshStandardMaterial({ color: '#12868f', roughness: .85, side: T.DoubleSide }), shops.filter((s, i) => s.best && s.best.d < 14 && s.n !== 'Lipóti Pékség' && (['cafe', 'bakery', 'greengrocer', 'pastry', 'confectionery', 'ice_cream'].includes(s.k))).map(s => { const o = s.best.b.eave || .1, hall = o > .2, aw = Math.min(5, s.best.L - .4), [ax, az] = along(s.best, aw); return { x: ax + s.best.n[0] * o, z: az + s.best.n[1] * o, y: s.best.b.base + Math.min(hall ? 2.42 : 2.3, s.best.b.H - .9), r: Math.atan2(s.best.n[0], s.best.n[1]), s: [aw, 1, 1] }; })); }
+  const signed = layBoards(shops.filter(s => { s.sign ||= NONE.some(q => Math.hypot(q[0] - s.p[0], q[1] - s.p[1]) < 1) ? null : SIGNS[s.n]; return s.sign && s.best && s.best.d < 14; }));
+  { const g = new T.PlaneGeometry(1, 1.7).rotateX(-Math.PI / 2 + .25); instanced(scene, mergeGeometries([g.translate(0, 0, .8), new T.PlaneGeometry(1, .22).translate(0, -.3, 1.62)]), new T.MeshStandardMaterial({ color: '#fff', roughness: .85, side: T.DoubleSide }), signed.filter(s => s.sign.aw).map(s => { const o = s.best.b.eave || .1, hall = o > .2, aw = Math.min(5, s.best.L - .4), [ax, az] = along(s.best, aw); return { x: ax + s.best.n[0] * o, z: az + s.best.n[1] * o, y: Math.min(s.best.b.base + Math.min(hall ? 2.42 : 2.3, s.best.b.H - .9), s.lay && !hall ? s.lay.Y0 - .12 : 1e9), r: Math.atan2(s.best.n[0], s.best.n[1]), s: [aw, 1, 1], c: s.sign.aw }; })); }
   { const g = new T.BufferGeometry(), v = [[-1.55, 0, 0], [1.55, 0, 0], [0, 1.25, 0]], w = v.map(q => [q[0] * .72, q[1] * .7 + .1, .03]), bk = [0, 1.25, -2.6], P = [...v, ...w, v[0], v[2], bk, v[2], v[1], bk].flat(), G = [.045, .1, .06], D = [.05, .035, .025], L = [.55, .56, .52]; g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute([D, D, D, L, L, L, G, G, G, G, G, G].flat(), 3)); g.computeVertexNormals(); instanced(scene, g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .7, side: T.DoubleSide }), peaks); }
   schoolEntrance(scene);
   { // the sun mural on the school's gym, straightened from four street photos (Mapillary, CC BY-SA)
@@ -177,7 +179,7 @@ diffuseColor.rgb*=mix(vec3(1.),mix(vec3(1.),dt,uD)*mix(1.,(.8+.4*w1)*(1.-.22*smo
       const A = p[5], E = p[6], L = Math.hypot(E[0] - A[0], E[1] - A[1]), u = [(E[0] - A[0]) / L, (E[1] - A[1]) / L], n = [u[1], -u[0]], t = L - 7.5, c = (q, ...g) => g.map(v => tint(v, q)), w = '#d9dcda', G = [...c(w, box(4, b.H, .1, 0, b.H / 2, 0)), ...c('#3a2420', box(1.3, b.H - 3.8, .05, 0, 3 + (b.H - 3.8) / 2, .06)), ...c('#a3402a', box(1.25, 2.1, .06, 0, 1.15, .07)), ...c('#8fa0a6', box(1.7, .05, .9, 0, 2.45, .45))];
       for (const s of [-1, 1]) for (let y = .35; y < b.H - 1.2; y += .68) G.push(...c('#6d8088', box(1, .56, .04, s * 1.28, y + .28, .06))); const q = new T.Mesh(mergeGeometries(G), new T.MeshStandardMaterial({ vertexColors: true, roughness: .45 })); q.position.set(A[0] + u[0] * t + n[0] * .05, b.base, A[1] + u[1] * t + n[1] * .05); q.rotation.y = Math.atan2(n[0], n[1]); q.castShadow = q.receiveShadow = true; scene.add(q); }
     M.position.set((A[0] + E[0]) / 2 + n[0] * .05, b.base + h / 2, (A[1] + E[1]) / 2 + n[1] * .05); M.rotation.y = Math.atan2(n[0], n[1]); M.receiveShadow = true; scene.add(M); }
-  createSigns(scene, shops.filter(s => s.best && s.best.d < 14)); for (const o of scene.children) if (!own0.has(o)) standalone(o);
+  createSigns(scene, signed); for (const o of scene.children) if (!own0.has(o)) standalone(o);
   return shops;
 }
 // The low link between the school's two wings, with the entrance: brown boards in white frames, a tin canopy, two wooden double doors
@@ -195,21 +197,26 @@ function schoolEntrance(scene) {
   const w = []; for (const [a, e] of [[p[2], p[19]], [p[17], p[4]]]) { const l = Math.hypot(e[0] - a[0], e[1] - a[1]); w.push(tint(box(l, b.H - Q, .1).rotateY(Math.atan2(a[1] - e[1], e[0] - a[0])).translate((a[0] + e[0]) / 2, Q + (b.H - Q) / 2, (a[1] + e[1]) / 2), '#cb9558')); } const I = new T.Mesh(mergeGeometries(w), M.material); I.position.y = b.base; I.receiveShadow = true; scene.add(I);
   for (let x = x1; x <= x2; x += .8) addObstacle((A[0] + E[0]) / 2 + u[0] * x + n[0] * 1, (A[1] + E[1]) / 2 + u[1] * x + n[1] * 1, .6, 'wall');
 }
+export const boards = []; // every board as it hangs, for tests/physical.mjs
+// Where each board goes: next to its shop, clear of its neighbours and of the hall-door porches, its top under the first-floor balconies
+function layBoards(list) { const done = [];
+  for (const s of list) { const q = s.best, b = q.b, n = q.n, hall = b.eave > .2, side = s.sign.side, lev = Math.max(1, Math.round(b.H / 2.85)), fl = b.H / lev, tall = b.H > 6, W1 = Math.min(s.sign.w, q.L - .1), h = side ? s.sign.h : s.sign.h * W1 / s.sign.w, Y0 = b.base + (s.sign.up || 0) + (hall ? Math.min(2.68, b.H - .66) : tall ? fl - .3 - h : Math.min(2.55, b.H - .1 - h));
+    const half = side ? .15 : W1 / 2, lo = Math.min(half, q.L / 2), hi = Math.max(q.L - half, q.L / 2), pos = t => [q.x - n[1] * (t - q.t), q.z + n[0] * (t - q.t)], t0 = Math.max(lo, Math.min(hi, q.t)); let best = null;
+    for (let k = 0; k < 80 && !best; k++) { const t = t0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .2; if (t < lo || t > hi) continue; const [x, z] = pos(t), hits = (X, Z, w, N) => { const u = (X - x) * n[1] - (Z - z) * n[0], v = (X - x) * n[0] + (Z - z) * n[1]; return n[0] * N[0] + n[1] * N[1] > .9 && Math.abs(v) < 1 && Math.abs(u) < half + w; };
+      if (!done.some(d => hits(d.X, d.Z, (d.side ? .15 : d.W1 / 2) + .06, d.n) && Y0 < d.Y0 + d.h && d.Y0 < Y0 + h) && !(tall && entries.some(e => hits(e.x, e.z, 1.3, [e.nx, e.nz])))) best = [x, z]; }
+    s.lay = best && { n, W1, h, side, X: best[0], Z: best[1], O: (hall ? b.eave - .02 : .16) + .01, Y0 }; if (best) done.push(s.lay); else console.warn('no room for board', s.n); }
+  return list.filter(s => s.lay); }
 // keep something w metres wide within the wall it hangs on
 const along = (q, w) => { const k = Math.max(w / 2, Math.min(q.L - w / 2, q.t)) - q.t; return [q.x - q.n[1] * k, q.z + q.n[0] * k]; };
-const KIND = { bakery: ['#7a3d12', '#ffe9c2'], cafe: ['#3a261b', '#f7e6cf'], pharmacy: ['#0c7a3c', '#fff'], pub: ['#20321f', '#f2cf63'], bar: ['#20321f', '#f2cf63'], tobacco: ['#4a2c1a', '#fff'], greengrocer: ['#2f7d32', '#fff6b8'], supermarket: ['#c22020', '#fff'], convenience: ['#c22020', '#fff'], library: ['#24405e', '#fff'], pastry: ['#c24c74', '#fff'], confectionery: ['#c24c74', '#fff'], ice_cream: ['#c24c74', '#fff'], bicycle: ['#123f73', '#fff'], fast_food: ['#d2561a', '#fff'], restaurant: ['#6b1f1f', '#f6e7c8'] };
-const NAMED = { 'Lipóti Pékség': ['#23282a', '#f1efe8'], 'Haspók Büfé': ['#b34a1e', '#f4e6c4'], 'Nívó ABC': ['#2c6cab', '#f1d64a'], 'Real pékség és pizzeria': ['#3a3b3d', '#e9e4d8'], 'Krisztina divatáru': ['#a8402c', '#f3dfc0'], 'BarberFox & Foxy': ['#b9ab96', '#33363a'], 'Blackhair Professional Aquincum': ['#d9e2d2', '#2f6a4a'], 'Római szépségszalon': ['#6b3a2c', '#f0e0c8'], 'Horgászbolt': ['#e0d9c4', '#2c4f3a'] };
-function createSigns(scene, list) { // shop boards; one canvas, 2 columns
-  const rows = 40, [c, g] = canvas(2048, 64 * rows), P = [], U = [], I = [], N = [];
-  g.textBaseline = 'middle'; g.textAlign = 'center';
-  list.slice(0, rows * 2).forEach((s, i) => {
-    const x = (i % 2) * 1024, y = (i >> 1) * 64, [bg, fg] = NAMED[s.n] || KIND[s.k] || ['#e9e6dc', '#26343f']; g.fillStyle = bg; g.fillRect(x, y, 1024, 64);
-    g.font = '600 46px Barlow, sans-serif'; const tw = Math.min(980, g.measureText(s.n).width), w = Math.min(s.best.L - .1, 5.6, tw / 46 * .42 + .5), px = Math.min(1024, w / .62 * 64), k = Math.min(1, (px - 24) / tw);
-    g.fillStyle = fg; g.save(); g.translate(x + px / 2, y + 34); g.scale(k, k); g.fillText(s.n, 0, 0); g.restore();
-    const { n } = s.best, [X, Z] = along(s.best, w), rx = n[1], rz = -n[0], e = P.length / 3, hall = s.best.b.eave > .2, O = (hall ? s.best.b.eave - .02 : .16) + (i % 3) * .01, Y0 = s.best.b.base + Math.min(hall ? 2.68 : 2.55, s.best.b.H - .66);
-    for (const [a, b] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { P.push(X + rx * a * w / 2 + n[0] * O, Y0 + b * .62, Z + rz * a * w / 2 + n[1] * O); N.push(n[0], 0, n[1]); U.push((x + (a + 1) / 2 * px) / 2048, 1 - (y + (1 - b) * 64) / (64 * rows)); } I.push(e, e + 1, e + 2, e, e + 2, e + 3);
-  });
+function createSigns(scene, list) { // shop boards as the photos show them (signs.js), all in one picture
+  const K = 110, W = 2048, at = []; let x = 0, y = 0, row = 0; for (const s of list) { const w = Math.ceil(s.sign.w * K) + 4, h = Math.ceil(s.sign.h * K) + 4; if (x + w > W) { x = 0; y += row; row = 0; } at.push([x, y]); x += w; row = Math.max(row, h); }
+  const Hh = Math.max(64, y + row), [c, g] = canvas(W, Hh), P = [], U = [], I = [], N = []; list.forEach((s, i) => paintSign(g, s.sign, at[i][0] + 2, at[i][1] + 2, K));
+  boards.length = 0; list.forEach((s, i) => { const { w, h, side } = s.sign, { n, W1, X, Z, O, Y0 } = s.lay, rx = n[1], rz = -n[0], [px, py] = at[i], u0 = (px + 2) / W, u1 = u0 + w * K / W, v1 = 1 - (py + 2) / Hh, v0 = v1 - h * K / Hh;
+    boards.push({ n: s.n, x: X, z: Z, y: Y0, h: side ? h : h * W1 / w, w: W1, nx: n[0], nz: n[1], o: O, side: side || 0 });
+    const quad = (A, B, m) => { const e = P.length / 3; for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { const q = a ? B : A; P.push(q[0], Y0 + b * h * (side ? 1 : W1 / w), q[1]); N.push(m[0], 0, m[1]); U.push(a ? u1 : u0, b ? v1 : v0); } I.push(e, e + 1, e + 2, e, e + 2, e + 3); };
+    if (side) { const a = [X + n[0] * (O + .1), Z + n[1] * (O + .1)], b = [X + n[0] * (O + .1 + w), Z + n[1] * (O + .1 + w)], e = .02; quad(a.map((v, q) => v + [rx, rz][q] * e), b.map((v, q) => v + [rx, rz][q] * e), [rx, rz]); quad(b.map((v, q) => v - [rx, rz][q] * e), a.map((v, q) => v - [rx, rz][q] * e), [-rx, -rz]); }
+    else quad([X - rx * W1 / 2 + n[0] * O, Z - rz * W1 / 2 + n[1] * O], [X + rx * W1 / 2 + n[0] * O, Z + rz * W1 / 2 + n[1] * O], n); });
   const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I);
-  const t = tex(c), m = new T.MeshStandardMaterial({ map: t, roughness: .5, emissiveMap: t, emissive: '#fff', emissiveIntensity: .05, side: T.DoubleSide }); createSigns.mat = m; scene.add(new T.Mesh(G, m));
+  const t = tex(c), m = new T.MeshStandardMaterial({ map: t, roughness: .5, emissiveMap: t, emissive: '#fff', emissiveIntensity: .05, side: T.FrontSide, alphaTest: .4 }); createSigns.mat = m; scene.add(new T.Mesh(G, m));
 }
 export const signGlow = v => { if (createSigns.mat) createSigns.mat.emissiveIntensity = v; };

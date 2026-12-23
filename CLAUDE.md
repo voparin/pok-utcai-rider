@@ -7,3 +7,4 @@ The game shows the real Pók utcai lakótelep. Only reality goes in.
 3. **A reported fault is a kind of fault.** Before fixing the place named, add a rule for it to `tests/physical.mjs` or `tools/compare.py`, count it over the whole estate, then fix all of them.
 4. **Release only through `tools/release-check.sh`.** Physical faults must be 0 and no agreement score in `tools/baseline.json` may fall. Never raise a limit or lower the baseline to get through; if a rule itself is wrong, fix the rule and say so in the log.
 5. **Report the numbers**, including what got worse or was not checked.
+6. **Read `docs/visszajelzesek.md` before starting any street, square or hill.** It lists every fault the user has reported, its real cause and the check that catches it. A new report gets a new row there.

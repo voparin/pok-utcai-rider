@@ -3,7 +3,7 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { addObstacle, rng } from './geo.js';
 import { box, tint, instanced } from './buildings.js';
-import { createFitness } from './fitness.js';
+import { createFitness } from './fitness.js'; import { createTrack } from './track.js';
 import { createPylons, createShelters } from './pylons.js';
 import { createRailway } from './railway.js';
 const cyl = (r, h, x = 0, y = 0, z = 0, s = 12, r2 = r) => new T.CylinderGeometry(r2, r, h, s).translate(x, y + h / 2, z);
@@ -26,7 +26,7 @@ function workout() { // black street workout frame on a rubber mat
   for (const [x, z, h] of P) g.push(tint(cyl(.05, h, x, 0, z), B)); for (const [a, b, h] of [[0, 1, 2.3], [0, 2, 2.3], [1, 3, 2.5], [2, 3, 2.3], [3, 4, 2.5], [4, 6, 2.2], [5, 7, 2.8], [4, 5, 2.5], [6, 7, 2.5], [6, 8, 2.2], [9, 10, 1.15], [11, 12, .95]]) g.push(tint(pipe([P[a][0], h, P[a][1]], [P[b][0], h, P[b][1]], .025), B)); return g;
 }
 export function createPlaces(scene) {
-  createFitness(scene); createPylons(scene); createShelters(scene); createRailway(scene);
+  createTrack(scene); createFitness(scene); createPylons(scene); createShelters(scene); createRailway(scene);
   const vc = new T.MeshStandardMaterial({ vertexColors: true, roughness: .75, side: T.DoubleSide }), all = [];
   const put = (g, x, z, r = 0, o = 0) => { const m = mergeGeometries(g.map(q => q.index ? q.toNonIndexed() : q)); instanced(scene, m, vc, [{ x, z, r }]); if (o) addObstacle(x, z, o, 'frame'); }, D = Math.PI / 180;
   const gay = [['#e8b52c', '#d64a32', '#7a4a86'], ['#3f8fc4', '#e8e4d6', '#3f8fc4'], ['#5da05a', '#e8d14a', '#e8e4d6'], ['#e58a2c', '#e8d14a', '#3f8fc4']], bench = (x, z, r, i) => put(paintedBench(gay[i % 4]), x, z, r * D, .7);

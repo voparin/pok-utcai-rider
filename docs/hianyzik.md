@@ -153,7 +153,6 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Takarásban lévő kapu: kb. -409, -141 (135-ös ház); kapuk azokon a falakon, amelyekről nincs leolvasott ablakkiosztás (a szabály szerint odarakott kapuk megszűntek)
 - [ ] Házszámtábla a kapuk fölött; repkény a kapu körül: kb. 288, -101; virág a bódé tetején: -128, -255 és 204, -113; virágláda a kapu előtt: 127, 8
 - [ ] Két fenyő a kapu két oldalán: 212, 129; két tuja: kb. 156, 181; keskeny rácsos járdaszegély-sor az út és a házak előtti burkolat között: -180, -231
-- [ ] Lépcső az iskola melletti dombra: kb. -140, -115; sárga futóösvény a dombon át: -110, -125 felől
 - [ ] Két tuja vagy sövény a nyeregtetős házak kapuinál: 157, 181; 149, 180; 210, 142; 143, 77; 116, 85; 85, 172; 71, 170
 - [ ] Vörös bokros, sziromvirágos mályvacserje a kapunál: 309, 85; berkenye vagy csörgőfa: 16, 163
 - [ ] A gyephézagos burkolat a 47-es és 50-es háznál túl mély: a fotón 2-3 m a garázsok előtt, utána szegélyezett aszfaltbeállók (kb. 156, 181; 2, 162)
@@ -168,3 +167,12 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Kék csúszdás mászóvár a pálcás kerítés mögött: kb. 87, -250; sárga-kék tábla a léckerítésen: 47, -261
 - [ ] Fehér murvás beálló két autóval a deszkakerítés előtt: kb. -125, -404
 
+### Boltok, amelyeknek a táblája nem olvasható le a fotókról (ezért nincs táblájuk)
+- [ ] Zöldséges -56, -5; Gyermekrendelő és fogászat -434, -412; Alexandrosz Gyros -305, 34; Platán Könyvtár 37, -236; Óbuda Kozmetika -260, 73; Horgászbolt -107, -174; Papír-írószer -217, -109; petdoki 439, 118; Mini Mani -378, -222; Shimano -499, -186; Ökokuckó -71, -74; Fruzsi kocsma 472, 59; Pokker autósbolt -382, -312; A. Magdi divat -464, -50
+- [ ] Törzsvendég: zöld betűs ernyő, név nem látszik: -466, -39
+- [ ] Szajuri ABC: cseréptetős előtető, piros-fehér zászlósor: 214, 194
+- [ ] Rund: betűk a tetőperemen: -440, 217
+- [ ] Dohánybolt: fehér táblák sora, köztük egy piros: 458, -325
+- [ ] Zöldség-gyümölcs a Nívó mellett: sötétzöld betűk, piros ernyő: -129, -157
+- [ ] Lagúna: a tábla első szava bizonytalan (Gellért vagy Geller), csak a „Szalon” van kiírva: 310, -52
+- [ ] Futópálya: a sötét szakaszok pontos vége és a pálya melletti kék-fekete padok: -227, -55

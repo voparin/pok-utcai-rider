@@ -94,3 +94,12 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - 9 helyen a fotón van utcafronti kerítés, de a térképen nincs hozzá vonal: ezek kimaradtak, a hiánylistán vannak.
 - Új szabályok: kerítés az úton (első futás 34), autó a kerítésben (7). A parkolók túl mélyek voltak: most a kerítés előtt 0,3 m-rel véget érnek. Ahol merőleges autó nem fér a kerítés és az út közé, ott a fotók szerint párhuzamosan állnak; emiatt 9 autóval kevesebb van. Most mind 0.
 - Ahol út, járda, ház vagy kocsibehajtó keresztezi a vonalat, ott nyitva marad; kapuszárny nincs.
+
+## 22. Lőpormalom utca újramérve, táblák, domb, futópálya, évszakok, állatok (2026-12-23)
+
+- **Lőpormalom utca.** A térkép középvonala 2-3 m-rel elcsúszott, ezért álltak rossz helyen az autók. A kiegyenesített talajképről mért adat: `tools/streets.py` → `src/streets.json`. Északon 56 merőleges hely, délen 30 autó a szegély mellett. 86 mért autóból 4 nem fért el.
+- **Új szabály: parkoló autó az út közepén.** Első futás az egész telepen: 43. Az autók a saját szegélyükhöz kerültek; akinek így nem jutott burkolat, az kimaradt. Az autók száma 1508 → 1480, vagyis 28 mért autó elveszett. Ezeket az utcánkénti mérés adja majd vissza.
+- **Boltfeliratok.** 41 tábla a fotókról leolvasott szöveggel, színnel, betűtípus-jelleggel. A méret és a betűtípus közelítés. Szabályból kirakott türkiz előtető nincs többé, csak ahol fotó mutatja (Blackhair, Reál, Római szépségszalon). Új szabályok: tábla táblán, takart tábla, egymásra írt felirat, bokor a tábla előtt; most mind 0. A „takart tábla” szabály első változata hibás volt: a domborzat nélküli nyers talajsíkba ütközött, ezért csak a saját magasságú tárgyakat nézi.
+- **Az iskola melletti domb.** Az előző harang alak ráfolyt az utcákra és a parkolóra. Most mért talpvonala van (`mounds`): a parkolóhelyek mögötti él. Magasság 3,3 m, hat fotón a gyep gerincének szögéből. A horizontra illesztés (`tools/mound.py`) itt nem döntött: a külön tartott képeken a sík 1,59-1,84°, a régi alak 1,53-1,91°, az új 1,61-1,87° hibát ad. A gerinc helyét rávetített pontokkal, szemmel ellenőriztük 18 képen. Új szabályok: út a dombon, lejtős parkoló; most 0.
+- **Futópálya.** 26 pontból álló vonal, 18 fotóra visszavetítve, 2,3 m széles, homokszínű, két sötét szakasszal. A dombra vezető lépcső két korláttal is megvan; a fokok száma a magasságkülönbségből számolt.
+- **Nem fotóból, hanem kérésre:** kutya, macska, gekkó, a kosárban sör és chips, évszakok, reggel. A tavaszi, őszi, téli lombszín fajtánként becsült.

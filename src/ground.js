@@ -1,4 +1,5 @@
 // One plane; the shader decides asphalt, paving, dirt or grass from the distance fields.
+import { trackMap, trackArea } from './track.js';
 import * as T from 'three';
 import { photo } from './photos.js';
 import TREES from './trees.json';
@@ -13,18 +14,19 @@ let shadeT; function shadeMap() {
   if (shadeT) return shadeT;
   const c = document.createElement('canvas'); c.width = 1080; c.height = 860; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 860); g.globalCompositeOperation = 'lighter';
   for (const [x, z, h, r] of TREES) { const R = h < 0 ? 1.5 : r * 1.35 + 1.4, q = g.createRadialGradient(x + 560, z + 470, 0, x + 560, z + 470, R); q.addColorStop(0, h < 0 ? '#500' : '#900'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(x + 560 - R, z + 470 - R, 2 * R, 2 * R); }
-  g.fillStyle = '#0f0'; for (const a of map.areas) if (a.grid) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); } // green: grass pavers
+  g.fillStyle = '#0f0'; for (const a of map.areas) if (a.grid) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); if (a.gut) { g.closePath(); g.strokeStyle = '#0f0'; g.lineWidth = 1.6; g.stroke(); } } // green: grass pavers
   for (const a of map.areas) if (a.strips) { g.fillStyle = a.strips === 1 ? '#008' : '#00f'; g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); } // blue: concrete wheel tracks, half for walls facing east or west
   g.globalCompositeOperation = 'multiply'; g.fillStyle = '#ff0'; for (const a of map.areas) if (a.walk) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); }
   const t = new T.CanvasTexture(c); t.flipY = false; t.colorSpace = T.NoColorSpace; return shadeT = t;
 }
+export const uSea = { value: new T.Vector4(1, 1, 1, 0) };   // tint of the grass, fallen leaves
 export function createGround(scene, noise) {
   uFields.fA.value = field(A); uFields.fB.value = field(B);
   const mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
   mat.onBeforeCompile = s => {
-    Object.assign(s.uniforms, uFields, { nz: { value: noise }, tG: { value: photo.grass }, tGn: { value: photo.grass_n }, tS: { value: photo.ground }, tA: { value: photo.asphalt }, tAn: { value: photo.asphalt_n }, tP: { value: photo.paving }, tC: { value: shadeMap() } });
+    Object.assign(s.uniforms, uFields, { tK: { value: trackMap() }, kA: { value: trackArea }, uSea, nz: { value: noise }, tG: { value: photo.grass }, tGn: { value: photo.grass_n }, tS: { value: photo.ground }, tA: { value: photo.asphalt }, tAn: { value: photo.asphalt_n }, tP: { value: photo.paving }, tC: { value: shadeMap() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 wp;').replace('#include <beginnormal_vertex>', 'vec2 gp=(modelMatrix*vec4(position,1.)).xz; float g0=terrainH(gp); vec3 objectNormal=normalize(vec3(g0-terrainH(gp+vec2(1.,0.)),1.,g0-terrainH(gp+vec2(0.,1.))));').replace('#include <begin_vertex>', '#include <begin_vertex>\nwp=(modelMatrix*vec4(position,1.)).xz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 wp; uniform sampler2D nz,tG,tGn,tS,tA,tAn,tP,tC; float gR; float gB; float gK; vec2 rot(vec2 p){return vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8);} ${GLSL_FIELDS}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 wp; uniform vec4 uSea, kA; uniform sampler2D tK; uniform sampler2D nz,tG,tGn,tS,tA,tAn,tP,tC; float gR; float gB; float gK; vec2 rot(vec2 p){return vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8);} ${GLSL_FIELDS}`)
       .replace('#include <map_fragment>', `
 vec4 a=fld(fA,wp), b=fld(fB,wp); vec4 n1=texture2D(nz,wp*.55), n2=texture2D(nz,wp*.071), n3=texture2D(nz,wp*.0113);
 float aa=max(fwidth(wp.x),fwidth(wp.y))*.7+.012; float far=smoothstep(30.,140.,vViewPosition.z);
@@ -32,11 +34,13 @@ float aa=max(fwidth(wp.x),fwidth(wp.y))*.7+.012; float far=smoothstep(30.,140.,v
 // grass, worn near paths, with drifts of poplar fluff
 float wear=smoothstep(.9,.0,min(a.y,min(a.x,a.z)))*.55+smoothstep(.62,.8,n2.b)*.5;
 vec3 g1=texture2D(tG,wp/1.9).rgb, g2=texture2D(tG,rot(wp)/5.3).rgb; vec3 grass=mix(g1,g2,clamp(.25+.5*far+(n2.g-.5),0.,1.)); grass*=mix(vec3(.62,.7,.62),vec3(1.12,1.02,.9),n2.g*.6+n3.b*.5); grass=mix(grass,grass*vec3(1.75,1.25,.95),smoothstep(.3,.68,n3.b*.6+n2.g*.4)*.75);
+grass*=uSea.rgb;
 vec3 soil=texture2D(tS,wp/2.4).rgb*vec3(.72,.62,.75); vec3 col=mix(grass,soil,clamp(wear*(.25+n1.g*1.1),0.,.9));
 vec2 cu0=(wp-vec2(-560.,-470.))/vec2(1080.,860.); float cn=cu0.x<0.||cu0.y<0.||cu0.x>1.||cu0.y>1.?0.:texture2D(tC,cu0).r;
 float bare=smoothstep(.04,.34,cn*1.35+(n2.g-.5)*.4+(n1.r-.5)*.25)*step(.02,cn); vec3 litter=mix(soil*vec3(1.1,1.02,.9),vec3(.44,.29,.13),smoothstep(.46,.62,texture2D(nz,wp*1.7).g*.75+texture2D(nz,rot(wp)*.61).r*.25)*(.45+.55*n2.b)); col=mix(col,litter,bare*.92);
+{ float lf=smoothstep(.78-.42*smoothstep(.0,.3,cn),.95-.3*smoothstep(.0,.3,cn),texture2D(nz,wp*1.9).g*.6+texture2D(nz,rot(wp)*.9).r*.55)*uSea.w; col=mix(col,mix(vec3(.5,.3,.07),vec3(.42,.17,.05),texture2D(nz,wp*2.7).b),lf*.85); }
 float wd=IN(b.w); col=mix(col,mix(vec3(.10,.085,.045),vec3(.06,.085,.025),n2.g)*(.6+.8*n1.r),wd*.7);
-float fl=smoothstep(.6,.8,n2.g*.55+n3.b*.6)*(.35+.65*n1.r); col=mix(col,vec3(.62,.6,.54),fl*.32*(1.-wd));
+float fl=smoothstep(.6,.8,n2.g*.55+n3.b*.6)*(.35+.65*n1.r)*step(uSea.w,.05); col=mix(col,vec3(.62,.6,.54),fl*.32*(1.-wd));
 gR=1.; gB=1.;
 // dirt tracks, playgrounds, pitches
 vec3 ph=texture2D(tA,rot(wp)/1.7).rgb/.198; vec3 dirtc=vec3(.27,.215,.145)*mix(vec3(1.),ph,.6)*(.8+.4*n2.g); float dk=IN(a.z+(n1.g-.5)*.7); vec2 qx=dFdx(wp),qy=dFdy(wp); float ax_=dFdx(a.z),ay_=dFdy(a.z); vec2 gw=vec2(ax_*qy.y-ay_*qx.y,ay_*qx.x-ax_*qy.x)*sign(qx.x*qy.y-qx.y*qy.x); float side=(dot(gw,vec2(.75,.66))>0.?1.:-1.)*(1.4+a.z);
@@ -54,7 +58,7 @@ float crack=1.-texture2D(nz,wp*.083).a; as*=1.-crack*.42*(1.-far); as*=1.-.18*sm
 float gut=smoothstep(-.75,-.05,rd)*smoothstep(.38,.62,n2.g*.6+n1.g*.45); as=mix(as,vec3(.6,.58,.52),gut*.3); as=mix(as,vec3(.09,.08,.065),smoothstep(-.35,0.,rd)*.35);
 { float sb=texture2D(tC,cu0).b, on=smoothstep(.2,.35,sb)*IN(b.x)*smoothstep(-.1,.1,a.x); if(on>0.){ vec2 q=vec2(wp.x*.992+wp.y*.124,wp.y*.992-wp.x*.124); if(sb>.75) q=q.yx; float t=abs(fract(q.y/1.3)-.5)*1.3; vec2 h=abs(fract(vec2(q.x/.4,q.y/.2))-.5); float hole=(1.-smoothstep(.3,.4,h.x))*(1.-smoothstep(.2,.32,h.y))*(1.-far*.6), jt=smoothstep(.485,.497,abs(fract(q.x/2.)-.5));
 vec3 slab=vec3(.36,.335,.29)*ph*(.75+.45*n2.g)*(1.-.45*jt), fill=mix(vec3(.27,.25,.21)*ph,mix(soil,grass,smoothstep(.35,.6,n2.b)),max(hole,smoothstep(.5,.66,n1.g*.5+n2.b*.5))); as=mix(as,mix(slab,fill,smoothstep(.33-aa,.33+aa,t)),on); } }
-col=mix(col,as,rk); gR=mix(gR,.82,rk); gK=max(max(pk,rk),max(dk,IN(b.y)));
+col=mix(col,as,rk); { vec2 ku=(wp-kA.xy)/kA.zw; if(ku.x>0.&&ku.y>0.&&ku.x<1.&&ku.y<1.){ vec4 kt=texture2D(tK,ku); col=mix(col,kt.rgb*(.8+.4*n1.r),kt.a); } } gR=mix(gR,.82,rk); gK=max(max(pk,rk),max(dk,IN(b.y)));
 gB=mix(.42,1.,smoothstep(-.1,2.6,a.w)); col*=gB; diffuseColor.rgb=col;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')
       .replace('#include <normal_fragment_maps>', `{ vec2 q=mix(texture2D(tGn,wp/1.9).rg*2.-1.,(texture2D(tAn,wp/2.6).rg*2.-1.)*.9,gK); normal=normalize(normal+(viewMatrix*vec4(q.x,0.,q.y,0.)).xyz*(1.-far*.7)); }`);
@@ -102,12 +106,12 @@ export function createGrass(scene) {
   const o = new Float32Array(n * 4); for (let i = 0; i < n; i++) o.set([r() * R * 2, r() * R * 2, .3 + r() * r() * .75, r() * 6.28], i * 4); g.setAttribute('off', new T.InstancedBufferAttribute(o, 4)); g.instanceCount = n;
   const mat = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .9 }), u = { cam: { value: new T.Vector3() }, tm: { value: 0 } };
   mat.onBeforeCompile = s => {
-    Object.assign(s.uniforms, uFields, u, { tC: { value: shadeMap() } });
+    Object.assign(s.uniforms, uFields, u, { uSea, tC: { value: shadeMap() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 off; uniform vec3 cam; uniform float tm; uniform sampler2D tC; varying float vh; varying float vr; ${GLSL_FIELDS}`)
       .replace('#include <begin_vertex>', `vec2 q=cam.xz+mod(off.xy-cam.xz,${(R * 2).toFixed(1)})-${R}.; vec4 a=fld(fA,q),b=fld(fB,q); float ok=step(.12,min(min(a.x,a.y),min(a.z,min(b.x,min(b.y,b.z)))))*step(.05,a.w); ok*=step(texture2D(tC,(q-vec2(-560.,-470.))/vec2(1080.,860.)).r*2.6,.25+fract(off.w*7.3));
 float d=distance(q,cam.xz); ok*=1.-smoothstep(${(R * .7).toFixed(1)},${R}.,d); float cs=cos(off.w),sn=sin(off.w); vh=position.y/.2; vr=fract(off.w*7.);
 vec3 transformed=vec3(position.x*cs-position.z*sn,position.y*off.z,position.x*sn+position.z*cs)*ok; transformed.xz+=vh*vh*.05*vec2(sin(tm*1.7+q.x*.6),cos(tm*1.3+q.y*.5))*ok; transformed+=vec3(q.x,0.,q.y);`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vh; varying float vr;').replace('#include <map_fragment>', 'diffuseColor.rgb=mix(vec3(.05,.075,.016),mix(vec3(.17,.22,.05),vec3(.3,.29,.12),vr*vr),vh);')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vh; varying float vr; uniform vec4 uSea;').replace('#include <map_fragment>', 'diffuseColor.rgb=mix(vec3(.05,.075,.016),mix(vec3(.17,.22,.05),vec3(.3,.29,.12),vr*vr),vh)*uSea.rgb;')
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);');
   };
   const m = new T.Mesh(g, mat); m.frustumCulled = false; m.receiveShadow = true; scene.add(m);

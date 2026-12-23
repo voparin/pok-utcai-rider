@@ -10,6 +10,9 @@ export function createAudio() {
     pause(p) { if (c) p ? c.suspend() : c.resume(); },
     bell(mode = 'bike') { if (!c) return; const T0 = c.currentTime;
       if (mode === 'car' || mode === 'moto') { for (const f of mode === 'car' ? [392, 494] : [440, 466]) { const o = c.createOscillator(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.value = f; g.gain.setValueAtTime(0, T0); g.gain.linearRampToValueAtTime(.09, T0 + .02); g.gain.setValueAtTime(.09, T0 + .38); g.gain.linearRampToValueAtTime(0, T0 + .45); o.connect(g).connect(out); o.start(T0); o.stop(T0 + .5); } return; }
+      if (mode === 'dog') { for (const d of [0, .28]) { tone(420, T0 + d, .11, .22, 'sawtooth', 190); tone(260, T0 + d, .13, .16, 'square', 120); } return; }
+      if (mode === 'cat') { tone(620, T0, .22, .1, 'triangle', 880); tone(880, T0 + .2, .45, .1, 'triangle', 480); return; }
+      if (mode === 'gecko') { for (let i = 0; i < 4; i++) tone(2600, T0 + i * .09, .04, .05, 'square', 1900); return; }
       if (mode === 'walk') { tone(1500, T0, .16, .1, 'sine', 2300); tone(2300, T0 + .2, .3, .1, 'sine', 1500); return; }
       if (mode === 'pram') { for (let i = 0; i < 9; i++) tone(2600 + Math.random() * 2600, T0 + i * .06 + Math.random() * .02, .05, .05, 'triangle'); return; } for (const d of [0, .13]) for (const [f, v] of [[2090, .16], [4270, .07], [5630, .04]]) tone(f, c.currentTime + d, .9, v); },
     thud(s) { if (!c) return; tone(120, c.currentTime, .18, Math.min(.5, s * .07), 'triangle', 45); }, chime(up) { if (!c) return; (up ? [523, 659, 784, 1047] : [784, 1047]).forEach((f, i) => tone(f, c.currentTime + i * .09, .5, .1, 'triangle')); },
