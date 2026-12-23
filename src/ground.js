@@ -11,7 +11,8 @@ export const GLSL_FIELDS = `uniform sampler2D fA,fB; vec4 fld(sampler2D t,vec2 w
 let shadeT; function shadeMap() {
   if (shadeT) return shadeT;
   const c = document.createElement('canvas'); c.width = 1080; c.height = 860; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 860); g.globalCompositeOperation = 'lighter';
-  for (const [x, z, h, r] of TREES) { const R = h < 0 ? 1.5 : r * 1.35 + 1.4, q = g.createRadialGradient(x + 560, z + 470, 0, x + 560, z + 470, R); q.addColorStop(0, h < 0 ? '#555' : '#999'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(x + 560 - R, z + 470 - R, 2 * R, 2 * R); }
+  for (const [x, z, h, r] of TREES) { const R = h < 0 ? 1.5 : r * 1.35 + 1.4, q = g.createRadialGradient(x + 560, z + 470, 0, x + 560, z + 470, R); q.addColorStop(0, h < 0 ? '#500' : '#900'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(x + 560 - R, z + 470 - R, 2 * R, 2 * R); }
+  g.fillStyle = '#0f0'; for (const a of map.areas) if (a.grid) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); } // green: grass pavers
   const t = new T.CanvasTexture(c); t.flipY = false; t.colorSpace = T.NoColorSpace; return shadeT = t;
 }
 export function createGround(scene, noise) {
@@ -43,7 +44,7 @@ vec3 pt=vec3(.17,.175,.17)*ph; pt=mix(pt,vec3(.62),smoothstep(.09,.05,abs(b.y+.6
 // paving: poured asphalt walks and concrete slabs
 float beh=max(step(abs(wp.x+398.+.26*(wp.y-8.)),8.),step(abs(wp.x+440.),62.)*step(abs(wp.y+30.),48.)); beh=max(beh,step(distance(wp,vec2(-400.2,-82.2)),11.)); float fc=step(abs(wp.x-3.5),19.6)*step(abs(wp.y+171.2),24.8); beh=max(beh,fc); vec2 bq=vec2(wp.x*.966+wp.y*.259,wp.y*.966-wp.x*.259)/1.6;
 vec3 pav=mix(vec3(.235,.21,.18)*mix(texture2D(tA,wp/2.1).rgb/.198,vec3(1.),far*.5)*(.85+.3*n3.b),texture2D(tP,bq).rgb*(.8+.35*n2.g)*1.35,beh); pav=mix(pav,pav*vec3(.6,.55,.45),smoothstep(.55,.8,n2.g*.6+n1.g*.4)*.5);
-float pk=IN(a.y); { float lz=205.5+.125*wp.x; float gp=step(-46.,wp.x)*step(wp.x,176.)*step(abs(wp.y-lz+.5),7.5); vec2 q=vec2(wp.x*.992+wp.y*.124,wp.y*.992-wp.x*.124)/vec2(.6,.4); vec2 f=abs(fract(q+vec2(.5*mod(floor(q.y),2.),0.))-.5); float hole=(1.-smoothstep(.3,.36,f.x))*(1.-smoothstep(.12,.19,f.y))*(1.-far*.6); pav=mix(pav,mix(vec3(.42,.39,.34)*ph,mix(soil,grass,n2.b),hole),gp); } col=mix(col,vec3(.36,.35,.33)*ph,IN(a.y-.12)); col=mix(col,pav,pk); gR=mix(gR,.88,pk);
+float pk=IN(a.y); { float gp=smoothstep(.35,.6,texture2D(tC,cu0).g); vec2 q=vec2(wp.x*.992+wp.y*.124,wp.y*.992-wp.x*.124)/vec2(.6,.4); vec2 f=abs(fract(q+vec2(.5*mod(floor(q.y),2.),0.))-.5); float hole=(1.-smoothstep(.3,.36,f.x))*(1.-smoothstep(.12,.19,f.y))*(1.-far*.6); pav=mix(pav,mix(vec3(.42,.39,.34)*ph,mix(soil,grass,n2.b),hole),gp); } col=mix(col,vec3(.36,.35,.33)*ph,IN(a.y-.12)); col=mix(col,pav,pk); gR=mix(gR,.88,pk);
 // asphalt with patches, cracks and fluff blown to the kerb
 float rd=min(a.x,b.x), rk=IN(rd)*(1.-fc*pk); vec3 a1=texture2D(tA,wp/2.6).rgb, a2=texture2D(tA,rot(wp)/7.1).rgb; vec3 as=mix(a1,a2,.35+.3*far)*mix(.62,.98,n3.b*.6+n2.g*.4)*vec3(1.13,1.02,.87); float patchk=smoothstep(.615,.625,texture2D(nz,wp*.021+.37).b); as=mix(as,as*.5,patchk*.8);
 float crack=1.-texture2D(nz,wp*.083).a; as*=1.-crack*.42*(1.-far); as*=1.-.18*smoothstep(.35,.1,abs(abs(a.x+1.9)-.7))*n2.g;
