@@ -9,3 +9,10 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Kis zöld kukatároló házikók barna tetővel a házak között, Lőpormalom utca: kb. 30, 187 és 115, 200 (pontosítandó)
 - [ ] Parkolóhelyek részletei: felfestés, szegély, gyephézagos vagy kavicsos burkolat (most mind sima aszfalt)
 - [ ] 197 autó, amelynek a helyét a fotók mutatják, de a parkolóhelyét nem: kihagyva (`src/ground.json`, `drop`)
+
+## Hagyományos fotókon látszik (a hely csak kb. 2–7 m pontos, építés előtt 360°-os képen vagy térképen pontosítandó)
+- [ ] Rácsos távvezeték-oszlop vezetékekkel a mezőn, a Lőpormalom utca keleti végétől délre: kb. 142, 280
+- [ ] Távoli fasor a mező túloldalán, ugyanott, dél felé nézve
+- [ ] Gyephézagos beálló a garázsok előtt a mögöttes szervizúton: kb. 127, 219, 149, 223 és -71, 199 (a meglévővel összevetendő)
+- [ ] Vérszilvafák: kb. 145, 220 és 90, 232 (a meglévő fák fajtájával összevetendő)
+- [ ] Piros tűzcsap a szervizút mellett: kb. 80, 214 (a meglévőkkel összevetendő)
