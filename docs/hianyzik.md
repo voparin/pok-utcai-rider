@@ -196,6 +196,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 
 A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/naplo.md` 24. és 25. pontjában van. Ami még hiányzik:
 
+- [ ] A déli szegély s 95-150 között kb. 1,3 m-rel délebbre van, mint a játékban (a dőlésre javított talajképen v = -0,5; nálunk +0,8), az út tehát ott szélesebb. Az egész utca szegélyét újra kell mérni (`tools/streets.py`, `kerb`)
 - [ ] Déli járda foltos, eltérő színű javításai (a kiemelt szegély megvan)
 - [ ] Déli házak faragott eresztartói; a 3-as és az 1-es ház bejárati útját növény takarja a fotón, a helyük a ház típusából következik
 - [ ] Nyírott sövény: öt szakasz van meg, a többi helyen laza bokor

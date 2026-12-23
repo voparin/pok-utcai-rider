@@ -68,6 +68,7 @@ Minden mező elhagyható. Egyedi házhoz, kapuhoz minta: `src/lopormalom.js`, `s
 ## Tanulságok, amelyek már egyszer hibát okoztak
 
 - A fotósorozatok 1-6°-ot dőlnek, a helyük 1-4 m-t tévedhet: helyet két irányból, lehetőleg két sorozatból mérj. Ha a ház sarka a hálós képen nem a helyén van, a mérést a házhoz igazítsd.
+- A `streetstrip.py` 2026-12-23-ig nem javította a kamera dőlését, és 2-3 m-rel elcsúszott utat mutatott. A mostani javítja, de a `v` értékeket akkor is ellenőrizd egy házfalhoz mérve.
 - A kapuhoz vezető út a valódi ajtóhoz menjen, ne a fal közepére.
 - Ami a hiánylistán van, lehet, hogy már megépült: előbb nézd meg a játékban.
 - Sövény, bokor, fa nem lóg járdára, útra, kapu elé. A törlőkör (`clear`) valódi fát is eltüntethet: számold meg utána.
