@@ -10,7 +10,9 @@ const MODELS = [
   { L: 4.65, W: 1.8, hood: .99, H: 1.5, cab: [1.2, .32, -1.8, -2.2], tail: 1.05 },     // estate
   { L: 3.55, W: 1.5, hood: .9, H: 1.42, cab: [.55, .2, -.75, -1.15], tail: .95, trabi: 1 },
   { L: 5.0, W: 1.92, hood: 1.16, H: 1.97, cab: [1.75, 1.0, -2.36, -2.44], tail: 1.2, van: 1 },
-  { L: 4.42, W: 1.84, hood: 1.12, H: 1.65, cab: [1.18, .42, -1.6, -2.08], tail: 1.18 }, // crossover
+  { L: 4.42, W: 1.84, hood: 1.12, H: 1.65, cab: [1.18, .42, -1.6, -2.08], tail: 1.18, clad: 1 }, // crossover
+  { L: 3.65, W: 1.66, hood: 1.0, H: 1.5, cab: [1.0, .34, -1.3, -1.72], tail: 1.08 },     // city car
+  { L: 4.45, W: 1.82, hood: 1.06, H: 1.64, cab: [1.42, .42, -1.7, -2.12], tail: 1.12 },   // family van
 ];
 const lerp = (a, b, t) => a + (b - a) * t;
 function carGeo(m, lo) { // one smooth lofted shell; glass, lamps and seams are drawn on it by the shader below
@@ -42,10 +44,13 @@ cG=max(gs,max(gf,gb)); float trim=side*S(max(max(bl+.025-op.y,op.y- ${f(m.H - .0
 float arch=S(min(length(vec2(op.z- ${f(h * .62)},op.y-.32)),length(vec2(op.z+${f(h * .62)},op.y-.32)))-.375)*step(${f(m.W * .3)},ax);
 float seam=side*step(.3,op.y)*step(op.y,bl)*max(max(S(abs(op.z- ${f(c0 - .02)})-.005),S(abs(op.z- ${f(mid)})-.005)),S(abs(op.z- ${f(m.trabi ? 9 : c2 + .02)})-.005)); seam=max(seam,S(abs(op.y- ${f(m.hood - .1)})-.004)*step(${f(h - .5)},op.z)*side);
 float front=step(${f(h - .34)},op.z), back=step(op.z,${f(-h + .24)});
-float hl=front*S(max(abs(op.y- ${f(m.hood - .27)})-.075,${f(m.W * .27)}-ax)), tl=back*S(max(abs(op.y- ${f(m.tail - .2)})- ${m.van ? '.2' : '.085'},${f(m.W * .3)}-ax)); float grl=front*(1.-side)*S(max(abs(op.y- ${f(m.hood - .42)})-.05,ax- ${f(m.W * .25)}));
-float low=max(S(op.y-.27),front*(1.-side)*S(max(abs(op.y-.31)-.04,ax- ${f(m.W * .38)}))); float hd=side*S(max(abs(op.y-bl+.1)-.013,min(abs(op.z- ${f(mid + .16)}),abs(op.z- ${f(m.trabi ? 9 : c2 + .2)}))-.07));
-vec3 bc=diffuseColor.rgb*mix(.8,1.,smoothstep(.2,.6,op.y)); bc=mix(bc,bc*.18,max(seam,hd*.6)); bc=mix(bc,vec3(.012),max(trim,max(low,grl)));
-bc=mix(bc,vec3(.62,.66,.68),hl); bc=mix(bc,vec3(.34,.012,.01),tl); bc=mix(bc,vec3(.01,.013,.015),cG); cD=max(max(arch,low),grl); bc=mix(bc,vec3(.004),arch); cL=max(cG,max(hl,tl)); diffuseColor.rgb=bc;`)
+float hy= ${f(m.hood - .29)}+(ax- ${f(m.W * .3)})*.22, hl=front*S(max(abs(op.y-hy)-.03-.09*clamp(ax- ${f(m.W * .27)},0.,.4),${f(m.W * .27)}-ax)), lamp=hl*S(min(length(vec2(ax- ${f(m.W * .37)},op.y-hy)),length(vec2(ax- ${f(m.W * .435)},op.y-hy-.01)))-.036), day=hl*S(abs(op.y-hy+.032+.09*clamp(ax- ${f(m.W * .27)},0.,.4)*.8)-.009);
+float tx=${m.van ? f(m.W * .4) : f(m.W * .31)}, tl=back*S(max(abs(op.y- ${f(m.tail - .19)})- ${m.van ? '.24' : '.045'}- ${m.van ? '0.' : '.12*clamp(ax-tx,0.,.35)'},tx-ax)), rev=tl*S(max(abs(op.y- ${f(m.tail - .215)})-.014,ax- ${f(m.W * .42)}));
+float slat=step(.35,fract(op.y*38.)), badge=(front+back)*(1.-side)*S(length(vec2(op.x,op.y-(op.z>0.? ${f(m.hood - .3)}: ${f(m.tail - .2)})))-.03), gup=front*(1.-side)*S(max(abs(op.y- ${f(m.hood - .31)})-.05,ax- ${f(m.W * .2)}-.3*(op.y- ${f(m.hood - .31)}))), glo=front*S(max(abs(op.y-.4)-.055,ax- ${f(m.W * .27)}-.5*(.4-op.y))), fog=front*S(max(abs(op.y-.42)-.045,abs(ax- ${f(m.W * .39)})-.075)); float grl=max(gup,max(glo,fog));
+float gate=back*(1.-side)*max(S(abs(ax- ${f(m.W * .385)})-.005)*step(.52,op.y)*step(op.y,${f(m.tail)}),S(abs(op.y-.52)-.005)*step(ax,${f(m.W * .385)})), crease=side*S(abs(op.y-bl+.17)-.012);
+float low=max(S(op.y-.27),front*(1.-side)*S(max(abs(op.y-.31)-.04,ax- ${f(m.W * .38)}))); low=max(low,back*S(op.y-.36)); low=max(low,${m.clad ? 'S(op.y-.4)' : '0.'}); float hd=side*S(max(abs(op.y-bl+.1)-.013,min(abs(op.z- ${f(mid + .16)}),abs(op.z- ${f(m.trabi ? 9 : c2 + .2)}))-.07));
+vec3 bc=diffuseColor.rgb*mix(.8,1.,smoothstep(.2,.6,op.y)); bc=mix(bc,bc*.18,max(max(seam,gate),max(hd*.6,crease*.22))); bc=mix(bc,vec3(.012),max(trim,max(low,grl))); bc=mix(bc,vec3(.06),gup*slat); bc=mix(bc,vec3(.5,.52,.54),badge);
+bc=mix(bc,vec3(.13,.145,.155),hl); bc=mix(bc,vec3(.75,.8,.84),max(lamp,day)); bc=mix(bc,vec3(.3,.01,.01),tl); bc=mix(bc,vec3(.6,.55,.52),rev); bc=mix(bc,vec3(.01,.013,.015),cG); cD=max(max(arch,low),grl); bc=mix(bc,vec3(.004),arch); cL=max(cG,max(hl,tl)); diffuseColor.rgb=bc;`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.85,cD),.06,cL);').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor*=(1.-cD)*(1.-cL);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=1.-cD;\n#endif');
   };
@@ -54,7 +59,7 @@ bc=mix(bc,vec3(.62,.66,.68),hl); bc=mix(bc,vec3(.34,.012,.01),tl); bc=mix(bc,vec
 const PAINT = ['#b4b8bb', '#b4b8bb', '#c6c9ca', '#83888b', '#5a5f63', '#5a5f63', '#eeeeeb', '#eeeeeb', '#e6e6e3', '#eeeeeb', '#15171a', '#15171a', '#1c1e21', '#1b2a46', '#1b2a46', '#3b6ea5', '#7a1518', '#b3221f', '#b3221f', '#8c8272', '#c8501f', '#1d4a48', '#e2ab12']; // roughly the mix parked on the estate in 2026
 export function createTraffic(scene) {
   const r = rng(31), pm = new T.MeshPhysicalMaterial({ roughness: .42, metalness: .3, clearcoat: 1, clearcoatRoughness: .05 }), dm = new T.MeshStandardMaterial({ vertexColors: true, roughness: .22, metalness: .1 }), G = MODELS.map(m => carGeo(m)), CP = MODELS.map(m => carPaint(m, pm)), lists = MODELS.map(() => []), all = [];
-  const pickM = () => { const v = r(); return v < .4 ? 0 : v < .52 ? 1 : v < .66 ? 2 : v < .67 ? 3 : v < .75 ? 4 : 5; };
+  const pickM = () => { const v = r(); return v < .3 ? 0 : v < .4 ? 6 : v < .52 ? 1 : v < .66 ? 2 : v < .67 ? 3 : v < .75 ? 4 : v < .82 ? 7 : 5; };
   const put = (x, z, a, real) => { if (!inB(x, z, 40) || onSteps(x, z, 1) || bld(x, z) < 1.6 || (path(x, z) < (real ? .2 : .9) && !(real && onGrid(x, z))) || (!real && seenCars.has(Math.floor(x / 8) + ',' + Math.floor(z / 8))) || all.some(c => Math.hypot(c[0] - x, c[1] - z) < 2.35)) return; const m = pickM(); all.push([x, z]); placed.push(['car', x, z, a, MODELS[m].L, MODELS[m].W]); lists[m].push({ x, z, r: a, c: MODELS[m].trabi ? ['#a9c0c9', '#d8cfa9', '#8fae9a'][(r() * 3) | 0] : MODELS[m].van && r() < .75 ? '#eeeeeb' : PAINT[(r() * PAINT.length) | 0] }); for (const o of [-1.3, 0, 1.3]) addObstacle(x + Math.sin(a) * o, z + Math.cos(a) * o, .88, 'car'); };
   const stands = (x, z, a) => { let n = 0; for (const l of [-2, -.7, .7, 2]) for (const w of [-.8, .8]) { const X = x + Math.sin(a) * l + Math.cos(a) * w, Z = z + Math.cos(a) * l - Math.sin(a) * w; n += Math.min(road(X, Z), parking(X, Z)) > 0; } return n < 2; };
   for (const [x, z, h, nose, moved] of parkedCars) if (!moved || moved < 2 && stands(x, z, h * Math.PI / 180)) put(x + (r() - .5) * .2, z + (r() - .5) * .2, h * Math.PI / 180 + (r() < (nose ? .4 : .15) ? Math.PI : 0) + (r() - .5) * .07, true); // only where street photos show them (tools/parked.py)

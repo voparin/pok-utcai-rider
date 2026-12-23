@@ -127,3 +127,15 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 - **Egyéb:** két cseréptetős üzleti előtető (Vízimolnár köz 2. és 4.), öt nyírt sövény, két lámpa (a 199,190-es csak egy irányból, ±1,5 m), két tűzcsap, két betonláda, ferde deszkás erkélyek a 47-es tömbön, vörösbarna-fekete garázskapuk, szürkésbézs fal minden nyeregtetős háznál.
 - **Pontszám** az előző kiadáshoz képest: növényzet 71,3 → 71,2; ház 52,5 → 52,6; ég 48,9 → 48,8; talaj 75,7 → 75,8. Vagyis a mérce szinte nem érzi a változást: az egész telepet átlagolja, egy utca keveset számít benne. Autó 1858 → 1847, fa 4046 → 4045, bokor 9958 → 9868.
 - **Nem ellenőrzött:** a 13-as/15-ös ház és a Vízimolnár köz 2., 4. alsó szintje, az alsó úttól délre eső kertek, valamint a fal új színe a telep többi nyeregtetős házán (csak a Lőpormalom utcaiakkal vetettem össze).
+
+## 25. Lőpormalom utca, második kör: ami az elsőből kimaradt (2026-12-23)
+
+- **Módszer.** Méterháló (s az utca mentén, v keresztben) a függőlegesre állított fotókra vetítve; a foltok, víznyelők, térkő és fák helye erről olvasható le, 12 képről, 20-25 méterenként. A játékban ugyanez a rács az `onL(s, v)` (`src/geo.js`). A tárgyak az utca saját moduljában vannak: `src/lopormalom.js`.
+- **Úttest:** kiemelt déli szegélykő végig, 14 szögletes javítófolt, tömített hézagok, 3,9 m széles térkősáv (s 75-79), 4 víznyelő, 3 felfestett parkolóvonal. A kerek sötét foltokat az egész telepről kivettem, mert kitalált minta volt; a repedésrajz gyengébb.
+- **Családi ház (13-14.):** saját modell a két novemberi képről: csonkakontyos tető, erkély, téglalábazat, üveg előtető a pincelejáró fölött, kémény, vaskerítés kapuval. A magasságok kb. 0,5 m-re jók; a hátoldal nem látszik fotón, ezért dísztelen.
+- **Vízimolnár köz 2. és 4.:** cserepes féltető az északi kapu fölött, járda az útig. Bejárat burkolt út nélkül: 117 → 115.
+- **Növények:** 8 meglévő fa kapott fotó szerinti fajt, méretet vagy színt (2 platán, 3 nyír, ezüstfenyő, sárga és fehér virágú lombos), 8 új került be (platán, csörgőfa, 2 tuja, vérszilva, tarka levelű juhar, bokorfa, boróka), jukkák, egy kő, vadszőlő a keleti tömb északi végén. A két platán és a szomszédos nyír magassága eddig 4-10 m-rel hibás volt.
+- **Lámpa** s 99,5-nél: egyetlen képről mérve, kb. 1,5 m pontos.
+- **Autók (egész telep):** lencsés fényszóró, hűtőrács, alsó légbeömlő, hátsó lámpa, csomagtérajtó, él az oldalon, két új forma (kisautó, családi egyterű). A formák arányát a fotókról becsültem, nem számoltam meg.
+- **Elavult listatételek:** a fehér korlát az alsó útnál és a P tábla már korábban megépült. Tanulság: a hiánylistát a játékban is ellenőrizni kell, mielőtt a felhasználónak felsorolom.
+- **Pontszám:** növényzet 71,2 → 71,2; ház 52,6 → 52,5; ég 48,8 → 48,9; talaj 75,8 → 75,8. Fa 4045 → 4052, bokor 9868 → 9849.

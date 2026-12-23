@@ -14,4 +14,4 @@ const R = await p.evaluate(async () => {
   return { n, out };
 });
 await b.close(); console.log(JSON.stringify(R.n)); const by = {}; for (const [k, id, , x, z] of R.out) (by[k] ||= []).push(`${id}@${x},${z}`); for (const k in by) console.log(k, by[k].length, by[k].join(' '));
-fs.mkdirSync('tests/out', { recursive: true }); fs.writeFileSync('tests/out/doors.json', JSON.stringify(R)); const MOST = 124; if (R.out.length > MOST) console.log('elerhetetlen bejarat', R.out.length, 'a legutobbi', MOST, 'helyett'); process.exit(R.out.length > MOST || R.n.doors < 200 ? 1 : 0); // may only go down
+fs.mkdirSync('tests/out', { recursive: true }); fs.writeFileSync('tests/out/doors.json', JSON.stringify(R)); const MOST = 122; if (R.out.length > MOST) console.log('elerhetetlen bejarat', R.out.length, 'a legutobbi', MOST, 'helyett'); process.exit(R.out.length > MOST || R.n.doors < 200 ? 1 : 0); // may only go down

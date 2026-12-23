@@ -194,19 +194,17 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 
 ## Lőpormalom utca, részletes átnézés, 2026-12-23
 
-A teljes leletlista: `docs/lopormalom-jelentes.md`. Megépült: 1, 2, 6, 7, 8, 15 (kettő a háromból), 17 (kettő a háromból), 18, 20; részben 4, 5, 9. Ami még hiányzik:
+A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/naplo.md` 24. és 25. pontjában van. Ami még hiányzik:
 
-- [ ] Déli kiemelt szegélykő és a foltos, más színű járda (3)
-- [ ] Szemcsés panelfelület fehér fugákkal (4); a 84-es és 50-es tömb erkélyének deszkázata nincs ellenőrizve (5)
-- [ ] Déli házak: faragott eresztartók; a 3-as és az 1-es ház bejárati útját növény takarja a fotón, a helyük a ház típusából következik (6)
-- [ ] Nyírott sövény: csak öt szakasz van meg, a többi helyen laza bokor (9)
-- [ ] Fák egyenként: platán, csörgőfa, ezüstfenyő, hárs, tuják (10); vadszőlő a keleti házon (21); jukkák, kövek (22)
-- [ ] Kétszintes családi ház, vaskerítés, kis híd, s 55-88 (12)
-- [ ] Autóformák (13), szögletes aszfaltfoltok (14), térkősávok az úton (16)
-- [ ] Lámpa x 171 körül és tűzcsap 125,181: a mostani képeken nem találtam meg, a helyük nem mért
-- [ ] A 13-as/15-ös ház (239,231), valamint a Vízimolnár köz 2. és 4. (245,191; 214,187) bejárata és szintje: nincs mérve, a régi formájukban maradtak
-- [ ] Mintás fehér betonkorlát az alsó út déli oldalán, x -52…-10 (fotó -52,199)
+- [ ] Déli járda foltos, eltérő színű javításai (a kiemelt szegély megvan)
+- [ ] Déli házak faragott eresztartói; a 3-as és az 1-es ház bejárati útját növény takarja a fotón, a helyük a ház típusából következik
+- [ ] Nyírott sövény: öt szakasz van meg, a többi helyen laza bokor
+- [ ] Nagy hárs az utca elején (s 13, É): a mostani képeken nem találtam meg. A többi, külön nem említett fa „általános lombos”
+- [ ] Tűzcsap 125,181: a mostani képeken nem látszik, a helye nem mért
+- [ ] A 13-as/15-ös ház (239,231) zöld lábazata, valamint az, hogy a hátsó oldala mélyebben van-e: a képek alapján nem dönthető el
+- [ ] A családi ház: hátsó és oldalsó homlokzata nem látszik, a nyugati szárny visszaugrása nincs megépítve
 - [ ] Az alsó úttól délre eső kertek szintje: csak a Tóga utca mentén mért, máshol becsült
+- [ ] Napellenzők az északi tömbök erkélyein
 
 ## Bejáratok, amelyekhez nem vezet burkolt út, 2026-12-23
 
