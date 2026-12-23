@@ -32,7 +32,7 @@ Koordináták: méter, x kelet, z dél. Vetítés: `d = 1,8·f/(y−horizont)`; 
 // Utca neve: mi, milyen fotókról
 export default ({ on }) => ({          // on(way, s, v) -> [x, z]
   ground: [{ way, patch: [[s0, s1, v0, v1, 1 világosabb | 0 sötétebb]], seam: [[s0, v0, s1, v1]], grate: [[s, v]],
-             line: [[s0, s1, v0, v1]] /* fehér festés */, pave: [[s0, s1, v0, v1]] /* kis térkő */, kerb: [[s0, s1, v, magasság?]] /* kiemelt szegély */ }],
+             line: [[s0, s1, v0, v1]] /* fehér festés */, pave: [[s0, s1, v0, v1]] /* kis térkő */, tone: [r, g, b] /* a térkő színe a szürkéhez képest, alap: 20, 4, -10 */, kerb: [[s0, s1, v, magasság?]] /* kiemelt szegély */ }],
   roads: [[way, x, z, w, x, z, w, …]],           // az úttest mért középvonala és szélessége, ha a gépi mérés (src/roadfit.json) rossz; a teljes vonalat add meg, a csatlakozó végpontok maradjanak a szomszéd utcánál
   gutters: [[x, z, …]],                          // betonkő folyóka: egyik széle végig, majd a másik széle visszafelé
   walks: [[szélesség, x, z, x, z, …]],           // járda, kapuhoz vezető út

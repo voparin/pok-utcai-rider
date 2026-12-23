@@ -31,7 +31,9 @@ def image(i):
     if not os.path.exists(f):
         m = meta(i)
         try: b = get(m['thumb_original_url'])
-        except Exception: os.remove(META + i + '.json'); b = get(meta(i)['thumb_original_url'])
+        except Exception:  # the link has run out: ask for a new one, and keep the old record until the new one is here
+            if not TOKEN: raise
+            d = json.loads(get(f'https://graph.mapillary.com/{i}?fields=id,sfm_cluster,computed_rotation,computed_geometry,thumb_original_url,captured_at,width,creator', True)); b = get(d['thumb_original_url']); open(META + i + '.json', 'w').write(json.dumps(d))
         open(f, 'wb').write(b)
     return cv2.imread(f)
 def crosses(a, b, skip, edge):
