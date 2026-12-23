@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import parked from './parked.json';
-import { seenCars, map, pts, rng, road, path, bld, parking, graph, DRIVE, addObstacle, polySD, mobile, BOUNDS } from './geo.js';
+import { seenCars, map, pts, rng, road, path, bld, parking, graph, DRIVE, addObstacle, placed, polySD, mobile, BOUNDS } from './geo.js';
 import { box, tint, instanced } from './buildings.js';
 const inB = (x, z, m = 0) => x > BOUNDS.x0 - m && x < BOUNDS.x1 + m && z > BOUNDS.z0 - m && z < BOUNDS.z1 + m;
 // side profiles: [z, y] going front to back; z+ is the nose
@@ -56,7 +56,7 @@ const PAINT = ['#b4b8bb', '#b4b8bb', '#c6c9ca', '#83888b', '#5a5f63', '#5a5f63',
 export function createTraffic(scene) {
   const r = rng(31), pm = new T.MeshPhysicalMaterial({ roughness: .42, metalness: .3, clearcoat: 1, clearcoatRoughness: .05 }), dm = new T.MeshStandardMaterial({ vertexColors: true, roughness: .22, metalness: .1 }), G = MODELS.map(m => carGeo(m)), CP = MODELS.map(m => carPaint(m, pm)), lists = MODELS.map(() => []), all = [];
   const pickM = () => { const v = r(); return v < .4 ? 0 : v < .52 ? 1 : v < .66 ? 2 : v < .67 ? 3 : v < .75 ? 4 : 5; };
-  const put = (x, z, a, real) => { if (!inB(x, z, 40) || bld(x, z) < 1.6 || path(x, z) < (real ? .2 : .9) || (!real && seenCars.has(Math.floor(x / 8) + ',' + Math.floor(z / 8))) || all.some(c => Math.hypot(c[0] - x, c[1] - z) < 2.35)) return; const m = pickM(); all.push([x, z]); lists[m].push({ x, z, r: a, c: MODELS[m].trabi ? ['#a9c0c9', '#d8cfa9', '#8fae9a'][(r() * 3) | 0] : MODELS[m].van && r() < .75 ? '#eeeeeb' : PAINT[(r() * PAINT.length) | 0] }); for (const o of [-1.3, 0, 1.3]) addObstacle(x + Math.sin(a) * o, z + Math.cos(a) * o, .88, 'car'); };
+  const put = (x, z, a, real) => { if (!inB(x, z, 40) || bld(x, z) < 1.6 || path(x, z) < (real ? .2 : .9) || (!real && seenCars.has(Math.floor(x / 8) + ',' + Math.floor(z / 8))) || all.some(c => Math.hypot(c[0] - x, c[1] - z) < 2.35)) return; const m = pickM(); all.push([x, z]); placed.push(['car', x, z, a, MODELS[m].L, MODELS[m].W]); lists[m].push({ x, z, r: a, c: MODELS[m].trabi ? ['#a9c0c9', '#d8cfa9', '#8fae9a'][(r() * 3) | 0] : MODELS[m].van && r() < .75 ? '#eeeeeb' : PAINT[(r() * PAINT.length) | 0] }); for (const o of [-1.3, 0, 1.3]) addObstacle(x + Math.sin(a) * o, z + Math.cos(a) * o, .88, 'car'); };
   for (const [x, z, h, nose] of parked.cars) put(x + (r() - .5) * .2, z + (r() - .5) * .2, h * Math.PI / 180 + (r() < (nose ? .4 : .15) ? Math.PI : 0) + (r() - .5) * .07, true); // only where street photos show them (tools/parked.py)
   const lots = lists.map((l, i) => { // full detail only for the cars close by
     const g2 = carGeo(MODELS[i], true), nN = Math.min(l.length, mobile ? 24 : 60), mk = (g, m, n, sh) => { const M = new T.InstancedMesh(g, m, Math.max(1, n)); M.count = 0; M.frustumCulled = false; M.castShadow = sh; M.receiveShadow = true; scene.add(M); return M; };
@@ -81,7 +81,7 @@ export function createTraffic(scene) {
   const per = mobile ? 6 : 14, om = new T.Object3D(); for (const l of looks) { const g = person(...l), gait = new Float32Array(per * 2), im = new T.InstancedMesh(g, wm, per), L = []; for (let i = 0; i < per; i++) { const sp = 1 + r() * .5, m = mover(pn, pn[(r() * pn.length) | 0], sp, w => w.k === 'living_street' ? 2.4 : .45); gait.set([r() * 6, sp * 5.2], i * 2); m.s = .92 + r() * .14; L.push(m); } g.setAttribute('gait', new T.InstancedBufferAttribute(gait, 2)); im.castShadow = true; im.frustumCulled = false; scene.add(im); crowd.push({ im, L }); }
 
   const hev = createHev(scene, dm);
-  return { cars, crowd, hev, update(dt, t, bike) {
+  return { cars, crowd, hev, near: sortCars, update(dt, t, bike) {
     wt.value = t; const night = bike.night; sortCars(bike);
     for (const c of cars) { const lim = ({ primary: 13, secondary: 11, tertiary: 9 })[c.e.r.k] || 5; let v = lim, fx = Math.sin(c.a), fz = Math.cos(c.a); const L = Math.hypot(c.e.to.x - c.n.x, c.e.to.z - c.n.z); if (L - c.t < 9 && c.e.to.out.length > 2) v = Math.min(v, 5); for (const o of [bike, ...cars]) if (o !== c) { const dx = o.x - c.x, dz = o.z - c.z, f = dx * fx + dz * fz, s = Math.abs(dx * fz - dz * fx); if (f > 0 && f < 6 + c.v * 1.1 && s < (o.mode === 'car' ? 2 : 1.7) && !(o.a !== undefined && o.mode !== 'car' && Math.cos(o.a - c.a) < -.3)) v = Math.min(v, Math.max(0, (f - 5) * .9)); } c.v += Math.max(-9 * dt, Math.min(2.5 * dt, v - c.v)); c.wait = c.v < .1 ? (c.wait || 0) + dt : 0; if (c.wait > 14 && Math.hypot(c.x - bike.x, c.z - bike.z) > 60) { const n = cn[(Math.random() * cn.length) | 0]; c.n = n; c.e = n.out[0]; c.t = 0; c.x = n.x; c.z = n.z; c.wait = 0; } advance(c, c.v * dt); c.g.position.set(c.x, 0, c.z); c.g.rotation.y = c.a; c.li.visible = night > .2; }
     for (const { im, L } of crowd) { L.forEach((m, i) => { const near = Math.hypot(m.x - bike.x, m.z - bike.z) < 1.5; advance(m, near ? 0 : m.sp * dt); om.position.set(m.x, 0, m.z); om.rotation.y = m.a; om.scale.setScalar(m.s); om.updateMatrix(); im.setMatrixAt(i, om.matrix); }); im.instanceMatrix.needsUpdate = true; }

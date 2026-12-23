@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { map, pts, rng, isGrass, road, path, bld, wood, pitch, play, dirt, parking, addObstacle, mobile, BOUNDS, OX, OZ, SIZE } from './geo.js';
+import { map, pts, rng, isGrass, road, path, bld, placed, wood, pitch, play, dirt, parking, addObstacle, mobile, BOUNDS, OX, OZ, SIZE } from './geo.js';
 import { barkTex } from './textures.js';
 import { photo } from './photos.js';
 import { tint } from './buildings.js';
@@ -37,7 +37,7 @@ function trunk(sp, r, near) {
 export function createNature(scene) {
   const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], spruce: [], thuja: [], plum: [], golden: [], willow: [], juniper: [], bush: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
   const near = (x, z, d) => { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const t of grid.get(((x / 4 | 0) + i) + ',' + ((z / 4 | 0) + j)) || []) if (Math.hypot(t[0] - x, t[1] - z) < d) return true; return false; };
-  const put = (k, x, z, s = .8 + r() * .45) => { T_[k].push({ x, z, s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
+  const put = (k, x, z, s = .8 + r() * .45) => { placed.push([SPEC[k].h ? 'tree' : 'bush', x, z, SPEC[k].h ? SPEC[k].trunk * s : SPEC[k].rx * s * .9]); T_[k].push({ x, z, s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
   const pick = (x, z) => { const q = r(), p = Math.sin(x * .011) + Math.cos(z * .013); return p > 1.4 && q < .3 ? 'poplar' : q < .66 ? 'broad' : q < .78 ? 'birch' : q < .9 ? 'pine' : q < .97 ? 'willow' : 'poplar'; };
   const calm = (k, x, z) => (k === 'pine' || k === 'willow') && Math.min(path(x, z), road(x, z), dirt(x, z)) < (k === 'pine' ? 3.7 : 5.5) ? 'birch' : k;   // no low branches over paths
   const ok = (x, z) => road(x, z) > .5 && path(x, z) > .35 && bld(x, z) > 1.8 && parking(x, z) > .4;

@@ -111,6 +111,7 @@ const PARK = [[12, 95], [28, 97], [55, 77.8], [79, 103], [89.6, 105.8], [89.6, 1
 export const noCars = (x, z) => x > 11 && x < 91 && z > 77 && z < 131 && polySD(PARK, x, z) < 0; // the small park on Sulyok utca
 // Spatial hash of round obstacles (trees, parked cars, posts).
 const cells = new Map(), CS = 8;
+export const placed = []; // [kind, x, z, radius of the lowest foliage or heading]: what the reality checks look at
 export function addObstacle(x, z, r, kind) { const k = Math.floor(x / CS) + ',' + Math.floor(z / CS); if (!cells.has(k)) cells.set(k, []); cells.get(k).push({ x, z, r, kind }); }
 export function obstacles(x, z) { const o = [], i = Math.floor(x / CS), j = Math.floor(z / CS); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const c = cells.get((i + a) + ',' + (j + b)); if (c) o.push(...c); } return o; }
 
