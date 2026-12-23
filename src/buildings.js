@@ -62,6 +62,7 @@ export function createBuildings(scene, noise) {
   const cap = (B, p, y, k) => { const e = B.p.length / 3, v = p.map(q => new T.Vector2(q[0], q[1])); for (const t of T.ShapeUtils.triangulateShape(v, [])) { const [a, b, c] = t, s = (v[b].x - v[a].x) * (v[c].y - v[a].y) - (v[c].x - v[a].x) * (v[b].y - v[a].y); B.i.push(...(s > 0 ? [a + e, c + e, b + e] : [a + e, b + e, c + e])); } for (const q of p) { B.p.push(q[0], y, q[1]); B.n.push(0, 1, 0); B.c.push(...k); } };
   let id = 0; const inEstate = (x, z) => x > -500 && x < 460 && z > -465 && z < 310;
   for (const b of map.b) {
+    if (b.k === 'roof') { ++id; continue; } // open bus shelters: src/pylons.js
     const mark = solids.map(q => q.p.length), im = items.map(q => q.length), r = rng(++id * 77), p = b.poly, cx = p.reduce((s, q) => s + q[0], 0) / p.length, cz = p.reduce((s, q) => s + q[1], 0) / p.length;
     const flatRoof = !(b.a > 25 && cx > -490 && cx < -395 && cz > -75 && cz < 50) && (b.r === 'flat' || (b.a > 900 && !b.l)), block = b.k === 'apartments' || (FLATS.has(id - 1) && b.k === 'yes') || (b.k === 'yes' && b.l >= 3), garages = b.k.startsWith('garage');
     const market = b.a > 25 && cx > -490 && cx < -395 && cz > -75 && cz < 50 && !(b.l > 2); const MK = market && MARKET[id - 1], own = OWN[id - 1], L = own ? own.L : MK ? MK.L || 1 : market ? 1 : storeys(b, id - 1) || (garages || b.a < 45 ? 1 : block ? 4 : b.a > 900 ? 2 : 1 + (r() < .4)), panel = b.c === 1;

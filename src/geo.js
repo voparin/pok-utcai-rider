@@ -89,7 +89,7 @@ export function buildFields() {
   const ch = { parking: 0, pitch: 1, play: 2, wood: 3 };
   for (const a of map.areas) { const p = pts(a.p); if (a.k === 'plaza') stampPoly(A, 1, p); else if (a.k in ch) stampPoly(B, ch[a.k], p); }
   for (const [x, z, r] of [[6.6, -188.6, 1.3], [17.6, -179.4, 1.5], [11.6, -175.6, 1.3]]) for (let j = Math.floor((z - r - 2 - OZ) / PX); j < (z + r + 2 - OZ) / PX; j++) for (let i = Math.floor((x - r - 2 - OX) / PX); i < (x + r + 2 - OX) / PX; i++) { const k = (j * N + i) * 4 + 1; A[k] = Math.max(A[k], enc(r - Math.hypot(OX + (i + .5) * PX - x, OZ + (j + .5) * PX - z))); } // earth round the trees of the school yard
-  for (const b of map.b) stampPoly(A, 3, b.poly = pts(b.p));
+  for (const b of map.b) { b.poly = pts(b.p); if (b.k !== 'roof') stampPoly(A, 3, b.poly); }
 }
 // Signed distance (m, clamped to ±4) to a surface; negative means inside.
 export function sd(buf, ch, x, z) {

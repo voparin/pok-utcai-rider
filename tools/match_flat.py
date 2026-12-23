@@ -16,6 +16,7 @@ def fetch(ids):
     with cf.ThreadPoolExecutor(12) as e: list(e.map(b, [ids[i:i + 4] for i in range(0, len(ids), 4)]))
 def meta(i): return json.load(open(C + i + '.json'))
 def rot(m): return cv2.Rodrigues(np.array(m['computed_rotation'], float))[0]
+rot_of = lambda m: rot(m)[2]   # viewing direction (east, north, up)
 def grab(i): return cv2.imread(C + i + '.jpg', 0)
 def crop(i, az, W=900, fov=80):
     """Level view out of a panorama; az = map direction (radians). Rays come back as map vectors (east, north, up)."""
