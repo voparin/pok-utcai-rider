@@ -45,3 +45,5 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 5. Aszfaltos kihajtó a garázsok előtt, alacsonyabb szegélykő, melegebb aszfaltszín, szárazabb gyep, avar a fák alatt, aljnövényzet (401 bokor) ott, ahol a fotókon térdtől koronáig zöld látszik.
 - A kihajtók alakja számított (garázsajtótól a legközelebbi útig, legfeljebb 11 m), nem fotóról mért. Az aljnövényzet egyes bokrainak helye véletlen a sűrű sávon belül.
 6. Burkolt kihajtó minden garázssorhoz, amely előtt út (15 m-en belül) vagy járda (11 m-en belül) van; a nyeregtetős házaknál gyephézagos beton. Két fotó (Lőpormalom utca kelet, 47-es és 51-es épület) alapján általánosítva a többi házra.
+7. Egyedi színű garázsajtók a paneles házakon, a 113-as ház olajzöld garázsai piros erkélyrácsokkal; keskeny, fűzfás-sövényes összekötő út a szervizúthoz.
+- Hogy pontosan melyik garázsajtó milyen színű, az véletlen (a színek és az arány fotóról valók, a sorrend nem). A garázsok előtti füves betoncsíkok még hiányoznak, helyettük aszfalt van.

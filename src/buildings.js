@@ -46,6 +46,7 @@ function inset(p, d) { // mitred offset; positive = inwards
 }
 const norm = (b, a) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return [dz / l, -dx / l]; };
 
+const DOORS = ['#7d8054', '#6b4426', '#1f4f3b', '#d9d4c5', '#4d6468'].map(c => { const q = new T.Color(c); return [q.r, q.g, q.b]; }); // olive, wood brown, dark green, cream, slate
 export function createBuildings(scene, noise) {
   const S = STYLES.map(() => ({ p: [], n: [], u: [], c: [], l: [], a: [], g: [], i: [] })), roof = { p: [], n: [], c: [], i: [] }, tile = { p: [], n: [], c: [], i: [] };
   const slabs = [], rails = [], sides = [], canopies = [], steps = [], lift = [], vents = [], ac = [], dishes = [], laundry = [], flowers = [], gutters = [], gables = [], stairs = [], sheds = [], lids = [], ivy = { p: [], n: [], u: [], c: [], i: [] }, cols = [], slats = [], para = [], peaks = [];
@@ -71,6 +72,7 @@ export function createBuildings(scene, noise) {
       const ux = dx / len, uz = dz / len, nx = uz, nz = -ux, n = Math.max(1, Math.round(len / 3.1)), w = len / n;
       const mx = (a[0] + e[0]) / 2 + nx * 5, mz = (a[1] + e[1]) / 2 + nz * 5, toRoad = Math.min(road(mx, mz), parking(mx, mz)) < 2.5, toPath = path((a[0] + e[0]) / 2 + nx * 2.5, (a[1] + e[1]) / 2 + nz * 2.5) < 2, rot = Math.atan2(nx, nz);
       const LAY = bays((id - 1) + '_' + i, len), UP = { W: 'wide', N: 'narrow', F: 'narrow2', P: 'pair', H: 'house', B: 'balcony', _: 'blank' }, GR = { g: C.garage, d: C.door, w: C.gwin, v: C.gvent, s: C.shop, _: C.gblank, n: C.gwin };
+      const railC = LK?.u ? new T.Color(LK.u).toArray() : null;
       const todo = LAY ? [...LAY[0].map(q => [q[0], q[1], q[2], 1]), ...LAY[1].map(q => [q[0], q[1], q[2], 0])] : Array.from({ length: n }, (_, j) => [j * w, j * w + w, '', 2]);
       for (let j = 0; j < todo.length; j++) { const [t0, t1, code, part] = todo[j], w = t1 - t0;
         run++; if (garages) paintC = PG[(r() * PG.length) | 0]; const bx = a[0] + ux * (t0 + w / 2), bz = a[1] + uz * (t0 + w / 2), slim = !code && w < 2.1;
@@ -83,9 +85,10 @@ export function createBuildings(scene, noise) {
           else if (gym) c = f === L - 1 ? C.gwin : C.blank; else if (edu) c = run % 5 ? C.wide : C.blank; else if (!big) c = run % 3 ? C.house : C.blank;
           else { c = C[pat]; if (c === C.balcony && !free) c = C.wide; if (c === C.wide) c = [C.wide, C.wide, C.wide2, C.wide3][(r() * 4) | 0]; if (c === C.narrow && style === 5 && r() < .4) c = C.narrow2; if (c === C.blank && r() < .4) c = C.stain; }
           if (b.k === 'school') kf = f === 0 ? lin('#dcae5e') : lin(cx > 0 && (a[0] + e[0]) / 2 > 20 && f === 2 ? '#d99a72' : '#cb9558'); if (gym && f === L - 1) kf = [.8, .8, .76];
+          const own1 = f === 0 && panel && L < 10 && style !== 5 && (code === 'g' || c === C.garage) ? (Math.abs(Math.sin(bx * 12.99 + bz * 78.2)) * 437.5) % 1 : 1, doorC = own1 < .42 ? DOORS[(own1 / .42 * DOORS.length) | 0] : railC && f > 0 ? railC : paintC; // many owners have repainted or replaced their garage door
           const y0 = f * hh, y1 = f === L - 1 ? H : y0 + hh, u0 = (c % 4) / 4 + .0008, v1 = 1 - (c >> 2) / 4 - .0008, s = .25 - .0016, lit = r() < .42 ? .6 + r() * .6 : 0, q = B.p.length / 3;
           B.p.push(a[0] + ux * t1, y0, a[1] + uz * t1, a[0] + ux * t0, y0, a[1] + uz * t0, a[0] + ux * t0, y1, a[1] + uz * t0, a[0] + ux * t1, y1, a[1] + uz * t1);
-          B.u.push(u0, v1 - s, u0 + s, v1 - s, u0 + s, v1, u0, v1); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kf); B.l.push(lit); B.a.push(...paintC); } B.i.push(q, q + 1, q + 2, q, q + 2, q + 3);
+          B.u.push(u0, v1 - s, u0 + s, v1 - s, u0 + s, v1, u0, v1); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kf); B.l.push(lit); B.a.push(...doorC); } B.i.push(q, q + 1, q + 2, q, q + 2, q + 3);
           if (c === C.balcony) {
             const W = w * .94, at = (o, y) => ({ x: bx + nx * o, z: bz + nz * o, y, r: rot });
             slabs.push({ ...at(.62, y0), s: [W, 1, 1] }); (LK.solid ? para : style === 5 ? slats : rails).push({ ...at(1.2, y0), s: [W, 1, 1], c: LK.r }); if (style === 5 && f === L - 1) gables.push({ ...at(.1, H - .1), s: [w * 1.12, 1, 1] });
@@ -98,13 +101,13 @@ export function createBuildings(scene, noise) {
           if (f === 0 && raised) { // flight of steps with red rails up to a raised hall door
             const Y = 1.12, h = 2.15, q2 = B.p.length / 3, o = .03, dw = Math.min(w, 2.7); B.p.push(bx + ux * dw / 2 + nx * o, Y, bz + uz * dw / 2 + nz * o, bx - ux * dw / 2 + nx * o, Y, bz - uz * dw / 2 + nz * o, bx - ux * dw / 2 + nx * o, Y + h, bz - uz * dw / 2 + nz * o, bx + ux * dw / 2 + nx * o, Y + h, bz + uz * dw / 2 + nz * o);
             const U = (C.door % 4) / 4, V1 = 1 - (C.door >> 2) / 4; B.u.push(U + .04, V1 - .2495, U + .21, V1 - .2495, U + .21, V1 - .02, U + .04, V1 - .02); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kg); B.l.push(1); B.a.push(...paintC); } B.i.push(q2, q2 + 1, q2 + 2, q2, q2 + 2, q2 + 3);
-            stairs.push({ x: bx, z: bz, r: rot }); addObstacle(bx + nx * 1, bz + nz * 1, 1.1, 'wall'); addObstacle(bx + nx * 2.4, bz + nz * 2.4, .9, 'wall'); canopies.push({ x: bx + nx * .6, z: bz + nz * .6, y: 3.4, r: rot, c: LK.g, s: [2.7, 1, 1] }); b.door ??= { x: bx + nx * 4, z: bz + nz * 4, n: [nx, nz] };
+            stairs.push({ x: bx, z: bz, r: rot }); addObstacle(bx + nx * 1, bz + nz * 1, 1.1, 'wall'); addObstacle(bx + nx * 2.4, bz + nz * 2.4, .9, 'wall'); canopies.push({ x: bx + nx * .6, z: bz + nz * .6, y: 3.4, r: rot, c: LK?.u ?? LK.g, s: [2.7, 1, 1] }); b.door ??= { x: bx + nx * 4, z: bz + nz * 4, n: [nx, nz] };
           }
           if (f === 0 && code === 'e') { // the bin shed stands on the far side of the steps
             const S = [-1, 1].map(q => [q, bx + nx * 1.25 + ux * q * 2.9, bz + nz * 1.25 + uz * q * 2.9]).find(q => road(q[1] + nx * 1.4, q[2] + nz * 1.4) > .2 && path(q[1], q[2]) > .3 && bld(q[1] + ux * q[0] * 1.6, q[2] + uz * q[0] * 1.6) > .7 && !LAY[1].some(g => g[2] === 'g' && Math.abs((g[0] + g[1]) / 2 - (t0 + w / 2) - q[0] * 2.9) < 2.2));
             if (S) { sheds.push({ x: S[1], z: S[2], y: 1.05, r: rot, s: [2.6, 2.1, 2], c: shed(id - 1) }); lids.push({ x: S[1], z: S[2], y: 2.14, r: rot, s: [2.8, .1, 2.2], c: shed(id - 1) }); for (const o of [-.7, .7]) addObstacle(S[1] + ux * o, S[2] + uz * o, 1.05, 'wall'); }
           }
-          if (f === 0 && door && c === C.door) { canopies.push({ x: bx + nx * .75, z: bz + nz * .75, y: 2.72, r: rot, c: LK.g, s: [w * .95, 1, 1] }); steps.push({ x: bx + nx * .7, z: bz + nz * .7, r: rot, s: [w * .85, 1, 1] }); b.door ??= { x: bx + nx * 1.6, z: bz + nz * 1.6, n: [nx, nz] }; }
+          if (f === 0 && door && c === C.door) { canopies.push({ x: bx + nx * .75, z: bz + nz * .75, y: 2.72, r: rot, c: LK?.u ?? LK.g, s: [w * .95, 1, 1] }); steps.push({ x: bx + nx * .7, z: bz + nz * .7, r: rot, s: [w * .85, 1, 1] }); b.door ??= { x: bx + nx * 1.6, z: bz + nz * 1.6, n: [nx, nz] }; }
         }
         if (j === 0 && panel && L < 10 && len > 5 && !toRoad && r() < .025) { const e0 = ivy.p.length / 3, hh2 = H * (.55 + r() * .45), O = .07; for (const [t, y] of [[len, 0], [0, 0], [0, hh2], [len, hh2]]) { ivy.p.push(a[0] + ux * t + nx * O, y, a[1] + uz * t + nz * O); ivy.n.push(nx, .3, nz); ivy.c.push(1, 1, 1); ivy.u.push((len - t) / 1.5, y / 1.5); } ivy.i.push(e0, e0 + 1, e0 + 2, e0, e0 + 2, e0 + 3); }
         if (big && r() < .1) gutters.push({ x: a[0] + ux * t0 + nx * .08, z: a[1] + uz * t0 + nz * .08, y: 0, s: [1, H, 1] });

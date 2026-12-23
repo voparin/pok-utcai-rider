@@ -22,6 +22,7 @@ for (const key in WALLS) {
   const flush = () => { if (!run) return; const [s, t] = run, q = v => [ax + ux * v, az + uz * v], S = q(s), E = q(t), ds = out(...S), dt = out(...E); run = null; if (ds && dt) map.areas.push({ ...(PAVERS.has(b) ? { k: 'plaza', grid: 1 } : { k: 'parking', bay: 1 }), p: [...S, ...E, E[0] + nx * dt, E[1] + nz * dt, S[0] + nx * ds, S[1] + nz * ds] }); };
   for (const [s, t] of g) { if (run && s - run[1] < 3.2) run[1] = t; else { flush(); run = [s, t]; } } flush();
 }
+for (const r of map.roads) if (r.k === 'living_street' && r.p[0] === 54.9 && r.p[1] === 217.6 && r.p[2] === 56.4) { r.w = 2.8; r.lane = 1; } // the link to the lane is just a footpath's width
 export const seenCars = new Set(parked.seen.map(c => c.join())); // 8 m cells where photos show which cars stand there
 for (const [x0, z0, x1, z1, nx, nz, d] of parked.bays) map.areas.push({ k: 'parking', bay: 1, p: [x0, z0, x1, z1, x1 + nx * d, z1 + nz * d, x0 + nx * d, z0 + nz * d] });
 const RANGE = 4;                                            // metres either side stored in a byte
