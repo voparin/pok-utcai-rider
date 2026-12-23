@@ -20,3 +20,9 @@ export function lookFor(b, i, list) { // unphotographed neighbours borrow from t
   if (LOOKS[i]) return LOOKS[i]; if (!b.c) return brown; let best = [1e9, red];
   for (const k in LOOKS) { const o = list[k]; if (!o || !o.c || (o.l >= 10) !== (b.l >= 10)) continue; const d = Math.hypot(o.p[0] - b.p[0], o.p[1] - b.p[1]); if (d < best[0]) best = [d, LOOKS[k]]; } return best[1];
 }
+// Garage doors in the order they stand along a wall, left to right from outside, where photos show every one (key as in layouts.js); null = not seen, stays as the rule paints it
+const DK = '#1f4f3b', KH = '#7d8054', OL = '#3f4a33', GN = '#5b8f4c';
+export const GARAGE_DOORS = {
+  '118_34': [null, DK, '#6f8a3e', '#9a9365', '#86a877', '#2ba3ad', '#a9bdb8', '#3f6470', DK, '#9a9365', DK, OL, GN, DK, KH, KH], // Malomkerék utca, photos of 2025-26
+  '113_4': [DK, KH, DK, KH, KH, '#6b4426', KH, KH],
+};
