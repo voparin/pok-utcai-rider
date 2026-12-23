@@ -1,7 +1,7 @@
 // Street furniture at positions recognised in the 2023-26 street photos (src/things.json); shapes and colours follow the photos.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { map, pts, rng, road, path, bld, parking, play, obstacles, addObstacle, BOUNDS, DRIVE, polySD } from './geo.js';
+import { map, pts, rng, road, path, bld, parking, play, obstacles, addObstacle, BOUNDS, DRIVE, polySD, inBank } from './geo.js';
 import { box, tint, instanced } from './buildings.js';
 import { canvas, tex } from './textures.js';
 import things from './things.json';
@@ -11,7 +11,7 @@ const inB = (x, z) => x > BOUNDS.x0 && x < BOUNDS.x1 && z > BOUNDS.z0 && z < BOU
 const RAIL = map.rail.filter(w => w.k === 'light_rail').flatMap(w => { const p = pts(w.p); return p.slice(1).map((q, i) => [...p[i], ...q]); }).filter(s => Math.min(s[1], s[3]) < 460 && Math.max(s[1], s[3]) > -600);
 const rails = (x, z) => { let d = 9; for (const [a, b, c, e] of RAIL) { const u = c - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); d = Math.min(d, Math.hypot(x - a - u * t, z - b - v * t)); } return d; };
 export function settle(x, z, { rd = .45, wall = .5, walk = -9 } = {}) {
-  if (!inB(x, z)) return null; const e = .5, f = (X, Z) => Math.min(road(X, Z) - rd, bld(X, Z) - wall, path(X, Z) - walk, rails(X, Z) - 2.7);
+  if (!inB(x, z) || inBank(x, z, .2)) return null; const e = .5, f = (X, Z) => Math.min(road(X, Z) - rd, bld(X, Z) - wall, path(X, Z) - walk, rails(X, Z) - 2.7);
   for (let i = 0; i < 26; i++) { const v = f(x, z); if (v >= 0) return [x, z]; const gx = f(x + e, z) - f(x - e, z), gz = f(x, z + e) - f(x, z - e), l = Math.hypot(gx, gz); if (l < 1e-3) return null; const s = Math.min(.6, -v + .05); x += gx / l * s; z += gz / l * s; } return null;
 }
 const toward = (x, z, fn) => { let b = [1e9, 0]; for (let a = 0; a < 6.28; a += .26) { const d = fn(x + Math.sin(a) * 2.4, z + Math.cos(a) * 2.4); if (d < b[0]) b = [d, a]; } return b[1]; };
@@ -44,11 +44,12 @@ function trafficSigns(scene) {
   const t = tex(c), front = new T.MeshStandardMaterial({ map: t, alphaTest: .5, roughness: .45 }), back = new T.MeshStandardMaterial({ map: t, alphaTest: .5, color: '#000', emissive: '#6d7173', emissiveIntensity: .35, side: T.BackSide, roughness: .6 }); const A = new T.Mesh(G, front); A.castShadow = false; scene.add(A, new T.Mesh(G, back));
   instanced(scene, cyl(.03, 1, 0, 0, 0, 6), new T.MeshStandardMaterial({ color: '#8f9492', metalness: .5, roughness: .5 }), posts.map(p => ({ x: p.x, z: p.z, s: [1, 2 + .7 * p.n, 1] }))); return posts.length;
 }
+const HYDRANTS = [[271, -81], [385, -178], [114, -158], [-471, 2]]; // OpenStreetMap points, each also seen on a panorama
 export function createStreet(scene, vc) {
   const r = rng(303), iron = '#1c1f21', free = (l, d) => l.filter((a, i) => l.every((b, j) => j >= i || Math.hypot(a.x - b.x, a.z - b.z) > d)), put = (L, o, rot, ob) => free(L.map(q => { const s = settle(q[0], q[1], o); return s && { x: s[0], z: s[1], r: rot(s[0], s[1], q) }; }).filter(Boolean), 1.2).map(q => { if (ob) addObstacle(q.x, q.z, ob, 'post'); return q; });
   trafficSigns(scene);
   // red hydrants with a chrome cap ring
-  instanced(scene, mergeGeometries([tint(cyl(.09, .78), '#a81f1d'), tint(cyl(.13, .06, 0, 0, 0), '#7c1917'), tint(cyl(.125, .2, 0, .62, 0), '#b32320'), tint(new T.SphereGeometry(.12, 10, 6, 0, 6.3, 0, 1.6).translate(0, .82, 0), '#a81f1d'), tint(new T.CylinderGeometry(.05, .05, .34, 8).rotateZ(Math.PI / 2).translate(0, .7, 0), '#b9bcbc')].map(g => g.index ? g.toNonIndexed() : g)), vc, put(things.hydrants, { rd: .6, walk: .1 }, () => 0, .12));
+  instanced(scene, mergeGeometries([tint(cyl(.09, .78), '#a81f1d'), tint(cyl(.13, .06, 0, 0, 0), '#7c1917'), tint(cyl(.125, .2, 0, .62, 0), '#b32320'), tint(new T.SphereGeometry(.12, 10, 6, 0, 6.3, 0, 1.6).translate(0, .82, 0), '#a81f1d'), tint(new T.CylinderGeometry(.05, .05, .34, 8).rotateZ(Math.PI / 2).translate(0, .7, 0), '#b9bcbc')].map(g => g.index ? g.toNonIndexed() : g)), vc, put([...things.hydrants, ...HYDRANTS], { rd: .6, walk: .1 }, () => 0, .12));
   // cabinets, transformer stations, green shafts and one site toilet, each where photos show it: [w, h, d, colour, roof]
   const CAB = { big: [1.25, 1.35, .42, '#b4b6ae'], small: [.72, 1.05, .32, '#bdbeb5'], triple: [2.6, 1.5, .5, '#b4b6ae'], station: [4, 2.2, 2, '#c9c4b2'], shaft: [1.7, 3.1, 1.5, '#4c7a45'], toilet: [1.15, 2.25, 1.15, '#2f8a5b'] };
   const cab = things.boxes.map(([x, z, k]) => { const [w, h, d, c] = CAB[k], q = settle(x, z, { rd: d / 2 + .2, wall: k === 'shaft' ? .1 : d / 2 + .1, walk: k === 'station' ? .4 : .1 }); if (!q) return null; for (const o of w > 1.5 ? [-w / 3, w / 3] : [0]) { const a = facing(...q); addObstacle(q[0] + Math.cos(a) * o, q[1] - Math.sin(a) * o, Math.max(.3, d / 2), 'post'); } return { x: q[0], z: q[1], r: facing(...q), s: [w, h, d], c, k }; }).filter(Boolean);
@@ -70,7 +71,7 @@ export function createStreet(scene, vc) {
     for (const k in KIND) { const l = P.filter(b => b.k === k); instanced(scene, KIND[k], vc, l); l.forEach(b => addObstacle(b.x, b.z, k === 'tub' ? .7 : .22, 'bin')); }
     const LID = ['#1f5fa8', '#1f5fa8', '#e0b41e', '#2d3133'], wb = P.filter(b => b.k === 'wheelie' || b.k === 'green').flatMap(b => Array.from({ length: b.n }, (_, i) => { const o = (i - (b.n - 1) / 2) * .68; return { x: b.x + Math.cos(b.r) * o, z: b.z - Math.sin(b.r) * o, r: b.r, c: b.k === 'green' ? '#2c6b45' : LID[(r() * 4) | 0], green: b.k === 'green' }; })).filter(b => bld(b.x, b.z) > .2), body = mergeGeometries([box(.56, .86, .62, 0, .56, 0), box(.5, .12, .5, 0, .1, 0)]);
     instanced(scene, body, new T.MeshStandardMaterial({ roughness: .75 }), wb.map(b => ({ ...b, c: b.green ? '#2c6b45' : '#24282a' }))); instanced(scene, box(.6, .07, .72, 0, 1.02, .02), new T.MeshStandardMaterial({ roughness: .6 }), wb); wb.forEach(b => addObstacle(b.x, b.z, .34, 'bin'));
-    const gl = P.filter(b => b.k === 'glass').flatMap(b => ['#2f6fc0', '#e0b41e', '#e9e9e4', '#2c6b45'].map((c, i) => ({ x: b.x + Math.cos(b.r) * (i - 1.5) * 1.5, z: b.z - Math.sin(b.r) * (i - 1.5) * 1.5, r: b.r, c }))); instanced(scene, mergeGeometries([cyl(.6, 1.35, 0, 0, 0, 14).toNonIndexed(), new T.SphereGeometry(.6, 14, 6, 0, 6.3, 0, 1.57).scale(1, .55, 1).translate(0, 1.35, 0).toNonIndexed()]), new T.MeshStandardMaterial({ roughness: .6 }), gl); gl.forEach(b => addObstacle(b.x, b.z, .65, 'bin')); }
+    const gl = P.filter(b => b.k === 'glass').flatMap(b => ['#2f6fc0', '#e0b41e', '#e9e9e4', '#2c6b45'].map((c, i) => ({ x: b.x + Math.cos(b.r) * (i - 1.5) * 1.5, z: b.z - Math.sin(b.r) * (i - 1.5) * 1.5, r: b.r, c }))).map(b => { const q = settle(b.x, b.z, { rd: .7, wall: .7 }); return q && { ...b, x: q[0], z: q[1] }; }).filter(Boolean); instanced(scene, mergeGeometries([cyl(.6, 1.35, 0, 0, 0, 14).toNonIndexed(), new T.SphereGeometry(.6, 14, 6, 0, 6.3, 0, 1.57).scale(1, .55, 1).translate(0, 1.35, 0).toNonIndexed()]), new T.MeshStandardMaterial({ roughness: .6 }), gl); gl.forEach(b => addObstacle(b.x, b.z, .65, 'bin')); }
   // plain concrete poles that carry only wires
   const pol = put(things.poles, { rd: .5, wall: .8, walk: .1 }, () => r() * 3, .14); instanced(scene, mergeGeometries([new T.CylinderGeometry(.09, .16, 8.2, 6).translate(0, 4.1, 0), box(1.1, .08, .08, 0, 7.9, 0)].map(g => g.toNonIndexed())), new T.MeshStandardMaterial({ color: '#8d857a', roughness: .95 }), pol);
   clockSquare(scene, vc); fences(scene, vc);
@@ -98,5 +99,5 @@ const STONES = [[12.2, 96.6], [12, 98.8], [54.3, 77.4], [55.7, 77.5], [57.1, 77.
 export function bollards(scene) {
   const L = things.bollards.map(([x, z]) => settle(x, z, { rd: .12, wall: .3 })).filter(Boolean).map(([x, z]) => ({ x, z })), wood = L.filter(q => q.x > -160 && q.x < -100 && q.z > 0 && q.z < 115), green = L.filter(q => !wood.includes(q)); L.forEach(q => addObstacle(q.x, q.z, .07, 'post'));
   instanced(scene, mergeGeometries([cyl(.045, .95), new T.SphereGeometry(.07, 8, 6).translate(0, 1, 0)]), new T.MeshStandardMaterial({ color: '#173c2b', roughness: .5 }), green); instanced(scene, cyl(.075, .95), new T.MeshStandardMaterial({ color: '#9a4f22', roughness: .8 }), wood);
-  instanced(scene, mergeGeometries([new T.CylinderGeometry(.13, .19, .42, 9).translate(0, .21, 0), new T.SphereGeometry(.135, 9, 5, 0, 6.3, 0, 1.5).scale(1, .6, 1).translate(0, .41, 0)]), new T.MeshStandardMaterial({ color: '#b9b2a0', roughness: 1 }), STONES.map(([x, z]) => ({ x, z }))); STONES.forEach(([x, z]) => addObstacle(x, z, .2, 'post'));
+  instanced(scene, mergeGeometries([new T.CylinderGeometry(.13, .19, .42, 9).translate(0, .21, 0), new T.SphereGeometry(.135, 9, 5, 0, 6.3, 0, 1.5).scale(1, .6, 1).translate(0, .41, 0)]), new T.MeshStandardMaterial({ color: '#b9b2a0', roughness: 1 }), STONES.map(([x, z]) => ({ x, z }))); STONES.forEach(([x, z]) => addObstacle(x, z, .2, 'stone'));
 }

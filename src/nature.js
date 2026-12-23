@@ -1,6 +1,7 @@
+import { bankY } from './bank.js'; import { height } from './terrain.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { map, pts, rng, isGrass, road, path, bld, placed, wood, pitch, play, dirt, parking, addObstacle, mobile, BOUNDS, OX, OZ, SIZE } from './geo.js';
+import { track, map, pts, rng, isGrass, road, path, bld, placed, wood, pitch, play, dirt, parking, addObstacle, mobile, BOUNDS, OX, OZ, SIZE } from './geo.js';
 import { barkTex } from './textures.js';
 import { photo } from './photos.js';
 import { tint } from './buildings.js';
@@ -38,10 +39,10 @@ const Q = new URLSearchParams(location.search), CROWN = +(Q.get('crown') || 1.5)
 export function createNature(scene) {
   const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], spruce: [], thuja: [], plum: [], golden: [], willow: [], juniper: [], bush: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
   const near = (x, z, d) => { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const t of grid.get(((x / 4 | 0) + i) + ',' + ((z / 4 | 0) + j)) || []) if (Math.hypot(t[0] - x, t[1] - z) < d) return true; return false; };
-  const put = (k, x, z, s = .8 + r() * .45) => { placed.push([SPEC[k].h ? 'tree' : 'bush', x, z, SPEC[k].h ? SPEC[k].trunk * s : SPEC[k].rx * s * .9]); T_[k].push({ x, z, s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
+  const put = (k, x, z, s = .8 + r() * .45) => { if (track(x, z) < 1.62 + (SPEC[k].h ? SPEC[k].trunk * s : SPEC[k].rx * s * .9)) return; placed.push([SPEC[k].h ? 'tree' : 'bush', x, z, SPEC[k].h ? SPEC[k].trunk * s : SPEC[k].rx * s * .9]); T_[k].push({ x, z, y: bankY(x, z, height(x, z)), s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
   // a shrub stays clear of pavements, roads and parked cars: moved back a little and made narrower, never lower; left out where there is no room
   const cars = new Map(); for (const q of placed) if (q[0] === 'car') { const k = (q[1] >> 3) + ',' + (q[2] >> 3); if (!cars.has(k)) cars.set(k, []); cars.get(k).push(q); }
-  const free = (x, z) => { let d = Math.min(path(x, z), road(x, z), parking(x, z), bld(x, z)); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const [, a, b, h, L, W] of cars.get(((x >> 3) + i) + ',' + ((z >> 3) + j)) || []) { const e = x - a, f = z - b, u = Math.max(0, Math.abs(e * Math.sin(h) + f * Math.cos(h)) - L / 2), v = Math.max(0, Math.abs(e * Math.cos(h) - f * Math.sin(h)) - W / 2); d = Math.min(d, Math.hypot(u, v)); } return d; };
+  const free = (x, z) => { let d = Math.min(path(x, z), road(x, z), parking(x, z), bld(x, z), track(x, z) - 1.6); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const [, a, b, h, L, W] of cars.get(((x >> 3) + i) + ',' + ((z >> 3) + j)) || []) { const e = x - a, f = z - b, u = Math.max(0, Math.abs(e * Math.sin(h) + f * Math.cos(h)) - L / 2), v = Math.max(0, Math.abs(e * Math.cos(h) - f * Math.sin(h)) - W / 2); d = Math.min(d, Math.hypot(u, v)); } return d; };
   const shrub = (x, z, s) => { if (x > 2 && x < 25 && z > -136 && z < -93) return; /* the garden between the gyms has only grasses (fitness.js) */ let d = free(x, z); for (let k = 0; k < 5 && d < s * .9 - .1; k++) { const e = .3, gx = free(x + e, z) - free(x - e, z), gz = free(x, z + e) - free(x, z - e), l = Math.hypot(gx, gz); if (l < .05) break; const X = x + gx / l * .25, Z = z + gz / l * .25, n = free(X, Z); if (n <= d) break; x = X; z = Z; d = n; } const w = Math.min(s, (d + .1) / .9); if (w < .47) return; put('bush', x, z, w); T_.bush.at(-1).h = s; return [x, z]; };
   const pick = (x, z) => { const q = r(), p = Math.sin(x * .011) + Math.cos(z * .013); return p > 1.4 && q < .3 ? 'poplar' : q < .66 ? 'broad' : q < .78 ? 'birch' : q < .9 ? 'pine' : q < .97 ? 'willow' : 'poplar'; };
   const calm = (k, x, z) => (k === 'pine' || k === 'willow') && Math.min(path(x, z), road(x, z), dirt(x, z)) < (k === 'pine' ? 3.7 : 5.5) ? 'birch' : k;   // no low branches over paths
@@ -79,7 +80,7 @@ export function createNature(scene) {
     if (Math.hypot(cam.x - last.x, cam.z - last.y) < 6) return; last.set(cam.x, cam.z);
     for (const s of sets) {
       let a = 0, b = 0; const lim = s.bush ? (mobile ? 90 : 190) : 1e9;
-      for (const t of s.list) { const d = Math.hypot(t.x - cam.x, t.z - cam.z); if (d > lim) continue; const nr = d < (s.bush ? D * .6 : D) && a < s.nN; o.position.set(t.x, 0, t.z); o.rotation.y = t.r; o.scale.set(t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.s * s.wide); o.updateMatrix(); c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); const i = nr ? a++ : b++, L = nr ? s.nL : s.fL, K = nr ? s.nT : s.fT; L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); K?.setMatrixAt(i, o.matrix); }
+      for (const t of s.list) { const d = Math.hypot(t.x - cam.x, t.z - cam.z); if (d > lim) continue; const nr = d < (s.bush ? D * .6 : D) && a < s.nN; o.position.set(t.x, t.y, t.z); o.rotation.y = t.r; o.scale.set(t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.s * s.wide); o.updateMatrix(); c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); const i = nr ? a++ : b++, L = nr ? s.nL : s.fL, K = nr ? s.nT : s.fT; L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); K?.setMatrixAt(i, o.matrix); }
       for (const [m, n] of [[s.nL, a], [s.nT, a], [s.fL, b], [s.fT, b]]) if (m) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     }
   };

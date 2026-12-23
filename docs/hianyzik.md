@@ -18,15 +18,12 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Piros tűzcsap a szervizút mellett: kb. 80, 214 (a meglévőkkel összevetendő)
 - [ ] Szomorúfűzek: kb. 112, 206 és 82, 206 (a játékban általános lombos fák)
 - [ ] Betonmedrű patak ferde oldalfalakkal és vízzel, a távvezeték mentén: kb. -408, 269-től keletre (360°-os képen jól látszik)
-- [ ] Vasúti töltés terméskő támfallal, zöld felsővezeték-oszlopokkal, a távvezetéktől délre
 - [ ] Rácsos vízelvezető a járda mellett és fehér kerítés: kb. -63, 239
 - [ ] 8/B kapu sötétzöld ferde lécekkel, fehér kerítésfal: kb. 142, 235
 - [ ] Térkövezett megállótér és fémkorlát a buszváró mögött: kb. -441, 158 (a játékban fű)
 
 ## Fedetlen helyek átnézése (tools/gapsheets.py, 59 lap, laponként 20 kép; a hely kb. 2–7 m pontos)
-Átnézve: 0–27. lap
-- [ ] Zöld acél vasúti híd a Szentendrei út fölött, kőburkolatú pillérekkel, zöld lépcsővel a peronhoz: kb. -480, 270. Pontos forrás: OSM 517909109 (híd körvonala), 386310472 (lépcső, 33 fok), 386310476 (járda); 360°-os képeken mérve: gerenda alja 5,0 m, teteje 5,6 m, korlát 6,6 m
-- [ ] Vasúti töltés két gyalogos-aluljáróval, boltíves átjáró: kb. -499, 250 és -446, 294
+Átnézve: mind az 59 lap (1179 kép; a 0,25 alatti minőségű és a szomszédjával egyező képek kimaradtak)
 - [ ] HÉV-peron: vörös-sárga szegélysáv, térkő, padok, zöld oszlopok, hullámtetős váró, betonlábas drótkerítés a sínek mellett: kb. -497, 110-től -482, 240-ig
 - [ ] Csőkorlát a Szentendrei út középső sávja mellett: kb. -495, 86-tól -481, 129-ig
 - [ ] Karos jelzőlámpák: kb. -497, 33 és -454, 280
@@ -61,7 +58,6 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Karózott fiatal fák a sétány mellett: kb. -386, -173 és -361, -166
 - [ ] Terülő boróka téglaszegélyű ágyásban: kb. -398, -92 és -387, -83
 - [ ] Szomorúfűzek a füvön: kb. -378, -91
-- [ ] Támfal szürke téglából a Pók utca déli oldalán, fölötte bozótos vasúti töltés zöld felsővezeték-oszlopokkal: kb. -384, 291-től -247, 308-ig (OSM: 338 m támfal)
 - [ ] Betonfal az utca északi oldalán (patakpart), elötte füves-földes sáv: kb. -373, 289-től -267, 307-ig
 - [ ] Fém korlát betonlábazaton: kb. -378, 308
 - [ ] Alacsony fa gerendakorlát (rönk két cölöpön) az utak és parkolók szélén: kb. -325, -39; -292, 25; -289, 9; -263, 28; -261, 3; -301, -73; -281, -58; -275, -33; -268, -50; -254, -111; -336, 83
@@ -99,3 +95,60 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Pingpongasztalok: kb. -114, -45
 - [ ] Gyeprácsos parkolók: kb. -117, -140; -89, -162; -195, -105
 - [ ] Piros tűzcsap: kb. -176, -287
+- [ ] Piros téglaburkolatú, kék-sárga loggiás négyemeletes házak: kb. -114, -362; -44, -353; -8, -390; kék korlátos ház: kb. -146, -329
+- [ ] Nyírt sövények a lapburkolatú járdák mellett: kb. -67, -363; -76, -342; -80, -320; -12, -403; 1, -106; -72, 75; -65, 90
+- [ ] Piros téglás kis műszaki épület: kb. -65, -250
+- [ ] Óvoda zöld pálcás kerítéssel, zöld árnyékolós tárolóval: kb. -53, -93; -30, -91
+- [ ] Szintkülönbség miatti betonszegélyű ágyások a téren: kb. -25, -184; -1, -173
+- [ ] Zöld, gömbfejű pollerek: kb. -48, -165; 1, -106; 15, -90
+- [ ] Piros-fehér parkolásgátló korlát: kb. -1, -173
+- [ ] Fehér pálcás-mintás betonkerítés a lejtő szélén: kb. -71, 199; -61, 194; -10, 206
+- [ ] Barna fa erkélymellvédes, garázsos házak nyeregtetős kapuelőtetővel, előttük gyeprács: kb. -8, 60; 52, 134; 51, 58; 72, 49
+- [ ] Fekete pálcás iskolakerítés zöld hálóval, sportpályával: kb. 33, -146; 59, -145; 73, -144; 48, -267
+- [ ] Iskola tornaterme üvegsávos fallal: kb. 43, -147
+- [ ] Piros-kék hinta a füves játszótéren: kb. 69, -160
+- [ ] Barna kerti faházak a kerítés mögött: kb. 80, -262
+- [ ] Zöld konténer fém kerettel: kb. 110, -258
+- [ ] Piros tűzcsapok: kb. -72, -169; -8, -159; 71, 212; 68, -138
+- [ ] Fehér deszkás pad: kb. 72, 102
+- [ ] Kertes házak kerítései: kb. -114, -395; -122, -403; 9, -340; 21, -358; 39, -271; 148, -395; 136, -385; 138, -340
+- [ ] X-mintás alacsony barna fakerítés a Lőpormalom utcánál: kb. 216, 77; 237, 87; 231, 93; rövid darab: 221, -58
+- [ ] Piros háromszög oromzatú kapuelőtető („3. Vízimolnár köz”): kb. 231, 176; piros előtetők: 219, -221; 210, -164; 288, -213
+- [ ] Szeméttároló bódék a lépcsők mellett, házanként más színnel (bézs, zöld, barna): kb. 209, -8; 171, -73; 270, -113; 282, -94; 284, 23; 224, -177; 234, -111
+- [ ] Világoszöld garázskapu: kb. 207, 11; piros garázssorok: kb. 232, 88; 251, -244; 165, -175; zöldek: 278, 67; 275, 85
+- [ ] Zöld szellőzőoszlop (magas zöld cső): kb. 208, 17; 87, -83; 287, -71; -105, -99; 75, -68
+- [ ] Nyírt sövények: kb. 129, -100; 146, -78; 288, -141; 297, -185; 292, 165; 291, -157
+- [ ] Kertfal és zöld kapu a földszinti kertnél: kb. 149, -96 és 159, -80; magas deszkafal: kb. 318, -56; sötét léckerítés: kb. 265, -31
+- [ ] Vérszilvák: kb. 153, 224; 92, 307; 127, 304; 165, 300; 286, -82; 288, -127
+- [ ] Bringaút-felfestés és szaggatott középvonal az úton: kb. 169, -257; 209, -256; 292, -259
+- [ ] Fekete pálcás kerítés villanyszekrénnyel: kb. 153, 144
+- [ ] Fa gerendakorlát és sárga csőkorlát: kb. 198, -55; 286, -176; 293, -131
+- [ ] Virágláda az út közepén: kb. 305, -38; kövekkel kirakott ágyás: kb. 198, -68
+- [ ] Zöld kerítéses játszótér: kb. 240, -52
+- [ ] Barna pálcás/deszkás kerítés fehér oszlopokkal az Őrlő utca déli végén: kb. 91, 229; 88, 249; 93, 266; kettős villanyoszlop: kb. 89, 283 és 87, 265
+- [ ] Barna falú, tégla-lábazatú új társasház a Pók utcában: kb. 272, 250 és 253, 288
+- [ ] Piros tűzcsapok: kb. 89, 195; 190, -265; 319, -243; 282, -94; 288, -127
+- [ ] Kertes házak kerítései: kb. 202, -296-tól 222, -414-ig; 246, -248; 304, -360 (sárga); 295, -286; 296, -312; 304, -269
+- [ ] Utcanévtábla fehér csőkereten: kb. 203, -92; 280, 132; 120, -290; fa keretes irányjelző: kb. 122, -100
+- [ ] Fa cölöpsor a Pók utca déli szélén: kb. 299, 265-től 432, 211-ig
+- [ ] Vörös téglás kerítés, kapuépületek és tetős társasházak a Pók utca déli oldalán: kb. 346, 256; 384, 248; 371, 232; 441, 249
+- [ ] Óvoda zöld pálcás kerítéssel betonlábazaton, faházzal: kb. 330, 1; 331, 17; 390, -18; 392, -66; 396, -36
+- [ ] Barna léckerítés a földszinti kerteknél: kb. 331, -72; 383, -42; 401, -51
+- [ ] Sárgás ház kék-narancs csíkokkal, szürke erkélytömbökkel: kb. 372, 81; 384, 84; 428, 142; 435, 106
+- [ ] Zöld korlátos kettős lépcső: kb. 368, 64 és 376, 62; piros korlátos lépcsők: kb. 427, -194; 424, -171; 421, -148
+- [ ] Zöld bódék a lépcsők mellett: kb. 360, -70; 360, -111; 360, -122; 357, -95; 350, -161
+- [ ] Trafóház plakáttal: kb. 445, 48
+- [ ] Narancssárga sorompó, sövénnyel szegett parkoló a Nánási út keleti oldalán: kb. 456, -142
+- [ ] Fehér kövek az út szélén: kb. 447, 307; 452, 279; 456, 294
+- [ ] Csőkorlátok a gyalogutaknál: kb. 446, 154; 458, 156; 449, 171
+- [ ] Vendéglő árkádos földszinttel, piros cseréptetővel; mellette piros ernyős büfé: kb. 470, 230 és 455, 225
+- [ ] Beton villanyoszlopok légvezetékkel a Nánási út mellett: kb. 432, -13; 438, 39; 456, -80; 439, -35
+- [ ] Gyalogosátkelő táblákkal: kb. 424, -69 és 458, -52
+- [ ] Lila irányjelző tábla: kb. 428, -66
+- [ ] Kőlapos ösvények a belső udvaron: kb. 402, -205; 424, -189; 421, -148
+- [ ] Piros tűzcsapok: kb. 330, 45; 404, -205; 420, -238
+- [ ] Kertes házak kerítései: kb. 387, -276; 387, -290; 390, -307; 393, -323; 396, -361; 398, -380; 455, -268 (szürke lamellás); 417, -226; 414, -383 (vörösbarna)
+- [ ] Vasút, ami a megépített töltésből és hidakból még hiányzik: felsővezeték-oszlopok és vezeték a töltésen; a boltív előtti alacsony, íves betonfal és a járda teljes szélességű aszfaltja (-449, 281); ejtőcső a híd sarkán (-453, 286); zajvédő táblák a gyaloghídon (-497, 277); az állomás lépcsői és teteje pontos magassággal (-540, 287; most a fotó alapján becsült); a déli peron széle; a keleti híd a 284, 418 körül és azon túl a vágány (nincs róla 360°-os kép)
+- [ ] Állomási lámpák és jelzők, amelyek a töltésen állnak (kb. -526, 269; -509, 280; -433, 294; -418, 296): a helyük a talajszintre volt számolva, ezért most nem látszanak
+- [ ] Térképen szereplő, fotón nem látott tűzcsapok: -32, -157; -327, -66; 430, 163; fotó nélkül: 120, -117
+- [ ] Két kőgomba az Őrlő utcánál: kb. 92, 228 és kerítés fekete pálcákkal a -391, 330 környékén (a játékban drótháló)

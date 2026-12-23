@@ -1,9 +1,9 @@
-// The 132 kV line Kaszásdűlő-Angyalföld south of the estate. Tower positions: OpenStreetMap; shape and height (23 m) measured on two panoramas of tower 10.
+// The 132 kV line Kaszásdűlő-Angyalföld south of the estate. Tower positions: OpenStreetMap (the second one 2.4 m further north, read from two panoramas); shape and height (23 m) measured on two panoramas of tower 10.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { addObstacle, map, road } from './geo.js';
 import { box, tint } from './buildings.js';
-export const TOWERS = [[-522.9, 257.6], [-393.1, 280.4], [-183.8, 295.7], [-21.4, 321.5], [166.9, 351.4], [335.1, 378.5], [552.8, 453.9]];
+export const TOWERS = [[-522.9, 257.6], [-393, 278], [-183.8, 295.7], [-21.4, 321.5], [166.9, 351.4], [335.1, 378.5], [552.8, 453.9]];
 const H = 23, ARMS = [[19.7, 2.7], [16.4, 3.3], [13.2, 2.7]], half = y => y < 11.5 ? 2.5 - 1.75 * y / 11.5 : .75 - .15 * (y - 11.5) / 11.5;
 const bar = (a, b, r = .045) => { const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), l = d.length(); return new T.CylinderGeometry(r, r, l, 4, 1, true).translate(0, l / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(A.x, A.y, A.z); };
 function tower() { // arms point along x; the line runs along z

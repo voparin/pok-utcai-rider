@@ -3,6 +3,8 @@ import raw from './map.json';
 import parked from './parked.json';
 import { WALLS, bays } from './layouts.js';
 import fix from './ground.json';
+import { bankY, TUNNELS } from './bank.js';
+import { height } from './terrain.js';
 export const map = raw;
 export const pts = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
 { const to = new Map(fix.moves.map(([a, b, c, d]) => [a + ',' + b, [c, d]])); for (const r of raw.roads) { const w = fix.widths[r.p[0] + ',' + r.p[1]]; if (w && r.k === 'footway') r.w = w; if (r.k === 'footway' || r.k === 'path') for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } } } // footways where photos show them (tools/ground.py)
@@ -37,6 +39,12 @@ const gone = new Set(fix.drop.map(c => c.join())); export const parkedCars = par
 export const FIT = { black: [5.4, -130, 8, -131.6, 9.6, -134, 18, -134.2, 21, -131, 22.4, -125.5, 21.6, -120.6, 17.2, -120.6, 15.6, -122.8, 8.6, -122.8, 5.4, -124], red: [13.6, -93.6, 24.3, -93, 24.6, -86.4, 14, -86.2],
   beds: [[12.6, -136.6, 20.6, -136.6, 22.6, -132, 21.4, -131.4, 18.4, -134.6, 12.6, -134.6], [2.6, -133.4, 7, -133, 7.4, -131.8, 5, -130.4, 2.8, -130.6], [7.4, -122.4, 15.4, -122.4, 16.6, -120.2, 15, -116.6, 9, -118.6], [11.6, -111, 13.6, -111, 15.4, -106.4, 17, -102, 15.2, -101.6, 13, -106], [17, -112, 19, -111, 19, -106.6, 21.4, -103.4, 20, -103.4, 17.8, -107.6], [21.8, -101, 23.4, -101, 23, -95, 21.4, -95]] };
 map.areas.push({ k: 'play', open: 1, p: FIT.black }, { k: 'play', open: 1, p: FIT.red }); map.roads.push({ k: 'footway', w: 2.2, p: [19.4, -121, 17.6, -115.4, 15.2, -112, 16.7, -107.6, 18.6, -103, 19.6, -98, 19.4, -93.2] }, { k: 'footway', w: 2.4, p: [7.6, -141.4, 10.8, -134] }, { k: 'footway', w: 1.6, p: [1.2, -129.2, 5.6, -128.6] });
+map.roads.push({ k: 'footway', w: 2.4, n: '', p: [-512, 269.5, -516.5, 296.4] }, { k: 'footway', w: 2.4, n: '', p: [-508.2, 270, -512.9, 297.4] }); // foot tunnels under the railway
+// platforms, stairs and walks up on the railway are not ground: src/railway.js draws them at their own height
+export const inBank = (x, z, h = .4) => bankY(x, z, height(x, z)) > h, inTunnel = (x, z) => TUNNELS.some(([a, b, c, d]) => { const t = (z - b) / (d - b); return t > -.1 && t < 1.1 && Math.abs(x - a - (c - a) * t) < 1.6; });
+{ const up = r => { if (!["footway", "steps", "path"].includes(r.k)) return false; const p = pts(r.p); if (Math.abs(p[0][1] - 264.8) < .1 && Math.abs(p[0][0] + 487.2) < .2 || Math.abs(p[0][0] + 489.7) < .3 && Math.abs(p[0][1] - 278.2) < .2) return true; return p.slice(1).some((b, i) => [.15, .35, .5, .65, .85].some(t => { const x = p[i][0] + (b[0] - p[i][0]) * t, z = p[i][1] + (b[1] - p[i][1]) * t; return inBank(x, z) && !inTunnel(x, z); })); };
+  for (let i = map.roads.length - 1; i >= 0; i--) if (up(map.roads[i])) map.roads.splice(i, 1);
+  for (const b of map.b) if (b.k !== 'roof' && b.a < 120 && inBank(b.p[0], b.p[1]) && inBank(b.p[4], b.p[5])) b.k = 'roof', b.up = 1; } // canopy and lift of the station
 const RANGE = 4;                                            // metres either side stored in a byte
 export const mobile = matchMedia('(pointer:coarse)').matches;
 export const N = mobile ? 2048 : 3072;
@@ -117,6 +125,8 @@ export function graph(filter) {
   return [...nodes.values()];
 }
 const PARK = [[12, 95], [28, 97], [55, 77.8], [79, 103], [89.6, 105.8], [89.6, 111], [78, 111], [50, 130.4], [46, 130], [27, 104], [12, 101]];
+const SEG = map.rail.flatMap(w => { const p = pts(w.p); return p.slice(1).map((q, i) => [...p[i], ...q]); }).filter(s => Math.min(s[0], s[2]) < 720 && Math.max(s[0], s[2]) > -720 && Math.min(s[1], s[3]) < 640 && Math.max(s[1], s[3]) > -680);
+export const track = (x, z) => { let d = 9; for (const [a, b, c, e] of SEG) { const u = c - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); d = Math.min(d, Math.hypot(x - a - u * t, z - b - v * t)); } return d; }; // metres to the nearest railway line
 export const noCars = (x, z) => x > 11 && x < 91 && z > 77 && z < 131 && polySD(PARK, x, z) < 0; // the small park on Sulyok utca
 // Spatial hash of round obstacles (trees, parked cars, posts).
 const cells = new Map(), CS = 8;
