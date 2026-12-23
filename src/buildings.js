@@ -3,7 +3,7 @@ import { SIGNS, EXTRA, NONE, paint as paintSign } from './signs.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { map, rng, addObstacle, road, parking, path, polySD, bld, mobile, streets } from './geo.js';
 import { facadeAtlas, CELL as C, canvas, tex } from './textures.js';
-import { lookFor, MARKET, OWN } from './looks.js';
+import { lookFor, MARKET, OWN, GARAGE_DOORS } from './looks.js';
 import { bays, storeys, FLATS } from './layouts.js';
 import { height, standalone, LOW } from './terrain.js'; import { createFronts, front } from './southrow.js';
 import things from './things.json';
@@ -82,6 +82,7 @@ export function createBuildings(scene, noise) {
       const ux = dx / len, uz = dz / len, nx = uz, nz = -ux, n = Math.max(1, Math.round(len / 3.1)), w = len / n;
       const mx = (a[0] + e[0]) / 2 + nx * 5, mz = (a[1] + e[1]) / 2 + nz * 5, toRoad = Math.min(road(mx, mz), parking(mx, mz)) < 2.5, toPath = path((a[0] + e[0]) / 2 + nx * 2.5, (a[1] + e[1]) / 2 + nz * 2.5) < 2, rot = Math.atan2(nx, nz);
       const LAY = bays((id - 1) + '_' + i, len), UP = { W: 'wide', N: 'narrow', F: 'narrow2', P: 'pair', H: 'house', B: 'balcony', _: 'blank' }, GR = { g: C.garage, d: C.door, w: C.gwin, v: C.gvent, s: C.shop, _: C.gblank, n: C.gwin };
+      let nth = 0; const seen = GARAGE_DOORS[(id - 1) + '_' + i] || [];
       const railC = LK?.u ? new T.Color(LK.u).toArray() : null;
       const todo = LAY ? [...LAY[0].map(q => [q[0], q[1], q[2], 1]), ...LAY[1].map(q => [q[0], q[1], q[2], 0])] : Array.from({ length: n }, (_, j) => [j * w, j * w + w, '', 2]);
       for (let j = 0; j < todo.length; j++) { const [t0, t1, code, part] = todo[j], w = t1 - t0;
@@ -95,7 +96,7 @@ export function createBuildings(scene, noise) {
           else if (gym) c = f === L - 1 ? C.gwin : C.blank; else if (edu) c = run % 5 ? C.wide : C.blank; else if (!big) c = run % 3 ? C.house : C.blank;
           else { c = C[pat]; if (c === C.balcony && !free) c = C.wide; if (c === C.wide) c = [C.wide, C.wide, C.wide2, C.wide3][(r() * 4) | 0]; if (c === C.narrow && style === 5 && r() < .4) c = C.narrow2; if (c === C.blank && r() < .4) c = C.stain; }
           if (b.k === 'school') kf = f === 0 ? lin('#dcae5e') : lin(cx > 0 && (a[0] + e[0]) / 2 > 20 && f === 2 ? '#d99a72' : '#cb9558'); if (gym && f === L - 1) kf = [.8, .8, .76];
-          const own1 = f === 0 && panel && L < 10 && style !== 5 && (code === 'g' || c === C.garage) ? (Math.abs(Math.sin(bx * 12.99 + bz * 78.2)) * 437.5) % 1 : 1, doorC = c === C.gwin && panel && style !== 5 ? WHITE : own1 < .42 ? DOORS[(own1 / .42 * DOORS.length) | 0] : f === 0 && [47, 50, 84].includes(id - 1) ? ROW[(Math.abs(Math.sin(bx * 12.99 + bz * 78.2)) * 437.5) % 1 * ROW.length | 0] : railC && f > 0 ? railC : paintC; // many owners have repainted or replaced their garage door
+          const own1 = f === 0 && panel && L < 10 && style !== 5 && (code === 'g' || c === C.garage) ? (Math.abs(Math.sin(bx * 12.99 + bz * 78.2)) * 437.5) % 1 : 1, read = f === 0 && code === 'g' && seen[nth++], doorC = read ? new T.Color(read).toArray() : c === C.gwin && panel && style !== 5 ? WHITE : own1 < .42 ? DOORS[(own1 / .42 * DOORS.length) | 0] : f === 0 && [47, 50, 84].includes(id - 1) ? ROW[(Math.abs(Math.sin(bx * 12.99 + bz * 78.2)) * 437.5) % 1 * ROW.length | 0] : railC && f > 0 ? railC : paintC; // many owners have repainted or replaced their garage door
           const y0 = f * hh, y1 = f === L - 1 ? H : y0 + hh, u0 = (c % 4) / 4 + .0008, v1 = 1 - (c >> 2) / 4 - .0008, s = .25 - .0016, lit = r() < .42 ? .6 + r() * .6 : 0, q = B.p.length / 3;
           B.p.push(a[0] + ux * t1, y0, a[1] + uz * t1, a[0] + ux * t0, y0, a[1] + uz * t0, a[0] + ux * t0, y1, a[1] + uz * t0, a[0] + ux * t1, y1, a[1] + uz * t1);
           B.u.push(u0, v1 - s, u0 + s, v1 - s, u0 + s, v1, u0, v1); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kf); B.l.push(lit); B.a.push(...doorC); } B.i.push(q, q + 1, q + 2, q, q + 2, q + 3);
