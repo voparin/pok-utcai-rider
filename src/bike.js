@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { road, path, bld, surface, obstacles, BOUNDS } from './geo.js';
+import { road, path, bld, surface, obstacles, BOUNDS, noCars } from './geo.js';
 import { height, slope, standalone } from './terrain.js';
 import { MODES } from './modes.js';
 import { buildRide } from './rides.js';
@@ -29,6 +29,7 @@ export function createBike(scene, camera, onHit) {
       else { const ms = M.st / (1 + sp * sp * M.stv); b.steer += (inp.turn * ms - b.steer) * ease; b.a -= b.v * Math.tan(b.steer) / M.base * dt; b.lean += (Math.atan(b.v * b.v * Math.tan(b.steer) / M.base / 9.81) * .7 * M.lean - b.lean) * Math.min(1, dt * 6); }
       const fx = Math.sin(b.a), fz = Math.cos(b.a), ox = b.x, oz = b.z; b.x += fx * b.v * dt; b.z += fz * b.v * dt;
       // buildings: slide along the wall using the distance field's gradient; every circle of the body is tested
+      if (b.mode === 'car') for (const at of [2.15, -2.15]) if (noCars(b.x + fx * at, b.z + fz * at) && !noCars(ox + fx * at, oz + fz * at)) { onHit('post', Math.abs(b.v)); b.x = ox; b.z = oz; b.v = 0; break; }
       const near = [...obstacles(b.x, b.z), ...inp.movers];
       for (const at of M.at) {
         const w = M.r + .33, X = b.x + fx * at, Z = b.z + fz * at, d = bld(X, Z); if (d < w) { const e = .4, gx = bld(X + e, Z) - bld(X - e, Z), gz = bld(X, Z + e) - bld(X, Z - e), l = Math.hypot(gx, gz); if (l > .05) hit(gx / l, gz / l, w - d, 'wall'); else { b.x = ox; b.z = oz; b.v = 0; } }

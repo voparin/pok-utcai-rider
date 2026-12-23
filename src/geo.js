@@ -107,6 +107,8 @@ export function graph(filter) {
   }
   return [...nodes.values()];
 }
+const PARK = [[12, 95], [28, 97], [55, 77.8], [79, 103], [89.6, 105.8], [89.6, 111], [78, 111], [50, 130.4], [46, 130], [27, 104], [12, 101]];
+export const noCars = (x, z) => x > 11 && x < 91 && z > 77 && z < 131 && polySD(PARK, x, z) < 0; // the small park on Sulyok utca
 // Spatial hash of round obstacles (trees, parked cars, posts).
 const cells = new Map(), CS = 8;
 export function addObstacle(x, z, r, kind) { const k = Math.floor(x / CS) + ',' + Math.floor(z / CS); if (!cells.has(k)) cells.set(k, []); cells.get(k).push({ x, z, r, kind }); }

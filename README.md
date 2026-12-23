@@ -22,7 +22,7 @@ To publish, upload `dist/` to any static host (e.g. drag it onto Netlify).
 
 ## Real positions and heights
 
-- `src/things.json`: lamps, poles, benches, bins, hydrants, cable cabinets, manholes, mailboxes, bike racks and traffic signs, from objects Mapillary recognised in street photos seen since 2023 (CC BY-SA, [Mapillary](https://www.mapillary.com) contributors), merged with OpenStreetMap. Rebuild: `node tools/fetch-features.mjs && node tools/fetch-terrain.mjs && node tools/build-things.mjs`.
+- `src/things.json`: lamps, poles, benches, bins, hydrants, cable cabinets, manholes, mailboxes, bike racks and traffic signs; benches, bins, cabinets, hydrants, mailboxes and racks were checked one by one on photos (`tools/checked.json`), lamps, poles and bollards are located from several photos each (`tools/posts.py`), signs are Mapillary's own detections seen since 2023 (CC BY-SA, [Mapillary](https://www.mapillary.com) contributors), merged with OpenStreetMap. Rebuild: `node tools/fetch-features.mjs && node tools/fetch-terrain.mjs && node tools/build-things.mjs`.
 - Ground height: public AWS Terrain Tiles, with roofs and tree tops filtered out by a low percentile and smoothed. It gives the gentle fall of the land, not kerbs, steps or the railway bank.
 - Still made up: which car stands where, most tree positions, exact window and balcony order, posters, playground equipment details.
 
@@ -34,4 +34,5 @@ To publish, upload `dist/` to any static host (e.g. drag it onto Netlify).
 - `src/hand.json`: the rider's hands are the rigged `generic-hand` model from the npm package `@webxr-input-profiles/assets` 1.0.20 (MIT, © 2019 Amazon; notice in `docs/licenses/webxr-input-profiles.md`), closed round bars of the right thickness by `python3 -I tools/hand.py <right.glb> src/hand.json`. Clothes, shoes and all six vehicles are drawn by `src/body.js` and `src/rides.js`; the pictures in the mirrors are painted, not real reflections.
 - `src/photo/mural.webp` is made from four Mapillary photos, so it is CC BY-SA 4.0, © Mapillary contributors.
 - `docs/naplo.md` is the work log (Hungarian).
+- `tools/fetch-all.py` and `fetch-poles.py` get the outlines of everything recognised in all 18,448 usable panoramas; `tools/place.py` fits the photos to the map. `tools/species.py` holds the tree kinds read off photos, sheet by sheet (`treesheets.py`).
 - `tools/fetch-canopy.py`, `fetch-masks.py`, `carve.py`, `contacts.py`, `trees.py` and `plant.py` make `src/trees.json`; `tools/parked.py` makes `src/parked.json`. Tree canopy heights: Meta and World Resources Institute, High Resolution Canopy Height Maps, CC BY 4.0. Everything else in them is derived from Mapillary photos (CC BY-SA 4.0).

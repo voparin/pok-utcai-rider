@@ -94,7 +94,7 @@ function fences(scene) {
   const m = new T.MeshStandardMaterial({ map: tex(c), alphaTest: .3, side: T.DoubleSide, roughness: .6 }); instanced(scene, new T.PlaneGeometry(1, 1).translate(0, .5, 0), m, low, { shadow: false }); instanced(scene, new T.PlaneGeometry(1, 1).translate(0, .5, 0), m, tall, { shadow: false }); instanced(scene, cyl(.03, 1, 0, 0, 0, 6), new T.MeshStandardMaterial({ color: '#1b4d34', roughness: .6 }), posts);
 }
 // Posts that keep cars out, where photos show them; the park on Sulyok utca has rough stone ones
-const STONES = [[12.2, 96.6], [12, 98.8], [54.3, 77.4], [55.7, 77.5], [57.1, 77.7], [47.8, 130.9], [49.1, 131], [50.4, 131.2], [90.2, 108]];
+const STONES = [[12.2, 96.6], [12, 98.8], [54.3, 77.4], [55.7, 77.5], [57.1, 77.7], [47.8, 130.9], [49.1, 131], [50.4, 131.2], [89.6, 108.4]];
 export function bollards(scene) {
   const L = things.bollards.map(([x, z]) => settle(x, z, { rd: .12, wall: .3 })).filter(Boolean).map(([x, z]) => ({ x, z })), wood = L.filter(q => q.x > -160 && q.x < -100 && q.z > 0 && q.z < 115), green = L.filter(q => !wood.includes(q)); L.forEach(q => addObstacle(q.x, q.z, .07, 'post'));
   instanced(scene, mergeGeometries([cyl(.045, .95), new T.SphereGeometry(.07, 8, 6).translate(0, 1, 0)]), new T.MeshStandardMaterial({ color: '#173c2b', roughness: .5 }), green); instanced(scene, cyl(.075, .95), new T.MeshStandardMaterial({ color: '#9a4f22', roughness: .8 }), wood);

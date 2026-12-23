@@ -47,3 +47,14 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 6. Burkolt kihajtó minden garázssorhoz, amely előtt út (15 m-en belül) vagy járda (11 m-en belül) van; a nyeregtetős házaknál gyephézagos beton. Két fotó (Lőpormalom utca kelet, 47-es és 51-es épület) alapján általánosítva a többi házra.
 7. Egyedi színű garázsajtók a paneles házakon, a 113-as ház olajzöld garázsai piros erkélyrácsokkal; keskeny, fűzfás-sövényes összekötő út a szervizúthoz.
 - Hogy pontosan melyik garázsajtó milyen színű, az véletlen (a színek és az arány fotóról valók, a sorrend nem). A garázsok előtti füves betoncsíkok még hiányoznak, helyettük aszfalt van.
+8. Csak az látszik, amit fotó igazol: az egész terület mind a 18 448 használható 360°-os képe (2018-2026) feldolgozva.
+- Képek helye: a képcsoportokat a házak sarkaihoz, tetővonalához és az utakhoz igazítottam (`tools/place.py`), így egy tárgy talppontja 1-2 m-re pontos.
+- Autó csak ott áll, ahol a képeken is szokott; a szabály szerinti feltöltés megszűnt. A helyük és az állásuk mért, a típusuk és a színük véletlen.
+- Pad (81), kuka (308), szekrény (35), tűzcsap (49), postaláda (2), pingpongasztal (2): egyenként, képről ellenőrizve (`tools/checked.json`). A kitalált porolók, asztalok és véletlen bokrok kikerültek.
+- Lámpa (832), villanyoszlop (34), poller (128): legalább 3, 6, illetve 8 kép egyezése alapján, gépi felismeréssel. Szúrópróbán a lámpák kb. 85, a pollerek kb. 80 százaléka volt biztosan jó.
+- Bokrok: a talajt érő zöld foltok, plusz a parkoló autók mögött takarásban lévő sövények, ahol térdtől fejmagasságig minden kép zöldet mutat. A bokor fajtája egységes, nem fotóról való.
+- Fák: 1301 fáról néztem meg fotót. 273 kapott fajtát (fűz, nyír, lucfenyő, erdeifenyő, tuja, nyár, vérszilva, csörgőfa), 96 törlődött, mert a helyén nem látszott fa. A többi általános lombos fa, a fajtájuk nincs meghatározva. További 2795 fa a lombkorona-térképről való, ezekről nincs fotó.
+- Sulyok utcai tér: kőpollerek (keleten egy, nyugaton kettő, északon és délen három), belül csak gyalogút, autóval nem lehet behajtani. Iskola: a két szárny közti alacsony bejárati rész fotó alapján.
+- A lakóházak magassága mért (négyszintes kb. 13,3 m, toronyház kb. 33 m).
+- Hiányzik: a házak közti kis zöld kukatároló házikók, a 80 803 síkfotó feldolgozása.
+9. Új járművek és testrészek mind a hat módban (`src/rides.js`, `src/body.js`); a kézmodell forrása a `docs/licenses` mappában.
