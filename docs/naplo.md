@@ -143,3 +143,16 @@ Feltöltés csak hibátlan tesztek után. Fizetős vagy regisztrációhoz kötö
 ## 26. Alap az utcánkénti munkához (2026-12-23)
 
 Minden utca saját fájlt kap (`src/streets/`), a közös rajzoló a `src/streetkit.js`, a rács bármely utcára a `src/grid.js` és a `tools/gridview.py`. Az agentek munkarendje: `docs/utca-agent.md`; külön munkamásolatban, külön porton dolgoznak, a pontszámot és a kiadást csak a főmappa futtatja. Az átalakítás után a játék számai nem változtak (autó 1847, fa 4052, bokor 9850, bejárat 115 + 7).
+
+## 27. Első hullám: Malomkerék utca, Városfal köz, Vízimolnár köz, Tóga utca (2026-12-24)
+
+Négy agent, utcánként egy fájl és egy jelentés (`docs/utcak/`). A fő mappában összevetve a fotókkal.
+
+Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vannak:
+- A `streetstrip.py` nem vette figyelembe a kamera dőlését (2-3 m csúszás). Javítva; a Lőpormalom déli szegélye s 28-135 között 0,7-1,4 m-rel délebbre került.
+- A jól bemért fotók nagy része nem volt letöltve: 3837 kép pótolva 21 utcához (`tools/fetch-street.py`).
+- Sikertelen letöltés törölte a fotó adatait. Javítva; képhez hiányzó adat: 0.
+- A bejáratteszt 40 000 cellánál megállt, és 6 elérhető ajtót elzártnak írt. Most a teljes 60 m-t bejárja: 1 elzárt, 121 burkolt út nélkül. A korlát (122) nem változott.
+- Autó és növény formája közös véletlensorból jött, egy utca átrendezte a többit. Most a saját helyéből számolódik.
+- Kétoldalas talajlapok fordítva feküdtek, és sötétek voltak (folyóka, térkő, útfolt).
+- Panelfal színe 268 fotózott fal mediánjából; gyephézagos kő mintája felülnézeti fotóból (37 cm-es lap, három 23 x 6 cm-es rés, egy keresztrés).

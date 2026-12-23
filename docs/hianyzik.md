@@ -209,3 +209,11 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 ## Bejáratok, amelyekhez nem vezet burkolt út, 2026-12-23
 
 `tests/doors.mjs` számolja, a lista a `tests/out/doors.json` fájlban. Utcánként, fotó alapján kell pótolni.
+
+## Az első hullám maradéka (részletek: `docs/utcak/`)
+
+- [ ] Malomkerék: nyírt sövény kb. 129,5; virágláda kb. 132,26; növények kb. 138,-57; a park füve 144,30-nál 0,7-1 m-rel az út fölött van, nálunk 0,1 m-rel alatta
+- [ ] Malomkerék/Silvanus: füves sziget kb. 145,-66-nál, nálunk úttest; utcanévtáblák 146,-68 és 126,32
+- [ ] Vízimolnár köz: zöld kukák kb. 197,119; piros lombú kis fa 189.5,185.5; karózott fa 259,181; fehér garázskapu az 52-esen; átlós erkélylécek a 48-ason és az 52-esen
+- [ ] Városfal köz: az 51-es földszintjének északi 4,9 m-e; a 49-es északi garázsai 0,35 m-rel a járda fölött ülnek
+- [ ] Tóga: 8 oszlopos tuja a gyeprácsban; lapos tető (91, 96), manzárdtető és napelem (94), redőnyök (92); bordó lombú fa a déli végén

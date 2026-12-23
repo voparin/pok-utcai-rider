@@ -40,6 +40,7 @@ export default ({ on }) => ({          // on(way, s, v) -> [x, z]
   area: [[x, z, …]], cars: [[x, z, irányfok, 1 merőleges | 0 hosszanti]], // az area sokszögön belül csak a cars autói állnak
   known: [[x, z, fajta, [koronasugár, teteje, alja] | null, [r, g, b] | null, [új x, új z]?]], // meglévő mért fa javítása; x, z pontosan a src/trees.json szerint
   plants: [[fajta, x, z, méret, [sugár, teteje, alja]?, [r, g, b]?]],  // új fa: broad birch poplar pine spruce thuja plum golden willow plane silver juniper bush
+  earth: [[x, z, r]],                             // földkivágás a burkolatban egy fa vagy bokor körül
   clear: [[x, z, r]], lowclear: [[x, z, r]],     // ide nem kerül fa és bokor / csak bokor
   hedges: [[magasság, x, z, x, z, …]], clipped: [[magasság, x0, z0, x1, z1]], // laza / egyenesre nyírt sövény
   fences: [[fajta, x, z, x, z, …]],              // fajták: src/fences.js K
