@@ -5,6 +5,7 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | Mit jelzett | Valódi ok | Mi fogja meg |
 |---|---|---|
 | Lőpormalom utca: nem úgy parkolnak az autók | A térkép középvonala 2-3 m-rel elcsúszott; a parkolót szabály rakta, nem fotó | Utcánként mért sáv (`tools/streets.py`), „parkolo auto az ut kozepen”; páros kép (fotó mellett játék) mindkét irányban |
+| (Saját lelet) Fotón ott az autó, a játékban nincs | Rosszul rajzolt járda vagy „füves” ítélet miatt a játék csendben eldobta | „meresbol kihagyott auto”: a szám csak csökkenhet |
 | Autók a füvön | Az autó helye a fotóról jött, a burkolaté a térképről | „auto a fuvon”, „auto a jardan” |
 | Bokrok rálógnak a járdára | Szélesség és járda nem egy forrásból | „bokor a jardan”, „bokor az uton” |
 | Hiányzó bokrok, találgatott fafajták | Kitöltés szabályból | CLAUDE.md 1. szabály; `tools/compare.py` növényzet pont |
@@ -22,7 +23,7 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 
 1. Kiegyenesített talajkép (`tools/streetstrip.py`) és mindkét irányú fotók a teljes hosszon.
 2. Leolvasni: úttest két széle, járda, parkolósáv helye, mélysége és iránya (merőleges, ferde, hosszanti), szigetek, kapubehajtók.
-3. Beírni a `tools/streets.py`-ba. Ahol nincs fotó, ott nincs mérés: marad a térkép, és a naplóba kerül.
+3. Gépi mérés: `tools/streetfit.py`, `tools/pathfit.py`, `tests/surface.mjs`, `tools/ground.py bays`, ebben a sorrendben, köztük a fejlesztői szerver újraindításával. Kézi mérés csak ott kell, ahol a páros kép eltér: azt a `tools/streets.py`-ba. Ahol nincs fotó, ott nincs mérés: marad a térkép, és a naplóba kerül.
 4. Autó csak oda, ahol a fotókon a legtöbbször áll.
 5. `tests/physical.mjs` minden szabálya 0, az egész telepre.
 6. Páros kép legalább 60 méterenként, mindkét irányban, szemmel összevetve.

@@ -176,3 +176,19 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Zöldség-gyümölcs a Nívó mellett: sötétzöld betűk, piros ernyő: -129, -157
 - [ ] Lagúna: a tábla első szava bizonytalan (Gellért vagy Geller), csak a „Szalon” van kiírva: 310, -52
 - [ ] Futópálya: a sötét szakaszok pontos vége és a pálya melletti kék-fekete padok: -227, -55
+- [ ] Silvanus sétány: merőleges autósor gyephézagos kövön, egyik mérés sem találta meg: 205, -60
+- [ ] Őrlő utca: füves emelkedő, rajta gyalogút: kb. -133, 155
+- [ ] Facölöpös alacsony korlát a Silvanus sétány mentén: 205, -55
+- [ ] A visszatett parkolók egy része gyephézagos kő, a játékban aszfalt: pl. 226, -59; 356, -105; 376, -123; 259, -172
+- [ ] Taposott földes parkoló, a játékban aszfalt: 451, -90; -54, -164
+- [ ] Világos folyókasáv az út és a parkoló között, csak a Lőpormalom utcában készült el; látszik még: Malomkerék utca 144, -23; Vízimolnár utca 94, 32; Amfiteátrum utca -213, -150
+
+## Páros képek, 2026-12-23 (a fotón látszik, a játékból hiányzik vagy eltér)
+
+- [ ] Parkoló autók hiányoznak: Városfal utca 261,272; 201,290; 133,301; 87,305; -381,184; Zaránd utca 311,-369; 306,-310; Drótos utca 386,-262; Ányos utca -393,-247 (ott a játékban fű és járda van a merőleges állások helyén); Keve utca 142,-412; Kadosa utca 91,-269; Vízimolnár utca 285,114; Silvanus sétány 263,6; Vízimalom sétány -299,8
+- [ ] Sárga kerékpársáv felfestés: Kanóc utca -114,-145; -168,-114; -224,-88; Vízimalom sétány -183,-51
+- [ ] Szaggatott felezővonal: Kadosa utca 356,-233
+- [ ] Pók utca északi oldala: betonfalú árok és földes padka, a játékban sima fű: -362,292; -310,301
+- [ ] Térkövezett járda a kerítésig, a játékban fű: Palicsi utca -123,-379
+- [ ] Úttest helye bizonytalan, a fotós a játékban füvön áll: Kuzsinszky utca 206,-288; Drótos utca 403,-392
+- [ ] Fa- és karókerítés, facsemeték karóval: Városfal utca 320,258; Silvanus sétány 310,35

@@ -1,5 +1,6 @@
 // Map data, distance fields and road graph. Everything else asks this module "what is here?".
 import streets_ from './streets.json';
+import roadfit from './roadfit.json';
 import fenceLines from './fences.json';
 import raw from './map.json';
 import parked from './parked.json';
@@ -9,8 +10,15 @@ import { bankY, TUNNELS } from './bank.js';
 import { height } from './terrain.js';
 export const map = raw;
 export const DRIVE = new Set(['primary', 'primary_link', 'secondary', 'tertiary', 'residential', 'living_street', 'service']);
+// grass pavers in front of the garages are parking places, though the ground treats them like paving
+export const onGrid = (x, z) => map.areas.some(a => a.grid && !a.gut && within(a.p, x, z)) && !map.roads.some(r => { if (DRIVE.has(r.k)) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const vx = r.p[i + 2] - r.p[i], vz = r.p[i + 3] - r.p[i + 1], t = Math.max(0, Math.min(1, ((x - r.p[i]) * vx + (z - r.p[i + 1]) * vz) / (vx * vx + vz * vz || 1))); if (Math.hypot(x - r.p[i] - vx * t, z - r.p[i + 1] - vz * t) < r.w / 2 + .2) return true; } return false; });
 export const pts = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
 const within = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; };
+{ // every other street, measured the same way by machine (tools/streetfit.py): the line and the width where photos show them, crossings kept together
+  const to = new Map(roadfit.move.map(([a, b, c, d]) => [a + ',' + b, [c, d]])), by = new Map(roadfit.roads.map(([i, ...p]) => [map.roads[i], p])), out = []; for (const [i, w, ...p] of roadfit.paths) Object.assign(map.roads[i], { w, p, set: 1 }); // set: already where the photos show it
+  for (const r of map.roads) { const m = by.get(r); if (r.set) { out.push(r); continue; } if (!m) { for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } out.push(r); continue; }
+    for (let i = 3; i < m.length; i += 3) out.push({ ...r, w: +((m[i - 1] + m[i + 2]) / 2).toFixed(2), p: [m[i - 3], m[i - 2], m[i], m[i + 1]] }); }
+  map.roads = out; }
 // the running track of the park, traced on the photos: its line replaces two mapped footpaths that only follow it roughly
 export const TRACK = { w: 2.3, p: [[-236, -45], [-232, -52], [-227.5, -58], [-221.5, -69], [-216, -76], [-209, -81.7], [-200, -87], [-190, -92.5], [-180, -97], [-170, -100], [-160, -100.5], [-151, -99.5], [-140, -102.5], [-132, -105], [-120, -108], [-113, -113], [-108, -122], [-105, -129], [-100.5, -133], [-97.6, -130], [-97.6, -120], [-99, -111], [-102.5, -105], [-108, -102], [-120, -101.5], [-129, -103.8]],
   dark: [[-226, -59.5, 3.2], [-155, -100, 9]], stairs: [-147, -113.2, -149, -106.4] };
@@ -23,7 +31,7 @@ for (const st of streets_) { // streets measured from the photos (tools/streets.
   map.roads.push({ k: 'footway', w: st.ww, p: [...st.walk] });
   for (const [a, b, c, d, w] of st.road) map.roads.push({ ...rest, w, mo: w / 2 - 1.65, p: [a, b, c, d] }); // mo: moving cars keep to the free lane beside the parked row
 }
-{ const to = new Map(fix.moves.map(([a, b, c, d]) => [a + ',' + b, [c, d]])); for (const r of raw.roads) { const w = fix.widths[r.p[0] + ',' + r.p[1]]; if (w && r.k === 'footway') r.w = w; if (r.k === 'footway' || r.k === 'path') for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } } } // footways where photos show them (tools/ground.py)
+{ const to = new Map(fix.moves.map(([a, b, c, d]) => [a + ',' + b, [c, d]])); for (const r of raw.roads) { const w = fix.widths[r.p[0] + ',' + r.p[1]]; if (w && r.k === 'footway') r.w = w; if (!r.set && (r.k === 'footway' || r.k === 'path')) for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } } } // footways where photos show them (tools/ground.py)
 { // four drives where the map's centre line runs up to 5 m off the track the 360-degree cameras really followed, into the steps of the houses
   const to = new Map([[-130.7, -254.1, -135.9, -253], [-130.6, -250.3, -135.5, -248.5], [-132.9, -257.4, -137, -256.6], [-134.9, -259.1, -139.5, -258.9], [-132.1, -244.6, -134.9, -243.5], [-186.3, -250.5, -187.6, -250.5], [-185, -217.7, -185.6, -217.7], [215.8, -3.7, 217, -3.7], [210.3, 40.7, 211.4, 40.7]].map(([a, b, c, d]) => [a + ',' + b, [c, d]]));
   for (const r of raw.roads) { if (r.k === 'living_street' && (r.p.includes(-250.5) && r.p.includes(-217.7))) r.w = 4.6; if (r.k === 'living_street' && r.p.includes(-286.2) && r.p.includes(-114.4)) r.w = 5.4; for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } } }
@@ -70,7 +78,10 @@ for (const a of map.areas) if (a.bay) for (const [x, z, ux, uz, L] of FENCES) {
   const m = (lo + hi) / 2, S = roadSide(x + ux * m, z + uz * m, ux, uz), q = []; P.forEach((p, i) => { const n = P[(i + 1) % P.length], s = on[i][1] * S - .3, t = on[(i + 1) % on.length][1] * S - .3; if (s >= 0) q.push(...p); if (s * t < 0) q.push(p[0] + (n[0] - p[0]) * s / (s - t), p[1] + (n[1] - p[1]) * s / (s - t)); }); a.p = q;
 }
 map.areas = map.areas.filter(a => a.p.length > 5);
-const gone = new Set(fix.drop.map(c => c.join())); export const parkedCars = [...parked.cars.filter(c => !gone.has(c[0] + ',' + c[1]) && !measured(c[0], c[1])), ...streets_.flatMap(s => s.cars)];
+map.areas.push({ k: 'parking', bay: 1, p: [-91.5, -98.6, -75.5, -96.6, -76, -92.6, -92, -94.4] }); // the row at the start of Vízimalom sétány stands on asphalt
+const gone = new Set(fix.drop.map(c => c.join())); for (const c of parked.cars) if (Math.hypot(c[0] + 391.5, c[1] + 252) < 1.5 || Math.hypot(c[0] + 30.7, c[1] + 88.5) < 1.5) gone.add(c[0] + ',' + c[1]); // measured in the middle of the lane: a passing car
+ 
+export const parkedCars = [...parked.cars.filter(c => !gone.has(c[0] + ',' + c[1]) && !measured(c[0], c[1])), ...streets_.flatMap(s => s.cars)];
 { // where a car square to the road has no room between fence and road, the photos show them along the kerb
   const turned = []; const settle = c => { let [x, z, h, n] = c; for (let again = 0; again < 3; again++) {
     const a = h * Math.PI / 180, near = FENCES.map(([fx, fz, ux, uz, L]) => { const t = (x - fx) * ux + (z - fz) * uz, v = (x - fx) * uz - (z - fz) * ux, k = Math.abs(Math.sin(a) * uz - Math.cos(a) * ux), need = .95 * Math.sqrt(1 - Math.min(1, k * k)) + 2.3 * k + .2; return { fx, fz, ux, uz, t, v, k, need, on: t > -.5 && t < L + .5 && Math.abs(v) < need }; }).filter(f => f.on).sort((p, q) => p.k - q.k); if (!near.length) break;

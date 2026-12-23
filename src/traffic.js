@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { seenCars, map, pts, rng, road, path, bld, parking, graph, DRIVE, addObstacle, placed, parkedCars, polySD, mobile, BOUNDS } from './geo.js';
+import { onGrid, seenCars, map, pts, rng, road, path, bld, parking, graph, DRIVE, addObstacle, placed, parkedCars, polySD, mobile, BOUNDS } from './geo.js';
 import { box, tint, instanced, onSteps } from './buildings.js';
 const inB = (x, z, m = 0) => x > BOUNDS.x0 - m && x < BOUNDS.x1 + m && z > BOUNDS.z0 - m && z < BOUNDS.z1 + m;
 // side profiles: [z, y] going front to back; z+ is the nose
@@ -55,7 +55,7 @@ const PAINT = ['#b4b8bb', '#b4b8bb', '#c6c9ca', '#83888b', '#5a5f63', '#5a5f63',
 export function createTraffic(scene) {
   const r = rng(31), pm = new T.MeshPhysicalMaterial({ roughness: .42, metalness: .3, clearcoat: 1, clearcoatRoughness: .05 }), dm = new T.MeshStandardMaterial({ vertexColors: true, roughness: .22, metalness: .1 }), G = MODELS.map(m => carGeo(m)), CP = MODELS.map(m => carPaint(m, pm)), lists = MODELS.map(() => []), all = [];
   const pickM = () => { const v = r(); return v < .4 ? 0 : v < .52 ? 1 : v < .66 ? 2 : v < .67 ? 3 : v < .75 ? 4 : 5; };
-  const put = (x, z, a, real) => { if (!inB(x, z, 40) || onSteps(x, z, 1) || bld(x, z) < 1.6 || path(x, z) < (real ? .2 : .9) || (!real && seenCars.has(Math.floor(x / 8) + ',' + Math.floor(z / 8))) || all.some(c => Math.hypot(c[0] - x, c[1] - z) < 2.35)) return; const m = pickM(); all.push([x, z]); placed.push(['car', x, z, a, MODELS[m].L, MODELS[m].W]); lists[m].push({ x, z, r: a, c: MODELS[m].trabi ? ['#a9c0c9', '#d8cfa9', '#8fae9a'][(r() * 3) | 0] : MODELS[m].van && r() < .75 ? '#eeeeeb' : PAINT[(r() * PAINT.length) | 0] }); for (const o of [-1.3, 0, 1.3]) addObstacle(x + Math.sin(a) * o, z + Math.cos(a) * o, .88, 'car'); };
+  const put = (x, z, a, real) => { if (!inB(x, z, 40) || onSteps(x, z, 1) || bld(x, z) < 1.6 || (path(x, z) < (real ? .2 : .9) && !(real && onGrid(x, z))) || (!real && seenCars.has(Math.floor(x / 8) + ',' + Math.floor(z / 8))) || all.some(c => Math.hypot(c[0] - x, c[1] - z) < 2.35)) return; const m = pickM(); all.push([x, z]); placed.push(['car', x, z, a, MODELS[m].L, MODELS[m].W]); lists[m].push({ x, z, r: a, c: MODELS[m].trabi ? ['#a9c0c9', '#d8cfa9', '#8fae9a'][(r() * 3) | 0] : MODELS[m].van && r() < .75 ? '#eeeeeb' : PAINT[(r() * PAINT.length) | 0] }); for (const o of [-1.3, 0, 1.3]) addObstacle(x + Math.sin(a) * o, z + Math.cos(a) * o, .88, 'car'); };
   const stands = (x, z, a) => { let n = 0; for (const l of [-2, -.7, .7, 2]) for (const w of [-.8, .8]) { const X = x + Math.sin(a) * l + Math.cos(a) * w, Z = z + Math.cos(a) * l - Math.sin(a) * w; n += Math.min(road(X, Z), parking(X, Z)) > 0; } return n < 2; };
   for (const [x, z, h, nose, moved] of parkedCars) if (!moved || moved < 2 && stands(x, z, h * Math.PI / 180)) put(x + (r() - .5) * .2, z + (r() - .5) * .2, h * Math.PI / 180 + (r() < (nose ? .4 : .15) ? Math.PI : 0) + (r() - .5) * .07, true); // only where street photos show them (tools/parked.py)
   const lots = lists.map((l, i) => { // full detail only for the cars close by
