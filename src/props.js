@@ -1,5 +1,5 @@
 import { bankY } from './bank.js'; import { height } from './terrain.js';
-import { createFences } from './fences.js';
+import { createFences } from './fences.js'; import { createPockets } from './pockets.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { map, pts, rng, isGrass, road, path, bld, parking, play, addObstacle, DRIVE, BOUNDS, polySD } from './geo.js';
@@ -13,7 +13,7 @@ const pipe = (a, b, r) => { const A = new T.Vector3(...a), d = new T.Vector3(...
 export function createProps(scene) {
   const r = rng(99), vc = new T.MeshStandardMaterial({ vertexColors: true, roughness: .7 }), inB = (x, z) => x > BOUNDS.x0 && x < BOUNDS.x1 && z > BOUNDS.z0 && z < BOUNDS.z1;
   // Lamps where the photos show them
-  const lamps = [...things.lamps.filter(l => !NO_POSTS.some(q => Math.hypot(q[0] - l[0], q[1] - l[1]) < .3)), [13, -88.5, 4.9, null]].map(([x, z, h, a]) => { const q = settle(x, z, { rd: .3, wall: .6, walk: .05 }); return q && { x: q[0], z: q[1], h, r: a === null ? facing(...q) : a * Math.PI / 180 }; }).filter(Boolean); // measured height, and the way the arm points
+  const lamps = [...things.lamps.filter(l => !NO_POSTS.some(q => Math.hypot(q[0] - l[0], q[1] - l[1]) < .3)), [13, -88.5, 4.9, null], [143.1, 181.3, 8.4, null], [198.9, 190, 8.4, null]].map(([x, z, h, a]) => { const q = settle(x, z, { rd: .3, wall: .6, walk: .05 }); return q && { x: q[0], z: q[1], h, r: a === null ? facing(...q) : a * Math.PI / 180 }; }).filter(Boolean); // measured height, and the way the arm points
   lamps.forEach(l => { l.big = l.h > 6.2; l.s = [1, l.h / (l.big ? 7.5 : 4.9), 1]; addObstacle(l.x, l.z, .12, 'post'); });
   const big = lamps.filter(l => l.big), small = lamps.filter(l => !l.big), post = new T.MeshStandardMaterial({ color: '#a19d94', roughness: .9 }), glow = new T.MeshStandardMaterial({ color: '#e9e6da', emissive: '#ffcf8a', emissiveIntensity: 0 });
   instanced(scene, mergeGeometries([new T.CylinderGeometry(.11, .19, 7.4, 4).rotateY(Math.PI / 4).toNonIndexed().translate(0, 3.7, 0), pipe([0, 7.3, 0], [0, 7.44, 1.4], .035).toNonIndexed(), box(.26, .14, .62, 0, 7.47, 1.6).toNonIndexed()]), post, big); instanced(scene, box(.2, .04, .5, 0, 7.37, 1.6), glow, big, { shadow: false });
@@ -39,7 +39,7 @@ export function createProps(scene) {
   // Playground kit
   createPlaces(scene); for (const a of map.areas)
     if (a.k === 'pitch' && a.sp === 'soccer') { const p = pts(a.p); let l = [0]; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length], d = Math.hypot(q[0] - p[i][0], q[1] - p[i][1]); if (d > l[0]) l = [d, (q[0] - p[i][0]) / d, (q[1] - p[i][1]) / d]; } const cx = p.reduce((s, q) => s + q[0], 0) / p.length, cz = p.reduce((s, q) => s + q[1], 0) / p.length; instanced(scene, mergeGeometries([pipe([-1.5, 0, 0], [-1.5, 2, 0], .05), pipe([1.5, 0, 0], [1.5, 2, 0], .05), pipe([-1.5, 2, 0], [1.5, 2, 0], .05)]), new T.MeshStandardMaterial({ color: '#e8e8e8' }), [-1, 1].map(s => ({ x: cx + l[1] * s * l[0] * .44, z: cz + l[2] * s * l[0] * .44, r: Math.atan2(l[1], l[2]) }))); }
-  createFences(scene, inB);
+  createFences(scene, inB); createPockets(scene);
   // The octagonal fountain on Római sétány: pale stone rim, turquoise lining, dry most of the year
   { const P = [[3.55, 0], [3.55, .42], [3.72, .46], [3.72, .6], [3.15, .6], [3.15, .46], [2.95, .44], [2.95, .3], [2.75, .28], [2.75, .1], [0, .1]].map(p => new T.Vector2(...p)), col = ['#b3a48f', '#c4b6a2', '#d3c7b4', '#d3c7b4', '#bfb19c', '#3f9d94', '#4fb0a4', '#3f9d94', '#a79c8a', '#8b8478'];
     const g = mergeGeometries(col.map((c, i) => { const q = new T.LatheGeometry([P[i], P[i + 1]], 8).toNonIndexed(); q.computeVertexNormals(); return tint(q, c); }).concat([[0, 0], [1.6, .4], [-1.3, 1.1]].map(([x, z]) => tint(cyl(.03, .5, x, .1, z).toNonIndexed(), '#8f8a80')))), m = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .9, side: T.DoubleSide })); m.position.set(-400.2, 0, -82.2); m.rotation.y = .39; m.castShadow = m.receiveShadow = true; scene.add(m); addObstacle(-400.2, -82.2, 3.6, 'wall'); }

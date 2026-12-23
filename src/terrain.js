@@ -8,16 +8,23 @@ const mound = (x, z) => { let s = 0; for (const q of HILLS) { const X = x - q.x,
 // Mounds with a measured foot: height x smoothstep(0, width, distance inside each edge), so the streets and parking bays round them stay level
 export const MOUNDS = things.mounds; const outline = (x, z) => { let s = 0; for (const q of MOUNDS) { let h = q.h; for (const [X, Z, nx, nz, w] of q.e) { const t = cl(((x - X) * nx + (z - Z) * nz) / w, 0, 1); if (!t) { h = 0; break; } h *= t * t * (3 - 2 * t); } s += h; } return s; };
 export const raised = (x, z) => mound(x, z) + outline(x, z);
+// The ground falls behind the south houses of Lőpormalom utca: street side at street level, garages, back lane and the gardens beyond 1.85 m lower.
+// Measured on photos set plumb by their own house edges (tools/plumb.py): nine steps at 22,195, the lane rising again west of x -20, level to its end at x 172 (docs/naplo.md 24). q: metres behind the front walls.
+export const LOW = { h: 1.85, z: 191.4, k: .1235, homes: [55, 57, 58, 59, 61, 63] };
+const ss = (a, b, v) => { const t = cl((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+export function low(x, z) { if (x < -72 || x > 204 || z < 170 || z > 335) return 0;
+  const q = z - LOW.z - LOW.k * x, g = Math.exp(-(((x - 94) / 7) ** 2)) + .7 * Math.exp(-(((x - 56) / 5) ** 2)); // two streets run down in place of the steep bank
+  return LOW.h * ss(-72, -18, x) * (1 - ss(180, 204, x)) * ss(.7 - 6 * g, 5.8 + 8 * g, q) * (1 - ss(110, 150, x) * ss(240, 285, z)) * (1 - ss(290, 335, z)); }
 const a = new Float64Array(K), b = new Float64Array(M);
 export function height(x, z) {
   const u = Math.cos(Math.PI * cl((x - x0) / w, 0, 1)), v = Math.cos(Math.PI * cl((z - z0) / d, 0, 1)); a[0] = b[0] = 1; a[1] = u; b[1] = v;
   for (let i = 2; i < K; i++) a[i] = 2 * u * a[i - 1] - a[i - 2]; for (let i = 2; i < M; i++) b[i] = 2 * v * b[i - 1] - b[i - 2];
-  let s = 0; for (let j = 0; j < M; j++) { let r = 0; for (let i = 0; i < K; i++) r += c[j * K + i] * a[i]; s += r * b[j]; } return s + raised(x, z);
+  let s = 0; for (let j = 0; j < M; j++) { let r = 0; for (let i = 0; i < K; i++) r += c[j * K + i] * a[i]; s += r * b[j]; } return s + raised(x, z) - low(x, z);
 }
 export const slope = (x, z, ang) => { const e = 1.5, dx = Math.sin(ang) * e, dz = Math.cos(ang) * e; return (height(x + dx, z + dz) - height(x - dx, z - dz)) / (2 * e); };
 const f = v => v.toFixed(5), row = j => { let s = f(c[j * K]); for (let i = 1; i < K; i++) s += `+(${f(c[j * K + i])})*a${i}`; return s; };
 const seq = (n, v, N) => { let s = ''; for (let i = 2; i < N; i++) s += `float ${n}${i}=2.*${v}*${n}${i - 1}-${i === 2 ? '1.' : n + (i - 2)};`; return s; };
-export const GLSL_H = `float terrainH(vec2 p){float a1=cos(3.14159265*clamp((p.x-(${f(x0)}))/${f(w)},0.,1.)),b1=cos(3.14159265*clamp((p.y-(${f(z0)}))/${f(d)},0.,1.));${seq('a', 'a1', K)}${seq('b', 'b1', M)}float s=${Array.from({ length: M }, (_, j) => j ? `(${row(j)})*b${j}` : `(${row(j)})`).join('+')};vec2 q;float e;${HILLS.map(q => `q=p-vec2(${f(q.x)},${f(q.z)});e=pow(dot(vec2(dot(q,vec2(${f(q.ax)},${f(q.az)})),dot(q,vec2(${f(q.bx)},${f(q.bz)}))),vec2(dot(q,vec2(${f(q.ax)},${f(q.az)})),dot(q,vec2(${f(q.bx)},${f(q.bz)}))))+1e-9,${f(q.p)});if(e<6.)s+=${f(q.h)}*(exp(-e)-.0024788);`).join('')}${MOUNDS.map(q => `s+=${f(q.h)}${q.e.map(([X, Z, nx, nz, w]) => `*smoothstep(0.,${f(w)},dot(p-vec2(${f(X)},${f(Z)}),vec2(${f(nx)},${f(nz)})))`).join('')};`).join('')}return s;}`;
+export const GLSL_H = `float terrainH(vec2 p){float a1=cos(3.14159265*clamp((p.x-(${f(x0)}))/${f(w)},0.,1.)),b1=cos(3.14159265*clamp((p.y-(${f(z0)}))/${f(d)},0.,1.));${seq('a', 'a1', K)}${seq('b', 'b1', M)}float s=${Array.from({ length: M }, (_, j) => j ? `(${row(j)})*b${j}` : `(${row(j)})`).join('+')};vec2 q;float e;${HILLS.map(q => `q=p-vec2(${f(q.x)},${f(q.z)});e=pow(dot(vec2(dot(q,vec2(${f(q.ax)},${f(q.az)})),dot(q,vec2(${f(q.bx)},${f(q.bz)}))),vec2(dot(q,vec2(${f(q.ax)},${f(q.az)})),dot(q,vec2(${f(q.bx)},${f(q.bz)}))))+1e-9,${f(q.p)});if(e<6.)s+=${f(q.h)}*(exp(-e)-.0024788);`).join('')}${MOUNDS.map(q => `s+=${f(q.h)}${q.e.map(([X, Z, nx, nz, w]) => `*smoothstep(0.,${f(w)},dot(p-vec2(${f(X)},${f(Z)}),vec2(${f(nx)},${f(nz)})))`).join('')};`).join('')}if(p.x>-72.&&p.x<204.&&p.y>170.&&p.y<335.){float k=p.y-${f(LOW.z)}-${f(LOW.k)}*p.x,m=(p.x-94.)/7.,n=(p.x-56.)/5.,g=exp(-m*m)+.7*exp(-n*n);s-=${f(LOW.h)}*smoothstep(-72.,-18.,p.x)*(1.-smoothstep(180.,204.,p.x))*smoothstep(.7-6.*g,5.8+8.*g,k)*(1.-smoothstep(110.,150.,p.x)*smoothstep(240.,285.,p.y))*(1.-smoothstep(290.,335.,p.y));}return s;}`;
 const C = T.ShaderChunk, need = (s, x) => { if (!s.includes(x)) throw new Error('shader chunk changed: ' + x); };
 need(C.project_vertex, 'mvPosition = modelViewMatrix * mvPosition;'); need(C.worldpos_vertex, 'worldPosition = modelMatrix * worldPosition;');
 C.project_vertex = `#ifndef NO_TERRAIN\n#define HAS_TERRAIN\n#endif\n` + C.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;', '#ifdef NO_TERRAIN\nmvPosition = modelViewMatrix * mvPosition;\n#else\nmvPosition = modelMatrix * mvPosition; mvPosition.y += terrainH( mvPosition.xz ); mvPosition = viewMatrix * mvPosition;\n#endif');

@@ -6,7 +6,6 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Fűcsík a járdaszegély mellett a Lőpormalom utcában
 - [ ] Kék oszlopos kerítés vagy sportpálya a piros pályától keletre: kb. 27, -93 (pontosítandó)
 - [ ] Fedett pihenő a piros pálya mellett: kb. 30, -97 (pontosítandó)
-- [ ] Kis zöld kukatároló házikók barna tetővel a házak között, Lőpormalom utca: kb. 30, 187 és 115, 200 (pontosítandó)
 - [ ] Parkolóhelyek részletei: felfestés, szegély, kavicsos burkolat; a garázsok előtti beton nyomsávok a 112-114, 118, 145, 146, 148, 149-es házon kívül
 - [ ] 197 autó, amelynek a helyét a fotók mutatják, de a parkolóhelyét nem: kihagyva (`src/ground.json`, `drop`)
 
@@ -192,3 +191,23 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Térkövezett járda a kerítésig, a játékban fű: Palicsi utca -123,-379
 - [ ] Úttest helye bizonytalan, a fotós a játékban füvön áll: Kuzsinszky utca 206,-288; Drótos utca 403,-392
 - [ ] Fa- és karókerítés, facsemeték karóval: Városfal utca 320,258; Silvanus sétány 310,35
+
+## Lőpormalom utca, részletes átnézés, 2026-12-23
+
+A teljes leletlista: `docs/lopormalom-jelentes.md`. Megépült: 1, 2, 6, 7, 8, 15 (kettő a háromból), 17 (kettő a háromból), 18, 20; részben 4, 5, 9. Ami még hiányzik:
+
+- [ ] Déli kiemelt szegélykő és a foltos, más színű járda (3)
+- [ ] Szemcsés panelfelület fehér fugákkal (4); a 84-es és 50-es tömb erkélyének deszkázata nincs ellenőrizve (5)
+- [ ] Déli házak: faragott eresztartók; a 3-as és az 1-es ház bejárati útját növény takarja a fotón, a helyük a ház típusából következik (6)
+- [ ] Nyírott sövény: csak öt szakasz van meg, a többi helyen laza bokor (9)
+- [ ] Fák egyenként: platán, csörgőfa, ezüstfenyő, hárs, tuják (10); vadszőlő a keleti házon (21); jukkák, kövek (22)
+- [ ] Kétszintes családi ház, vaskerítés, kis híd, s 55-88 (12)
+- [ ] Autóformák (13), szögletes aszfaltfoltok (14), térkősávok az úton (16)
+- [ ] Lámpa x 171 körül és tűzcsap 125,181: a mostani képeken nem találtam meg, a helyük nem mért
+- [ ] A 13-as/15-ös ház (239,231), valamint a Vízimolnár köz 2. és 4. (245,191; 214,187) bejárata és szintje: nincs mérve, a régi formájukban maradtak
+- [ ] Mintás fehér betonkorlát az alsó út déli oldalán, x -52…-10 (fotó -52,199)
+- [ ] Az alsó úttól délre eső kertek szintje: csak a Tóga utca mentén mért, máshol becsült
+
+## Bejáratok, amelyekhez nem vezet burkolt út, 2026-12-23
+
+`tests/doors.mjs` számolja, a lista a `tests/out/doors.json` fájlban. Utcánként, fotó alapján kell pótolni.

@@ -4,7 +4,10 @@ import json, os, numpy as np, cv2
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'; X0, Z0, S = -560, -470, 2
 STREETS = [dict(name='Lőpormalom utca', gutter=[(0, 5), (10, 5.2), (25, 4.7), (45, 4.4), (65, 4.3), (80, 5), (90, 5.7), (105, 5.9), (120, 5.7), (130, 5.3), (145, 4.7), (160, 2.6), (182, .8), (205, .5), (235, 0), (255, .1), (285, 0), (300, 0)],
     kerb=[(0, -.6), (15, -.3), (65, 0), (90, .5), (105, .8), (118, .9), (135, .3), (150, -2), (165, -3.4), (185, -4.6), (205, -5.4), (245, -5.5), (275, -5.6), (300, -5.6)], strip=.8, walk=1.9,
-    bays=[(20, 28, 0), (34, 40, 7), (46.5, 74, 0), (88, 149, 0), (172, 223.5, 6.4), (238, 289, 6.4)], drop=[[261.1, 201.9], [191.8, 193], [123.1, 183.1], [114, 181.9], [105.1, 180.3], [43.6, 172], [-18.3, 163.4]])]
+    bays=[(20, 28, 0), (34, 45.3, 6.4), (46, 74, 0), (88.5, 149, 6.4), (166.5, 225.5, 6.4), (239, 289.2, 6.4)],
+    # sunken pockets with a kerb round them, read off the strips and off how often a car stood on each metre in all years; between them the raised drives to the garages, which stay empty
+    pockets=[(20.3, 28), (34, 40.5), (46, 74), (88.5, 102.8), (106.5, 112.8), (116.5, 123.9), (129.4, 137.7), (145.2, 149), (166.5, 172), (178.5, 187), (191.2, 198.5), (203.5, 208.6), (214.7, 225.5), (239, 247.6), (254, 259), (263.4, 267.4), (271.5, 279), (283.4, 289.2)],
+    drives=[(40.5, 45.3), (102.8, 106.5), (112.8, 116.5), (123.9, 129.4), (137.7, 145.2), (172, 178.5), (187, 191.2), (198.5, 203.5), (208.6, 214.7), (247.6, 254), (259, 263.4), (267.4, 271.5), (279, 283.4)], drop=[[261.1, 201.9], [191.8, 193], [123.1, 183.1], [114, 181.9], [105.1, 180.3], [43.6, 172], [-18.3, 163.4]])]
 o = np.load(R + 'photos/contacts.npz')['o']; car, look = (cv2.GaussianBlur(o[k], (0, 0), .8) for k in (2, 3)); rate = car / (look + 1.2)
 at = lambda x, z: rate[np.clip(((np.asarray(z) - Z0) * S).round().astype(int), 0, rate.shape[0] - 1), np.clip(((np.asarray(x) - X0) * S).round().astype(int), 0, rate.shape[1] - 1)]
 M = json.load(open(R + 'src/map.json')); OUT = []
@@ -29,8 +32,10 @@ for st in STREETS:
     clear = lambda p, m: all(seg(p, a, b) > w + m for a, b, w in others)
     houses = [np.array(b['p'], float).reshape(-1, 1, 2).astype(np.float32) for b in M['b']]; wall = lambda p: -max(cv2.pointPolygonTest(b, (float(p[0]), float(p[1])), True) for b in houses)
     for a, b, deep in st['bays']:
-        far = (lambda s: g(s) + e + deep) if deep else (lambda s: next((v for v in np.arange(g(s) + 5, 17, .2) if wall(on(s, v)) < 1), g(s) + 8)); bays.append(poly(a, b, lambda s: g(s) + e, far)); gut.append(poly(a, b, g, lambda s: g(s) + e))
-        m = int((b - a) / 2.5); u = a + (b - a - m * 2.5) / 2 + 2.5 * (np.arange(m) + .5)   # one car per 2.5 m bay
+        far = (lambda s: g(s) + e + deep) if deep else (lambda s: next((v for v in np.arange(g(s) + 5, 17, .2) if wall(on(s, v)) < 1), g(s) + 8)); bays.append(poly(a, b, g, far)); 
+    pock = [poly(a, b, lambda s: g(s) + e, lambda s: g(s) + e + 4.8) for a, b in st['pockets']]; drv = [poly(a, b, lambda s: g(s) + e, lambda s: g(s) + e + 4.8) for a, b in st['drives']]; gut = [poly(a, b, g, lambda s: g(s) + e) for a, b in st['drives']]
+    for a, b in st['pockets']:
+        m = max(1, int((b - a + .3) / 2.5)); u = a + (b - a) / m * (np.arange(m) + .5)   # one car per 2.5 m of a pocket
         for s in u:
             c = on(s, g(s) + e + 2.5); f = max(float(np.mean([at(*on(s + q, g(s) + v)) for q in (-.6, 0, .6)])) for v in (1.4, 2.1, 2.8, 3.5))
             if f > .05 and clear(c, 1.2) and wall(c) > 2.4: cars.append([*c.round(1), round(float(np.degrees(np.arctan2(*n))) % 360), 1, round(f, 2)])
@@ -38,5 +43,5 @@ for st in STREETS:
     for i in np.argsort(-F):
         if F[i] > .02 and all(abs(u[i] - q) >= 5.4 for q in used): used.append(u[i]); cars.append([*on(u[i], k(u[i]) + 1.05).round(1), round(float(np.degrees(np.arctan2(*d))) % 360), 0, round(F[i], 2)])
     hood = poly(6, L[-1] - 2, lambda s: k(s) - 1.5, lambda s: g(s) + 9); print(st['name'], 'nose-in', sum(c[3] for c in cars), 'along the kerb', len(used), 'of', int((L[-1] - 12) / 5.6), 'vertices moved', len(move))
-    OUT.append(dict(n=st['name'], road=[[float(q) for q in w] for w in road], move=[[float(q) for q in m] for m in move], bays=bays, gut=gut, deep=[b[2] for b in st['bays']], drop=st['drop'], side=[m[:2] for m in move[len(P):]], walk=[float(q) for q in walk], ww=st['walk'], cars=[[float(q) for q in c[:4]] for c in cars], area=hood, line=[[float(q) for q in [*on(0, 0), *on(L[-1], 0)]], [float(q) for q in n]]))
+    OUT.append(dict(n=st['name'], road=[[float(q) for q in w] for w in road], move=[[float(q) for q in m] for m in move], bays=bays, gut=gut, pock=pock, drv=drv, deep=[b[2] for b in st['bays']], drop=st['drop'], side=[m[:2] for m in move[len(P):]], walk=[float(q) for q in walk], ww=st['walk'], cars=[[float(q) for q in c[:4]] for c in cars], area=hood, line=[[float(q) for q in [*on(0, 0), *on(L[-1], 0)]], [float(q) for q in n]]))
 json.dump(OUT, open(R + 'src/streets.json', 'w'), separators=(',', ':'))

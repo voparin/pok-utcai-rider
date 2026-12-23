@@ -22,7 +22,7 @@ const slope = z => Y * (1 - Math.max(0, Math.min(1, (z - LAND) / (DEEP - LAND)))
 const tube = (a, b, r = .025) => { const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), l = d.length(); return new T.CylinderGeometry(r, r, l, 6).translate(0, l / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(...a).toNonIndexed(); };
 const plate = (pts, w, x) => { const s = new T.Shape(pts.map(p => new T.Vector2(-p[0], p[1]))); return new T.ExtrudeGeometry(s, { depth: w, bevelEnabled: false }).rotateY(Math.PI / 2).translate(x - w / 2, 0, 0).toNonIndexed(); }; // outline in z,y, thickness along x
 function rail(out, x, c) { for (const h of [.5, .95]) out.push(tint(tube([x, Y + h, .05], [x, Y + h, LAND]), c), tint(tube([x, Y + h, LAND], [x, h, DEEP]), c)); for (const z of [.06, LAND, 2.45, DEEP]) out.push(tint(tube([x, slope(z) - .05, z], [x, slope(z) + .95, z]), c)); }
-function gable(y, deep) { // brown board front under a small tiled saddle roof
+export function gable(y, deep) { // brown board front under a small tiled saddle roof
   const w = 1.45, h = .95, P = [[-w, y, deep], [w, y, deep], [0, y + h, deep]], B = [0, y + h, 0], g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([...P, P[0], P[2], B, P[0], B, [-w, y, 0], P[2], P[1], [w, y, 0], P[2], [w, y, 0], B].flat(), 3)); g.computeVertexNormals();
   const n = 15, col = []; for (let i = 0; i < n; i++) { const c = new T.Color(i < 3 ? '#3a241c' : '#7d3a2a'); col.push(c.r, c.g, c.b); } g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); return [g, ...[-1, 1].map(s => tint(tube([s * (w - .15), y + .05, .02], [s * (w - .15), y + .05, deep - .05], .05), '#3a241c'))];
 }

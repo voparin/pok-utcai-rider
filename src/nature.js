@@ -5,7 +5,7 @@ import { track, map, pts, rng, isGrass, road, path, bld, placed, wood, pitch, pl
 import { barkTex } from './textures.js';
 import { photo } from './photos.js';
 import { tint, onSteps, boards } from './buildings.js';
-import { PLANTS, HEDGES, CLEAR } from './plants.js';
+import { PLANTS, HEDGES, CLEAR, LOWCLEAR } from './plants.js';
 import TREES from './trees.json';
 export const wind = { value: 0 }, planted = [];   // planted: every tree and shrub as it stands, for tools/crowns.py
 export const SPEC = { // unit trees are built at real size, then scaled a little per instance
@@ -46,7 +46,7 @@ export function createNature(scene) {
   // a shrub stays clear of pavements, roads and parked cars: moved back a little and made narrower, never lower; left out where there is no room
   const cars = new Map(); for (const q of placed) if (q[0] === 'car') { const k = (q[1] >> 3) + ',' + (q[2] >> 3); if (!cars.has(k)) cars.set(k, []); cars.get(k).push(q); }
   const free = (x, z) => { let d = Math.min(path(x, z), road(x, z), parking(x, z), bld(x, z), track(x, z) - 1.6); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const [, a, b, h, L, W] of cars.get(((x >> 3) + i) + ',' + ((z >> 3) + j)) || []) { const e = x - a, f = z - b, u = Math.max(0, Math.abs(e * Math.sin(h) + f * Math.cos(h)) - L / 2), v = Math.max(0, Math.abs(e * Math.cos(h) - f * Math.sin(h)) - W / 2); d = Math.min(d, Math.hypot(u, v)); } return d; };
-  const shrub = (x, z, s) => { if (CLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2])) return; if (x > 2 && x < 25 && z > -136 && z < -93) return; /* the garden between the gyms has only grasses (fitness.js) */ let d = free(x, z); for (let k = 0; k < 5 && d < s * .9 - .1; k++) { const e = .3, gx = free(x + e, z) - free(x - e, z), gz = free(x, z + e) - free(x, z - e), l = Math.hypot(gx, gz); if (l < .05) break; const X = x + gx / l * .25, Z = z + gz / l * .25, n = free(X, Z); if (n <= d) break; x = X; z = Z; d = n; } const w = Math.min(s, (d + .1) / .9); if (w < .47) return; put('bush', x, z, w); T_.bush.at(-1).h = s; return [x, z]; };
+  const shrub = (x, z, s) => { if (CLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) || LOWCLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2])) return; if (x > 2 && x < 25 && z > -136 && z < -93) return; /* the garden between the gyms has only grasses (fitness.js) */ let d = free(x, z); for (let k = 0; k < 5 && d < s * .9 - .1; k++) { const e = .3, gx = free(x + e, z) - free(x - e, z), gz = free(x, z + e) - free(x, z - e), l = Math.hypot(gx, gz); if (l < .05) break; const X = x + gx / l * .25, Z = z + gz / l * .25, n = free(X, Z); if (n <= d) break; x = X; z = Z; d = n; } const w = Math.min(s, (d + .1) / .9); if (w < .47) return; put('bush', x, z, w); T_.bush.at(-1).h = s; return [x, z]; };
   const pick = (x, z) => { const q = r(), p = Math.sin(x * .011) + Math.cos(z * .013); return p > 1.4 && q < .3 ? 'poplar' : q < .66 ? 'broad' : q < .78 ? 'birch' : q < .9 ? 'pine' : q < .97 ? 'willow' : 'poplar'; };
   const calm = (k, x, z) => (k === 'pine' || k === 'willow') && Math.min(path(x, z), road(x, z), dirt(x, z)) < (k === 'pine' ? 3.7 : 5.5) ? 'birch' : k;   // no low branches over paths
   const ok = (x, z) => road(x, z) > .35 && path(x, z) > .3 && bld(x, z) > 1.8 && parking(x, z) > .2;

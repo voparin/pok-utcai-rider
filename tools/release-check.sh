@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."; PY=${PY:-python3}; O=tests/out; mkdir -p $O; rm -f $O/p
 node tests/physical.mjs > $O/physical.txt 2>&1 & A=$!
 (node tests/photo.mjs 1 && $PY tools/compare.py) > $O/photo.txt 2>&1 & B=$!
 wait $A; a=$?; wait $B; b=$?
+node tests/doors.mjs > $O/doors.txt 2>&1; c=$?; head -1 $O/doors.txt | cut -c1-200; [ $c = 0 ] || { echo 'STOP: more doors without a way to the street than before'; exit 1; }
 cat $O/physical.txt; grep agrees $O/photo.txt; [ $b = 0 ] || { tail -3 $O/photo.txt; echo "STOP: comparison failed"; exit 1; }
 $PY - "$a" <<'P'
 import json, sys

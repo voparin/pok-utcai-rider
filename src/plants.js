@@ -1,3 +1,4 @@
+import { BINHOUSES, DOORWALKS, CLIPPED, southWalk } from './geo.js';
 // Trees and hedges with a known place, read off street photos. [kind, x, z, size]
 export const PLANTS = [
   ['golden', 11.4, -139, 1.1], ['broad', 23.8, -96.5, .42],
@@ -17,4 +18,6 @@ export const PLANTS = [
 // hedges as lines: [height, x0, z0, x1, z1 ...]
 export const HEDGES = [[1.1, 53.6, 192, 53.2, 206], [1.2, -304.6, -38, -290.6, -26.6, -278.6, -17], [.8, -17, -166, -30, -170], [1.1, 34, 171.6, 52, 173.8], [1.5, 138, 234, 170, 237.6], [1.4, 143.5, 225, 150, 225.6], [.8, 8, 208.6, 22, 210.4], [1.4, -44, 208.4, -22, 213.4], [1.2, 28, 218.6, 46, 221]];
 export const NO_POSTS = [[17.9, -130.3], [17.4, -123.7], [15.6, -89.8], [19.3, -89.8]]; // machine-found posts that photos of the gyms show are not there
-export const CLEAR = [[388.5, -213.5, 2.2], [102, -69, 2], [355, -77, 2], [272, -82, 2], [-52, 113, 2], [-151, 65, 2], [45, 220.7, 1.3], [257, -52, 6], [2, -170, 24], [13.2, -132.8, 1], [21.2, -121.2, 1], [22.2, -105.8, 1], [19.2, -104.2, 1], [22.2, -102.8, 1], [20.2, -97.8, 1], [15.2, -89.8, 1], [3.8, -121.2, 1]]; // no invented trees here: [x, z, radius]
+// only bushes keep off here: the door walks, the clipped hedges, the bin houses
+export const LOWCLEAR = [[-214, -231, .8], [43, 191, 3], ...BINHOUSES.map(([x, z]) => [x, z, 2.7]), ...DOORWALKS.filter(q => q[2] !== 58 && q[2] !== 63).map(([x, z]) => [x, z, 2.3]), ...CLIPPED.flatMap(([a, b]) => Array.from({ length: Math.ceil(b - a) }, (_, i) => [a + i + .5, southWalk(a + i + .5) + 1.7, 1.7]))];
+export const CLEAR = [...BINHOUSES.map(([x, z]) => [x, z, 2.2]), [388.5, -213.5, 2.2], [102, -69, 2], [355, -77, 2], [272, -82, 2], [-52, 113, 2], [-151, 65, 2], [45, 220.7, 1.3], [257, -52, 6], [2, -170, 24], [13.2, -132.8, 1], [21.2, -121.2, 1], [22.2, -105.8, 1], [19.2, -104.2, 1], [22.2, -102.8, 1], [20.2, -97.8, 1], [15.2, -89.8, 1], [3.8, -121.2, 1]]; // no invented trees here: [x, z, radius]

@@ -5,6 +5,7 @@ import { map, pts, rng, road, path, bld, parking, play, obstacles, addObstacle, 
 import { box, tint, instanced, stepsAt } from './buildings.js';
 import { canvas, tex } from './textures.js';
 import things from './things.json';
+things.hydrants.push([258.6, 199], [47.1, 177.8]); // read off photos from two sides each (docs/naplo.md 24)
 export { things };
 const inB = (x, z) => x > BOUNDS.x0 && x < BOUNDS.x1 && z > BOUNDS.z0 && z < BOUNDS.z1, cyl = (r, h, x = 0, y = 0, z = 0, s = 10) => new T.CylinderGeometry(r, r, h, s).translate(x, y + h / 2, z);
 // Photo positions are good to a metre or two: slide things off the carriageway and out of walls, drop what cannot be placed.

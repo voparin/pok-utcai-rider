@@ -18,6 +18,10 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | Autók és parkolóhelyek állnak dombon | A domb alja ráfutott a parkolóra | „lejtos parkolo”: parkoló autó alatt a lejtés legfeljebb 4 % |
 | A futópálya nem jó | Mi is tudtuk, csak „később” listán volt | A `hianyzik.md`-ben lévő, felhasználó által is jelzett sor a következő körben kötelező |
 | Boltfeliratok nem olyanok, mint a valóságban | A térkép neve került a táblára, egyforma stílussal | `src/signs.js`: csak fotóról leolvasott tábla; „tabla tablan”, „takart tabla”, „egymasra irt felirat”, „bokor a tabla elott” |
+| Lőpormalom utca: nincsenek kukatároló házikók | A hiánylistán ott volt kettő, de csak a rákérdezett tárgyakat építettük meg; a többi ötöt senki nem kereste | Utcánként külön kör a „háznál ismétlődő” tárgyakra: ha egy háznál van, a többi egyforma háznál is keresni kell |
+| A házakhoz nem lehet értelmesen bemenni | Csak az úttestet, a járdát és az autókat mértük; a bejáratot és a hozzá vezető utat semmi nem nézte | `tests/doors.mjs`: minden ajtótól burkolt úton el kell jutni az utcáig; a szám csak csökkenhet |
+| Néhány méterrel lejjebb van, nincsenek lejtők | A domborzat 60-100 m-es léptékű adat, a ház két oldala közti 1,85 m elveszett benne. Az első méréseim is rosszak voltak: a fotósorozatok 1-6°-ot dőlnek, és ezt nem javítottam | `tools/plumb.py`: magasságot csak a házak élei alapján függőlegesre állított képről szabad leolvasni; lépcső és kétféle szintű bejárat mindig szintkülönbséget jelent |
+| (Saját lelet) Autó áll a garázskihajtón | A parkolósáv egyetlen folytonos sáv volt, 2,5 méterenként autóval | „auto a kihajton”: a zsebek és kihajtók külön mérve (`tools/streets.py`) |
 
 ## Egy utca feldolgozása (sorrend, nem hagyható ki lépés)
 
@@ -28,6 +32,12 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 5. `tests/physical.mjs` minden szabálya 0, az egész telepre.
 6. Páros kép legalább 60 méterenként, mindkét irányban, szemmel összevetve.
 7. A pontszám (`tools/compare.py`) nem csökken.
+8. **Szintek:** a ház mindkét oldala, a mellékutcák és a lépcsők, függőlegesre állított képen (`tools/plumb.py`).
+9. **Bejáratok:** minden ház minden ajtaja szemből; ajtó, előtető, lábazat, odavezető út; `tests/doors.mjs`.
+10. **Háznál ismétlődő tárgyak:** kukatároló, sövény, lámpa, tűzcsap, virágláda. A helyük legalább két irányból.
+11. **Parkolózseb vagy kihajtó?** A kettő határa a talajképről, az autók gyakoriságával ellenőrizve.
+
+Egy utca akkor kész, ha mind a 11 pont megvan. „Az út és az autók stimmelnek” nem jelenti azt, hogy az utca kész.
 
 ## Ha a felhasználó hibát jelez
 
