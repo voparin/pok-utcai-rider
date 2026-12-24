@@ -227,3 +227,8 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - A 38., 36. és 354. úton a 6 m-es gépi úttest helyett mért, 3,7–4,3 m-es aszfaltsáv került folyókával, gyephézagos előterekkel és a fotók szerinti autókkal. A 38. északi ferde parkolója, a 36. fordulója, a 101. hiányzó nyugati autósora és rönkkorlátja megépült. A 366. keleti szakasza 2,2 m-es gyalogút (fotón mért aszfalt, 1,7–2,0 m, szegéllyel 2,2 m). A 25. út nem változott.
 - A kiadási ellenőrzés kétszer megállt (talaj 81,3, határ 81,4). Okok: a 366. gyalogútja 0,5 m-rel északabbra volt, és egy lekerekített aszfaltos sarok fű volt; a 36. csatlakozásainál a fotón aszfalt volt, a játékban fű; egy gépi öböl fedte a füves szigetet; a 38. sávjába a folyóka is beleszámolt. Mind javítva.
 - Kiadási ellenőrzés átment: fizikai hiba 0, kapu 313, elzárt 0, burkolt út nélkül 88, kimaradt autó 44; növényzet 71,2, épület 53,2, égbolt 48,9, talaj 81,4. A növényzet 0,3-del, az égbolt 0,1-gyel, a talaj 0,3-del az alap alatt (a határon).
+
+## 39. Sóvári utca, Palicsi utca (2026-12-24)
+
+- Első szélső utcák a frissen letöltött fotókkal (a Kadosa, Ányos, Torma Károly, Palicsi és Sóvári utcához 784, a Nánási úthoz 1143 panoráma, `tools/fetch-street.py`). Palicsi: 6 m-es úttest a fotók szerinti helyén (a gépi 2–3 m-rel nyugatabbra volt), térköves járda, falak, kapuk, fenyők, villák. Sóvári: kerítések, betonlapos árok, folyókasor, behajtók, tujasövény, az Allegretto homlokzata és udvara. Autók a fotók szerint.
+- Kiadási ellenőrzés átment: fizikai hiba 0, kapu 313 / 0 / 88, kimaradt autó 44; növényzet 71,2, épület 53,2, égbolt 48,9, talaj 81,4.
