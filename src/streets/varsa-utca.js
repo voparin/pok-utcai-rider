@@ -16,6 +16,7 @@ export default ({ on }) => {
     ],
     gutters: [rect(A, 17, 69, .2, .55), rect(A, 14, 69, -3.05, -2.7), rect(B, 9, 62, -.4, 0), rect(B, 9, 54, 2.9, 3.3), rect(B, 100, 124, 4.2, 4.6), rect(B, 100, 124, 1.0, 1.35), rect(B, 129, 147, -.5, -.1), rect(B, 129, 147, 2.9, 3.25)],
     pavers: [rect(B, 19, 39, -4, -.4), rect(B, 43, 62, -4, -.4), rect(B, 8, 52, 3.3, 8.6), rect(B, 111.5, 121.5, -7.2, 1), rect(B, 136, 148, -6, -.5)],
+    walks: [[2, ...line(C, [17.1, -13.4], [17.1, -8.3])], [2, ...line(C, [49.4, -13.6], [49.4, -9.4])]], // to the two recessed doors of 140
     nobays: [rect(A, 68.5, 82, .2, 2.6), rect(B, 101, 122, 2.5, 4.7), rect(B, 6, 150, -9, 10), rect(C, 0, 68, -14, 30)],
     bays: [rect(A, 68.5, 82, .2, 2.6), rect(B, 101, 122, 2.5, 4.7), rect(C, 8.7, 30, -7.5, -2.2), rect(C, 35, 51.5, -8.6, -2.6), rect(C, 54, 66, -8.3, -2.9), rect(C, 6, 66, 17.9, 23.8), rect(B, 39, 43, -6, 0)],
     area: [rect(A, 2, 88, -14, 10), rect(B, 8, 150, -9, 10), rect(C, 0, 72, -14, 30)],
@@ -65,7 +66,7 @@ export default ({ on }) => {
       for (const [x, z] of [on(C, 6.2, 9.8), on(C, 6.3, 10.7)]) { put(tint(box(.56, .9, .62, 0, .56, 0), '#23282b'), x, z, .15); put(tint(box(.6, .07, .7, 0, 1.04, 0), '#e0b41e'), x, z, .15); addObstacle(x, z, .35, 'bin'); }
       // lanterns beside the recesses of 140, little brick troughs on the sill before its southern garages
       { const g = (S.L - 2.7) / 18; for (const u of [8 * g, 9 * g, 9 * g + 2.7]) { lay(S, u, .5, box(1.05, .26, .32, 0, .16, 0), '#cfc9bd'); lay(S, u, .5, box(.95, .02, .22, 0, .295, 0), '#4b3f2f'); for (let i = 0; i < 16; i++) lay(S, u + r() * .8 - .4, .5, new T.PlaneGeometry(.05, .2).translate(0, .38, 0).toNonIndexed().rotateY(r() * 6), i % 4 ? '#5d7a3c' : '#c9a43a'); const [x, z] = S.at(u, .5); addObstacle(x, z, .3, 'post'); } }
-      for (const u of [10.4, 46.3]) { lay(W, u, .12, box(.16, .3, .16, 0, 2.1, 0), '#3a302a'); lay(W, u, .06, box(.05, .05, .14, 0, 2.3, 0), '#3a302a'); }
+      for (const u of [10.4, 46.3]) { lay(W, u, .12, box(.2, .42, .14, 0, 2.72, 0), '#a04a30'); lay(W, u, .06, box(.05, .05, .14, 0, 2.98, 0), '#a04a30'); }
     },
   };
 };
