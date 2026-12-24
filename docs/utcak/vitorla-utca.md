@@ -12,7 +12,7 @@ s = méter a 22. út térképi vonala mentén nyugatról keletre, v = jobbra (d�
 - Lámpák: három új a mért helyén, hét téves gépi oszlop törölve. Két fa törlése a sávból (295.5,-71.5 és 351.5,-64.5), egy az úttorkolatból (381.5,-60.5); három törzs a parkolóból a kocsik mögé került.
 
 ## Torkolatok (aszfalt sokszög, x,z)
-A `src/streets/vitorla-utca.js` `asphalt` mezőjében vannak, a játék még nem rajzolja őket. Próbaként parkolófelületként kirajzolva néztem meg mind az ötöt.
+A `src/streets/vitorla-utca.js` `asphalt` mezőjében vannak, a játékban mind az ötöt megnéztem.
 - Varsa u.: 182.8,-88.2 185.8,-92.4 195.7,-91.2 196.8,-87.6 200.1,-85.4 199.7,-82.5 196.0,-81.9 193.9,-79.3 192.4,-72.5 183.5,-73.6 184.5,-83.1 182.4,-85.0
 - Pákász u.: 267.0,-77.1 270.5,-79.5 271.8,-83.8 278.9,-82.9 279.4,-78.5 282.0,-75.5 281.7,-73.5 266.8,-75.4
 - Váci M. tér: 299.7,-72.4 312.6,-70.8 312.4,-68.9 309.1,-65.8 308.1,-61.3 302.2,-62.0 302.3,-66.6 299.5,-70.5
