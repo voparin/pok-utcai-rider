@@ -48,6 +48,8 @@ const VIZI = {
   '71_59': ['_.2 H2.2 W2.6 F2.6 _1.2 F2.6 W2.7 _', '_.2 e2.4 _.3 w2.3 w2.3 w2.3 _.6 s2.4 w2.2 _'], '71_57': ['_.2 H2.2 _.4 W2.4 W2.3 _', '_.2 e2.4 _1.2 w2.6 _'],
   '71_5': ['_5.3 H2.2 _.2', '_5.1 e2.4 _.2'], '71_6': ['_.7 W2.6 _.8 N1.6 _.5 W2.4 _.2 W2.4 _', '_1.2 w2.2 _.4 w2 _.7 s2 _.3 s2.5 _'], '71_0': ['_.2 W2.3 _', '_'], '71_2': ['_.3 W2.4 _', '_'], '71_4': ['_.3 W2.4 _', '_'],
   '71_10': [GA[0], '_.6 w2.6 w2.6 w2.5 d2.2 w2.4 _'],
+  // the gable ends of the tall houses on the walk: shop fronts between pillars, measured on 360-degree photos
+  '72_7': [END, '_.4 s2.2 _.6 s3 _.5 v1.2 _.4 s3 _.5 s2.5 _'], '74_7': [END, '_.5 s1.6 _.6 s3 _.8 v1.3 _.4 s2.6 _.3 s1.2 _.5 s1.9 _'], '76_7': [END, '_.5 s1.7 _.7 s2.9 _.8 v1.6 _.7 s2.7 _.5 s2.4 _'], '143_5': [END, '_.7 s2.6 _.8 s3 _.6 v1.2 _.6 s2.9 _.4 s1.7 _'],
 };
 // what the map calls five storeys is four in these: garages and three floors
 const FOUR = new Set([66, 68, 69, 139, 140, 141, 142, 158]), PANEL = new Set(Object.keys(BLOCKS).map(k => +k.split('_')[0]));
