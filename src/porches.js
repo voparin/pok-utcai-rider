@@ -12,7 +12,7 @@ export const Y = 1.75, N = 10, TREAD = .3, LAND = 1.1, DEEP = LAND + (N - 1) * T
 // c shed, l louvres, r rail, t lid, p solid parapet, roof: metal (small) or glass (framed screen), base: darker foot of the shed
 const GREEN = '#2f6148', RED = '#a8352c', GREY = '#8b8f8c', DARK = '#3a3634';
 const STYLE = {
-  64: { c: '#4a2a26', r: '#2b4a38' }, 65: { c: '#4a2a26', r: GREEN, l: GREEN }, 66: { c: '#3f7a3c', r: GREEN }, 67: { c: '#b5c4a6', r: GREEN }, 68: { c: '#5a332e', r: GREY }, 69: { c: '#553029', r: GREEN }, 70: { c: '#2f6b3c', r: GREEN, l: GREEN }, 71: { c: '#c9cfae', r: GREEN, l: GREEN }, 115: { c: '#4f9a4a', r: GREY },
+  64: { c: '#4a2a26', r: '#2b4a38' }, 65: { c: '#46231f', r: '#24402f', l: '#2c5b42', roof: 'tray' }, 66: { c: '#3f7a3c', r: GREEN }, 67: { c: '#b5c4a6', r: GREEN }, 68: { c: '#5a332e', r: GREY }, 69: { c: '#553029', r: GREEN }, 70: { c: '#2f6b3c', r: GREEN, l: GREEN }, 71: { c: '#c9cfae', r: GREEN, l: GREEN }, 115: { c: '#4f9a4a', r: GREY },
   112: { c: '#e0d3b4', base: '#5a332a', r: '#5a332a', p: 1, roof: 'glass' }, 113: { c: '#cfa984', r: RED, t: GREEN, l: '#e4e0d6', p: 1, roof: 'glass' }, 114: { c: '#3f6b45', r: RED, l: '#8c3a30', p: 1, roof: 'glass' },
   118: { c: '#dcdad0', r: GREEN, l: '#23483a', p: 1, roof: 'tray' }, 135: { r: GREY }, 136: { c: '#cf8544', r: '#b9804f', l: '#e4e0d6' },
   139: { foot: 1, r: '#b32a2a', roof: 'hood' }, 142: { foot: 1, r: '#a03a22', roof: 'hood' }, '139_0': { r: RED, roof: 'awning' }, '141_8': { r: RED, roof: 'awning' }, 140: { r: '#b4552e', roof: 'shed' }, 141: { r: '#8f3527', roof: 'shed' },

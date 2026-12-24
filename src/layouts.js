@@ -120,6 +120,8 @@ export const WALLS = {
   '146_5': ['_5.5 W2.8 W2.8 _6.22', '_5.9 w2.4 o2.3 _6.72'],
   '148_15': ['_5.1 W2.75 W2.75 _5.31', '_5.4 o2.2 _.4 w2.4 _5.51'],
   '146_6': ['W2.6 N2 _.2 B3.8 _', '_'],
+  // Amfiteátrum utca, house 65: the short stair wall, the corner beside it and the two street-level doors of the south wall, photos of 2023-24
+  '65_26': ['_.2 H2.6 _1.1 F2 F2.2 _.7', '_.1 e2.7 _.6 g2.4 _.3 g2.4 _.3'], '65_24': ['_.7 W2.6 _.5 W2.6 _', '_.7 d2 _1 w2.6 _'], '65_21': ['_.2 B2.8 N2 _.6 B3.6 B3.8 N2 N1.8 B3.2 N1.8 _', '_.5 w2.8 d2.4 w w w w d2.4 _2.2'],
   // south side: a row of identical houses on a raised ground floor
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].map(i => [i + '_11', south])),
 };
