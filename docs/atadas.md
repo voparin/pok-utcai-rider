@@ -14,7 +14,7 @@ Először ezt olvasd, utána: `CLAUDE.md`, `docs/visszajelzesek.md`, `docs/utca-
 - Mérce (`tools/baseline.json`): növényzet 71,5, épület 53,2, égbolt 49,0, talaj 75,7; legfeljebb 0,3-mal lehet alatta.
 
 ## Állapot 2026-12-24 este
-- A helyi `main` (`3de20ec`) kiadásra kész, de **nincs kiadva** (a `tools/ship.sh` futtatásához a felhasználó engedélye kell): Vitorla utca, Vízimalom sétány, Városfal utca, Kanóc utca, Amfiteátrum utca, a Vízimolnár utca fő vonala. A kiadási ellenőrzés átment: fizikai hiba 0; kapu 307, elzárt 0, burkolt út nélkül 89; növényzet 71,3, épület 53,2, égbolt 49,1, talaj 81,4 (a határon).
+- **Élő: `f2be053`** (2026-12-24 este; a privát artifact is frissítve). Benne: Vitorla utca, Vízimalom sétány, Városfal utca, Kanóc utca, Amfiteátrum utca, a Vízimolnár utca fő vonala. A kiadási ellenőrzés átment: fizikai hiba 0; kapu 307, elzárt 0, burkolt út nélkül 89; növényzet 71,3, épület 53,2, égbolt 49,1, talaj 81,4 (a határon).
 - A talaj mérése új szabállyal megy (napló 30.): minden fotó legfeljebb 3 m-rel elmozdulhat a GPS-hiba miatt; alap 81,7.
 - Az utcafájlok a saját ajtóikat a `build` `door(x, z, nx, nz)` függvényével jelentik be (napló 31.).
 
