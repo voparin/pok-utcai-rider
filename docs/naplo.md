@@ -260,3 +260,11 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Agent, fotóról: a kézi listából 13 fa törölve, 13 mért koronát kapott, 3 áthelyezve; 4 gépi fa törölve, 18 mért koronát kapott; 14 új fa; 64 gépi bokor ki, 56 a fotó szerinti magassággal vissza; az s 102–121 sövény törölve. Az s 210–246 zöld alagút maradt (a fotón is sűrű).
 - Kiadási ellenőrzés: fizikai hiba 0, kapu 317 / 0 / 88; greenery low 47,2 → 47,1, növényzet 73,2 → 73,0, épület 53,6 → 53,7, égbolt 49,7 → 49,6, talaj 81,4. A kis visszaesés az alapértéken belül van; a szervizúton a fal szemre megszűnt.
 - Hibafajta a közös kódban, nincs javítva: a `src/nature.js` eldobja a mért fát, ha 3 m-en belül kézi növény (akár bokor) áll. Az agent itt 8 fát ezért `plants`-ként írt be. Ellenőrzés és javítás: `docs/terv-adatok.md` 0. fázis.
+
+## 44. Tárgyak és sövények a parkolón (2026-12-25)
+
+- Utcabútor a fotós bizonyítékhoz mérve (`photos/objects.json`, legalább 3 fotó, 2,5 m-en belül): kuka 289/301, pad 81/81, szekrény 34/34, tűzcsap 48/49, villanyoszlop 16/20, aknafedél 462/462; a 832 lámpa a `tools/posts.py` háromszögeléséből jön (legalább 3 fotó). A fotón látott, de a játékban nem szereplő helyek: 129 kuka, 55 pad, 24 szekrény, 22 postaláda, 30 tűzcsap, 115 villanyoszlop (egy részük szemre kiszűrt téves felismerés, `tools/checked.py`).
+- 57 kuka a rajzolt parkolón: kivágott fotón a többségük valóban ott áll, a lépcső mellett, a ház előtti burkolaton. Erre nincs szabály.
+- Új szabály: „sovenyfal az uton”, vagyis lerakott nyírt sövényszakasz, amelynek közepe a sövény fél vastagságánál (0,45 m) mélyebben van az úttesten vagy a parkolón. Előtte 10 a 455 utcafájlbeli szakaszból (Csónakház 2, Pakász 3, Városfal köz 2, Varsa 3). A fotó szerint nincs ott sövény: Pakász 277–281, −150…−146 (nyitott útcsatlakozás) és Varsa s 33,7 (parkoló autók); ezek törölve. A többi valódi sövény vége, amely a rajzolt szélen túllóg: ezeket a szakaszokat a lerakás kihagyja. Utána a szabály 0.
+- Nincs ellenőrizve: a `HEDGES` (növénysor) 4 eleme a parkolón; 127 fa a parkolón (105 illesztett, 22 kézi) tárgyanként, fotón (agent).
+- Fejlesztési hiba: a dev szerver a fájlok módosítása után régi modulpéldányt ad a `/src/...` importra (üres `planted`). Módosítás után újra kell indítani.

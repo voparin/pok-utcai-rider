@@ -1,7 +1,8 @@
 // The street side of the six equal houses on the south of Lőpormalom utca, and the bin houses in front of them. All of it read off 360-degree photos (docs/lopormalom-jelentes.md):
 // glazed hall door at street level under a small gabled roof on wooden braces, painted plinth with round vents, brown flower boxes beside the stair windows. No steps outside.
+export const hedgeCuts = [];
 import * as T from 'three'; import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { map, addObstacle, BINHOUSES, CLIPPED, southWalk } from './geo.js'; import { all } from './streets/index.js'; import { height, standalone, LOW } from './terrain.js'; import { gable } from './porches.js'; import { photo } from './photos.js';
+import { map, addObstacle, BINHOUSES, CLIPPED, southWalk, road, parking } from './geo.js'; import { all } from './streets/index.js'; import { height, standalone, LOW } from './terrain.js'; import { gable } from './porches.js'; import { photo } from './photos.js';
 export const front = { doors: [], boxes: [], glass: [] };
 const box = (w, h, d, x, y, z) => new T.BoxGeometry(w, h, d).translate(x, y, z).toNonIndexed();
 const tint = (g, c) => { const k = new T.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g; };
@@ -36,7 +37,8 @@ export function createFronts(scene) {
     for (const g of L) put(g, x, y, z, a); for (const u of [-.95, .95]) for (const v of [-.9, .9]) addObstacle(x + Math.cos(a) * u + Math.sin(a) * v, z - Math.sin(a) * u + Math.cos(a) * v, .95, 'binhouse'); }
   { // clipped hedges: a dark core and two leaf skins, cut in 1.2 m lengths that follow the ground
     const core = [], skin = []; const cut = [...CLIPPED.flatMap(([a, b, h]) => { const n = Math.round((b - a) / 1.2), w = (b - a) / n; return Array.from({ length: n }, (_, i) => { const m = a + (i + .5) * w; return [m, southWalk(m) + 1.65, w, h, -Math.atan2(southWalk(m + .5) - southWalk(m - .5), 1)]; }); }), ...all('clipped').flatMap(([h, x0, z0, x1, z1]) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 1.2)); return Array.from({ length: n }, (_, i) => [x0 + (x1 - x0) * (i + .5) / n, z0 + (z1 - z0) * (i + .5) / n, L / n, h, Math.atan2(-(z1 - z0), x1 - x0)]); })];
-    for (const [m, z, w, h, t] of cut) { const y = height(m, z);
+    // a hedge cannot stand on asphalt: a length whose middle lies more than half a hedge inside a road or a parking place is left out (the photos and the drawn edge disagree by that much)
+    for (const [m, z, w, h, t] of cut) { if (Math.min(road(m, z), parking(m, z)) < -.45) continue; hedgeCuts.push([m, z]); const y = height(m, z);
         core.push(tint(box(w + .03, h - .06, .84, 0, h / 2 - .06, 0), '#33481f').rotateY(t).translate(m, y, z)); for (const d of [0, .05]) { const g = new T.BoxGeometry(w + .03, h + d, .9 + 2 * d).toNonIndexed(), P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv; for (let k = 0; k < P.count; k++) U.setXY(k, (Math.abs(N.getX(k)) > .5 ? P.getZ(k) : P.getX(k) + m) / 1.1 + d * 9, (Math.abs(N.getY(k)) > .5 ? P.getZ(k) : P.getY(k)) / 1.1 + d * 5); skin.push(g.rotateY(t).translate(m, y + (h + d) / 2 - .06, z)); }
         for (const u of [-.35, .35]) addObstacle(m + Math.cos(t) * u, z - Math.sin(t) * u, .5, 'hedge'); }
     const S = new T.Mesh(mergeGeometries(skin), new T.MeshStandardMaterial({ map: photo.leaf_ivy, alphaTest: .12, color: '#e2f0b4', emissive: '#141c08', roughness: .9, side: T.DoubleSide })); S.castShadow = S.receiveShadow = true; scene.add(S); G.push(...core); }
