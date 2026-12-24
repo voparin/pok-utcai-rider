@@ -9,11 +9,11 @@ const LONG = 'W3.2 N1.4 B3.4 W3.1 N1.7 B3.4 B3.4 N1.5 W', SHORT = 'W3.2 N1.8 B3.
 // edges in the order long, short, gable, long, short, gable (m = mirrored), with the ground floor of each where a photo shows it
 const tower = (i, e, m, g) => e.map((k, n) => [i + '_' + k, [n % 3 === 2 ? END : m ? turn(n % 3 ? SHORT : LONG) : n % 3 ? SHORT : LONG, g[n] || (n % 3 ? 'g g g' : GG)]]);
 const TOWERS = Object.fromEntries([
-  tower(73, [0, 2, 3, 4, 6, 7], 0, ['g3.5 g d4 s s g', 'g g g g d', 'g g g', 0, 's s s', '_ d _']), tower(77, [0, 2, 3, 4, 6, 7], 0, ['g3.5 w d g g g', '_ v _ v d', 'v _ d v d', 0, 's s s', 'w w']), tower(80, [0, 2, 3, 4, 6, 7], 0, []),
+  tower(73, [0, 2, 3, 4, 6, 7], 0, ['_', 'g g g g d', 'g g g', 0, '_', '_']), tower(77, [0, 2, 3, 4, 6, 7], 0, ['_', '_ v _ v d', 'v _ d v d', '_', '_', '_']), tower(80, [0, 2, 3, 4, 6, 7], 0, ['_', 0, 0, 0, '_', '_']) /* _: the shop fronts are in src/streets/kanoc-utca.js */,
   tower(72, [2, 0, 7, 6, 4, 3], 1, ['s s s s s s', 's s d', 's s s', 's s s s s s', 'd s s', 's s s']), tower(74, [2, 0, 7, 6, 4, 3], 1, [0, 0, 's s s', 's s s d w w', 0, 'g g g']), tower(76, [2, 0, 7, 6, 4, 3], 1, [0, 'g d w w', 'w w w', 'w g s d w w', 0, 'g g g']),
   // the two long ones are a plain and a mirrored tower joined by a middle part
-  [['110_11', [LONG, 'g d s s g s']], ['110_9', [SHORT, 's s s']], ['110_10', [END, 's s s']], ['110_3', [turn(LONG), '_ _ _ d g g']], ['110_5', [turn(SHORT), 'd d d d']], ['110_4', [END, '_ d _']], ['143_6', [LONG, 'w s d s w w']], ['143_4', [SHORT, 's s s d']], ['143_5', [END, 's s s']], ['143_10', [turn(LONG), 'w w s s d w']], ['143_0', [turn(SHORT), 'w w w']], ['143_11', [END, 'w w w']],
-    ...['110_1', '143_8'].map(k => [k, ['N2.9 N2 W2.9 B3.2 N1.8 W3 _ W3 N1.9 B3.2 W3.2 N2 N2', 's s s s s s s d']]), ...['110_7', '143_2'].map(k => [k, [turn(LONG).replace(/^W /, 'W3 ') + ' ' + LONG, 'w w s s d w w d s s w w']])],
+  [['110_11', [LONG, 'g d s s g s']], ['110_9', [SHORT, '_']], ['110_10', [END, '_']], ['110_3', [turn(LONG), '_ _ _ d g g']], ['110_5', [turn(SHORT), '_']], ['110_4', [END, '_ d _']], ['143_6', [LONG, 'w s d s w w']], ['143_4', [SHORT, 's s s d']], ['143_5', [END, 's s s']], ['143_10', [turn(LONG), 'w w s s d w']], ['143_0', [turn(SHORT), 'w w w']], ['143_11', [END, 'w w w']],
+    ...['110_1', '143_8'].map(k => [k, ['N2.9 N2 W2.9 B3.2 N1.8 W3 _ W3 N1.9 B3.2 W3.2 N2 N2', 's s s s s s s d']]), ['110_7', ['_1 W3.8 N1.4 B3.4 W3 N1.6 B3.3 B3.3 N2 W3 _ W3 N1.7 B3.3 B3.3 N2 W3.1 _1.2 B3.4 N1.5 W3.6 _1.6', '_']], ...[0, 1, 2, 12, 14, 15].map(e => ['111_' + e, ['_', '_']]), ...[4, 12].map(e => ['123_' + e, ['_', '_']]), ...['143_2'].map(k => [k, [turn(LONG).replace(/^W /, 'W3 ') + ' ' + LONG, 'w w s s d w w d s s w w']])],
 ].flat());
 // Five-storey blocks: one panel system, a stair side with french windows over garages and a garden side with balconies
 const ST = ['_.3 H2.6 _1.4 F2.2 F2.2 _.6 W3 W3 _', '_.2 e2.7 _1 g g g g'], ST1 = ['_.2 H2.7 W2.6 F2.4 F3 W2.6 _', '_.2 e2.7 _1 g g g g'], GA = ['N1.6 W3 B3.4 N1.8 _.6 B3.4 N1.8 _', '_.6 w w w _.6 w w'], G21 = ['_.2 B2.8 N2 _.6 B3.6 B3.8 N2 N1.8 B3.2 N1.8 _', 'w w d2.6 w w w w _.8'], G11 = ['_1 W3.2 N2 N2 W3', 'w w d2.4 w'];
@@ -125,7 +125,7 @@ export const WALLS = {
 };
 // Storeys including the garage floor, where the map only counts flats
 export const storeys = (b, i) => FOUR.has(i) ? 4 : [75, 79, 82].includes(i) ? 5 /* Őrlő utca 1-17, counted on photos */ : b.k === 'apartments' && b.r === 'hipped' && b.l === 3 ? 4 : b.l;
-export const FLATS = new Set(Object.keys(WALLS).map(k => +k.split('_')[0]).filter(i => ![121, 185, 186, 187].includes(i))); // blocks of flats, even where the map does not say so
+export const FLATS = new Set(Object.keys(WALLS).map(k => +k.split('_')[0]).filter(i => ![111, 121, 123, 185, 186, 187].includes(i))); // blocks of flats, even where the map does not say so
 // Side of the shed for each door, in the order of growing distance along the wall: R right of the steps as you face them, L left, - hidden on every photo
 export const SIDE = { '71_3': 'L', '71_5': 'L', '71_57': 'R', '71_59': 'R', '139_2': '-', '142_1': '-', '112_4': 'RRL', '113_4': 'RRL', '112_10': 'LRLR', '113_10': 'LRLR', '118_34': 'LRLR', '112_7': 'LLL', '113_7': 'RLL', '114_5': '-LR', '114_8': 'RR', '118_31': 'LL', '118_24': 'L', '148_12': 'LRR', '146_8': 'LLR', '148_19': 'RLR', '145_11': 'LRR', '149_18': 'LLR', '146_14': 'RR', '145_5': 'LL', '141_8': '-', '139_0': '-', '64_18': 'L', '64_20': 'L', '64_22': 'L', '136_4': 'L', '136_8': 'L', '135_26': '-', '140_6': '-', '141_6': '-' };
 const cache = {};
