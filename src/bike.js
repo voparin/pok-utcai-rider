@@ -10,7 +10,7 @@ export function createBike(scene, camera, onHit) {
   const spot = new T.SpotLight('#ffe9c4', 0, 45, .5, .7, 1.4); spot.position.set(0, .75, -.3); spot.target.position.set(0, -.2, -12); rig.add(spot, spot.target);
   // the speed shown on every instrument
   const [sc, sg] = canvas(128, 80), st = tex(sc); let shown = -1, hill = 0, carry = false, M = MODES.bike; const rides = {}, bags = { get visible() { return carry; }, set visible(v) { carry = v; for (const k in rides) rides[k].bag.visible = v; } };
-  const ride = m => { if (!rides[m]) { const q = rides[m] = buildRide(m, st); body.add(q.g); standalone(q.g); q.bag.visible = carry; q.g.traverse(o => { if (o.name.startsWith('mirror-')) q.mirrors = true; }); } return rides[m]; }; ride('bike'); standalone(rig);
+  const ride = m => { if (!rides[m]) { const q = rides[m] = buildRide(m, st); q.g.visible = false; body.add(q.g); standalone(q.g); q.bag.visible = carry; q.g.traverse(o => { if (o.name.startsWith('mirror-')) q.mirrors = true; }); } return rides[m]; }; ride('bike').g.visible = true; standalone(rig); // every vehicle is built hidden: the warm-up builds them all and only setMode shows one
   const pets = createPets(scene, rig), hand = new T.Vector3();
   const b = { pets, x: 0, z: 0, a: 0, v: 0, steer: 0, lean: 0, y: 0, ph: 0, stand: 0, surf: 'road', rig, body, rides, build: ride, get hasMirrors() { return !!rides[b.mode].mirrors; }, bars: rides.bike.bars, bag: bags, bell: rides.bike.bell, mode: 'bike', M, rpm: 0, spin: 0, night: 0, look: 0, pitch: 0, dist: 0, pedal: 0, brake: 0, rough: 0,
     place(x, z, a) { Object.assign(b, { x, z, a, v: 0, steer: 0, lean: 0, look: 0, pitch: 0 }); },
