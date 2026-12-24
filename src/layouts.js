@@ -69,6 +69,7 @@ export const WALLS = {
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].flatMap(b => Object.entries(BACK).map(([k, w]) => [b + '_' + k, w]))),
   ...PITCHED,
   ...TOWERS, ...BLOCKS,
+  ...Object.fromEntries([66, 68, 69].map(b => [b + '_21', ['_.7 N1.7 W2.9 _', b === 68 ? '_.6 w w _.4' : '_']])), // short south walls on Őrlő utca
   ...Object.fromEntries([66, 68].map(b => [b + '_23', [G21[0], 'w w w w w d2.6 w _.8']])), // Őrlő utca side: the door is before the last balcony column (photos -94,120; -88,113; -150,139)
   // Lőpormalom utca, north side
   '50_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
