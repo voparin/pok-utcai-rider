@@ -53,6 +53,7 @@ Cél: a játékban minden tárgy, fa, bokor és felület ott álljon, és akkora
 ## 6. Új ellenőrzések (`tests/physical.mjs`), mielőtt bármit javítunk
 
 - Lámpa, kuka, oszlop, tűzcsap, pad az úttesten (a játék úttérképe **és** az utcafájlok aszfaltja szerint). Most: 81 + 37 + 21 + 5 + 2 + 1.
+- Mért fa, amelyet a `src/nature.js` eldob, mert 3 m-en belül kézi növény (akár bokor) áll: megszámolni az egész telepen (a szervizúton 8 ilyen volt).
 - Fa és bokor az utcafájlok saját aszfaltján (most csak az úttérképet nézi).
 - Gépi tárgy, amely mellett nincs legalább 3 fotós bizonyíték (amint a nyilvántartás elkészül).
 - A `compare.py` mostantól tárgyfajtánként is mér: a vizsgafotókon hány tárgyat lát a fotó és hányat a játék, és milyen messze vannak egymástól.
