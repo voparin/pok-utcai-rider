@@ -12,7 +12,16 @@ s = méter az adott út térképi vonala mentén, v = tőle jobbra. Forrás: 202
 - Pékség (143): fekete párkánysáv, klíma, sarokpillér „FAGYIZÓ / SZENDVICS / CUKRÁSZDA” és „PIZZA” felirattal, burkolt sáv a fal mentén.
 - 6-os szám (71): zöld léces tároló a bolt sarka és a lépcső között (-12,3,-67,5).
 
+## Javítások a képlap alapján
+- 193. s 115–145: két autó a déli oldalon és egy az északi sor résében pótolva a fotósorozatok alapján: ferde-merőleges s 119,5 (v 5,8), hosszanti a fodrászat előtt s 132 (v 3,8), hosszanti északon s 143 (v −4,2). Pontosság 2–4 m, a sorozatok s-ben ennyit szórnak.
+- A -4,5,-92,9 gépi lámpa (3,4 m) törölve (két irányból nem látszik); a -6,8,-84,2 és a -3,2,-104,2 valódi.
+- A 29,-26 tábla felirata: „13 ← 1 Silvanus sétány”, „12 ← 6 Vízimalom sétány” (a hátoldal feliratát nem olvastam le, ugyanaz került rá).
+- 192. s 41: a 74-es házat egy 1,5 m-ig lelógó koronájú gépi fa (-284,5,4) takarta, a fotókon nincs törzs ott: törölve.
+- A s 103–106 kerek köveket a korábbi commit már kivette; a játékban nincsenek.
+
 ## Hiányzik
+- 193. s 173 déli oldalán egy autó csak egy sorozaton látszik: nem került be.
+- A 74-es kapualja (átjáró) a 192. útról nézve nem látszik a játékban; nem vizsgáltam.
 - A 71-es belső udvara (kb. -25…-18, -57…-46): aszfaltos udvar, négy redőnyös garázskapu a keleti falon, fehér üvegajtó, a végében még egy zöld tároló. A játékban fű és üvegezett ajtók.
 - A 71-es keleti fala mentén további zöld tárolók látszanak; a tárolók fölötti drótüveg dobozok sincsenek.
 - A 6-os saroküzlet rózsaszín cégtáblája és fehér nyilas táblái (-10,-66): a felirat nem olvasható. Lépőkövek a gyepen az ajtó előtt.
@@ -28,7 +37,7 @@ s = méter az adott út térképi vonala mentén, v = tőle jobbra. Forrás: 202
 ## Bizonytalan / nem ellenőrzött
 - A falpillérek helye a kirakatok közeit követi (fotón minden közben látszik pillér), egyenként nincs bemérve: kb. 0,4 m.
 - A pékség párkányának magassága a többi bolttáblához igazítva.
-- A 193. út s 100 körül, az ágyástól délre egy gépi parkoló autó maradhatott; a fotón ott nincs autó.
+- Az ágyás mögötti fehér autó (-164,5,-42) marad: a fotókon a hátsó udvarban állnak autók.
 - A `tools/groundwrong.py` a főmappa régi játékképével mér, ezért a mai állapotról nem mond semmit; a `tools/compare.py` nem futott (tiltott).
 
 ## Szintek

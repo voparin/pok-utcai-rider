@@ -35,7 +35,7 @@ export default ({ on }) => {
       [29.2, -8.2, 22.8, -6.6, 12, -7.6, 12, -4.4, 22.5, -3, 22.6, 4, 24.6, 4, 25, 0, 28.7, -.8]],
     nobays: [strip(148, 5, 83, k(-7), k(10)), strip(193, 22, 44, k(3), k(12))],
     area: [strip(193, 20, 48, k(-8), k(11)), strip(192, 1, 13, k(1.4), k(12)), strip(192, 28, 58, k(-3.6), k(4)), strip(148, 1, 84, k(-7), k(13)), strip(148, 104, 134, k(-3), k(10)), strip(148, 180, 199, k(-11), k(3)), strip(193, 94, 113, k(2), k(14))],
-    cars: [car(193, 24.6, -4.6), ...[29.4, 33.6, 36.6, 40].map(s => car(193, s, 6.8)), car(193, 46.4, -5), car(192, 6.4, 4.7), car(192, 9.4, 4.8), car(192, 32, -2.2, 1), car(192, 38, -.7, 1), car(192, 43.6, .1, 1), car(192, 50.4, .4, 1), ...[8.5, 18.4, 28, 36.5, 41.9, 47.2, 53, 58.4, 63.6, 73, 78.6].map(s => car(148, s, 1.15, 1)), car(148, 6, 8.9), car(148, 9, 8.9),
+    cars: [[...on(193, 119.5, 5.8), 10, 1], [...on(193, 132, 3.8), 120, 0], car(193, 143, -4.2, 1), car(193, 24.6, -4.6), ...[29.4, 33.6, 36.6, 40].map(s => car(193, s, 6.8)), car(193, 46.4, -5), car(192, 6.4, 4.7), car(192, 9.4, 4.8), car(192, 32, -2.2, 1), car(192, 38, -.7, 1), car(192, 43.6, .1, 1), car(192, 50.4, .4, 1), ...[8.5, 18.4, 28, 36.5, 41.9, 47.2, 53, 58.4, 63.6, 73, 78.6].map(s => car(148, s, 1.15, 1)), car(148, 6, 8.9), car(148, 9, 8.9),
       car(148, 108.2, 5.9), car(148, 111, 6), car(148, 114, 6.1), car(148, 127.5, 5.2, 1), ...[184, 187, 191, 193.8].map(s => car(148, s, -6.6))],
     gutters: [[34.6, -19.5, 34.9, -21.5, 35, -23.4, 35.8, -25.4, 37, -27.1, 38.4, -28.4, 40, -29.3, 40.3, -28.9, 38.7, -28, 37.4, -26.8, 36.2, -25.2, 35.45, -23.3, 35.35, -21.4, 35.05, -19.4]], // laid bricks round the bend before house 118
     walks: [
@@ -65,11 +65,11 @@ export default ({ on }) => {
       ...[[109, 5.2], [106, 5], [101, 4.6]].map(([s, v]) => ['bush', ...on(193, s, v), 1, [1, 1.3, .05]]), // the shrub bed beside the walk, s 96-112
       ...[14.6, 17.2, 20, 22.8, 29.6, 32.2, 34.8, 50.8, 53.4, 56, 58.8, 61, 71, 73.6, 76.2].map((s, i) => ['bush', ...on(148, s, 7.5 + i % 2 * .5), 1.5, [1.3, 3.4 + i * 5 % 4 * .3, .1]]),
     ],
-    clear: [[36.5, -32, .6], [-64.2, -81.8, 1.2], [-56.8, -80.8, 1.2], [-43.2, -80.2, 1.2], [-27.2, -77.2, 1.2]], // tall trunks the machine put between lane and house; photos show shrubs there
+    clear: [[36.5, -32, .6], [-284.5, 4, .6], [-64.2, -81.8, 1.2], [-56.8, -80.8, 1.2], [-43.2, -80.2, 1.2], [-27.2, -77.2, 1.2]], // tall trunks the machine put between lane and house; photos show shrubs there
     lowclear: [...every(4, 178, 3).map(s => [...on(193, s, (FL(s) + FR(s)) / 2), 3.4]), ...every(4, 66, 3).map(s => [...on(192, s, (GL(s) + GR(s)) / 2), 3.2]), ...every(26, 42, 3).map(s => [...on(193, s, 7), 3.4]), ...every(8, 86, 3).map(s => [...on(148, s, 4.2), 3.2]), ...every(98, 146, 3).map(s => [...on(148, s, 2), 3])],
     earth: [...every(6, 18, 3).map(s => [...on(148, s, -3.2), 2.1])],
     hedges: [[1.9, ...on(148, 74.5, -3.2), ...on(148, 86, -3.2)]],
-    nolamps: [[-181.1, -52.3], [-249.2, -21.8], [35.2, -22.6], [34.6, -16.7], [35, -12.4], [36.6, -5.7], [30.6, 12], [23.5, -42.4], [25.5, -36.7], [9.9, -57.2], [-2.4, -81.4]],
+    nolamps: [[-4.5, -92.9], [-181.1, -52.3], [-249.2, -21.8], [35.2, -22.6], [34.6, -16.7], [35, -12.4], [36.6, -5.7], [30.6, 12], [23.5, -42.4], [25.5, -36.7], [9.9, -57.2], [-2.4, -81.4]],
     hydrants: [[-308.1, 12.1]],
     lamps: [[-216.6, -24.8, 5.2, null], [-177.2, -56.6, 5.3, null], [-245.5, -23.6, 3.8, null], [34.6, -13, 5.2, null], [25.5, 2, 5.2, null], [25.3, -37, 5.2, null], [9.5, -56.6, 5.5, null], [-6.8, -84.2, 5.3, null], [-56, -81.4, 5, null], [-78, -83.2, 5, null], [-25.7, -76.8, 5, null]],
     build: ({ T, map, scene, put, box, tint, addObstacle, canvas, tex }) => {
@@ -78,7 +78,7 @@ export default ({ on }) => {
       const plate = (x, z, a, w, rows) => { const [c, g] = canvas(1024, 128 * rows.length); g.fillStyle = '#e9e7e0'; g.fillRect(0, 0, 1024, 128 * rows.length); g.textBaseline = 'middle'; g.textAlign = 'center'; rows.forEach((t, i) => { g.fillStyle = '#2b2b2c'; g.font = '700 74px Georgia, serif'; g.fillText(t, 512, i * 128 + 68, 960); if (i) { g.fillStyle = '#8b8a86'; g.fillRect(0, i * 128 - 5, 1024, 10); } });
         const M = new T.Mesh(new T.PlaneGeometry(w - .08, .52), new T.MeshStandardMaterial({ map: tex(c), roughness: .7 })); M.position.set(x + Math.sin(a) * .03, .92, z + Math.cos(a) * .03); M.rotation.y = a; scene.add(M);
         for (const b of [box(.06, 1.25, .06, -w / 2, .62, 0), box(.06, 1.25, .06, w / 2, .62, 0), box(w + .06, .06, .06, 0, 1.25, 0), box(w - .06, .54, .02, 0, .92, 0)]) one(b, '#dcdad2', x, z, a); for (const e of [-.4, 0, .4]) addObstacle(x + Math.cos(a) * e * w, z - Math.sin(a) * e * w, .15, 'sign'); };
-      plate(31.8, 11.5, -1.9, 1.7, ['VÍZIMALOM SÉTÁNY 12 ← 2', '← SILVANUS SÉTÁNY']); plate(29.2, -26.2, 2.85, 1.5, ['Silvanus sétány', 'Vízimalom sétány']); plate(29.2, -26.2, 2.85 - Math.PI, 1.5, ['Silvanus sétány', 'Vízimalom sétány']);
+      plate(31.8, 11.5, -1.9, 1.7, ['VÍZIMALOM SÉTÁNY 12 ← 2', '← SILVANUS SÉTÁNY']); plate(29.2, -26.2, 2.85, 1.5, ['13 ← 1  Silvanus sétány', '12 ← 6  Vízimalom sétány']); plate(29.2, -26.2, 2.85 - Math.PI, 1.5, ['13 ← 1  Silvanus sétány', '12 ← 6  Vízimalom sétány']);
       // warning triangles: two-way traffic, danger
       for (const [s, v, a, m] of [[12.8, 6.7, -1.45, '⇅'], [42.4, -2.1, 1.6, '!']]) { const [x, z] = on(148, s, v); one(cyl(.03, .03, 2.75), '#a5a9aa', x, z); addObstacle(x, z, .06, 'post'); const [c, g] = canvas(256); g.clearRect(0, 0, 256, 256); for (const [r, f] of [[124, '#b8352c'], [88, '#eceae4']]) { g.fillStyle = f; g.beginPath(); for (let i = 0; i < 3; i++) g[i ? 'lineTo' : 'moveTo'](128 + r * Math.sin(i * 2.0944), 150 - r * Math.cos(i * 2.0944)); g.fill(); } g.fillStyle = '#222'; g.font = '700 90px Barlow, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m, 128, 158);
         const M = new T.Mesh(new T.PlaneGeometry(.9, .9), new T.MeshStandardMaterial({ map: tex(c), alphaTest: .5, side: T.DoubleSide, roughness: .6 })); M.position.set(x + Math.sin(a) * .04, 2.45, z + Math.cos(a) * .04); M.rotation.y = a; scene.add(M); }
