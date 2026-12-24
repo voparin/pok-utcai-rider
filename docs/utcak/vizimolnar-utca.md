@@ -19,6 +19,7 @@ s = méter az út térképi vonala mentén, v = tőle jobbra. 542: észak felé,
 - 36.: forduló a füves sziget körül, aszfaltos behajtók a nyugati háznál.
 - 101.: a hiányzó nyugati párhuzamos autósor (s 62–93), rönkkorlát s 20–43, zöld hirdetőoszlop (-271, 13). Az úttest a gépi mérés szerint jó, nem változott.
 - 366.: a keleti szakasz (s 29–79) nem autóút, hanem 2,2 m-es gyalogút bokrok között, két rövid leágazással; eddig 3–8 m-es úttest volt.
+- 366. utólagos mérés: a gyalogút aszfalt, 1,7–2,0 m (szegélykővel kb. 2,2 m), mellette bokrok és lombos föld, nem fű; a közepe a fotók szerint v ≈ -0,4 (eddig -1), a lekerekített aszfaltos sarok (-76…-66, -62…-52) pótolva.
 - 25.: nem változott; az úttest és a két párhuzamos autósor két nézetben egyezik a fotókkal.
 
 ## Nem készült el
@@ -28,7 +29,7 @@ s = méter az út térképi vonala mentén, v = tőle jobbra. 542: észak felé,
 
 ## Hiányzik (fotón látszik)
 - Kék tábla (271, 250); zöld oszlop a füves szigeten (120, 45); sárga-fekete oszlopok (-288, 80); festett X jelek (2. út s 600–632 dél).
-- A 76-os kapujához vezető út (-130, -28).
+- A 76-os kapujához vezető út (-130, -28). Egy parkoló autó a 366. sarkánál (s kb. 37, kb. -69, -56; három fotósorozaton).
 - Autók, amelyeknek a helyén a játék kapuhoz vezető utat rajzol: (289, 121), (208, 15), (210, 0). Vagy az út, vagy az autó helye pontatlan.
 - Guruló kukák a 38. s 72 (348, 170) és a 354. s 40–44 (211, 38) mellett; egy kiszáradt fenyő a 366. gyalogútnál (-62, -61).
 - 36. út s 46 körül a két oldalon beton előtér; a játékban részben gyephézagos kő és száraz fű.
