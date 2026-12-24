@@ -7,7 +7,7 @@ import { photo } from './photos.js';
 import { tint, onSteps, boards } from './buildings.js';
 import { KNOWN, PLANTS, HEDGES, CLEAR, LOWCLEAR } from './plants.js';
 import TREES from './trees.json';
-export const wind = { value: 0 }, planted = [];   // planted: every tree and shrub as it stands, for tools/crowns.py
+export const wind = { value: 0 }, planted = [], handFit = new Set();   // handFit: planted rows whose crown a street file measured by hand   // planted: every tree and shrub as it stands, for tools/crowns.py
 export const SPEC = { // unit trees are built at real size, then scaled a little per instance
   broad: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 2.05 }, birch: { h: 11, trunk: .13, y: 6.6, rx: 2.3, ry: 4.4, n: 140, s: 1.7 },
   poplar: { h: 21, trunk: .24, y: 11.6, rx: 1.75, ry: 9.6, n: 210, s: 1.9, lob: 24 }, pine: { h: 12, trunk: .18, y: 6.4, rx: 2.7, ry: 5.8, n: 140, s: 2, cone: 1, flat: 1, lob: 20 }, spruce: { h: 14, trunk: .2, y: 7.4, rx: 2.9, ry: 7.2, n: 190, s: 1.7, cone: 1, flat: 1, lob: 26 }, thuja: { h: 8, trunk: .12, y: 4.2, rx: 1.25, ry: 4.1, n: 130, s: 1.15, lob: 18 }, plum: { h: 6, trunk: .13, y: 4, rx: 2.4, ry: 2.2, n: 130, s: 1.45 }, golden: { h: 7, trunk: .15, y: 4.9, rx: 2.9, ry: 2.4, n: 140, s: 1.6 },
@@ -59,6 +59,9 @@ export function createNature(scene) {
   for (const f of map.rows) { const p = pts(f); for (let i = 1; i < p.length; i++) { const L = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (let t = 0; t < L; t += 7) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t / L, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t / L; if (ok(x, z) && !near(x, z, 4)) put('broad', x, z); } } }
   for (let a = -.2; a < 2.6; a += .2) { const x = -400 + Math.cos(a - .9) * 9.5, z = -82 - Math.abs(Math.sin(a - .9)) * 0 + Math.sin(a - .9) * 9.5; if (ok(x, z)) { const s = Math.min(1.1 + r() * .4, (free(x, z) + .15) / 1.71); if (s > .35) put('juniper', x, z, s); } }
   for (const [k, x, z, s] of [['pine', -386, -97, .8], ['pine', -391, -100, .9], ['poplar', -384, -104, 1.05], ['willow', -388, -45, .95]]) if (ok(x, z)) put(k, x, z, s);
+  // Street trees are pruned to the road clearance (4.5 m; the photos show the crowns high over the lanes): a fitted crown that reaches over a carriageway gets its lower edge lifted until
+  // its surface stays 3.6 m over every point of the lane, the top unchanged (tests/physical.mjs: 'lomb alacsonyan az uttest folott'; crowns measured by hand in a street file stay as they are)
+  function pruned(x, z, [R, H, B]) { let need = B; for (let u = -.9; u <= .9; u += .3) for (let v = -.9; v <= .9; v += .3) { const q = Math.hypot(u, v); if (q > .9 || road(x + u * R, z + v * R) >= -.3) continue; const c = Math.sqrt(1 - q * q); need = Math.max(need, (7.2 - H * (1 - c)) / (1 + c)); } if (need <= B) return [R, H, B]; if (need <= H - 1.5) return [R, H, need]; const r = R * .85; return r < .4 ? [R, H, H - 1.5] : pruned(x, z, [r, H, B]); };   // a crown too short to clear the lane is drawn narrower instead
   // Measured trees (tools/plant.py): place and size are real; the kind (5th value) was read off photos, without it the tree is an ordinary broadleaf.
   for (const [i, [x0, z0, h, , kind, fit0]] of TREES.entries()) { const know = h > 0 && KNOWN.find(q => Math.hypot(q[0] - x0, q[1] - z0) < .6), [x, z] = know?.[5] || [x0, z0], fit = know?.[3] || fit0;
     if (h < 0) { if (road(x, z) > -1.6 && path(x, z) > -.9 && parking(x, z) > -1.6 && dirt(x, z) > -.4 && play(x, z) > -.5 && bld(x, z) > .3 && !(mobile && r() < .4)) { const n = T_.bush.length; shrub(x, z, -h * .62 + r() * .15); if (T_.bush.length > n) T_.bush.at(-1).src = -2 - i; } continue; }
@@ -67,7 +70,7 @@ export function createNature(scene) {
     let X = x, Z = z; if (!amid(x, z)) { let hit = false; for (let d = .25; d <= 3 && !hit; d += .25) for (let a = 0; a < 6.28 && !hit; a += .3) if (amid(x + Math.cos(a) * d, z + Math.sin(a) * d)) { X = x + Math.cos(a) * d; Z = z + Math.sin(a) * d; hit = true; } if (!hit) continue; }
     if (near(X, Z, h > 8 ? 3.2 : 2.6)) continue;
     const K = know?.[2] || KINDS[kind || 0], n = T_[K].length; put(K, X, Z, Math.min(1.7, Math.max(.42, h / SPEC[K].h)));
-    if (T_[K].length > n) { const t = T_[K].at(-1); t.src = i; if (fit) t.fit = fit; if (know?.[4]) t.dye = know[4]; }
+    if (T_[K].length > n) { const t = T_[K].at(-1); t.src = i; if (fit) t.fit = know?.[3] ? fit : pruned(X, Z, fit); if (know?.[3]) t.hand = 1; if (know?.[4]) t.dye = know[4]; }
   }
   // The canopy map ends at the edge of the estate; beyond it woods are filled loosely
   for (let gz = OZ + 10; gz < OZ + SIZE - 10; gz += 7) for (let gx = OX + 10; gx < OX + SIZE - 10; gx += 7) {
@@ -86,7 +89,8 @@ export function createNature(scene) {
     sets.push({ k, lm, ever: EVER.has(k), sp, wide: !sp.h ? 1 : sp.cone || k === 'thuja' || k === 'poplar' ? 1.15 : CROWN, list, nN, bush: !sp.h, nL: mk(leaves(sp, rng(9), mobile ? .7 : 1), lm, nN, true), nT: sp.h ? mk(trunk(sp, rng(8), true), bm, nN, true) : null, fL: mk(leaves(sp, rng(9), !sp.h ? .35 : .25), lm, list.length, false), fT: sp.h ? mk(trunk(sp, rng(8), false), bm, list.length, false) : null });
     { const s = sets.at(-1); s.nL.userData.cheap = s.fL; if (s.nT) s.nT.userData.cheap = s.fT; } // what the mirrors draw instead
   }
-  for (const s of sets) for (const t of s.list) planted.push([Object.keys(SPEC).find(k => SPEC[k] === s.sp), t.x, t.z, t.y, t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.src ?? -1, t.fit || 0]);
+  for (const s of sets) if (s.sp.h) for (const t of s.list) if (!t.hand) { const sx = t.s * s.wide, sy = t.s * TALL * (.92 + t.w * .2), f = t.fit || [s.sp.rx * sx, (s.sp.y + s.sp.ry) * sy, (s.sp.y - s.sp.ry) * sy], p = pruned(t.x, t.z, f); if (p[2] > f[2]) t.fit = p; }   // every tree, measured or filled in
+  for (const s of sets) for (const t of s.list) planted.push([Object.keys(SPEC).find(k => SPEC[k] === s.sp), t.x, t.z, t.y, t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.src ?? -1, t.fit || 0]) && t.hand && handFit.add(planted.length - 1);
   const o = new T.Object3D(), c = new T.Color(), last = new T.Vector2(1e9, 0); const D = mobile ? 38 : 72;
   const season = i => { sea = i; last.set(1e9, 0); for (const s of sets) { const [R, G, B] = LEAF[s.k].slice(1); if (i === 0 && s.k === 'plum') s.lm.color.setRGB(2.6, 1.9, 2.3); else if (i === 0 && !s.ever) s.lm.color.setRGB(R * 1.12, G * 1.14, B * .82); else if (i === 3 && s.bush && !s.ever) s.lm.color.setRGB(R * 1.05, G * .62, B * .6); else s.lm.color.setRGB(R, G, B);
     if (!s.sp.h || s.ever) continue; const bare = i === 3; s.nL.visible = s.fL.visible = !bare; s.g0 ??= [s.nT.geometry, s.fT.geometry]; if (bare) s.g1 ??= [trunk(s.sp, rng(8), 60), trunk(s.sp, rng(8), 28)]; const g = bare ? s.g1 : s.g0; s.nT.geometry = g[0]; s.fT.geometry = g[1]; } };
