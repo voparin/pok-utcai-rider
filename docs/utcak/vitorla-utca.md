@@ -40,3 +40,9 @@ Nem mértem magasságot, a terephez nem nyúltam.
 ## Szomszédoknak
 - 146 és 148 színe közös a Csónakház utcával: a korlátot barnáról pirosra vettem, az oldalfal az övék maradt. A Csónakház utcai oldalon ezt nem néztem meg.
 - Csónakház utca: a kövek és a névtábla a valódinál 3 m-rel nyugatabbra állnak, mert ott a játék útja húzódik.
+
+## Talaj-javítás: „úttest a fotón, fű a játékban”
+- **A 22. út sávja nem mozdult.** A hiba a fotók GPS-helye. Mérés: merőlegesen az északi házfalra nézve, az emeletek 2,8 m-es osztásából (149: v −12,7; 145: −10,3; 146: −11,8; 148: −11,4), pontosság kb. ±1 m. A fotó valódi helye a GPS-hez képest: s 7–8: 2–4 m-rel északabbra; s 19–23: 1,5–2,5 m-rel északabbra; s 98: kb. 2 m-rel délebbre; s 180–205: sorozattól függően 1–3 m bármelyik irányba; s 262: 1–2 m-rel délebbre.
+- Sáv a házfalhoz mérve: szélessége 3,0–3,3 m (a játékban 3,0–3,3). Közepe a játékéhoz képest: s 19–23 kb. 0,6 m-rel északabbra, s 98 0,8 m délre, s 192 1,4 m észak, s 196 0,3 m észak, s 262 1,4 m dél. Nincs egyirányú eltérés, ezért nem igazítottam.
+- **Valódi hiány volt a Malomkerék utcai sarok** (s 3–15, a sávtól délre kb. v 8-ig): a fotókon burkolt, a játékban fű. Aszfalt sokszög került oda; a s 10–13 déli folyókát töröltem, mert keresztben feküdt az aszfalton. A sarok határa kb. ±1,5 m.
+- Nem ellenőrzött: s 130–173 között nincs házfal a méréshez.

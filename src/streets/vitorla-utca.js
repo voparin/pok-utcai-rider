@@ -12,6 +12,7 @@ export default ({ on }) => {
   const every = (a, b, d) => { const o = []; for (let s = a; s <= b + .01; s += d) o.push(+s.toFixed(2)); return o; };
   const gridA = [strip(A, 19, 55.4, s => R(s) + .55, 5.7), strip(A, 86, 144.5, s => R(s) + .55, 6.4), strip(A, 155.6, 162.6, s => R(s) + .55, 6.1), strip(A, 267, 315, s => R(s) + .5, 6.2), line(A, [55.4, 1], [60.2, 1.4], [60.4, 13], [55.4, 13])];
   const mouths = [ // asphalt where the side streets open: wider than the two lanes that meet
+    line(A, [3, -1.5], [14.8, -1.5], [14.8, 1], [13.8, 4.2], [11.5, 6.8], [9.5, 8], [5, 3], [3.5, .5]), // Malomkerék utca: the corner is paved between the two lanes (photos from s 8 and 10)
     line(A, [58.5, -2.4], [61, -7], [71, -7], [72.5, -3.6], [76, -1.8], [76, 1.2], [72.4, 2.2], [70.6, 5], [70, 12], [61, 12], [60.8, 2.4], [58.5, .8]), // Varsa utca
     line(A, [143.5, -1.8], [146.6, -4.6], [147.4, -9], [154.6, -9], [155.6, -4.6], [158.5, -2], [158.5, 0], [143.5, 0]), // Pákász utca
     line(A, [176.5, -1], [189.5, -1], [189.5, .9], [186.6, 4.4], [186.2, 9], [180.2, 9], [179.8, 4.4], [176.5, .9]), // Váci Mihály tér
@@ -27,7 +28,7 @@ export default ({ on }) => {
       { way: B, pave: [[9, 40, -16.4, -9]], tone: [24, 6, -14] }, // brown blocks: the parking place opposite house 149
       { way: B, pave: [[38.5, 48.5, -6.4, 1.6]], tone: [30, 2, -11], kerb: [[4, 36, -1.05, .1], [49, 72, -5.35, .08]] },
     ],
-    gutters: [...[[10, 13], [19, 60], [84, 145], [155, 179], [187, 204]].map(([a, b]) => strip(A, a, b, R, s => R(s) + .55)), ...[[9, 15], [90, 120], [166, 180], [186, 200]].map(([a, b]) => strip(A, a, b, s => L(s) - .4, L)), strip(A, 267, 312, R, s => R(s) + .45)],
+    gutters: [...[[19, 60], [84, 145], [155, 179], [187, 204]].map(([a, b]) => strip(A, a, b, R, s => R(s) + .55)), ...[[9, 15], [90, 120], [166, 180], [186, 200]].map(([a, b]) => strip(A, a, b, s => L(s) - .4, L)), strip(A, 267, 312, R, s => R(s) + .45)],
     bays: [...gridA, strip(B, 9, 40, -16.4, -9)],
     nobays: [strip(A, 12, 59, -1, 9.5), strip(A, 78, 165, .4, 9.5), strip(A, 262, 316, 0, 9.5)],
     area: [strip(A, -1, 12, -3, 3), strip(B, 0, 44, -5.8, 1), strip(A, 12, 55.4, -1, 9.5), line(A, [55.4, -1], [74, -1], [74, 13.6], [55.4, 13.6]), strip(A, 78, 165, -1, 9), strip(A, 262, 314, -1, 9)],

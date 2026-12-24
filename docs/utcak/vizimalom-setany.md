@@ -50,3 +50,13 @@ Ennél az utcánál nem mértem szintkülönbséget; a lépcsős bejáratok a 71
 ## Szomszéd utcák
 - Silvanus sétány: lucfenyő a 118-as ház sarkánál (kb. 45,-31).
 - Vízimolnár utca: a 72, 74, 76 déli ajtói burkolt út nélkül.
+
+## Talaj-javítás: a 148./193. út csomópontja
+- **Hiányzott:** a csomóponttól délre a fehér korlátokig (z −78) aszfaltos tér van, a játékban keskeny járda volt fűben. Aszfalt sokszög: x −105…−93,5, z −91…−78; nyugaton a leveles sziget, keleten a szegélyes kerek ágyás a határ. Forrás: két sorozat -99,-82-ből, egy -99,-95-ből, felülnézetben; pontosság 1,5–2 m.
+- **193. s 95–125:** az északi oldalon a szegély és a támfal mögött ágyás és föld van, nem aszfalt; a déli aszfaltos előtér a játékban megvan. Nem változtattam. A -165,-63 cella a GPS-eltérésből adódhat (ez nincs házfalhoz mérve).
+
+## Hiányzik (a csomópontnál)
+- Két fehér csőkorlát (U alakú keret) a sétány elején, kb. -100,-78 és -97,-78.
+- A kerek, szegélyes cserjeágyás fával, kb. -93,-85 (sugár kb. 3 m).
+- Az aszfalton parkoló autók (kb. -96…-92, -86…-80): a csomópontnál nem tettem le autót.
+- Kiskockás (halszálkás) térkő a torkolatban, kb. -100…-95, -95…-89.
