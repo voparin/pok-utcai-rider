@@ -25,6 +25,7 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | A visszapillantó tükrök nem működnek | A tükör egy festett színátmenet volt, nem a jelenet | `tests/mirrors.mjs`: minden jármű minden tükre a jelenetből rajzol, tükrözve, mozgásra változik, és a mögénk tett piros tábla a jó oldalon látszik (`src/mirrors.js`) |
 | Kutyával, macskával nem lehet játékot dobni | Hiányzó funkció | `tests/toy.mjs`: billentyűn és telefonon dob; 400 dobás az egész telepen: a talajon és falon nem megy át, megáll, az állat odaér |
 | Befagyás az elején | A fényszóró a test elrejtésével együtt tűnt el, ezért az „Indulás” után az összes shader újrafordult; a járművek, shaderek és a hang csak játék közben épültek fel | `tests/startup.mjs`: a játék láthatóvá válása után egyetlen képkocka sem lehet 100 ms-nál hosszabb |
+| Túl sok a zöld a Lőpormalom utcával párhuzamos szervizúton, és máshol is; a valóságban nem úgy néz ki | A mérés és a koronaillesztés csak a horizont fölé látott, a szemmagasság alatti lombot semmi nem mérte; a szervizút fasora egy korábbi kézi lista (`src/plants.js`), amely a fotóból illesztett fák közé került; a telepen belül az OpenStreetMap fasorai 7 m-enként egy-egy szabályos fát tettek | „greenery low” pontszám a `tools/compare.py`-ban (alap 46,8); a `tools/crowns.py` 20°-kal a horizont alá is lát; a szervizút fánként fotóról (agent) |
 
 ## Egy utca feldolgozása (sorrend, nem hagyható ki lépés)
 
