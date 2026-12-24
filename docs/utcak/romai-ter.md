@@ -13,13 +13,15 @@ Térórás hely a padokkal, napernyők, virágoszlop a téren; nyolcszögű szö
 - Tér: hét virágoszlop háromlábon, zöldségstand ládákkal és két napernyővel, két nyitott fehér napernyő asztallal és székekkel, négy karózott fiatal fa, a déli vak fal előtt földes ágyás cserjékkel.
 - Térórás: a repkényes oszlop helyett két tuja (`src/street.js`).
 - Sétány: sötét kétkorlátos kerítés a megállótér mögött (480. út s 12–24), emelt téglaszegélyű ágyás (s 138–146, keletre), alacsony betonszegély (310. út s 4–20) és hosszú betonfolyóka (s 206–230), négy szikla, fehér tetejű szemetes és fehér doboz (310. út s 210–213).
+- Burkolat (`src/ground.js`): a fotókon felülről nézve kb. 22 × 11 cm-es, cikcakkos oldalú szürke térkő, az út irányában (nem nagy betonlap); a téri kő a téren maradt.
+- Sétány menti fák (9 m-en belül): 117 lombos fa koronája (sugár, tető, alj) szakaszonként a fotókról (`known`), 115 gépi cserje törölve, ahol a fotón csupasz föld vagy gyep van, 3 nem létező törzs törölve.
 
 ## A hiánylistából megépült
 - „Nagy szikla a füvön: kb. -323, -286”
 
 ## Hiányzik (fotón látszik)
 - A 498 nyitott sarkába nem lehet bemenni (az ütközés az alaprajzot követi): kb. -463, -10.
-- A sétány fáinak koronája a játékban jóval mélyebbre lóg és sűrűbb, mint a fotókon (törzs 3–4 m-ig csupasz, ritkább park): 480. és 310. út végig. Fánként nem javítottam.
+- A sétány fái szakaszonként (nem fánként) vannak mérve; a lomb sűrűbb a fotóénál (közös famodell), és a fotókon látott törzsek egy része nincs a gépi fák között (480. út s 200–265).
 - Barna deszkakerítés és kapu a narancs ház kertjénél: kb. -418, 45.
 - Sorban álló fekete székek a terasznál: kb. -391, -57 (hiánylista: -383, -54).
 - A 138-as ház tetőablakai, az emeleti ablakok plakátjai, a kék cégér: kb. -414, 15.
@@ -34,15 +36,15 @@ A csarnok északi oldala és a 43. út északi szakasza (z -66…-75); a 310. ú
 ## Bizonytalan
 - A virágoszlopok, a stand, a napernyők és a karózott fák helye ±2 m; a standok, székek naponta változnak.
 - A 310. út esti fotói nem használhatók; ott kevés nappali kép volt.
-- A sétány burkolata a fotókon szürkébb a játékbeli térkőnél; a közös talajrajzolón nem változtattam.
+- A burkolat színe szemre; a mellékutak a sétány 8 m-es sávján belül kapják ugyanezt a mintát.
 
 ## Szintek
 Magasságot nem mértem, a terephez nem nyúltam.
 
 ## Közös fájlok
-`src/geo.js` (új `plaza` mező az utcafájlokhoz), `src/buildings.js` (498 10–11. fala nem rajzolódik), `src/street.js` (tuják a térórásnál).
+`src/ground.js` (a sétány térkőmintája), `src/geo.js` (új `plaza` mező az utcafájlokhoz), `src/buildings.js` (498 10–11. fala nem rajzolódik), `src/street.js` (tuják a térórásnál).
 
 ## Ellenőrzés
 Fizikai hiba 0, kapu 313 (+5: fodrászat, pékség, két gyógyszertári ajtó, narancs homlokzat), elzárt 0, burkolt út nélkül 88 (változatlan), mérésből kihagyott autó 44 (változatlan). `tools/compare.py` és `tests/photo.mjs` nem futott: a talaj- és növényzetpontszám kiadás előtt ellenőrzendő.
 
-Páros képek: `tests/out/romai-paros.jpg`.
+Páros képek: `tests/out/romai-paros.jpg`; a sétány fotó / előtte / utána: `tests/out/romai-setany.jpg`.
