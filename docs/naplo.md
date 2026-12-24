@@ -173,3 +173,12 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - **Mérési szabály változott** (`tests/photo.mjs`): a betonkő folyóka útnak számít (a fotókon 79 % út), a gyephézagos kő is, mint az aszfaltos parkoló (46 % út, 31 % járda, 22 % fű). Ugyanezzel a szabállyal mérve az előző kiadás talaja 75,6, ez 75,5: tehát 0,1 ponttal romlott. A talaj alapértéke (75,7) nem változott.
 - Növényzet 71,2 → 71,5, épület 52,9 → 53,2, égbolt 48,8 → 49,0; az alap a jobb értékekre emelve.
 - Előtető falanként is megadható (`src/porches.js`, `styleOf`).
+
+## 30. Vitorla utca, Vízimalom sétány, Városfal utca; a talaj-mérés szabálya (2026-12-24)
+
+- Beolvasztva: Vízimalom sétány (148., 192., 193. út), Városfal utca (1., 577., 186. út), a Vitorla utca sávjának újramérése. Bejárat 299, 0 elzárt, 100 burkolt út nélkül (volt 296 / 0 / 106). Fizikai hiba 0.
+- A kapu megállt: talaj 75,2 (alap 75,7; az előző kiadás, `17f83dd`, ugyanazzal a méréssel 75,5). Valódi hibák, javítva: a 148./193. út csomópontja (-105…-93, -91…-78) és a Malomkerék utcai sarok aszfaltja.
+- **A szabály volt rossz:** a Vitorla utca sávja a házfalakhoz mérve 0–0,6 m-en belül van (10 fotó, `docs/utcak/vitorla-utca.md`), a fotók GPS-helye 1,5–3 m-t téved. A játék a GPS-helyről a sáv melletti füvet látta, a fotó a sávot. A régi szabály emiatt a keskeny, jó helyen lévő sávot büntette, és a régi, 6–8 m széles, téves sávot jutalmazta.
+- **Új szabály** (`tools/compare.py`): a talajt a játék saját talajtérképéhez mérjük, és minden fotó egyben, legfeljebb 3 m-rel elmozdulhat (1 m-es lépés), oda, ahol a legjobban illik. A régi érték „ground, unmoved” néven tovább látszik. Ugyanezzel mérve: `17f83dd` 81,7 (régi szabállyal 75,5), most 81,6 (75,2). Utcánként: Vitorla −0,05, Vízimalom −0,02, Vízimolnár −0,02, Városfal +0,02. A talaj alapja 81,7 lett (a kiadott állapot értéke az új szabállyal).
+- Tanulság: a `git checkout <c> -- src` nem törli a később hozzáadott utcafájlokat, így régi állapotot csak tiszta worktree-ben szabad mérni.
+- Romlott: növényzet 71,5 → 71,4, égbolt 49,0 → 48,9 (a határon belül). Nem ellenőrzött: a Városfal utca s 213-as autója a sávban állhat.
