@@ -254,3 +254,9 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - A telepen belül az OpenStreetMap fasorai és fapontjai nem tesznek fát (7 m-enként szabályos fát tettek); a pontszám nem változott.
 - A szervizút fala nem ezekből jön: egy korábbi kézi lista (`src/plants.js`, „a fák alagútja”) fái a fotóból illesztett fák közé kerültek. Fánként, fotóról kell rendbe tenni.
 - Nánási út s 80–836: 7,4 m-es úttest a fotók felezővonalához, padka, előterek, keleti járda, kerítések, felfestés, oszlopok. Kiadási ellenőrzés: fizikai hiba 0, kapu 317 / 0 / 88; greenery low 47,2, növényzet 73,2, épület 53,6, égbolt 49,7, talaj 81,4.
+
+## 43. Lőpormalom szervizút növényzete fánként (2026-12-24)
+
+- Agent, fotóról: a kézi listából 13 fa törölve, 13 mért koronát kapott, 3 áthelyezve; 4 gépi fa törölve, 18 mért koronát kapott; 14 új fa; 64 gépi bokor ki, 56 a fotó szerinti magassággal vissza; az s 102–121 sövény törölve. Az s 210–246 zöld alagút maradt (a fotón is sűrű).
+- Kiadási ellenőrzés: fizikai hiba 0, kapu 317 / 0 / 88; greenery low 47,2 → 47,1, növényzet 73,2 → 73,0, épület 53,6 → 53,7, égbolt 49,7 → 49,6, talaj 81,4. A kis visszaesés az alapértéken belül van; a szervizúton a fal szemre megszűnt.
+- Hibafajta a közös kódban, nincs javítva: a `src/nature.js` eldobja a mért fát, ha 3 m-en belül kézi növény (akár bokor) áll. Az agent itt 8 fát ezért `plants`-ként írt be. Ellenőrzés és javítás: `docs/terv-adatok.md` 0. fázis.
