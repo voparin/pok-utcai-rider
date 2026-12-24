@@ -10,11 +10,19 @@ export default ({ on }) => {
   const line = (w, ...P) => P.flatMap(p => on(w, ...p)), deg = (w, s) => { const a = on(w, s - .5), b = on(w, s + .5); return Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI + 90; };
   const car = (w, s, v, side = 0) => [...on(w, s, v), +((deg(w, s) + (side ? 90 : 0) + 720) % 360).toFixed(1), side ? 0 : 1];
   const every = (a, b, d) => { const o = []; for (let s = a; s <= b + .01; s += d) o.push(+s.toFixed(2)); return o; };
-  const gridA = [strip(A, 19, 58, s => R(s) + .55, 5.4), strip(A, 86, 144.5, s => R(s) + .55, 6.4), strip(A, 155.6, 162.6, s => R(s) + .55, 6.1), strip(A, 267, 315, s => R(s) + .5, 6.2)];
+  const gridA = [strip(A, 19, 55.4, s => R(s) + .55, 5.7), strip(A, 86, 144.5, s => R(s) + .55, 6.4), strip(A, 155.6, 162.6, s => R(s) + .55, 6.1), strip(A, 267, 315, s => R(s) + .5, 6.2), line(A, [55.4, 1], [60.2, 1.4], [60.4, 13], [55.4, 13])];
+  const mouths = [ // asphalt where the side streets open: wider than the two lanes that meet
+    line(A, [58.5, -2.4], [61, -7], [71, -7], [72.5, -3.6], [76, -1.8], [76, 1.2], [72.4, 2.2], [70.6, 5], [70, 12], [61, 12], [60.8, 2.4], [58.5, .8]), // Varsa utca
+    line(A, [143.5, -1.8], [146.6, -4.6], [147.4, -9], [154.6, -9], [155.6, -4.6], [158.5, -2], [158.5, 0], [143.5, 0]), // Pákász utca
+    line(A, [176.5, -1], [189.5, -1], [189.5, .9], [186.6, 4.4], [186.2, 9], [180.2, 9], [179.8, 4.4], [176.5, .9]), // Váci Mihály tér
+    line(A, [203.5, -1], [216.5, -1], [216.5, .9], [213.6, 4.6], [213.4, 10], [207.4, 10], [206.4, 4.6], [203.5, .9]), // road beside the kindergarten
+    line(A, [228.5, -2.4], [236, -3.8], [237.8, -9], [242.2, -9], [243.6, -4.4], [247, -3.6], [247, 0], [228.5, 0]), // Csónakház utca
+  ];
   return {
+    asphalt: mouths,
     roads: [[A, 122.97, -88.12, 6.5, ...E.flatMap(([s, , w]) => [...on(A, s, mid(s)), w]), ...on(A, 316.4, .3), 4.6]],
     ground: [
-      { way: A, pave: [[2.2, 8.2, -2.6, .4]] },
+      { way: A, pave: [[2.2, 8.2, -2.6, .4]], grate: [[210.3, -.1], [208, 2.8]] },
       { way: A, pave: [[222.4, 225.8, -2.4, 1]], tone: [44, 2, -14] }, // red strip across the lane by the kindergarten
       { way: B, pave: [[9, 40, -16.4, -9]], tone: [24, 6, -14] }, // brown blocks: the parking place opposite house 149
       { way: B, pave: [[38.5, 48.5, -6.4, 1.6]], tone: [30, 2, -11], kerb: [[4, 36, -1.05, .1], [49, 72, -5.35, .08]] },
@@ -22,11 +30,12 @@ export default ({ on }) => {
     gutters: [...[[10, 13], [19, 60], [84, 145], [155, 179], [187, 204]].map(([a, b]) => strip(A, a, b, R, s => R(s) + .55)), ...[[9, 15], [90, 120], [166, 180], [186, 200]].map(([a, b]) => strip(A, a, b, s => L(s) - .4, L)), strip(A, 267, 312, R, s => R(s) + .45)],
     bays: [...gridA, strip(B, 9, 40, -16.4, -9)],
     nobays: [strip(A, 12, 59, -1, 9.5), strip(A, 78, 165, .4, 9.5), strip(A, 262, 316, 0, 9.5)],
-    area: [strip(A, -1, 12, -3, 3), strip(B, 0, 44, -5.8, 1), strip(A, 12, 59.5, -1, 9.5), strip(A, 78, 165, -1, 9), strip(A, 262, 314, -1, 9)],
-    cars: [...[[4.6, -2.6], [10, -2.6], [31, -2.3], [37, -1.4]].map(([s, v]) => car(B, s, v, 1)), ...[28, 33, 39, 44.5, 48.5, 51, 53.5, 56].map(s => car(A, s, 3.05)), ...[90, 96.5, 99, 101.5, 104, 106.5, 109.5, 112, 114.5, 117, 121, 123.5, 126, 131, 134, 136.5, 139, 141.5, 157, 159.5].map(s => car(A, s, R(s) + 2.7)), ...[296.4, 299.6, 303.8, 306.8, 311.6].map(s => car(A, s, R(s) + 2.8))],
+    area: [strip(A, -1, 12, -3, 3), strip(B, 0, 44, -5.8, 1), strip(A, 12, 55.4, -1, 9.5), line(A, [55.4, -1], [74, -1], [74, 13.6], [55.4, 13.6]), strip(A, 78, 165, -1, 9), strip(A, 262, 314, -1, 9)],
+    cars: [...[4.2, 6.8, 9.5, 12].map(v => car(A, 57.9, v, 1)), ...[[4.6, -2.6], [10, -2.6], [31, -2.3], [37, -1.4]].map(([s, v]) => car(B, s, v, 1)), ...[28, 33, 39, 44.5, 48.5, 51, 53.5].map(s => car(A, s, 3.05)), ...[90, 96.5, 99, 101.5, 104, 106.5, 109.5, 112, 114.5, 117, 121, 123.5, 126, 131, 134, 136.5, 139, 141.5, 157, 159.5].map(s => car(A, s, R(s) + 2.7)), ...[296.4, 299.6, 303.8, 306.8, 311.6].map(s => car(A, s, R(s) + 2.8))],
     // paths to the street doors: 149, then 145, 146, 148
     walks: [[2, ...line(A, [11.6, -1.8], [11.8, -11.8])], [2, ...line(A, [39.6, -2], [39.8, -12.2])], [2, ...line(A, [90, -.8], [89.8, -9.9])], [2, ...line(A, [103, -.8], [103.4, -9.9])], [2, ...line(A, [122.4, -.8], [122.5, -9.9])], [1.9, ...line(A, [133.8, -.8], [134, -14])],
-      [2, ...line(A, [182.6, -1.5], [182.6, -11.2])], [2, ...line(A, [198, -1.5], [197.8, -11.2])], [2, ...line(A, [213.4, -1.6], [214.2, -11.2])], [2, ...line(A, [260.4, -3.4], [259.6, -10.9])]],
+      [2, ...line(A, [182.6, -1.5], [182.6, -11.2])], [2, ...line(A, [198, -1.5], [197.8, -11.2])], [2, ...line(A, [213.4, -1.6], [214.2, -11.2])], [1.9, ...line(A, [240.4, .2], [242, 5], [244, 10])], [2, ...line(A, [260.4, -3.4], [259.6, -10.9])]],
+    hydrants: [on(A, 236, 2.6)],
     nolamps: [[196.8, -81.2], [205.8, -81.2], [212.5, -79.6], [263.2, -81], [275.4, -78.3], [282.2, -79.2], [311, -77.1]],
     lamps: [[...on(A, 24, -4.9), 6, null], [...on(A, 183.8, -3.4), 6, null], [...on(A, 262.3, -5.4), 6, null]],
     clipped: [[1.5, ...on(A, 2, -3.3), ...on(A, 9.4, -3.3)], [1.5, ...on(A, 1.4, -3.6), ...on(B, 9, 4.2)], [.9, ...on(A, 19, -4.4), ...on(A, 31, -4.2)], [1, ...on(A, 214, 3.4), ...on(A, 231, 3.4)], [.8, ...on(A, 243, 3), ...on(A, 260, 2.6)], [1.6, ...on(A, 303, -4.4), ...on(A, 314, -4.2)]],
@@ -39,7 +48,7 @@ export default ({ on }) => {
       ...every(214, 231, 2).map(s => [...on(A, s, 4), 1.8]), ...[39.7, 89.9, 103.2, 122.4, 133.9, 182.6, 197.9, 213.8, 260].flatMap(s => [-3, -5, -7, -9].map(v => [...on(A, s, v), 1.9])), ...every(171, 197, 2).map(s => [...on(A, s, -5.4), 1.2])],
     known: [[418.5, -54.5, 'silver', [5, 14, 4], null, on(A, 297, 7.4)], [410.5, -53.5, 'silver', [5, 13, 4], null, on(A, 289, 7.4)], [400.5, -55.5, 'broad', [4.6, 13.7, 3], null, on(A, 278.6, 7.4)], [221.2, -86.8, 'broad', [2.6, 7.5, 2.4]], [227.2, -85.2, 'plum', [2.4, 6.1, 1.6], [.75, .38, .55], on(A, 106.6, -6.4)], [266.8, -85.2, 'plum', null, [.75, .38, .55]], [269.8, -89.8, 'plum', null, [.75, .38, .55]], [270.8, -85.2, 'broad'], [143.2, -94.8, 'thuja', [2.2, 9.8, .3], null, on(A, 15.5, -7)], [153.2, -93.8, 'spruce', [3, 13.4, .8], null, on(A, 28.8, -7.2)]],
     plants: [['thuja', ...on(A, 115.4, -7.2), 1, [2.5, 11, .2]], ['thuja', ...on(A, 119.2, -7.2), 1, [2.2, 10, .2]], ['birch', ...on(A, 97.4, -7.4), .8], ['willow', ...on(A, 153, 8), .75, [3.4, 9, 1.6]], ['thuja', ...on(A, 187, 2.6), .7, [1, 4, -.1]]],
-    clear: [[295.5, -71.5, .8], [351.5, -64.5, .8], [381.5, -60.5, .8], [280.2, -81.2, 1.6]],
+    clear: [[...on(A, 57.9, 8), 2.4], [295.5, -71.5, .8], [351.5, -64.5, .8], [381.5, -60.5, .8], [280.2, -81.2, 1.6]],
     build: ({ map, photo, gridStone, T, scene, put, box, tint, height, addObstacle, canvas, tex, own }) => {
       const one = (g, c, x, z, a = 0, y) => put(tint(g.index ? g.toNonIndexed() : g, c), x, z, a, y), cyl = (a, b, h, n = 8) => new T.CylinderGeometry(a, b, h, n).translate(0, h / 2, 0), yaw = (w, s) => -Math.atan2(...(([a, b]) => [b[1] - a[1], b[0] - a[0]])([on(w, s - .5), on(w, s + .5)]));
       { // grass pavers of concrete with long slots, worn and half filled with earth
@@ -73,11 +82,13 @@ export default ({ on }) => {
         for (const [d, r] of [[.12, Math.PI / 2], [-.12, -Math.PI / 2]]) { const M = new T.Mesh(new T.PlaneGeometry(.5, .75), new T.MeshStandardMaterial({ map: tex(c), roughness: .7 })); M.rotation.y = yaw(A, 184) + r; M.position.set(x + d, height(x, z) + 2.6, z); own.add(M); } }
       for (const [s, v] of [[18, 9.6], [175, 7]]) { const [x, z] = on(A, s, v); one(cyl(.17, .17, 2.2, 14), '#1f5a3c', x, z); one(cyl(.21, .21, .16, 14).translate(0, 2.1, 0), '#184a31', x, z); addObstacle(x, z, .2, 'post'); }
       for (const [s, v] of [[168.6, 1.9], [170, 2.6], [171.4, 2.1], [172.8, 3.2]]) { const [x, z] = on(A, s, v); one(cyl(.42, .44, .22, 16), '#a39c8e', x, z); addObstacle(x, z, .45, 'stone'); } // concrete covers of shafts
+      for (const [s, v, r] of [[227.6, -4.9, .42], [228.8, -4.6, .3], [229.8, -4.8, .55], [231.2, -4.7, .32], [232.2, -4.9, .3], [193, -3, .3], [196.4, -2.9, .26], [201, -3, .3], [204.6, -3.1, .34]]) { const [x, z] = on(A, s, v); one(new T.IcosahedronGeometry(r, 1).scale(1.3, .75, .9), s % 2 > 1 ? '#857d70' : '#968e80', x, z, s); addObstacle(x, z, r, 'stone'); } // field stones on the edge
       { const [x, z] = on(A, 214, 4.9 + 1.4), a = yaw(A, 214); one(box(1.1, 1.3, .6, 0, .65, 0), '#8f9492', x, z, a); addObstacle(x, z, .6, 'box'); }
       const plate = (s, v, a, w, rows, way = A) => { const [x, z] = on(way, s, v), [c, g] = canvas(1024, 128 * rows.length); g.fillStyle = '#e9e7e0'; g.fillRect(0, 0, 1024, 128 * rows.length); g.textBaseline = 'middle'; rows.forEach(([t, n], i) => { g.fillStyle = '#2b2b2c'; g.font = '700 74px Georgia, serif'; g.textAlign = 'center'; g.fillText(t, 480, i * 128 + 68, 800); if (n) { g.font = '700 80px Barlow, sans-serif'; g.fillText('→', 960, i * 128 + 64); } });
         const M = new T.Mesh(new T.PlaneGeometry(w - .08, .26 * rows.length), new T.MeshStandardMaterial({ map: tex(c), roughness: .7 })); M.position.set(x + Math.sin(a) * .03, height(x, z) + .92, z + Math.cos(a) * .03); M.rotation.y = a; scene.add(M);
         for (const b of [box(.06, 1.25, .06, -w / 2, .62, 0), box(.06, 1.25, .06, w / 2, .62, 0), box(w + .06, .06, .06, 0, 1.25, 0), box(w - .06, .27 * rows.length, .02, 0, .92, 0)]) one(b, '#dcdad2', x, z, a); for (const e of [-.4, 0, .4]) addObstacle(x + Math.cos(a) * e * w, z - Math.sin(a) * e * w, .15, 'sign'); };
       plate(14, 7.4, Math.PI - .05, 1.7, [['VITORLA UTCA', 0], ['VÁCI MIHÁLY TÉR', 1]], C);
+      plate(230.4, -7.2, .12, 1.5, [['CSÓNAKHÁZ UTCA 14-1', 0]]);
       plate(189, 3.4, Math.PI - .12, 1.6, [['VÁCI MIHÁLY TÉR 4-1', 1]]);
     },
   };
