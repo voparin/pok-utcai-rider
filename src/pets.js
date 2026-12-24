@@ -1,7 +1,7 @@
 // The animals that come along on a walk. Dog and cat go on a lead beside you, the leopard gecko rides on your hand. Origin = the ground under the body, -z is forward.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { bld } from './geo.js'; import { height, standalone } from './terrain.js';
+import { bld, obstacles } from './geo.js'; import { height, standalone } from './terrain.js';
 const V = (x, y, z) => new T.Vector3(x, y, z), UP = V(0, 1, 0), col = new T.Color();
 const tint = (g, c, f) => { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const p = g.attributes.position, a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { col.set(f ? f(p.getX(i), p.getY(i), p.getZ(i)) || c : c); a.set([col.r, col.g, col.b], i * 3); } g.setAttribute('color', new T.BufferAttribute(a, 3)); return g; };
 const ball = (r, x, y, z, a = 1, b = 1, c = 1) => new T.SphereGeometry(r, 22, 16).scale(a, b, c).translate(x, y, z), rod = (a, b, r0, r1 = r0) => { const d = b.clone().sub(a), l = d.length(); return new T.CylinderGeometry(r1, r0, l, 12).translate(0, l / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(UP, d.normalize())).translate(a.x, a.y, a.z); };
@@ -35,19 +35,25 @@ export function gecko() { // a leopard gecko, 21 cm from nose to tail tip; sits 
   tail.position.set(0, .011, .043); mesh([tint(hose([[0, 0, 0, .0066], [.004, -.001, .02, .0098], [.012, -.002, .045, .0085], [.024, -.004, .068, .0045], [.032, -.005, .082, .0012]], 28, 14), '#efe0b8', (x, y, z) => Math.sin(z * 260) > .1 ? '#4a3a2a' : null)], skin, tail); g.add(tail);
   return { g, pose(t, sp) { head.rotation.y = Math.sin(t * .7) * .35 * Math.max(0, Math.sin(t * .23)); head.rotation.x = Math.sin(t * .9) * .08; tail.rotation.y = Math.sin(t * 1.3) * .12; feet.forEach((f, i) => { f.rotation.y = Math.max(0, Math.sin(t * .31 + 2)) * Math.sin(t * 3 + (i % 3 ? 0 : 3.14)) * .16; }); } };
 }
-const SPEC = { dog: { make: DOG, ahead: 2.05, side: .5, step: .42, roam: .3 }, cat: { make: CAT, ahead: 1.95, side: .36, step: .26, roam: .45 } };
+const SPEC = { dog: { make: DOG, ahead: 2.05, side: .5, step: .42, roam: .3, mouth: [0, -.012, -.19] }, cat: { make: CAT, ahead: 1.95, side: .36, step: .26, roam: .45, mouth: [0, -.006, -.095] } };
 export function createPets(scene, rig) {
   const all = {}, lead = new T.InstancedMesh(new T.CylinderGeometry(.0045, .0045, 1, 6).translate(0, .5, 0), new T.MeshStandardMaterial({ color: '#7a1f1a', roughness: .8 }), 12), o = new T.Object3D(), A = V(0, 0, 0), B = V(0, 0, 0), P = V(0, 0, 0), Q = V(0, 0, 0); lead.frustumCulled = false; lead.castShadow = true; scene.add(lead); standalone(lead); lead.visible = false;
   let on = null; const p = { x: 0, z: 0, a: 0, v: 0, ph: 0, far: 1, sit: 0 };
-  return { at: p, all, set(k) { on = SPEC[k] ? k : null; if (on && !all[on]) { all[on] = SPEC[on].make(); scene.add(all[on].g); standalone(all[on].g); } for (const q in all) all[q].g.visible = q === on; lead.visible = !!on; p.far = 1; },
-    hide(v) { if (on) { all[on].g.visible = lead.visible = v; } },
+  const api = { at: p, all, goal: null, // goal: somewhere else to run, off the lead (toy.js)
+    mouth(v) { return on && v.set(...SPEC[on].mouth).applyMatrix4(all[on].head.matrixWorld); },
+    set(k) { on = SPEC[k] ? k : null; if (on && !all[on]) { all[on] = SPEC[on].make(); scene.add(all[on].g); standalone(all[on].g); } for (const q in all) all[q].g.visible = q === on; lead.visible = !!on; p.far = 1; },
+    hide(v) { if (on) { all[on].g.visible = v; lead.visible = v && !api.goal; } },
     update(b, dt, t, hand) { if (!on) return; const S = SPEC[on], q = all[on], fx = Math.sin(b.a), fz = Math.cos(b.a), w = Math.sin(t * .37) * S.roam + Math.sin(t * .83) * S.roam * .4, ah = S.ahead + Math.sin(t * .29) * S.roam * .7; let tx = b.x + fx * ah + fz * (S.side + w * .5), tz = b.z + fz * ah - fx * (S.side + w * .5); // your left side
-      for (let i = 0; i < 6 && bld(tx, tz) < .4; i++) { tx += (b.x - tx) * .25; tz += (b.z - tz) * .25; }
-      if (p.far || Math.hypot(p.x - b.x, p.z - b.z) > 6) { Object.assign(p, { x: tx, z: tz, a: b.a, v: 0, far: 0 }); }
-      const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz), want = d < .22 && Math.abs(b.v) < .2 ? 0 : Math.min(6, d * 2.6 + Math.max(0, b.v) * .85); p.v += (want - p.v) * Math.min(1, dt * 6); if (d > .02) { const m = Math.min(d, p.v * dt); p.x += dx / d * m; p.z += dz / d * m; } if (p.v > .15 && d > .05) { const ta = Math.abs(b.v) > .5 ? Math.atan2(dx / d * .5 + fx, dz / d * .5 + fz) : Math.atan2(dx, dz), e = Math.atan2(Math.sin(ta - p.a), Math.cos(ta - p.a)); p.a += e * Math.min(1, dt * 7); }
-      const k = Math.min(1, p.v / .7), run = Math.min(1, Math.max(0, p.v - 2.2) / 1.5); p.ph += p.v * dt * Math.PI / (S.step * (1 + run * .9)); p.sit += ((p.v < .05 && Math.abs(b.v) < .1 ? 1 : 0) - p.sit) * Math.min(1, dt * 1.4); const s = p.sit * p.sit * (3 - 2 * p.sit), H = height(p.x, p.z);
+      const go = api.goal; if (go) { tx = go.x; tz = go.z; } else for (let i = 0; i < 6 && bld(tx, tz) < .4; i++) { tx += (b.x - tx) * .25; tz += (b.z - tz) * .25; }
+      if (p.far || !go && Math.hypot(p.x - b.x, p.z - b.z) > 6) { Object.assign(p, { x: tx, z: tz, a: b.a, v: 0, far: 0 }); }
+      const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz), want = go ? d < (go.short || .06) ? 0 : Math.min(go.speed, d * 6) : d < .22 && Math.abs(b.v) < .2 ? 0 : Math.min(6, d * 2.6 + Math.max(0, b.v) * .85); p.v += (want - p.v) * Math.min(1, dt * 6); if (d > .02) { const m = Math.min(d, p.v * dt); p.x += dx / d * m; p.z += dz / d * m; }
+      if (go) { // running free: stay out of the walls and go round posts, trees and cars
+        const w = bld(p.x, p.z); if (w < .4) { const e = .4, gx = bld(p.x + e, p.z) - bld(p.x - e, p.z), gz = bld(p.x, p.z + e) - bld(p.x, p.z - e), l = Math.hypot(gx, gz); if (l > .05) { p.x += gx / l * (.4 - w); p.z += gz / l * (.4 - w); } }
+        for (const o of obstacles(p.x, p.z)) { const ex = p.x - o.x, ez = p.z - o.z, l = Math.hypot(ex, ez), r = o.r + .12; if (l < r && l > .001) { const side = ex * dz - ez * dx > 0 ? 1 : -1; p.x = o.x + ex / l * r - ez / l * side * p.v * dt * .5; p.z = o.z + ez / l * r + ex / l * side * p.v * dt * .5; } } } if (p.v > .15 && d > .05) { const ta = !go && Math.abs(b.v) > .5 ? Math.atan2(dx / d * .5 + fx, dz / d * .5 + fz) : Math.atan2(dx, dz), e = Math.atan2(Math.sin(ta - p.a), Math.cos(ta - p.a)); p.a += e * Math.min(1, dt * 7); }
+      const k = Math.min(1, p.v / .7), run = Math.min(1, Math.max(0, p.v - 2.2) / 1.5); p.ph += p.v * dt * Math.PI / (S.step * (1 + run * .9)); p.sit += ((!go && p.v < .05 && Math.abs(b.v) < .1 ? 1 : 0) - p.sit) * Math.min(1, dt * 1.4); const s = p.sit * p.sit * (3 - 2 * p.sit), H = height(p.x, p.z);
       q.g.position.set(p.x, H + Math.abs(Math.sin(p.ph)) * .012 * k * (1 + run * 2), p.z); q.g.rotation.y = p.a + Math.PI; q.body.rotation.x = s * .5; q.body.position.set(0, -s * (on === 'dog' ? .02 : .012), s * (on === 'dog' ? .1 : .06));
       for (const [u, l, f, side] of q.legs) { const c = p.ph + (f ? 0 : .5) + (side > 0 !== !!f ? Math.PI : 0), sw = Math.sin(c) * (.42 + run * .3) * k; u.rotation.x = sw * (1 - s) + s * (f ? -.5 : -1.75); l.rotation.x = -Math.max(0, Math.cos(c)) * .75 * k * (1 - s) + (f ? 0 : s * 1.45); }
       q.head.rotation.set(-s * .45 + Math.sin(p.ph * 2) * .04 * k + (1 - s) * Math.max(0, Math.sin(t * .41) - .75) * (k < .9 ? 2.2 : .3), Math.sin(t * .53) * .5 * (1 - k * .5), 0); q.tail.rotation.set(on === 'dog' ? .1 : -.1 - k * .5, 0, 0); q.tail.rotation.z = Math.sin(t * (on === 'dog' ? 11 : 1.7)) * (on === 'dog' ? .45 : .18); q.g.updateMatrixWorld(true);
       A.copy(q.ring).applyMatrix4(q.body.matrixWorld); B.copy(hand); const L = A.distanceTo(B), sag = Math.max(.04, (2.7 - L) * .4), n = 12; P.copy(B); for (let i = 1; i <= n; i++) { const u = i / n; Q.lerpVectors(B, A, u); Q.y = Math.max(H + .02, Q.y - 4 * u * (1 - u) * sag); o.position.copy(P); o.scale.set(1, P.distanceTo(Q), 1); o.quaternion.setFromUnitVectors(UP, V(0, 0, 0).subVectors(Q, P).normalize()); o.updateMatrix(); lead.setMatrixAt(i - 1, o.matrix); P.copy(Q); } lead.instanceMatrix.needsUpdate = true; } };
+  return api;
 }

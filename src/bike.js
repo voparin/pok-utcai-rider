@@ -6,20 +6,20 @@ import { buildRide } from './rides.js';
 import { createPets } from './pets.js';
 import { canvas, tex } from './textures.js';
 export function createBike(scene, camera, onHit) {
-  const rig = new T.Group(); scene.add(rig);
+  const rig = new T.Group(), body = new T.Group(); scene.add(rig); rig.add(body); // the body is hidden on the intro screen, the headlamp never: a light coming or going rebuilds every shader
   const spot = new T.SpotLight('#ffe9c4', 0, 45, .5, .7, 1.4); spot.position.set(0, .75, -.3); spot.target.position.set(0, -.2, -12); rig.add(spot, spot.target);
   // the speed shown on every instrument
   const [sc, sg] = canvas(128, 80), st = tex(sc); let shown = -1, hill = 0, carry = false, M = MODES.bike; const rides = {}, bags = { get visible() { return carry; }, set visible(v) { carry = v; for (const k in rides) rides[k].bag.visible = v; } };
-  const ride = m => { if (!rides[m]) { const q = rides[m] = buildRide(m, st); rig.add(q.g); standalone(q.g); q.bag.visible = carry; } return rides[m]; }; ride('bike'); standalone(rig);
+  const ride = m => { if (!rides[m]) { const q = rides[m] = buildRide(m, st); body.add(q.g); standalone(q.g); q.bag.visible = carry; q.g.traverse(o => { if (o.name.startsWith('mirror-')) q.mirrors = true; }); } return rides[m]; }; ride('bike'); standalone(rig);
   const pets = createPets(scene, rig), hand = new T.Vector3();
-  const b = { pets, x: 0, z: 0, a: 0, v: 0, steer: 0, lean: 0, y: 0, ph: 0, stand: 0, surf: 'road', rig, bars: rides.bike.bars, bag: bags, bell: rides.bike.bell, mode: 'bike', M, rpm: 0, spin: 0, night: 0, look: 0, pitch: 0, dist: 0, pedal: 0, brake: 0, rough: 0,
+  const b = { pets, x: 0, z: 0, a: 0, v: 0, steer: 0, lean: 0, y: 0, ph: 0, stand: 0, surf: 'road', rig, body, rides, build: ride, get hasMirrors() { return !!rides[b.mode].mirrors; }, bars: rides.bike.bars, bag: bags, bell: rides.bike.bell, mode: 'bike', M, rpm: 0, spin: 0, night: 0, look: 0, pitch: 0, dist: 0, pedal: 0, brake: 0, rough: 0,
     place(x, z, a) { Object.assign(b, { x, z, a, v: 0, steer: 0, lean: 0, look: 0, pitch: 0 }); },
     setMode(m) {
       ride(m); for (const k in rides) rides[k].g.visible = k === m; b.mode = m; M = b.M = MODES[m]; Object.assign(b, { v: 0, steer: 0, lean: 0, stand: 0, pedal: 0, ph: 0, rpm: 0 }); spot.position.set(0, m === 'car' ? .7 : .75, m === 'car' ? -2.3 : m === 'moto' ? -.6 : -.3); spot.target.position.set(0, -.2, M.drive ? -20 : -12); spot.distance = M.drive ? 70 : 45; pets.set(M.pet); b.setNight(b.night);
     },
     // room for this vehicle here, without touching a wall or anything parked
     fits(x, z, a, pad = .15) { return M.at.every(o => { const X = x + Math.sin(a) * o, Z = z + Math.cos(a) * o; return bld(X, Z) > M.r + .33 + pad && obstacles(X, Z).every(q => Math.hypot(q.x - X, q.z - Z) > q.r + M.r + pad); }); },
-    setNight(n) { b.night = n; spot.intensity = n > .9 ? M.lamp : 0; for (const k in rides) rides[k].night(n); },
+    setNight(n) { b.night = n; spot.intensity = n > .9 && body.visible ? M.lamp : 0; for (const k in rides) rides[k].night(n); },
     update(dt, inp) {
       b.surf = surface(b.x, b.z); const sprint = inp.sprint && inp.go > 0, max = (sprint ? M.run : M.max) * M.grip[b.surf];
       b.pedal += (inp.go - b.pedal) * Math.min(1, dt * 6); b.brake = inp.brake; b.stand += ((sprint && b.mode === 'bike' ? 1 : 0) - b.stand) * Math.min(1, dt * 5);
@@ -41,6 +41,7 @@ export function createBike(scene, camera, onHit) {
       b.dist += Math.abs(b.v) * dt; b.spin += b.v * dt / .34; if (M.step) b.ph += b.v * dt * Math.PI / (M.step * (1 + sp * .16)); else if (inp.go > 0) b.ph += dt * (3 + b.v * .75); if (M.engine) { const G = b.mode === 'car' ? 6.4 : 5.2, q = sp / G, gear = Math.min(4, Math.floor(Math.sqrt(q * 1.4))), lo = gear * gear / 1.4, hi = (gear + 1) ** 2 / 1.4, want = sp < .5 ? .14 + b.pedal * .2 : .24 + .6 * (q - lo) / (hi - lo) + b.pedal * .1; b.rpm += (want - b.rpm) * Math.min(1, dt * 7); } b.rough = ({ road: .15, path: .3, dirt: 1, grass: 1.5 })[b.surf] * Math.min(1, sp / 5);
       const kmh = Math.round(sp * 3.6); if (kmh !== shown) { shown = kmh; sg.fillStyle = '#b9c4a4'; sg.fillRect(0, 0, 128, 80); sg.fillStyle = '#1c2318'; sg.font = '600 62px Barlow Condensed'; sg.textAlign = 'center'; sg.fillText(kmh, 50, 62); sg.font = '500 20px Barlow'; sg.fillText('km/h', 102, 62); st.needsUpdate = true; }
     },
+    show(v) { if (body.visible !== v) { body.visible = v; b.setNight(b.night); } },
     pose(dt, t) {
       const foot = !!M.step, k = foot ? Math.min(1, Math.abs(b.v) / 1.5) : 0, j = b.rough * (foot ? 0 : b.mode === 'car' ? .0025 : .006), sway = foot ? 0 : b.mode === 'bike' ? Math.sin(b.ph) * b.pedal * (.012 + b.stand * .05) : 0, bob = foot ? (Math.abs(Math.sin(b.ph)) - .5) * .045 * k * (1 + Math.max(0, b.v - 2) * .35) : b.mode === 'bike' ? Math.abs(Math.cos(b.ph)) * b.pedal * (.008 + b.stand * .035) : 0, jy = (Math.sin(t * 43) + Math.sin(t * 61.7)) * j + (M.engine ? Math.sin(t * 90) * .0004 : 0);
       const gy = height(b.x, b.z), roll = b.mode === 'car' ? b.steer * Math.min(1, b.v * b.v / 60) * .35 : -b.lean; hill += (Math.atan(slope(b.x, b.z, b.a)) - hill) * Math.min(1, dt * 8); rig.position.set(b.x, gy + jy, b.z); rig.rotation.set(0, b.a + Math.PI, 0); rig.rotateX(hill); rig.rotateZ(roll - sway * .8); rides[b.mode].pose(b, t); if (M.pet && rides[b.mode].hand) { rig.updateMatrixWorld(true); pets.update(b, dt, t, rides[b.mode].hand.getWorldPosition(hand)); }

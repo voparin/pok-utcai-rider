@@ -84,6 +84,7 @@ export function createNature(scene) {
     const mk = (g, m, n, sh) => { const M = new T.InstancedMesh(g, m, n); M.count = 0; M.userData.plant = 1; M.frustumCulled = false; M.castShadow = sh; M.receiveShadow = true; M.setColorAt(0, new T.Color(1, 1, 1)); scene.add(M); return M; };
     const nN = Math.min(list.length, mobile ? 60 : !sp.h ? 300 : 170);
     sets.push({ k, lm, ever: EVER.has(k), sp, wide: !sp.h ? 1 : sp.cone || k === 'thuja' || k === 'poplar' ? 1.15 : CROWN, list, nN, bush: !sp.h, nL: mk(leaves(sp, rng(9), mobile ? .7 : 1), lm, nN, true), nT: sp.h ? mk(trunk(sp, rng(8), true), bm, nN, true) : null, fL: mk(leaves(sp, rng(9), !sp.h ? .35 : .25), lm, list.length, false), fT: sp.h ? mk(trunk(sp, rng(8), false), bm, list.length, false) : null });
+    { const s = sets.at(-1); s.nL.userData.cheap = s.fL; if (s.nT) s.nT.userData.cheap = s.fT; } // what the mirrors draw instead
   }
   for (const s of sets) for (const t of s.list) planted.push([Object.keys(SPEC).find(k => SPEC[k] === s.sp), t.x, t.z, t.y, t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.src ?? -1, t.fit || 0]);
   const o = new T.Object3D(), c = new T.Color(), last = new T.Vector2(1e9, 0); const D = mobile ? 38 : 72;
@@ -92,10 +93,11 @@ export function createNature(scene) {
   return Object.assign((cam, dir) => { // choose detailed or cheap copies as the camera moves
     if (Math.hypot(cam.x - last.x, cam.z - last.y) < 6) return; last.set(cam.x, cam.z);
     for (const s of sets) {
-      let a = 0, b = 0; const lim = s.bush ? (mobile ? 90 : 190) : 1e9;
-      for (const t of s.list) { const d = Math.hypot(t.x - cam.x, t.z - cam.z); if (d > lim) continue; const nr = d < (s.bush ? D * .6 : D) && a < s.nN; o.position.set(t.x, t.y, t.z); o.rotation.y = t.r; if (t.fit) o.scale.set(t.s, t.fit[1] / s.sp.h, t.s); else o.scale.set(t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.s * s.wide); o.updateMatrix(); const i = nr ? a++ : b++, L = nr ? s.nL : s.fL, K = nr ? s.nT : s.fT; K?.setMatrixAt(i, o.matrix);
+      let a = 0, b = 0, by = 0; const far = t => Math.hypot(t.x - cam.x, t.z - cam.z); s.near ??= [...s.list]; const lim = s.bush ? (mobile ? 90 : 190) : 1e9;
+      for (const t of s.near.sort((p, q) => far(p) - far(q))) { const d = far(t); if (d > lim) continue; const nr = d < (s.bush ? D * .6 : D) && a < s.nN; o.position.set(t.x, t.y, t.z); o.rotation.y = t.r; if (t.fit) o.scale.set(t.s, t.fit[1] / s.sp.h, t.s); else o.scale.set(t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.s * s.wide); o.updateMatrix(); const i = nr ? a++ : b++, L = nr ? s.nL : s.fL, K = nr ? s.nT : s.fT; K?.setMatrixAt(i, o.matrix);
         if (t.fit) { const [R, H, B] = t.fit, v = (H - B) / 2 / s.sp.ry; o.scale.set(R / s.sp.rx, v, R / s.sp.rx); o.position.y = t.y + (H + B) / 2 - s.sp.y * v; o.updateMatrix(); }   // crown measured on the photos: radius, top, bottom
-        c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); if (sea === 2 && !s.ever) { const f = FALL[s.k === 'birch' || s.k === 'poplar' ? 3 : (t.r * 7 | 0) % (s.bush ? 5 : 4)]; c.r *= f[0]; c.g *= f[1]; c.b *= f[2]; } else if (t.dye) { c.r *= t.dye[0]; c.g *= t.dye[1]; c.b *= t.dye[2]; } L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); }
+        c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); if (sea === 2 && !s.ever) { const f = FALL[s.k === 'birch' || s.k === 'poplar' ? 3 : (t.r * 7 | 0) % (s.bush ? 5 : 4)]; c.r *= f[0]; c.g *= f[1]; c.b *= f[2]; } else if (t.dye) { c.r *= t.dye[0]; c.g *= t.dye[1]; c.b *= t.dye[2]; } L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); if (!nr && d < 150) by = b; }
+      for (const m of [s.fL, s.fT]) if (m) m.userData.by = by; // nearest first, so the mirrors can stop early
       for (const [m, n] of [[s.nL, a], [s.nT, a], [s.fL, b], [s.fT, b]]) if (m) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     }
   }, { season });
