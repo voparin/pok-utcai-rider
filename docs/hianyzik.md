@@ -175,9 +175,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Zöldség-gyümölcs a Nívó mellett: sötétzöld betűk, piros ernyő: -129, -157
 - [ ] Lagúna: a tábla első szava bizonytalan (Gellért vagy Geller), csak a „Szalon” van kiírva: 310, -52
 - [ ] Futópálya: a sötét szakaszok pontos vége és a pálya melletti kék-fekete padok: -227, -55
-- [ ] Silvanus sétány: merőleges autósor gyephézagos kövön, egyik mérés sem találta meg: 205, -60
 - [ ] Őrlő utca: füves emelkedő, rajta gyalogút: kb. -133, 155
-- [ ] Facölöpös alacsony korlát a Silvanus sétány mentén: 205, -55
 - [ ] A visszatett parkolók egy része gyephézagos kő, a játékban aszfalt: pl. 226, -59; 356, -105; 376, -123; 259, -172
 - [ ] Taposott földes parkoló, a játékban aszfalt: 451, -90; -54, -164
 - [ ] Világos folyókasáv az út és a parkoló között, csak a Lőpormalom utcában készült el; látszik még: Malomkerék utca 144, -23; Vízimolnár utca 94, 32; Amfiteátrum utca -213, -150
@@ -240,3 +238,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Kanóc utcai tér (-405…-380, -78…-65): a burkolat a fotókon szürke betonkő, a játékban rózsaszínes (a téri burkolat közös színe; más tereken fotóval kell ellenőrizni, mielőtt átszínezzük); a fehér gömbtetős konténer helyén a fotón fekvő, hengeres horganyzott tartály (311. út s 33)
 - [ ] Amfiteátrum utca: a 110 földszinti pillérsora és átjárója (-69,-243; a játékban fal és ajtó), falfirka a garázskapukon; a 67 fehér üvegezett előtere (-208,-161); sárga sraffozás és betonvályú a névtáblánál (-251,-119; -250.5,-113.7); bódé a nyugati végen (-345,-203); házszámtáblák (23, 27), a 80 sárga cégtáblái; a sarki irányjelző tábla szövege (-332,-202)
 - [ ] Vízimolnár utca: csak a fő vonal (542., 543., 2. út) készült fotóból; a 38., 36., 354., 101., 25., 366., 576. út (kb. 610 m) gépi; a 2. út s 182–262 gépi (nincs dőlésjavított fotó); a fő vonalon fák, kerítés, sövény, lámpák, homlokzat, kapuk, cégtáblák, szintek nincsenek végignézve. Tárgyak: kék tábla (271,250), zöld oszlop a füves szigeten (120,45), sárga-fekete oszlopok (-288,80), festett X jelek (2. út s 600–632 dél), a 76 kapujához vezető út (-130,-28)
+- [ ] Silvanus sétány: a 355. gyalogút nincs mérve; dróttal kerített kert (370,101), karózott csemeték (310,35), tábla (126,32); homlokzatok, kukatárolók, fák egyenként (két fenyőn kívül), útfoltok, víznyelők, szintek; a sáv bizonytalan s 400–445 és 556–578 között

@@ -199,3 +199,8 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Beolvasztva: az 542., 543. és 2. út (kb. 950 m az 1565-ből), az úttest mért középvonalon 4,5–5,8 m (gépi 6–8 m volt), merőleges parkolósávok 216 autóval, torkolatok, előterek. Kapu 307, elzárt 0, burkolt út nélkül 89; mérésből kihagyott autó 64 → 46. Fizikai hiba 0.
 - A kapu először megállt: talaj 81,5 → 81,2 (Vízimolnár −0,27). Valódi hibák: aszfaltos parkolótér 177–183,51–57; a 76-os udvara és a 2. út s 300–341 (3 m-rel rossz oldalra tolva); az 542. út s 6–34 2 m-rel nyugatra. Javítva, és két gépi kuka (`src/things.json`) a fotó szerinti helyre, illetve ki.
 - Kiadási ellenőrzés átment: növényzet 71,3, épület 53,2, égbolt 49,1, talaj 81,4 (alap 71,5 / 53,2 / 49,0 / 81,7). **A talaj pont a határon van**, a növényzet 0,2-vel alatta: a következő utcánál bármilyen esés megállítja.
+
+## 34. Silvanus sétány (2026-12-24)
+
+- Beolvasztva: 32., 37., 172. út 2,8–3,8 m-es sávja folyókával (gépi 6 m), gyephézagos parkolók, autósorok, torkolat, két ezüstfenyő, korlát, névtábla, utak az 1528 ajtóihoz. Kapu 307, elzárt 0, burkolt út nélkül 88. Fizikai hiba 0.
+- Kiadási ellenőrzés átment: növényzet 71,3, épület 53,2, égbolt 49,0, talaj 81,4 (alap 71,5 / 53,2 / 49,0 / 81,7). Közös fájl: a Malomkerék utca „Vigyázz!” táblája 3 m-rel a sávról.
