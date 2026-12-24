@@ -18,7 +18,8 @@ export default ({ on }) => {
   const FL = s => lerp(F, s), FR = s => lerp(F, s, 2), GL = s => lerp(G, s), GR = s => lerp(G, s, 2), slab4 = strip(193, 24.5, 43, FR, k(9.4));
   const front = [[...on(193, 65, 1.8), -202, -38.7, -187.2, -36.9, -186, -38.8, ...on(193, 78.4, 4.6), ...on(193, 78, 1.8)], [...on(193, 2, 2.8), -256.8, -11.1, -242, -9.3, -241.6, -11.2, -247.5, -12.3, ...on(193, 11, 3.1)], [...on(193, 127, 2.6), -148.4, -63, -133.6, -61.3, -132, -63.4, -140.5, -64.6, ...on(193, 134, 2.4)],
     [...on(192, 2, .6), ...on(192, 10, 1), ...on(192, 15.5, 1.4), -314.1, 15, -315.9, 30.5, -321.6, 29.8, -324, 23.6],
-    [...on(192, 57.5, 3.6), -272.4, -.6, -270.2, 2.6, -268, 3, -265.6, -4, ...on(192, 66, 3)], [...on(193, 45.5, 2.8), ...on(193, 47.5, 6.5), -217.6, -26, -209.5, -25, -207.4, -32.4, ...on(193, 61.5, 1.8)]]; // asphalt up to the shop fronts of 72, 74, 76 and 143; the last two are junction mouths
+    [...on(192, 57.5, 3.6), -272.4, -.6, -270.2, 2.6, -268, 3, -265.6, -4, ...on(192, 66, 3)], [...on(193, 45.5, 2.8), ...on(193, 47.5, 6.5), -217.6, -26, -209.5, -25, -207.4, -32.4, ...on(193, 61.5, 1.8)],
+    [33, -20, 34.9, -21.5, 35, -23.4, 37, -27.1, 40, -29.3, 42.5, -31, 36, -35, 31, -33, 31.5, -27]]; // asphalt up to the shop fronts of 72, 74, 76 and 143; the last three are junction mouths
   return {
     names: { '71_3': ['8. VÍZIMALOM ST.'], '71_5': ['6. VÍZIMALOM ST.'], '71_57': ['12. VÍZIMALOM ST.'], '71_59': ['10. VÍZIMALOM ST.'] },
     roads: [
@@ -26,7 +27,7 @@ export default ({ on }) => {
       [193, -264.2, -12.2, 6, ...row(193, F.map(q => q[0]), FL, FR), -95.5, -92.7, 6], [192, -329.2, 19.6, 6, ...row(192, G.map(q => q[0]), GL, GR), -264.2, -12.2, 6],
     ],
     ground: [{ way: 148, grate: [[42.8, 5.9], [74.5, 4.8]], patch: [[168.5, 172.8, -1.5, -.2, 0], [84, 88.5, 3.4, 5, 0]], seam: [[13.5, 2.4, 13.5, 6], [57.5, 2.2, 57.5, 5.5]],
-      kerb: [[14, 81, -1.05, .12]], pave: [[158, 200, -4.05, -3.65]] }],
+      kerb: [[14, 81, -1.05, .12]], pave: [[158, 195.5, -4.05, -3.65]] }],
     pavers: [slab4, strip(148, 11, 82, k(-.9), L), slab1, slab2, slab3],
     bays: [...front, strip(193, 23, 26.3, k(-7.3), s => FL(s) + .3), strip(193, 44.6, 48.3, k(-7.6), s => FL(s) + .3), strip(193, 126, 168, s => FL(s) - 2.4, s => FL(s) + .3), strip(148, 5, 11, k(-.9), L), poly(148, [3, 6.2], [12.5, 6], [12, 11.4], [3.4, 11.4]),
       poly(148, [63.5, 5.2], [69, 5.2], [68.6, 8], [66.5, 12.6], [63.2, 12.4], [62.4, 8.6]), // drive of number 8
@@ -36,6 +37,7 @@ export default ({ on }) => {
     area: [strip(193, 20, 48, k(-8), k(11)), strip(192, 1, 13, k(1.4), k(12)), strip(192, 28, 58, k(-3.6), k(4)), strip(148, 1, 84, k(-7), k(13)), strip(148, 104, 134, k(-3), k(10)), strip(148, 180, 199, k(-11), k(3))],
     cars: [car(193, 24.6, -4.6), ...[29.4, 33.6, 36.6, 40].map(s => car(193, s, 6.8)), car(193, 46.4, -5), car(192, 6.4, 4.7), car(192, 9.4, 4.8), car(192, 32, -2.2, 1), car(192, 38, -.7, 1), car(192, 43.6, .1, 1), car(192, 50.4, .4, 1), ...[8.5, 18.4, 28, 36.5, 41.9, 47.2, 53, 58.4, 63.6, 73, 78.6].map(s => car(148, s, 1.15, 1)), car(148, 6, 8.9), car(148, 9, 8.9),
       car(148, 108.2, 5.9), car(148, 111, 6), car(148, 114, 6.1), car(148, 127.5, 5.2, 1), ...[184, 187, 191, 193.8].map(s => car(148, s, -6.6))],
+    gutters: [[34.6, -19.5, 34.9, -21.5, 35, -23.4, 35.8, -25.4, 37, -27.1, 38.4, -28.4, 40, -29.3, 40.3, -28.9, 38.7, -28, 37.4, -26.8, 36.2, -25.2, 35.45, -23.3, 35.35, -21.4, 35.05, -19.4]], // laid bricks round the bend before house 118
     walks: [
       [2.3, ...on(193, 26, -1), ...on(193, 30.5, -2), ...on(193, 34, -2.3), ...on(193, 38, -1.8), ...on(193, 41, -1.1)], // the cycle strip goes round the great poplar on its north side
       [1.9, -186.1, -38.4, -188, -21.4], [1.9, -132.4, -62.4, -134.4, -46.2], [4.2, -264.5, 4.3, -259.6, 4.9], // along the east walls of 72 and 76, across to the passage of 74
@@ -73,7 +75,7 @@ export default ({ on }) => {
       const plate = (x, z, a, w, rows) => { const [c, g] = canvas(1024, 128 * rows.length); g.fillStyle = '#e9e7e0'; g.fillRect(0, 0, 1024, 128 * rows.length); g.textBaseline = 'middle'; g.textAlign = 'center'; rows.forEach((t, i) => { g.fillStyle = '#2b2b2c'; g.font = '700 74px Georgia, serif'; g.fillText(t, 512, i * 128 + 68, 960); if (i) { g.fillStyle = '#8b8a86'; g.fillRect(0, i * 128 - 5, 1024, 10); } });
         const M = new T.Mesh(new T.PlaneGeometry(w - .08, .52), new T.MeshStandardMaterial({ map: tex(c), roughness: .7 })); M.position.set(x + Math.sin(a) * .03, .92, z + Math.cos(a) * .03); M.rotation.y = a; scene.add(M);
         for (const b of [box(.06, 1.25, .06, -w / 2, .62, 0), box(.06, 1.25, .06, w / 2, .62, 0), box(w + .06, .06, .06, 0, 1.25, 0), box(w - .06, .54, .02, 0, .92, 0)]) one(b, '#dcdad2', x, z, a); for (const e of [-.4, 0, .4]) addObstacle(x + Math.cos(a) * e * w, z - Math.sin(a) * e * w, .15, 'sign'); };
-      plate(31.8, 11.5, -1.9, 1.7, ['VÍZIMALOM SÉTÁNY 12 ← 2', '← SILVANUS SÉTÁNY']); plate(29.2, -26.2, 2.85, 1.5, ['Silvanus sétány', 'Vízimalom sétány']);
+      plate(31.8, 11.5, -1.9, 1.7, ['VÍZIMALOM SÉTÁNY 12 ← 2', '← SILVANUS SÉTÁNY']); plate(29.2, -26.2, 2.85, 1.5, ['Silvanus sétány', 'Vízimalom sétány']); plate(29.2, -26.2, 2.85 - Math.PI, 1.5, ['Silvanus sétány', 'Vízimalom sétány']);
       // warning triangles: two-way traffic, danger
       for (const [s, v, a, m] of [[12.8, 6.7, -1.45, '⇅'], [42.4, -2.1, 1.6, '!']]) { const [x, z] = on(148, s, v); one(cyl(.03, .03, 2.75), '#a5a9aa', x, z); addObstacle(x, z, .06, 'post'); const [c, g] = canvas(256); g.clearRect(0, 0, 256, 256); for (const [r, f] of [[124, '#b8352c'], [88, '#eceae4']]) { g.fillStyle = f; g.beginPath(); for (let i = 0; i < 3; i++) g[i ? 'lineTo' : 'moveTo'](128 + r * Math.sin(i * 2.0944), 150 - r * Math.cos(i * 2.0944)); g.fill(); } g.fillStyle = '#222'; g.font = '700 90px Barlow, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m, 128, 158);
         const M = new T.Mesh(new T.PlaneGeometry(.9, .9), new T.MeshStandardMaterial({ map: tex(c), alphaTest: .5, side: T.DoubleSide, roughness: .6 })); M.position.set(x + Math.sin(a) * .04, 2.45, z + Math.cos(a) * .04); M.rotation.y = a; scene.add(M); }
@@ -113,6 +115,7 @@ export default ({ on }) => {
       board(74, 7, .7, 6.2, 2.5, 3.15, say('#8f8f8c', ['PILATES', '500 .42px Georgia, serif', .52, '#2f2f30'])); board(74, 7, 8.2, 14.75, 2.42, 3.12, say('#16171c', ['INGATLANIRODA', `800 .62px ${SA}`, .36, '#f1f1ee', .56], ['www.ingatlancentral.hu', `600 .27px ${SA}`, .8, '#f1f1ee', .58], ['IC', `800 .6px ${SA}`, .48, '#f1f1ee', .07]));
       for (const [a, b] of [[8.3, 10.7], [12.7, 14.5]]) board(74, 7, a, b, .15, .85, say('#1d7fae', ['Eladó - kiadó ingatlanok', `500 .15px ${SA}`, .3, '#e8f3f8'], ['Ingatlanközvetítés', `500 .15px ${SA}`, .6, '#e8f3f8']));
       board(76, 7, 12, 14.4, 2.2, 2.9, say('#1f1d24', ['NŐI - FÉRFI - GYERMEK', `700 .2px ${SA}`, .3, '#d9d4e4'], ['FODRÁSZAT', `700 .26px ${SA}`, .72, '#d9d4e4']));
+      board(118, 16, .8, 2.7, 2.25, 2.8, say('#c3cf7a', ['Ildikó kozmetika', 'italic .34px "Brush Script MT", "Snell Roundhand", cursive', .45, '#3a4030']));
       const plate2 = n => (g, w, h) => { fill('#e9e8e2')(g, w, h); g.strokeStyle = '#2b2b2b'; g.lineWidth = .025; g.strokeRect(.05, .05, w - .1, h - .1); g.fillStyle = '#222'; g.font = `800 .42px ${SA}`; g.fillText(n, w / 2, h * .42); g.font = `500 .1px ${SA}`; g.fillText('Vízimolnár u.', w / 2, h * .82); };
       board(74, 6, .5, 1.2, 3, 3.7, plate2('6')); board(76, 6, .5, 1.2, 3, 3.7, plate2('10'));
     },
