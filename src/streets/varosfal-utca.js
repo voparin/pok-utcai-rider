@@ -10,10 +10,10 @@ export default ({ on }) => {
   const north = []; for (let i = 0; i < WALK.length; i += 2) north.push(WALK[i], WALK[i + 1], 1.5);
   for (let s = 232; s <= 701; s += 9) north.push(...on(W, s, 4.65), 2); north.push(...on(W, 701, 4.65), 2);
   const quads = (w, s0, s1, v0, v1) => Array.from({ length: 5 }, (_, i) => { const a = s0 + (s1 - s0) * i / 5, b = s0 + (s1 - s0) * (i + 1) / 5; return [...on(w, a, v0), ...on(w, b, v0), ...on(w, b, v1), ...on(w, a, v1)]; }); // short pieces that follow a bend
-  const gravel = [[-437, 179, -406, 179, -406, 186.5, -437, 186.5], ...quads(186, 27, 56, -5.8, -2.9), ...quads(186, 27, 61, 2.9, 7.5), [-340, 219.3, -321, 219.3, -321, 226, -340, 226],
+  const gravel = [[-438.5, 179, -404.5, 179, -404.5, 186.5, -438.5, 186.5], ...quads(186, 27, 56, -5.8, -2.9), ...quads(186, 27, 61, 2.9, 7.5), [-340, 219.3, -321, 219.3, -321, 226, -340, 226],
     [...on(577, 68, 2.4), ...on(577, 96, 2.4), ...on(577, 96, 5), ...on(577, 68, 5)]];
   const posts = [78, 81, 84, 87, 90, 112, 115, 141, 144, 147, 150, 153, 162, 165, 168, 171, 174, 177, 180, 183, 186];
-  const STAKED = [[445, -5], [451, -4.6], [486, -5.2], [522, -6.2], [540, -8.5], [573, -5], [604, -8.5], [622, -16.5], [634, -16.5], [672, -18.5], [676, -18.5], [687, -18.5], [702, -18.5]];
+  const STAKED = [[445, -5], [462, -6], [486, -5.2], [522, -6.2], [540, -8.5], [573, -5], [604, -8.5], [622, -16.5], [634, -16.5], [672, -18.5], [676, -18.5], [687, -18.5], [702, -18.5]];
   return {
     roads: [
       [577, -305.1, 201.6, 5, -313.2, 210.8, 5, -317.2, 213.9, 5, -322.8, 215.2, 5, -328.9, 214.3, 5, -335.6, 212.1, 5, -346.9, 206.2, 5, -386.2, 181.8, 5, -397.96, 178.39, 5.8],
@@ -27,19 +27,23 @@ export default ({ on }) => {
       [2.4, ...line([203, -3.3], [203, -9.8])], // to the second porch house
       [6.2, ...line([98.9, -3.3], [98.9, -9.3])], [4.2, ...line([91.2, -3.3], [91.2, -8.2])], // the paved drive to the gate and the apron of the porch
       [2.2, 163, 301, 161.5, 305, 160, 311, 161, 322], // asphalt path into the field
+      [1.7, ...[308, 318, 328, 338, 348, 358, 368, 379].flatMap(s => on(W, s, -4.45))], // the asphalt pavement behind the south kerb, from the path to the bend of the fence
     ],
     bays: gravel,
     clear: [[-424, 179.5, 1], [-416.4, 179.5, 1], [-431.7, 180.8, 1], [-426.5, 186.5, 1], [-419, 171.7, 1]], // the top-down views show bare ground where the machine set trunks among the parked cars
-    lowclear: [[-329.5, 218, 2.5], [...on(W, 490, -6), 3], [...on(W, 495, -6), 3.5]], // the sawn trunks stand in the open
+    lowclear: [[-329.5, 218, 2.5], [...on(W, 490, -6), 3], [...on(W, 495, -6), 3.5], ...STAKED.map(([s, v]) => [...on(W, s, v), 3])], // the sawn trunks and the staked young trees stand in the open
     area: [rect(200, 300, -3, 8.5), [-445, 166, -404, 166, -404, 188, -445, 188], [-343, 217.5, -318, 217.5, -318, 228, -343, 228], [...on(577, 68, 1), ...on(577, 96, 1), ...on(577, 96, 8), ...on(577, 68, 8)]],
     cars: [
-      ...[224, 236, 242, 259, 267, 277, 286].map(s => [...on(W, s, 2.35), deg(s), 0]),
-      ...[[-432, 183.6], [-428, 183.5], [-424, 183.3], [-419.5, 183.2], [-413, 183.4], [-409, 183.8]].map(([x, z]) => [x, z, 354, 1]),
+      ...[210, 221.5, 228, 236, 253, 260, 275, 292].map(s => [...on(W, s, s < 218 ? 1.5 : 2.25), deg(s), 0]), // the row against the north kerb, the places taken on most days of 2025-26
+      [...on(W, 196, -2.35), deg(196), 0], // the van opposite Vízimolnár utca (photos of one day)
+      ...[[-436, 184], [-433, 184], [-428.5, 183.6], [-424, 183.3], [-419.5, 183.2], [-413.5, 183.4], [-409.5, 183.6], [-406, 183.8]].map(([x, z]) => [x, z, 354, 1]),
       ...[31, 36, 41, 49, 54].map(s => [...on(186, s, -4.3), deg(s, 186), 0]), // on the north verge (photo 401,182)
       [-325, 222.6, 12, 1], [-330.5, 223, 8, 1], [-336.5, 222.4, 6, 1],
       ...[72, 80, 88].map(s => [...on(577, s, 3.7), 238, 0]),
     ],
-    ground: [{ way: W, grate: [[714.5, -1.4], [714.5, -.4]] }],
+    // along the middle: not paint but repair patches, pale with a tarred edge, one dash after another (s 200-232, 380-500; none seen elsewhere)
+    ground: [{ way: W, grate: [[714.5, -1.4], [714.5, -.4]], kerb: [[308, 380, -3.35]],
+      patch: [[202, 204], [218.5, 222], [225, 231], [381.5, 386], [389, 393], [396, 403], [432.5, 436.5], [438.5, 442.5], [448, 451.5], [454.5, 456.5], [462, 468.5], [471.5, 478], [479, 482], [488, 490.5], [493, 495.5]].flatMap(q => [q, q]).map(([a, b]) => [a, b, -.17, .17, 1]) }],
     nolamps: [[-35.8, 277.3]], // the machine took the white tyre for a short lamp post
     fences: [['bars', 140, 312, 157, 312, 157, 323, 140, 323, 140, 312], ['greennet', 108.6, 316.5, 92, 316.5]],
     build({ T, own, height, put, box, tint, rng, addObstacle }) {
@@ -48,11 +52,11 @@ export default ({ on }) => {
       // low wooden posts that keep cars off the south verge
       for (const s of posts) { at(s, -3.9, box(.13, .75, .13, 0, .36, 0), '#6b5540'); addObstacle(...on(W, s, -3.9), .08, 'post'); }
       // young trees, each between three stakes tied with boards
-      for (const [s, v] of STAKED) { const [x, z] = on(W, s, v), y = height(x, z); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5, b = a + 2.094; put(tint(box(.09, 2.3, .09, 0, 1.15, 0), '#9a7b55'), x + Math.cos(a) * .5, z + Math.sin(a) * .5, 0, y);
-        const dx = (Math.cos(b) - Math.cos(a)) * .5, dz = (Math.sin(b) - Math.sin(a)) * .5; put(tint(box(Math.hypot(dx, dz), .1, .04, 0, 2.15, 0), '#8b6e4c'), x + Math.cos(a) * .5 + dx / 2, z + Math.sin(a) * .5 + dz / 2, Math.atan2(-dz, dx), y); }
-        put(tint(box(.09, 3.3, .09, 0, 1.65, 0), '#5d5142'), x, z, 0, y);
-        for (let k = 0; k < 260; k++) { const h = 2.2 + r() * 1.8, w = (.8 - Math.abs(h - 3) * .45) * Math.sqrt(r()), a = r() * 6.283; put(tint(new T.CircleGeometry(.075, 5).rotateX(r() * 3).rotateY(r() * 6).translate(Math.cos(a) * w, h, Math.sin(a) * w).toNonIndexed(), ['#5f7d35', '#728c3c', '#4d6c2c'][k % 3]), x, z, 0, y); }
-        addObstacle(x, z, .55, 'post'); }
+      for (const [s, v] of STAKED) { const [x, z] = on(W, s, v), y = height(x, z); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5, b = a + 2.094; put(tint(box(.065, 2.2, .065, 0, 1.1, 0), '#a5875f'), x + Math.cos(a) * .36, z + Math.sin(a) * .36, 0, y);
+        const dx = (Math.cos(b) - Math.cos(a)) * .36, dz = (Math.sin(b) - Math.sin(a)) * .36; put(tint(box(Math.hypot(dx, dz), .065, .03, 0, 2.14, 0), '#95764f'), x + Math.cos(a) * .36 + dx / 2, z + Math.sin(a) * .36 + dz / 2, Math.atan2(-dz, dx), y); }
+        put(tint(box(.045, 3.3, .045, 0, 1.65, 0), '#7a6e5c'), x, z, 0, y);
+        for (let k = 0; k < 260; k++) { const h = 2.5 + r() * 1.6, w = (.7 - Math.abs(h - 3.3) * .45) * Math.sqrt(r()), a = r() * 6.283; put(tint(new T.CircleGeometry(.075, 5).rotateX(r() * 3).rotateY(r() * 6).translate(Math.cos(a) * w, h, Math.sin(a) * w).toNonIndexed(), ['#5f7d35', '#728c3c', '#4d6c2c'][k % 3]), x, z, 0, y); }
+        addObstacle(x, z, .42, 'post'); }
       // sandy gravel where the cars stand beside the road (drawn over the parking ground)
       const sand = new T.MeshStandardMaterial({ color: '#8d8272', roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: T.DoubleSide });
       for (const p of gravel) { const q = [[p[0], p[1]], [p[2], p[3]], [p[4], p[5]], [p[6], p[7]]], P = [], I = [], n = 10, m = 4;
@@ -83,6 +87,8 @@ export default ({ on }) => {
       for (const y of [.55, .95, 1.25]) at(488, -6.8, box(20, .012, .012, 0, y, 0), '#4a4a48');
       // half of a white-painted tractor tyre beside the north pavement (photos 44,281 and 35,284 west of the mapped zero)
       { const [a, b] = dir(520); put(tint(new T.TorusGeometry(.8, .22, 8, 20, Math.PI), '#d6d4cc'), -34.6, 276.9, Math.atan2(a, b)); addObstacle(-34.6, 276.9, .8, 'post'); }
+      // the wheeled bin with a blue lid standing at the kerb by the tyre (26-05-20, seen from both ways)
+      { const x = -32, z = on(W, 509, 3.9)[1], a = turn(509); put(tint(box(.58, .92, .68, 0, .54, 0), '#23262a'), x, z, a); put(tint(box(.62, .09, .73, 0, 1.04, 0), '#2a6fb4'), x, z, a); for (const e of [-.26, .26]) put(tint(box(.07, .2, .2, e, .1, -.28), '#111111'), x, z, a); addObstacle(x, z, .4, 'post'); }
       // loose concrete slabs on the bare ground and three concrete troughs
       for (const [s, v, w, d] of [[447, -4.9, 2.6, 1.4], [450.5, -5.2, 2.2, 1.5], [454, -4.7, 2.8, 1.3], [458, -5.4, 2.4, 1.6], [461.5, -4.8, 2.2, 1.3], [452, -6.8, 2, 1.2]]) at(s, v, box(w, .05, d, 0, .025, 0), '#a39f94', undefined, turn(s) + (r() - .5) * .3);
       for (const s of [447.6, 449.2, 450.8]) { at(s, -7.6, box(1.4, .45, .6, 0, .22, 0), '#9b978d'); at(s, -7.6, box(1.2, .04, .42, 0, .46, 0), '#4d4638'); }
