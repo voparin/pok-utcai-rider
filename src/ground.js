@@ -5,7 +5,7 @@ import { photo } from './photos.js';
 import TREES from './trees.json';
 import { HILLS } from './terrain.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { A, B, N, SIZE, OX, OZ, map, pts, road, path, parking, DRIVE, rng, mobile } from './geo.js';
+import { A, B, N, SIZE, OX, OZ, map, pts, road, path, parking, DRIVE, rng, mobile, polySD } from './geo.js'; import { all } from './streets/index.js';
 const field = d => { const t = new T.DataTexture(d, N, N); t.magFilter = T.LinearFilter; t.minFilter = T.LinearFilter; t.needsUpdate = true; return t; };
 export const uFields = { fA: { value: null }, fB: { value: null } };
 export const GLSL_FIELDS = `uniform sampler2D fA,fB; vec4 fld(sampler2D t,vec2 w){vec2 u=(w-vec2(${OX}.,${OZ}.))/${SIZE}.; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(4.); return (texture2D(t,u)*2.-1.)*4.;}`;
@@ -69,6 +69,7 @@ gB=mix(.42,1.,smoothstep(-.1,2.6,a.w)); col*=gB; diffuseColor.rgb=col;`)
   kerbsAndPaint(scene);
 }
 function kerbsAndPaint(scene) {
+  const flush = all('nokerb').map(pts); // nokerb: polygons in which the photos show no raised kerb
   const kp = [], kn = [], ki = [], mp = [], mi = [];
   const quad = (P, I, a, b, c, d) => { const k = P.length / 3; P.push(...a, ...b, ...c, ...d); I.push(k, k + 1, k + 2, k, k + 2, k + 3); };
   const strip = (x, z, dx, dz, l, w) => { const nx = -dz * w / 2, nz = dx * w / 2, y = .012; quad(mp, mi, [x + nx, y, z + nz], [x + dx * l + nx, y, z + dz * l + nz], [x + dx * l - nx, y, z + dz * l - nz], [x - nx, y, z - nz]); };
@@ -80,7 +81,7 @@ function kerbsAndPaint(scene) {
         const nx = -dz * s, nz = dx * s, n = Math.ceil(L / 1.2);
         for (let k = 0; k < n; k++) {
           const t0 = k / n * L, t1 = (k + 1) / n * L, mx = ax + dx * (t0 + t1) / 2 + nx * hw, mz = az + dz * (t0 + t1) / 2 + nz * hw;
-          if (road(mx + nx * .1, mz + nz * .1) < -.05 || path(mx, mz) < .15 || parking(mx, mz) < .4) continue;
+          if (flush.some(p => polySD(p, mx, mz) < 0) || road(mx + nx * .1, mz + nz * .1) < -.05 || path(mx, mz) < .15 || parking(mx, mz) < .4) continue;
           const o = (t, w, y) => [ax + dx * t + nx * (hw + w), y, az + dz * t + nz * (hw + w)], b = kp.length / 3, h = .07;
           const a0 = o(t0 - .02, 0, 0), a1 = o(t1 + .02, 0, 0), b0 = o(t0 - .02, .015, h), b1 = o(t1 + .02, .02, h), c0 = o(t0 - .02, .12, h), c1 = o(t1 + .02, .12, h), d0 = o(t0 - .02, .13, 0), d1 = o(t1 + .02, .13, 0);
           for (const [q, m] of [[[a0, a1, b1, b0], [-nx, .2, -nz]], [[b0, b1, c1, c0], [0, 1, 0]], [[c0, c1, d1, d0], [nx, .2, nz]]]) { const e = kp.length / 3; q.forEach(v => { kp.push(...v); kn.push(...m); }); ki.push(...(s < 0 ? [e, e + 1, e + 2, e, e + 2, e + 3] : [e, e + 2, e + 1, e, e + 3, e + 2])); }
