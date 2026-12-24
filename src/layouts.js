@@ -73,6 +73,12 @@ export const WALLS = {
   // Vízimolnár köz, read off wall pictures from 7-11 lean-corrected photos each: three doors on the west side of 48 (9, 7, 5); the glazed garage doors are drawn in src/streets/vizimolnar-koz.js, w where no drive leads to them
   '48_7': ['W2.7 _.6 N2 _.5 B3.8 N1.8 W3 N1.6 B3.8 W2.3 N2.3 W2.2 B2.4 B3.9 N1.3 W3 B3 N2 W3 N2 _', '_.2 g2.4 g2.8 d3.3 g2.7 g2.7 g2.9 g2.8 g2.1 d3.3 g1.9 g2.4 g2.5 g2.4 g2.4 g2.4 d3.3 g2.6 g2.9 g2.7 w2.3 _'],
   '48_6': ['B1.7 N1.9 W2.6 W2.6 N1.5 B3.6 N1.4 B3.4 W2.9 N1.6 W1.9 B3.7 N1.7 _1.3 W2.9 B4.1 N1.9 W3.1 N2 _.4 B4 _1.5', '_1 g2.5 g2.6 g2.5 g2.5 g2.6 g2.8 g1.9 g2.9 d3.3 g3.2 g3.2 g3.2 g3.4 d3.3 g3 g3.1 g3 _1.7'],
+  // Őrlő köz, read off wall pictures from lean-corrected photos; the garage doors come from src/streets/orlo-koz.js, so they are written w here: no paving is laid by rule before them
+  '50_7': ['B3 N1.9 W2.9 W2.7 N1.7 B3.5 N2.4 B3.3 W2.3 N2.1 W2.7 B3.5 N2.2 W3.4 B3.4 N2 W3 N2 _6.3', '_.2 w2.6 w2.6 w2.6 w2.65 w2.65 w2.65 w2.65 w2.65 w2.7 d2.5 w2.8 w2.8 w2.8 w2.8 w2.8 d2.5 w2.8 w2.8 w2.8 w2.8 _.35'],
+  '50_8': ['W2.8 N2.3 W3 W2.5 N2.4 _6.6', 'w2.9 w2.6 d2.7 w2.5 w2.85 w2.9 w3.05 _.1'],
+  '53_5': ['N1.2 B3.4 _.6 N2.4 W2.6 N2.2 B3.6 W2.5 _.2', '_1.5 w3 w3.1 w2.8 d2.4 w3 w2.6 _.3'],
+  '79_4': ['_6.5 N2.2 W2.8 _.4 B3.9 W3.2 N2.3 B3.6 W2.5 N2 W2.9 _.8 B4 _.6 W2.8 N2.2 _.2 H2.6 _.5', '_.5 w2.75 w2.7 w2.7 w2.7 d2.4 w2.75 w2.75 w2.75 w2.75 w2.75 d2.3 w2.75 w2.75 w2.75 w2.75 w2.75 e2.4'],
+  '79_3': ['_', '_1.6 w2.6 _'], '79_2': ['_.4 B3.4 N1.8 W2.4 _', '_'],
   '47_5': ['_5.3 N2.3 W3.2 N1.9 B4 W3.6 N1.2 B3.7 N2 W3 N2 _.7 B3.6 _1.8', 'w3 w2.7 g2.5 g2.5 d3.3 g3 g3.3 g2.1 g2.9 g2.1 g2.85 d3.3 g2.4 g2.35'],
   '52_5': [P5[0], 'w w w d3.3 g g g g g d3.3 g g g'], '60_10': ['_', '_.9 g2 g2 _.9'],
   // south side: a row of identical houses on a raised ground floor
