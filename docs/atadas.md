@@ -14,7 +14,7 @@ Először ezt olvasd, utána: `CLAUDE.md`, `docs/visszajelzesek.md`, `docs/utca-
 - Mérce (`tools/baseline.json`): növényzet 71,5, épület 53,2, égbolt 49,0, talaj 75,7; legfeljebb 0,3-mal lehet alatta.
 
 ## Állapot 2026-12-24 este
-- A helyi `main` (`3de20ec`) kiadásra kész, de **nincs kiadva** (a `tools/ship.sh` futtatásához a felhasználó engedélye kell): Vitorla utca, Vízimalom sétány, Városfal utca, Kanóc utca, Amfiteátrum utca. A kiadási ellenőrzés átment: fizikai hiba 0; kapu 307, elzárt 0, burkolt út nélkül 92; növényzet 71,4, épület 53,3, égbolt 49,1, talaj 81,5.
+- A helyi `main` (`3de20ec`) kiadásra kész, de **nincs kiadva** (a `tools/ship.sh` futtatásához a felhasználó engedélye kell): Vitorla utca, Vízimalom sétány, Városfal utca, Kanóc utca, Amfiteátrum utca, a Vízimolnár utca fő vonala. A kiadási ellenőrzés átment: fizikai hiba 0; kapu 307, elzárt 0, burkolt út nélkül 89; növényzet 71,3, épület 53,2, égbolt 49,1, talaj 81,4 (a határon).
 - A talaj mérése új szabállyal megy (napló 30.): minden fotó legfeljebb 3 m-rel elmozdulhat a GPS-hiba miatt; alap 81,7.
 - Az utcafájlok a saját ajtóikat a `build` `door(x, z, nx, nz)` függvényével jelentik be (napló 31.).
 
@@ -25,7 +25,7 @@ Először ezt olvasd, utána: `CLAUDE.md`, `docs/visszajelzesek.md`, `docs/utca-
 Az `isolation: worktree` agent a régi kiadásról (`origin/main`) indul: első lépése a `git merge main` legyen. Folytatáskor az ágba először a friss `main`-t kell beolvasztani. Félbehagyott agent munkáját használat előtt nézd át.
 
 ## Hátravan
-Vízimolnár utca (kb. 1565 m), Silvanus sétány (32, 37, 172), Arató Emil tér, Péter utca, Római tér, Római sétány, majd a szélső utcák (Nánási út, Kadosa, Sóvári, Palicsi, Ányos, Torma Károly): ezekhez előbb `tools/fetch-street.py`. A 90–91. út (gyalogút, x 323–461) gazdátlan. A hiánylista: `docs/hianyzik.md`.
+Vízimolnár utca mellékútjai (kb. 610 m, lásd hianyzik.md), Silvanus sétány (32, 37, 172), Arató Emil tér, Péter utca, Római tér, Római sétány, majd a szélső utcák (Nánási út, Kadosa, Sóvári, Palicsi, Ányos, Torma Károly): ezekhez előbb `tools/fetch-street.py`. A 90–91. út (gyalogút, x 323–461) gazdátlan. A hiánylista: `docs/hianyzik.md`.
 
 ## Amit az utolsó hullám tanított
 - A csomópontok torkolata szélesebb a sávoknál (`asphalt` mező); keresés: `tools/groundwrong.py x0 z0 x1 z1`.

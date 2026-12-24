@@ -193,3 +193,9 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Beolvasztva (a félbehagyott munka és egy Sonnet agent befejezése): a 67 léckerítése, névtábla, irányjelző tábla, tűzcsap, járda a 80/110 előtt, a 65 előterének tárgyai, lámpák. Kapu 307, elzárt 0, burkolt út nélkül 92. Fizikai hiba 0.
 - Kiadási ellenőrzés átment: növényzet 71,4, épület 53,3, égbolt 49,1, talaj 81,5 (alap 71,5 / 53,2 / 49,0 / 81,7).
 - Megnézve és elvetve: autó ott, ahol a fotós állt (s 95, s 421). A középpont 0,9 m-re a szegélytől, a fotós helyek 1,5 m-en belül nincsenek; a telepen 5 autó áll két fotós hely 0,8 m-es körében, mind a GPS-hiba tartományában. Szabály nem lett belőle.
+
+## 33. Vízimolnár utca, fő vonal (2026-12-24)
+
+- Beolvasztva: az 542., 543. és 2. út (kb. 950 m az 1565-ből), az úttest mért középvonalon 4,5–5,8 m (gépi 6–8 m volt), merőleges parkolósávok 216 autóval, torkolatok, előterek. Kapu 307, elzárt 0, burkolt út nélkül 89; mérésből kihagyott autó 64 → 46. Fizikai hiba 0.
+- A kapu először megállt: talaj 81,5 → 81,2 (Vízimolnár −0,27). Valódi hibák: aszfaltos parkolótér 177–183,51–57; a 76-os udvara és a 2. út s 300–341 (3 m-rel rossz oldalra tolva); az 542. út s 6–34 2 m-rel nyugatra. Javítva, és két gépi kuka (`src/things.json`) a fotó szerinti helyre, illetve ki.
+- Kiadási ellenőrzés átment: növényzet 71,3, épület 53,2, égbolt 49,1, talaj 81,4 (alap 71,5 / 53,2 / 49,0 / 81,7). **A talaj pont a határon van**, a növényzet 0,2-vel alatta: a következő utcánál bármilyen esés megállítja.
