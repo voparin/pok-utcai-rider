@@ -35,6 +35,7 @@ export default ({ on }) => ({          // on(way, s, v) -> [x, z]
              line: [[s0, s1, v0, v1]] /* fehér festés */, pave: [[s0, s1, v0, v1]] /* kis térkő */, tone: [r, g, b] /* a térkő színe a szürkéhez képest, alap: 20, 4, -10 */, kerb: [[s0, s1, v, magasság?]] /* kiemelt szegély */ }],
   roads: [[way, x, z, w, x, z, w, …]],   /* w = 0: rés, ott nincs úttest */        // az úttest mért középvonala és szélessége, ha a gépi mérés (src/roadfit.json) rossz; a teljes vonalat add meg, a csatlakozó végpontok maradjanak a szomszéd utcánál
   gutters: [[x, z, …]],                          // betonkő folyóka: egyik széle végig, majd a másik széle visszafelé
+  asphalt: [[x, z, …]],                          // csomópontok kiszélesedő, lekerekített torkolata sokszögként: a két sáv találkozása szinte mindig szélesebb, mint a sávok
   walks: [[szélesség, x, z, x, z, …]],           // járda, kapuhoz vezető út
   bays: [[x, z, x, z, …]],                       // aszfaltos parkoló sokszögként
   area: [[x, z, …]], cars: [[x, z, irányfok, 1 merőleges | 0 hosszanti]], // az area sokszögön belül csak a cars autói állnak

@@ -46,7 +46,7 @@ function trafficSigns(scene) {
   const t = tex(c), front = new T.MeshStandardMaterial({ map: t, alphaTest: .5, roughness: .45 }), back = new T.MeshStandardMaterial({ map: t, alphaTest: .5, color: '#000', emissive: '#6d7173', emissiveIntensity: .35, side: T.BackSide, roughness: .6 }); const A = new T.Mesh(G, front); A.castShadow = false; scene.add(A, new T.Mesh(G, back));
   instanced(scene, cyl(.03, 1, 0, 0, 0, 6), new T.MeshStandardMaterial({ color: '#8f9492', metalness: .5, roughness: .5 }), posts.map(p => ({ x: p.x, z: p.z, s: [1, 2 + .7 * p.n, 1] }))); return posts.length;
 }
-const HYDRANTS = [[271, -81], [385, -178], [114, -158], [-471, 2]]; // OpenStreetMap points, each also seen on a panorama
+const HYDRANTS = [[271, -81], [382.8, -173.3], [114, -158], [-471, 2]]; // OpenStreetMap points, each also seen on a panorama
 export function createStreet(scene, vc) {
   const r = rng(303), iron = '#1c1f21', free = (l, d) => l.filter((a, i) => l.every((b, j) => j >= i || Math.hypot(a.x - b.x, a.z - b.z) > d)), put = (L, o, rot, ob) => free(L.map(q => { const s = settle(q[0], q[1], o); return s && { x: s[0], z: s[1], r: rot(s[0], s[1], q) }; }).filter(Boolean), 1.2).map(q => { if (ob) addObstacle(q.x, q.z, ob, 'post'); return q; });
   trafficSigns(scene);

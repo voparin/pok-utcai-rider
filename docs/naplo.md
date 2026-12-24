@@ -163,3 +163,13 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - **Elvi hiba:** a borostyánfalakat véletlen osztotta a házakra (`src/buildings.js`). Törölve az egész telepről; ezután csak fotóval igazolt fal kerülhet az `IVY` listába.
 - A Váci Mihály tér földszintjén 24 kitalált garázskapu állt; a Sulyok utcai parkon úttest ment át. Mindkettő javítva.
 - Új mezők az utcafájlokban: `names`, `pavers`, `nobays`, `nobenches`, `earth`, 0 széles út = rés.
+- **Mérési hiba javítva:** a kiadási kapu megállt (épület 52,6 → 52,3). Az utcafájlok garázskapuit a mérés „egyéb” tárgynak vette, a fotó épületnek. `src/streetkit.js`: a falra tett elemek épületnek, a lapos burkolatok talajnak számítanak. Javítva 52,9; az alap is erre emelve (a többi változatlan).
+- Romlott az előző kiadáshoz képest: növényzet 71,3 → 71,2 (Sulyok utca −0,13), talaj 75,6 → 75,5, Váci Mihály tér épületei −0,07 (300,-60 körül). Megkeresi: `tools/scorediff.py régi.json új.json`.
+
+## 29. Harmadik hullám: Pákász utca, Csónakház utca, Varsa utca (2026-12-24)
+
+- Bejárat 290: 0 elzárt (volt 1), 108 burkolt út nélkül (volt 119). Fizikai hiba 0.
+- **Valódi hiba, a pontszám találta meg:** a Pákász utcai körút két csomópontja túl szűk volt, fű nőtt a széles torkolatba (264–275,-180…-160 és 277–296,-156…-142). Új mező: `asphalt`. A többi utca csomópontját ugyanígy kell nézni; eszköz: `tools/groundwrong.py`.
+- **Mérési szabály változott** (`tests/photo.mjs`): a betonkő folyóka útnak számít (a fotókon 79 % út), a gyephézagos kő is, mint az aszfaltos parkoló (46 % út, 31 % járda, 22 % fű). Ugyanezzel a szabállyal mérve az előző kiadás talaja 75,6, ez 75,5: tehát 0,1 ponttal romlott. A talaj alapértéke (75,7) nem változott.
+- Növényzet 71,2 → 71,5, épület 52,9 → 53,2, égbolt 48,8 → 49,0; az alap a jobb értékekre emelve.
+- Előtető falanként is megadható (`src/porches.js`, `styleOf`).

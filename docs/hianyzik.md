@@ -223,3 +223,12 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Őrlő utca: burkolt út a 66_1, 66_3, 66_14, 68_3, 68_14, 69_3, 69_14 kapuhoz; a 66, 68, 69 első emelete; a 66 és 68 kerítései; két tábla a 82-esen; a két tűzcsap (-200.2,121.1 és -202.9,125.3) közül csak egy valódi
 - [ ] Borostyánnal befutott falak: fotóról összeírni (eddig véletlen volt, törölve)
 - [ ] Klímák, szárítókötelek, virágládák, parabolák helye a falakon még véletlen, nem fotóról van
+- [ ] Varsa utca keleti vége (way 150, s 95–115, az út északi oldala, kb. 215–225,-178): a fotón két nagy ezüstfenyő és terülő boróka, a játékban lombos fák; a déli oldalon nyírek
+- [ ] Varsa utca: 2 lámpa, tömlős kút, ponyvás és deszkakerítés, csőkorlátok (helyük: docs/utcak/varsa-utca.md); út a 141 beugró kapuihoz (227,-222; 223,-187)
+- [ ] Pákász utca: tuja a 141-től északra (279,-236); aszfaltfoltok a déli szakaszon; a 145 bokorágyásának betonszegélye (276,-100); tűzcsap 2–3 m-rel odébb (jó hely: 282,-98); a kis zöld tábla (291,-159)
+- [ ] Csónakház utca: a bolt második cégtáblája, a 148 táblája (nem olvasható), a 146/148 legyezős lépcsőfokai; aknafedelek jó helye 378,-212.8; 376.3,-199.3; 375.7,-191.2
+- [ ] Kadosa utca torkolat (kb. 381.6,-222.7): elsőbbségadás és lakó-pihenő tábla ide való
+- [ ] Garázssorok szintje: 139 kb. 0,5 m-rel, 140 és 141 kb. 0,3 m-rel magasabb az útnál; a játékban lapos
+- [ ] Vitorla utca: a 148 déli falának keleti fele (x 398–419): a földszint nincs fotón, üresen maradt; valószínű második kapu x≈398-nál; tábla (377,-59), piros reklámtábla (455,-57), zöld kapu a sövényben (131,-94), névtábla (196,-92), táblakeret (110,-158), hajós festés az óvoda falán
+- [ ] Utcaszinti kapuk: 119-ből 44-hez nincs jó fotó, ott előtető lehet; most egyik sincs megrajzolva. Bolti előtetők: 72_4 (-198,-8, íves), 74_6 (-259,5, csíkos)
+- [ ] Földszinti átjárók (árkádok), amelyeken átlátni és át lehet menni: 110_1, 110_3, 110_5, 72_4, 73_0, 74_6, 80_0, 143_10; a játékban ajtó van a helyükön
