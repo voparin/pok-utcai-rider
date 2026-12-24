@@ -26,23 +26,29 @@ export default () => {
       strip(163.2, 166.2, z => S(z) + 1.8, z => F84(z))], // drive to the glazed door of house 84
     pavers: [strip(47, 78.2, z => F53(z), z => N(z) - G), [F54(51), 51, F54(83.4), 83.4, 60.6, 82.6, 58.8, 80, 58, 77.6, N(65) + G, 65, N(51) + G, 51].map(v => +v.toFixed(2))], // north: the rule of src/geo.js finds no road opposite the last garages
     area: [[...strip(44, 83.5, z => F53(z) - .5, z => F54(z) + .5)], [...strip(126.5, 168, z => F50(z) - .5, z => F84(z) + .5)]],
-    cars: [...west(F53, 56, 61, 75), ...east(F54, 51.6, 62.2, 77), ...west(F50, 129.4, 143, 148, 159.4), ...east(F84, 136, 143.4, 158.6)], // where a car stood most often on the photos
+    cars: [...west(F53, 56, 61, 75), ...east(F54, 52.6, 62.2, 77), ...west(F50, 129.4, 143, 148, 159.4), ...east(F84, 136, 143.4, 158.6)], // where a car stood most often on the photos
     ground: [{ way: 40, grate: [[27.3, 1]] }],
     known: [
-      [60.5, 41.5, 'birch', [2.8, 13, 2.8], null, [57.4, 43.4]], [53.5, 40.5, 'birch', [2.8, 14.4, 3], null, [54.8, 40.8]], [40.8, 163.8, 'broad', [1.9, 5, 1.6], null, [41, 163.6]], [47.5, 164.5, 'thuja', [1.8, 5.5, .2], [.65, .72, .65], [50.4, 161.9]],
-      [59.8, 129.2, 'broad', [5, 22, 3.4], null, [55.6, 127.4]], [60.5, 81.5, 'birch', [2.8, 11, 2.7], null, [60.8, 81.3]], [37.2, 166.8, 'birch', [3, 14, 2], null, [37.6, 169.4]],
+      [49, 80.2, 'thuja', [3, 12, .4], null, [49.2, 82]],
+      [60.5, 41.5, 'birch', [2.8, 13, 2.8], null, [57.4, 43.4]], [53.5, 40.5, 'birch', [2.8, 14.4, 3], null, [54.8, 40.8]], [47.5, 164.5, 'thuja', [1.8, 5.5, .2], [.65, .72, .65], [50.4, 161.9]],
+      [60.5, 81.5, 'birch', [2.8, 11, 2.7], null, [60.8, 81.3]], [37.2, 166.8, 'birch', [3, 14, 2], null, [37.6, 169.4]],
+      [35, 100, 'broad', null, null, [33.3, 93.8]], [39.5, 94, 'birch', [3.4, 15.8, 3.4], null, [43.9, 87.7]], [29, 106, 'plane', [4.6, 15.6, 3.4], null, [30, 111.3]], [36.5, 116.5, 'birch', [3.2, 14.8, 3.4], null, [33.9, 118]], [45.5, 119.5, 'broad', [4, 9.5, 2], [1.5, 1.3, .6], [44.3, 117.2]], [39.5, 108.5, 'plane', [4, 11, 2.6], null], [62, 121, 'broad', [4, 11, 2.4], null, [57, 119.2]], // the open lawn of the park has no big tree in its middle
     ],
     plants: [
+      ['plane', 45.6, 168.2, 1, [4.6, 16, 3.6]], ['broad', 41.1, 163, .4, [1.7, 5, 1.5]], // the plane beside the road north of the crossing path; a young tree opposite
+      ['broad', 55.3, 127.5, 1.2, [5, 21, 4.5]], ['bush', 71.3, 106.9, 1.5, null], // the old poplar at the southern entrance; round bush between the two paths
+      ...[[40, 97.3], [62, 103.5], [55.3, 116.8]].map(([x, z]) => ['broad', x, z, .3, [.9, 3.4, 1.5], [1.5, 1, .6]]), // young trees between stakes
       ['broad', 54.1, 57.6, .75, [2.9, 9.5, 2.9]], // ash among the pavers before house 53
       ['thuja', 63.6, 71.6, .8, [.75, 5.6, .1]], ['thuja', 60.6, 71.5, .8, [1, 4.6, .1], [1.25, 1.2, .6]], ['thuja', 52.3, 154, .7, [.9, 4.2, .1]],
       ['thuja', 63, 55.2, .8, [1.05, 3.5, .1], [.7, .75, .7]], ['thuja', 62.6, 59.8, .8, [1.05, 3.5, .1], [.7, .75, .7]],
-      ...[[39.4, 151.8], [39.2, 154.2], [41, 136.6], [40.8, 139.4]].map(([x, z]) => ['bush', x, z, .55, null]), ['juniper', 48.4, 81.8, .8], ['bush', 59.6, 82, .8, null, [1.5, .9, .5]], ['bush', 53.6, 130.2, 1.2, null, [1.35, .95, .5]],
+      ...[[39.6, 151], [39.4, 155], [41.1, 136.2], [40.9, 140]].map(([x, z]) => ['bush', x, z, .6, null]), ['bush', 59.6, 82, .8, null, [1.5, .9, .5]], ['bush', 53.6, 130.2, 1.2, null, [1.35, .95, .5]],
     ].map(p => p[4] === null ? [p[0], p[1], p[2], p[3], [p[3] * 1.1, p[3] * 1.6, 0], p[5]] : p),
-    earth: [[54.1, 57.6, .9], [60.6, 71.5, 1.3], [63, 55.2, 1.3], [62.6, 59.8, 1.3], [63.6, 71.6, .9], [39.4, 151.8, .7], [39.2, 154.2, .7], [41, 136.6, .7], [40.8, 139.4, .7], [52.3, 154, .7]],
-    lowclear: [[49.4, 164.9, 2], [43.1, 148.9, 1], [44, 142.7, 1]],
-    clear: [[39.2, 151.8, 2], [39.2, 155.8, 2], [37.8, 161.2, 2]], // no tree stands on the pavers there
+    earth: [[54.1, 57.6, .9], [60.6, 71.5, 1.3], [63, 55.2, 1.3], [62.6, 59.8, 1.3], [63.6, 71.6, .9], [39.6, 151, .9], [39.4, 155, .9], [41.1, 136.2, .9], [40.9, 140, .9], [52.3, 154, .7]],
+    lowclear: [[49.2, 81, 2.4], [45.6, 168.2, 1.6], [69.9, 103.8, .8], [49.4, 164.9, 2], [43.1, 148.9, 1], [44, 142.7, 1]],
+    clear: [[40.8, 163.8, .3], [48.5, 113.5, 1.5], [42.5, 103, 1.5], [62, 109, 1.5], [71.5, 110.5, 1], [59.8, 129.2, 1], [39.2, 151.8, .6], [39.2, 155.8, .6], [37.8, 161.2, 2]], // no tree stands on the pavers there
     hedges: [[1.4, 51.5, 47.2, 54.6, 46.6, 57.3, 45.4], [1.4, 57.6, 41, 58.4, 39.2], [1.3, 40.4, 126.6, 43.6, 128], [.8, 48.6, 140.9, 53.6, 141.5], [1, 46.2, 173.4, 47.3, 178.2]],
     clipped: [[1.1, 46.9, 153.6, 52.4, 154.3], [1.1, 46.6, 156.5, 52, 157.2]],
+    nobenches: [[33.6, 97.7]], // the bench at 37.4, 92.4 measured twice; it stood on the path
     nolamps: [[63.8, 40.6], [59.6, 66.1], [48.5, 141.7], [61.8, 125.4], [47.9, 150]],
     lamps: [[47.7, 152.6, 6, null], [67.8, 92.8, 5.4, null]],
     build: ({ T, scene, put, box, tint, addObstacle, map, canvas, tex, rng }) => {
@@ -51,11 +57,13 @@ export default () => {
         const mat = (frame, pane) => { const [c, g] = canvas(256); g.fillStyle = frame; g.fillRect(0, 0, 256, 256); for (const x of [10, 134]) for (let k = 0; k < 4; k++) { g.fillStyle = pane; g.fillRect(x + 5, 10 + k * 61, 102, 50); } return new T.MeshStandardMaterial({ map: tex(c), roughness: .5 }); };
         const B = 38.35 / 14, green = mat('#3b2b24', '#5c6b62'), red = mat('#5a2f24', '#59625f'), dark = mat('#33271f', '#4d5553'), frost = mat('#4c2d20', '#8d9690');
         for (const [id, e, M, k] of [[53, 8, green, 13], [53, 8, dark, 12], [54, 5, red, 0], [54, 5, red, 1], [50, 5, dark, 0], [50, 5, dark, 1], [84, 8, frost, 13]]) { const p = map.b[id].p, n = p.length, A = [p[e * 2], p[e * 2 + 1]], E = [p[(e * 2 + 2) % n], p[(e * 2 + 3) % n]], L = Math.hypot(E[0] - A[0], E[1] - A[1]), ux = (E[0] - A[0]) / L, uz = (E[1] - A[1]) / L, m = (k + .5) * B, x = E[0] - ux * m + uz * .05, z = E[1] - uz * m - ux * .05, q = new T.Mesh(new T.BoxGeometry(2.36, 2.3, .1), M); q.position.set(x, 1.17, z); q.rotation.y = Math.atan2(uz, -ux); scene.add(q); } }
+      for (const [x, z] of [[40, 97.3], [62, 103.5], [55.3, 116.8]]) for (let k = 0; k < 3; k++) { const a = k * 2.094 + .4; one(cyl(.03, .035, 1.7, 6), '#8a6d4c', x + Math.cos(a) * .32, z + Math.sin(a) * .32); one(box(.55, .06, .03, 0, 1.55, .16), '#7d6245', x, z, a); }
+      one(cyl(.035, .035, .95, 6), '#23282a', 38.7, 96); one(cyl(.2, .13, .5).translate(0, .3, 0), '#2a5f9e', 38.7, 96); one(cyl(.23, .23, .04).translate(0, .78, 0), '#33383a', 38.7, 96); addObstacle(38.7, 96, .22, 'bin'); // litter bin with a bag
       // a rough boulder at the northern entrance of the park
-      one(new T.IcosahedronGeometry(.34, 1).scale(1.3, .8, 1).translate(0, .16, 0), '#a49f92', 52.3, 82.6, .6); addObstacle(52.3, 82.6, .4, 'stone');
+      one(new T.IcosahedronGeometry(.34, 1).scale(1.3, .8, 1).translate(0, .16, 0), '#a49f92', 51.3, 80.9, .6); addObstacle(51.3, 80.9, .4, 'stone');
       { // street names in frames of white tube
         const plate = (t, w) => { const [c, g] = canvas(512); g.fillStyle = '#eceae2'; g.fillRect(0, 0, 512, 512); g.fillStyle = '#23211f'; g.font = 'bold 150px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(256, 256); g.scale(480 / Math.max(480, g.measureText(t).width), 2); g.fillText(t, 0, 0); g.restore(); return new T.MeshStandardMaterial({ map: tex(c), roughness: .7 }); };
-        for (const [x, z, a, t] of [[63.7, 41.7, -.45, 'SULYOK UTCA'], [39.2, 168, 0, 'SULYOK UTCA 1-8']]) { for (const b of [box(.06, 1.1, .06, -.5, .55, 0), box(.06, 1.1, .06, .5, .55, 0), box(1.06, .06, .06, 0, 1.1, 0)]) one(b, '#dcdad2', x, z, a); const q = new T.Mesh(new T.BoxGeometry(.92, .26, .025), plate(t)); q.position.set(x, .85, z); q.rotation.y = a; scene.add(q); addObstacle(x, z, .45, 'sign'); } }
+        for (const [x, z, a, t] of [[63.7, 41.7, -.45, 'SULYOK UTCA'], [39.2, 168, 0, 'Sulyok utca 1-8 →']]) { for (const b of [box(.06, 1.1, .06, -.5, .55, 0), box(.06, 1.1, .06, .5, .55, 0), box(1.06, .06, .06, 0, 1.1, 0)]) one(b, '#dcdad2', x, z, a); const q = new T.Mesh(new T.BoxGeometry(.92, .26, .025), plate(t)); q.position.set(x, .85, z); q.rotation.y = a; scene.add(q); addObstacle(x, z, .45, 'sign'); } }
       // green standpipe on a concrete foot and the two shafts beside it
       one(box(.5, .22, .5, 0, .11, 0), '#96928a', 66.6, 36.9, .1); one(cyl(.1, .1, 2.6), '#1f4a35', 66.6, 36.9); one(cyl(.12, .12, .12).translate(0, 2.6, 0), '#17382a', 66.6, 36.9); addObstacle(66.6, 36.9, .3, 'post');
       for (const [x, z] of [[67, 38.1], [68.4, 37.2]]) { one(box(1.25, .22, 1.25, 0, .11, 0), '#a8a398', x, z, .1); one(box(.85, .02, .85, 0, .225, 0), '#4b4a46', x, z, .1); addObstacle(x, z, .6, 'box'); }
