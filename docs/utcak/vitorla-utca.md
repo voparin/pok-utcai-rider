@@ -42,7 +42,30 @@ Nem mértem magasságot, a terephez nem nyúltam.
 - Csónakház utca: a kövek és a névtábla a valódinál 3 m-rel nyugatabbra állnak, mert ott a játék útja húzódik.
 
 ## Talaj-javítás: „úttest a fotón, fű a játékban”
-- **A 22. út sávja nem mozdult.** A hiba a fotók GPS-helye. Mérés: merőlegesen az északi házfalra nézve, az emeletek 2,8 m-es osztásából (149: v −12,7; 145: −10,3; 146: −11,8; 148: −11,4), pontosság kb. ±1 m. A fotó valódi helye a GPS-hez képest: s 7–8: 2–4 m-rel északabbra; s 19–23: 1,5–2,5 m-rel északabbra; s 98: kb. 2 m-rel délebbre; s 180–205: sorozattól függően 1–3 m bármelyik irányba; s 262: 1–2 m-rel délebbre.
-- Sáv a házfalhoz mérve: szélessége 3,0–3,3 m (a játékban 3,0–3,3). Közepe a játékéhoz képest: s 19–23 kb. 0,6 m-rel északabbra, s 98 0,8 m délre, s 192 1,4 m észak, s 196 0,3 m észak, s 262 1,4 m dél. Nincs egyirányú eltérés, ezért nem igazítottam.
-- **Valódi hiány volt a Malomkerék utcai sarok** (s 3–15, a sávtól délre kb. v 8-ig): a fotókon burkolt, a játékban fű. Aszfalt sokszög került oda; a s 10–13 déli folyókát töröltem, mert keresztben feküdt az aszfalton. A sarok határa kb. ±1,5 m.
-- Nem ellenőrzött: s 130–173 között nincs házfal a méréshez.
+- **A 22. út sávja jó helyen van, nem mozdult; a fotók GPS-helye téved.** Mérés: a kamera valódi v-je az északi házfaltól (emeletek 2,8 m-es osztása), ehhez a sávszélek a felülnézetből. Pontosság kb. ±0,5–1 m.
+- v, méter (− észak). GPS-hiba = GPS − valódi.
+
+| s | sáv a fotón | sáv a játékban | GPS-hiba | forrás (Mapillary) |
+|---|---|---|---|---|
+| 20 | −3,0 … 0,1 | −2,7 … 0,3 | +1,5 | 174496, 149 |
+| 23 | −3,0 … 0,5 | −2,7 … 0,3 | +2,3 | 905111, 149 |
+| 39 | −2,4 … 0,4 | −2,6 … 0,4 | +1,6 | 993565, 149 (dőlés nincs javítva) |
+| 109 | −1,0 … 2,4 | −1,5 … 1,5 | −2,2 | 900475, 145 |
+| 134 | −1,5 … 1,5 | −1,7 … 1,4 | −3,0 | 149755, 145 |
+| 167 | −2,4 … 1,0 | −2,1 … 0,9 | −2,3 | 145609, 146 |
+| 175 | −2,7 … 0,5 | −2,1 … 0,9 | −1,8 | 170966, 146 |
+| 176 | −2,4 … 1,0 | −2,1 … 0,9 | −2,2 | 335226, 146 |
+| 185 | −2,8 … 0,6 | −2,1 … 0,9 | +1,5 | 217707, 146 |
+| 186 | −1,8 … 1,2 | −2,1 … 0,9 | −2,8 | 428304, 146 |
+
+- Az eltérés 0–0,6 m mindkét irányban; egyedül s 109 mutat 0,5–0,9 m-t délre (egy fotó, a hibahatáron). Szélesség a fotókon 3,0–3,5, a játékban 3,0–3,1 m.
+- A `ref.json` s 100–200 közötti fotóin a „fotó úttest, játék fű” arány 25–41 %; egyetlen +2…+3 m-es (déli) eltolással 6–14 %. s 25–75 között az eltolás ellenkező irányú: ezt a sáv mozdítása nem tudná egyszerre javítani.
+- s 75–100 között az arány (30 %) keresztirányú eltolással nem csökken; valószínűleg hosszirányú GPS-hiba (a 235059-es fotó pl. kb. 35 m-rel téves), fotónként nem igazoltam.
+- **Valódi hiány volt a parkolósáv folytatása a Pákász utcával szemben** (s 144,5–155,6): három sorozat fotóin gyephézagos kő és autók, a játékban fű. Megépült, 5 autóval; a folyóka és a sáv nyugati vége (s 83,5-től, +1 autó, ±2 m) is pótolva.
+- Új lámpa a torkolat nyugati sarkán: 265,−77,8 (két fotóról metszve).
+- A Malomkerék utcai sarok (s 3–15) korábban javítva.
+- Nem ellenőrzött: s 45–75 és 145–165 között nincs házfal a sávméréshez; a `tools/compare.py` nem futott.
+
+## Újabb hiányok
+- s 125–145 északi oldal, Pákász-sarok (kb. 258…268,−78): alacsony, karókra feszített kötélkorlát.
+- 274…277,−84…−76: nagy betonlapos járda a Pákász utca keleti szélén (a játékban a torkolat aszfaltja); a Pákász utcára tartozik.
