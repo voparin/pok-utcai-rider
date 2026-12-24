@@ -1,7 +1,7 @@
 # Fotón látszik, a játékból hiányzik
 Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült, és a fotóval összevetve jó.
 
-- [ ] A két fitneszpálya részletei: feliratok az oszlopokon, térkőminta a sétányon, festett padok a piros pálya szélén (14,5, -93,7 és 24, -90)
+- [ ] A két fitneszpálya részletei: feliratok az oszlopokon, térkőminta a sétányon (a festett padok megépültek)
 - [ ] Zöld domb a piros pályától nyugatra: kb. 8, -92
 - [ ] Fűcsík a járdaszegély mellett a Lőpormalom utcában
 - [ ] Kék oszlopos kerítés vagy sportpálya a piros pályától keletre: kb. 27, -93 (pontosítandó)
@@ -100,7 +100,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Zöld, gömbfejű pollerek: kb. -48, -165; 1, -106; 15, -90
 - [ ] Piros-fehér parkolásgátló korlát: kb. -1, -173
 - [ ] Fehér pálcás-mintás betonkerítés a lejtő szélén: kb. -71, 199; -61, 194; -10, 206
-- [ ] Fekete pálcás iskolakerítés zöld hálóval, sportpályával: kb. 33, -146; 59, -145; 73, -144; 48, -267
+- [ ] Fekete pálcás iskolakerítés zöld hálóval, sportpályával: a rács x 43,6…94 megépült (háló nélkül); hiányzik kb. 48, -267
 - [ ] Iskola tornaterme üvegsávos fallal: kb. 43, -147
 - [ ] Piros-kék hinta a füves játszótéren: kb. 69, -160
 - [ ] Barna kerti faházak a kerítés mögött: kb. 80, -262
@@ -235,7 +235,8 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Városfal utca: lásd docs/utcak/varosfal-utca.md: KRESZ-táblák (1. út s 712–736), zászlók és sorompó (kb. 180,305), drótkerítés a vasút felől (s 570–760), zöld drótkapu (s 450–458), a déli ház barna deszkakerítése (s 0–60), öntözőzsákok a karózott fákon; 3 autó lejtőn (134,301; 127,302; 106,303)
 - [ ] Vitorla utca, Pákász-sarok: kötélkorlát (kb. 258…268,-78); betonlapos járda a Pákász utca keleti szélén (274…277,-84…-76, a Pákász utcáé)
 - [ ] Kanóc utca: a tér keleti falai és lépcsője (-395,-78; -385,-78); további padok a tér déli oldalán (-404,-58…-65); piros virágos oszlop és karózott fa (-409,-55); „Kicsi kozmetika” tábla (-57,-207) és „Pink Lady's” felirat (-60,-212); víznyelők, aknafedők a Vízimalom-torkolatban (-95,-150); a 110 előtti fa valódi helye (-45,-217); bolti ajtó burkolt út nélkül (-216,-108)
-- [ ] Kanóc utcai tér (-405…-380, -78…-65): a burkolat a fotókon szürke betonkő, a játékban rózsaszínes (a téri burkolat közös színe; más tereken fotóval kell ellenőrizni, mielőtt átszínezzük); a fehér gömbtetős konténer helyén a fotón fekvő, hengeres horganyzott tartály (311. út s 33)
+- [ ] A 311. út s 33-nál a fehér gömbtetős konténer helyén a fotón fekvő, hengeres horganyzott tartály (a téri térkő színe javítva, napló 35.)
 - [ ] Amfiteátrum utca: a 110 földszinti pillérsora és átjárója (-69,-243; a játékban fal és ajtó), falfirka a garázskapukon; a 67 fehér üvegezett előtere (-208,-161); sárga sraffozás és betonvályú a névtáblánál (-251,-119; -250.5,-113.7); bódé a nyugati végen (-345,-203); házszámtáblák (23, 27), a 80 sárga cégtáblái; a sarki irányjelző tábla szövege (-332,-202)
 - [ ] Vízimolnár utca: csak a fő vonal (542., 543., 2. út) készült fotóból; a 38., 36., 354., 101., 25., 366., 576. út (kb. 610 m) gépi; a 2. út s 182–262 gépi (nincs dőlésjavított fotó); a fő vonalon fák, kerítés, sövény, lámpák, homlokzat, kapuk, cégtáblák, szintek nincsenek végignézve. Tárgyak: kék tábla (271,250), zöld oszlop a füves szigeten (120,45), sárga-fekete oszlopok (-288,80), festett X jelek (2. út s 600–632 dél), a 76 kapujához vezető út (-130,-28)
 - [ ] Silvanus sétány: a 355. gyalogút nincs mérve; dróttal kerített kert (370,101), karózott csemeték (310,35), tábla (126,32); homlokzatok, kukatárolók, fák egyenként (két fenyőn kívül), útfoltok, víznyelők, szintek; a sáv bizonytalan s 400–445 és 556–578 között
+- [ ] Arató Emil tér: behajtani tilos tábla (-20,-163), zöld cső vagy oszlop (-16,-157), kék krétarajz (-50,-154), az emelt ágyás földje és növényei (-16,-173), biciklik és a nyugati kerti bejárat (-48,-145), rózsaszín szekrény (-31,-143)
