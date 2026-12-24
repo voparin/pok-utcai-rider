@@ -14,7 +14,7 @@ s = méter az út térképi vonala mentén, v = tőle jobbra. 542: észak felé,
 - Talajjavítás: parkolótér a 2. út elején (163…188, 44…62), a 76-os udvara, az 542. torkolata.
 
 ## Ami épült, mellékutak
-- 38., 36., 354.: 3,9–4,3 m-es sáv (eddig 6 m), folyóka, gyephézagos előterek, autók hely szerint.
+- 38., 36., 354.: a folyókákkal együtt kb. 4,1–4,7 m burkolat (eddig 6 m; a 38. aszfaltja 3,7 m), a csatlakozások lekerekítve, folyóka, gyephézagos előterek, autók hely szerint.
 - 38.: északi ferde parkoló három autóval, két járda észak felé, nyírt sövény s 23–35.
 - 36.: forduló a füves sziget körül, aszfaltos behajtók a nyugati háznál.
 - 101.: a hiányzó nyugati párhuzamos autósor (s 62–93), rönkkorlát s 20–43, zöld hirdetőoszlop (-271, 13). Az úttest a gépi mérés szerint jó, nem változott.
