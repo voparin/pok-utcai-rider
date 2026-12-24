@@ -26,6 +26,9 @@ export function lookFor(b, i, list) { // unphotographed neighbours borrow from t
 const DK = '#1f4f3b', KH = '#7d8054', OL = '#3f4a33', GN = '#5b8f4c';
 export const GARAGE_DOORS = {
   '82_1': ['#3b2620', '#3b2620', '#a5352a', '#3b2620', '#a5352a'], // Őrlő utca 7, north end
+  // Ányos utca, the block east of the lane
+  '161_23': ['#1f4a3c', '#1f4a3c', '#1c4236', '#1f4a3c', '#1f4a3c', '#22604e'],
+  '161_26': ['#1f4a3c', '#1c4236', '#1f4a3c', '#1f4a3c', '#1f5a48', '#35706a', '#47787c'],
   // Varsa utca, photos of 2026
   '149_18': ['#1d6b60', '#6aa47a', '#a39a82', '#17683c', '#76a64c', '#1d5738', '#1f5a48', '#336864', '#44756f', '#76887a', '#1f5a44', '#23684e'],
   '145_11': ['#1f5f3a', '#5a7a3c', '#145a34', '#1f6a44', '#3c4444', '#8a8a72', '#3f7f7c', '#3f8480', '#128a50', '#69a89c', '#1f4a3c', '#1f4a3a'],
