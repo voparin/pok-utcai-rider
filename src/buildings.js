@@ -30,7 +30,7 @@ const cellOf = { off: false };
 export const entries = [], doors = []; // every stair entrance, for the checks; doors: those and the street doors
 export const onSteps = (x, z, m) => entries.find(e => { const u = (x - e.x) * e.nz - (z - e.z) * e.nx, v = (x - e.x) * e.nx + (z - e.z) * e.nz; return v > -.5 && v < (e.low ? 2.1 : 3.8) + m && u > (e.side < 0 ? -2.4 : -.9) - m && u < (e.side > 0 ? 2.4 : .9) + m; }); // is this spot under a flight of steps or its shed?
 export const stepsAt = (x, z) => { let d = 9; for (const e of entries) { if (Math.abs(x - e.x) + Math.abs(z - e.z) > 14) continue; const u = (x - e.x) * e.nz - (z - e.z) * e.nx, v = (x - e.x) * e.nx + (z - e.z) * e.nz, a = e.side < 0 ? -2.4 : -.9, b = e.side > 0 ? 2.4 : .9, p = Math.abs(u - (a + b) / 2) - (b - a) / 2, q = Math.abs(v - 1.9) - 1.9; d = Math.min(d, Math.hypot(Math.max(p, 0), Math.max(q, 0)) + Math.min(Math.max(p, q), 0)); } return d; }; // metres to the nearest hall steps or bin shed
-const GATED = new Set([47, 48, 49, 50, 51, 52, 53, 54, 84]); // street doors under a small gable, by photo
+const GATED = new Set([47, 48, 49, 50, 51, 52, 53, 54, 75, 79, 82, 84]); // street doors under a small gable, by photo
 export function instanced(scene, geo, mat, list, { shadow = true } = {}) { // list: {x,y,z,r,s:[x,y,z]|n,c}
   if (!list.length) return null;
   if (list.length > 60 && !cellOf.off) { // split into map cells so the camera and shadow frusta can cull them

@@ -43,11 +43,18 @@ const BLOCKS = Object.fromEntries([
   ...[162, 163, 164].map(b => [...[19, 23].map(i => [b + '_' + i, ['H2.2 W2.8 W3 _1.4 F2.6 F2.6 _', 'd2.4 _ n2 n2 w2.4 w2.4 _']]), [b + '_21', ['H2.2 _1 W2.8 _.4 W2.8 F2.6 _1.2 F2.6 _', 'd2.4 _ w2.4 w2.4 n2 _']], ...[2, 9, 11, 13].map(i => [b + '_' + i, GA]), [b + '_28', ['_ W2.8 N2 W2.8 H2.4 _', '_ w w w d2.6 _']], ...[0, 5, 16].map(i => [b + '_' + i, E3]), [b + '_15', ['_1.6 N2 B3.4 N2 _', 'w w w _']], [b + '_31', ['_2.4 N2 F2.4 F2.2 _', '_ w w _']]]),
 ].flat().filter(q => q[1]));
 // what the map calls five storeys is four in these: garages and three floors
-const FOUR = new Set([139, 140, 141, 142, 158]), PANEL = new Set(Object.keys(BLOCKS).map(k => +k.split('_')[0]));
+const FOUR = new Set([66, 68, 69, 139, 140, 141, 142, 158]), PANEL = new Set(Object.keys(BLOCKS).map(k => +k.split('_')[0]));
 // Pitched-roof blocks: one plan (47, 48, 50, 51, 52, 54) and its mirror image (49, 53, 84)
 const gate = 'w g g g g g g d g g g g g d g g g g', YARD = [garden[0], gate]; // two street-level doors on the yard side, measured on 360-degree photos of 48, 50, 52, 53, 54
 const P6 = ['_5.4 W2.8 W2.6 N1.8 W2.6 _.2 W2.6 N1.8 W2.8 H2.8 W2.8 N1.8 W2.6 _.3 W2.8 N2 W2.8 _.2 W2.8 _', '_2.4 g g g g g g g g e2.8 g g g g g g g g _.8'], P5 = ['B3.4 N2.2 W2.8 N2 B3.8 N2 _.8 W2.6 _.5 B3.8 N2 W2.8 N2 _.4 B3.4 _', 'g g g d2.6 g g g g g d2.6 g g g'], P8 = ['_.6 B3.6 _.4 N2 W2.8 N2 _.4 B3.6 _', 'g g g d2.4 g g _'], BARE = ['_', '_'];
+// Őrlő utca 1-17 (75, 82, 79): one plan, garages and four floors; read off straightened photos of 2025-26. w on the west side: glazed doors of store rooms, no drive leads to them
+const ORLO = b => [
+  [b + '_4', ['_.5 N1.7 W2.8 N1.3 B3.6 W3.3 N1.9 B4 W2.5 N2.1 W3.2 _1.6 B3.4 N1.6 W3.3 N2.3 H2.4', 'w2.4 w2.4 g2.5 g2.7 d2 g3 g2.8 g2.8 g2.8 g2.8 d2.2 g2.9 g3 g3.2 g3.1 g3 e2.4']],
+  [b + '_0', ['_.7 B3.6 _1.4 W2.8 W2.4 N1.6 B3 W2.6 _.6 W2.8 _1 N1.9 _1.6 W2.8 _.2 H2.9 W2.8 N2.4 W2.4 W2.1 N1.7 H1.95', '_.4 w2.6 w2.6 w2.6 w2.6 d2.2 w2.4 w2.6 _.3 w2.8 ' + (b === 79 ? 'w2.6 g2.6 g2.6 e2.9 g2.6 w2.6 w2.6 w2.6' : b === 82 ? 'g2.6 g2.6 g2.6 e2.9 w2.6 w2.6 w2.6 w2.6' : 'g2.6 g2.6 g2.6 e2.9 g2.6 g2.6 g2.6 g2.6') + ' _1.1 e1.95']],
+  [b + '_1', ['_.6 W2.6 N2.2 W3.2 W2.9 _', 'g g g g g w']], [b + '_2', ['_.5 B3.6 _.6 W2.8 N2 _', '_']], [b + '_3', ['_', '_3 w2.4 _.7']],
+  [b + '_5', ['_.4 B3.4 N1.9 W2.8 W2.8 N1.9 B3.4 _', 'g g g g g w']], [b + '_6', ['_', '_']], [b + '_7', ['_.6 N2 W2.6 _', '_ w2.4 _']]];
 const PITCHED = Object.fromEntries([
+  ...[75, 79, 82].flatMap(ORLO),
   // Városfal köz, both sides, off straightened photos of 2025-26; the last 4.9 m of 51_7 are hidden by trees. Its garages are written w, not g: no pavement is laid by rule before them, trees and earth are there; the doors come from src/streets/varosfal-koz.js
   ['49_6', ['_.6 N1.5 B2.9 _1.2 N1.8 W2.8 N1.6 B2.8 W2.9 N2.3 B2.9 _.7 W2.8 N1.9 W3.1 _.9 B2.9 N2.2 _.7 B2.8 N2 W2.9 W2.9 _5.9', '_2.5 g2.5 _.5 g2.6 g2.6 _.4 d2.1 g2.25 g2.75 g2.95 g2.75 g2.9 d2.4 g3.05 g2.85 g2.7 g2.95 g2.75 g2.8 g2.8 g2.95 g2.95']],
   ['51_7', ['_5.9 W2.9 W2.9 N2 B2.8 _.7 N2.2 B2.9 _.9 W3.1 N1.9 W2.8 _.7 B2.9 N2.3 W2.9 B2.8 N1.6 W2.8 N1.8 _.9 N1.8 B2.9', 'w2.95 w2.95 w2.8 w2.8 w2.75 w2.95 w2.7 w2.85 w3.05 d2.4 w2.9 w2.75 w2.95 w2.75 w2.25 d2.2 _.3 w2.6 w2.6 _4.9']],
@@ -62,6 +69,7 @@ export const WALLS = {
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].flatMap(b => Object.entries(BACK).map(([k, w]) => [b + '_' + k, w]))),
   ...PITCHED,
   ...TOWERS, ...BLOCKS,
+  ...Object.fromEntries([66, 68].map(b => [b + '_23', [G21[0], 'w w w w w d2.6 w _.8']])), // Őrlő utca side: the door is before the last balcony column (photos -94,120; -88,113; -150,139)
   // Lőpormalom utca, north side
   '50_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
   '47_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
@@ -79,7 +87,7 @@ export const WALLS = {
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].map(i => [i + '_11', south])),
 };
 // Storeys including the garage floor, where the map only counts flats
-export const storeys = (b, i) => FOUR.has(i) ? 4 : b.k === 'apartments' && b.r === 'hipped' && b.l === 3 ? 4 : b.l;
+export const storeys = (b, i) => FOUR.has(i) ? 4 : [75, 79, 82].includes(i) ? 5 /* Őrlő utca 1-17, counted on photos */ : b.k === 'apartments' && b.r === 'hipped' && b.l === 3 ? 4 : b.l;
 export const FLATS = new Set(Object.keys(WALLS).map(k => +k.split('_')[0]).filter(i => ![121, 185, 186, 187].includes(i))); // blocks of flats, even where the map does not say so
 // Side of the shed for each door, in the order of growing distance along the wall: R right of the steps as you face them, L left, - hidden on every photo
 export const SIDE = { '112_4': 'RRL', '113_4': 'RRL', '112_10': 'LRLR', '113_10': 'LRLR', '118_34': 'LRLR', '112_7': 'LLL', '113_7': 'RLL', '114_5': '-LR', '114_8': 'RR', '118_31': 'LL', '118_24': 'L', '148_12': 'LRR', '146_8': 'LL-', '148_19': 'RLR', '145_11': 'LRR', '149_18': 'LLR', '146_14': 'RR', '64_18': 'L', '64_20': 'L', '64_22': 'L', '136_4': 'L', '136_8': 'L', '135_26': '-' };

@@ -11,6 +11,7 @@ export const LOOKS = {
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].map(i => [i, { ...brown, g: '#6b4536' }])),
   49: { ...brown, g: '#a83228' }, 51: { ...brown, g: '#a83228' }, 52: { ...brown, g: '#93603f', r: '#6b3f30' }, 53: { ...brown, g: '#6f4d3a' }, 54: { ...brown, g: '#93503a' },
   48: { ...brown, g: '#7c4033', r: '#7f463a' },
+  75: { ...brown, g: '#6e4029' }, 79: { ...brown, g: '#9c4a30' }, 82: { ...brown, g: '#a5352a' }, // Őrlő utca 1-5, 13-17, 7-11
 };
 // Buildings round the clock square: the green-roofed arcade and the orange pharmacy
 export const MARKET = { 124: { wall: '#d8c8a4', roof: '#4c6a4c', trim: '#24402f', peaks: 1 }, 138: { wall: '#b9763f', roof: '#7a4a3a', trim: '#5a3322', L: 2 } };
@@ -23,6 +24,7 @@ export function lookFor(b, i, list) { // unphotographed neighbours borrow from t
 // Garage doors in the order they stand along a wall, left to right from outside, where photos show every one (key as in layouts.js); null = not seen, stays as the rule paints it
 const DK = '#1f4f3b', KH = '#7d8054', OL = '#3f4a33', GN = '#5b8f4c';
 export const GARAGE_DOORS = {
+  '82_1': ['#3b2620', '#3b2620', '#a5352a', '#3b2620', '#a5352a'], // Őrlő utca 7, north end
   '118_34': [null, DK, '#6f8a3e', '#9a9365', '#86a877', '#2ba3ad', '#a9bdb8', '#3f6470', DK, '#9a9365', DK, OL, GN, DK, KH, KH], // Malomkerék utca, photos of 2025-26
   '84_6': Array(15).fill('#7c3a30'), '47_7': [...Array(4).fill('#8a5a38'), ...Array(11).fill('#6e3a30')], '47_8': Array(4).fill('#3c2822'), // Tóga utca: every door the same red-brown, photos of 2025-26
   '113_4': [DK, KH, DK, KH, KH, '#6b4426', KH, KH],
