@@ -65,7 +65,11 @@ export const WALLS = {
   // Lőpormalom utca, north side
   '50_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
   '47_6': ['_1.2 N2.3 W3.1 W3 B3.9 N2 B4.2 _1.4 W3 N2 W3.2 B4 N2.2 B4 N1.6 W3.2 W2.8 N2 B2.6', 'g g g g g g g g d g g g g g g g g w'],
-  '84_7': ['B3.5 N2 W2.8 W3.2 N2 B4 N1.6 B4 W3.2 N2 W3 _1.4 B4.2 N2 B3.9 W3 W3.1 N2.3 _1.2', 'w g g g g g g g g d g g g g g g g g'], '47_7': YARD, '52_6': [garden[0], 'w g g g g g g d g g g g g g g g g w'],
+  '84_7': ['B3.5 N2 W2.8 W3.2 N2 B4 N1.6 B4 W3.2 N2 W3 _1.4 B4.2 N2 B3.9 W3 W3.1 N2.3 _1.2', 'w g g g g g g g g d g g g g g g g g'], '47_7': YARD,
+  // Sulyok utca, read off straightened photos of 2025-26: 14 equal bays; _ on the ground = the glazed garage doors drawn in src/streets/sulyok-utca.js
+  '53_8': ['N B3.4 W2.7 N P3 B3.4 N W2.7 B3.4 N W2.7 N N B3.4', 'g g g d g g g g g d g g _ _'], '54_5': ['B3.4 N N W2.7 N B3.4 W2.7 N B3.4 W2.7 N P3 B3.4 N', '_ _ g g d g g g g g d g g g'],
+  '50_5': ['_ _ N W2.7 N B3.4 W2.7 N B3.4 W2.7 N P3 B3.4 N', '_ _ g g d g g g g g d g g g'], '84_8': ['N B3.4 W2.7 N P3 B3.4 N W2.7 B3.4 N W2.7 N _ _', 'g g g d g g g g g d g g _ _'],
+  '52_6': [garden[0], 'w g g g g g g d g g g g g g g g g w'],
   // school: rows of wide windows, blank end walls
   ...Object.fromEntries(['121_1', '121_6', '121_19'].map((k, i) => [k, i ? Array(2).fill('_.4' + ' W2.6 W2.6 N1.3 N1.3 W2.6'.repeat(4)) : ['_.6 W2.5 W2.6 W2.6 N1.3 N1.3 W2.6 W2.6 W2.6', '_.6 N1.3 N1.3 W2.6 W2.6 N1.3 N1.3 N1.3 N1.3 W2.6 W2.6']])), '121_5': ['_', '_'], '121_26': ['_', '_'],
   ...Object.fromEntries([48, 52, 54].map(b => [b + '_8', ['W3 N2 W2.6 W2.1 N1.9 _', 'g2.5 g2.3 d2 g2.3 g2.3 w2.3 _']])),
