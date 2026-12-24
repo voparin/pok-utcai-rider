@@ -215,3 +215,9 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 
 - Beolvasztva: mért úttest (5 / 6,4 m), kiemelt szegélyek, járdák, térkősáv a torkolatban, 19 autó a fotók szerint, a családi házak kerítései, öt ház színe és szintje. Közös fájlok: `src/looks.js` (95, 99, 100, 105, 109), `src/streets/vizimolnar-utca.js` (a 432. járda szegély mögé).
 - Kiadási ellenőrzés: fizikai hiba 0; kapu 308, elzárt 0, burkolt út nélkül 88; mérésből kihagyott autó 44; növényzet 71,3, épület 53,2, égbolt 49,0, talaj 81,4.
+
+## 37. Római tér, Római sétány (2026-12-24)
+
+- Beolvasztva: burkolat a csarnok keleti oldalán, a délnyugati sarkon és a gyógyszertár előtt; a 498 nyitott sarka; földszinti homlokzatok (csarnok, Lipóti, 124, 138); virágoszlopok, stand, napernyők, asztalok, ágyás, karózott fák, két tuja; a sétányon szürke, cikcakkos térkő (22 × 11 cm, `src/ground.js`), kerítés, ágyás, szegély, folyóka, sziklák. Kapu 313, elzárt 0, burkolt út nélkül 88.
+- A kapu először megállt: növényzet 71,0 (határ 71,2), égbolt 48,7. Ok: 115 cserje törlése és 117 korona emelése a sétányon, valamint a csarnok öblében a burkolat eltüntetett 9 cserjét. Visszaállítva (a cserjetörlésből 14 maradt, a koronaemelés teljesen visszavonva).
+- Kiadási ellenőrzés átment: növényzet 71,3, épület 53,2, égbolt 48,9, talaj 81,4. Az égbolt 0,1-gyel az alap alatt.

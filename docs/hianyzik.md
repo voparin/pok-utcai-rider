@@ -51,7 +51,6 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Barna léckerítés az intézmény körül: kb. -333, -384 és -366, -355
 - [ ] Nyírt sövény az ösvény mellett: kb. -350, -308; a ház előtt: kb. -383, -343
 - [ ] Boltíves kapualj üzletekkel a ház földszintjén: kb. -390, -241
-- [ ] Nagy szikla a füvön: kb. -323, -286
 - [ ] Zöld, gömbös oszlopú szemetes: kb. -343, -333; sötét szemetes: kb. -369, -180 és -332, -240
 - [ ] Betongömb-pollerek a sétány végén: kb. -362, -178
 - [ ] Karózott fiatal fák a sétány mellett: kb. -386, -173 és -361, -166
@@ -241,3 +240,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Silvanus sétány: a 355. gyalogút nincs mérve; dróttal kerített kert (370,101), karózott csemeték (310,35), tábla (126,32); homlokzatok, kukatárolók, fák egyenként (két fenyőn kívül), útfoltok, víznyelők, szintek; a sáv bizonytalan s 400–445 és 556–578 között
 - [ ] Arató Emil tér: behajtani tilos tábla (-20,-163), zöld cső vagy oszlop (-16,-157), kék krétarajz (-50,-154), az emelt ágyás földje és növényei (-16,-173), biciklik és a nyugati kerti bejárat (-48,-145), rózsaszín szekrény (-31,-143)
 - [ ] Péter utca: s 80–119 nincs felülnézeti fotó (autó nincs, kerítés bizonytalan); zöld kuka a mezőkapunál (-215,196), fehér keretes tábla (-213,214); a 4-es ház N betűs cégtáblája és tetős terasza (-228,176), erkélyek, ajtók, házszámok; vezetékek; a mező kapufái és kerítései (-205,225); az elsőbbségadás-tábla (-232,235) a gépi adatban megvan, de a játékban nem látszik; betonvályúk (-222,46); borostyános nyárfák (-218,105); az északi fél fái gépiek; a 101-es térképi épület (-212,207) a fotókon nem látszik
+- [ ] Római tér, Római sétány: a 498 nyitott sarka nem járható (-463,-10); a sétány fáinak koronája nincs fánként mérve (a játékban lejjebb lóg és sűrűbb, mint a fotón; egy szakaszonkénti emelés rontotta a növényzet-pontszámot, ezért visszavonva), hiányzó törzsek (480. út s 200–265); deszkakerítés és kapu (-418,45); fekete székek (-391,-57); a 138 tetőablakai és cégére (-414,15); a 124 cégérei, teraszbútor, hordók (-446,19); zöld ajtó (-422,-8); karózott fák (310. út s 265, 345), kőrakások, villanyszekrények
