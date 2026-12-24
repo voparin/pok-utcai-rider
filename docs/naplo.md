@@ -163,3 +163,5 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - **Elvi hiba:** a borostyánfalakat véletlen osztotta a házakra (`src/buildings.js`). Törölve az egész telepről; ezután csak fotóval igazolt fal kerülhet az `IVY` listába.
 - A Váci Mihály tér földszintjén 24 kitalált garázskapu állt; a Sulyok utcai parkon úttest ment át. Mindkettő javítva.
 - Új mezők az utcafájlokban: `names`, `pavers`, `nobays`, `nobenches`, `earth`, 0 széles út = rés.
+- **Mérési hiba javítva:** a kiadási kapu megállt (épület 52,6 → 52,3). Az utcafájlok garázskapuit a mérés „egyéb” tárgynak vette, a fotó épületnek. `src/streetkit.js`: a falra tett elemek épületnek, a lapos burkolatok talajnak számítanak. Javítva 52,9; az alap is erre emelve (a többi változatlan).
+- Romlott az előző kiadáshoz képest: növényzet 71,3 → 71,2 (Sulyok utca −0,13), talaj 75,6 → 75,5, Váci Mihály tér épületei −0,07 (300,-60 körül). Megkeresi: `tools/scorediff.py régi.json új.json`.
