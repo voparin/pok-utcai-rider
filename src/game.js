@@ -19,7 +19,7 @@ let mode = 'bike'; export const setWords = m => { mode = m; };
 export const t = k => (VERBS[mode]?.[k] || S[k])?.[lang === 'hu' ? 0 : 1] ?? k;
 export const PLACES = [
   { n: ['Római tér, pékség', 'Római tér bakery'], x: -424, z: 12 }, { n: ['Tízemeletesek', 'The ten-storey blocks'], x: -160, z: -90 }, { n: ['Vízimalom sétány', 'Vízimalom sétány'], x: -75, z: -40 }, { n: ['Arató Emil tér', 'Arató Emil tér'], x: 85, z: -145 },
-  { n: ['Kadosa utca', 'Kadosa utca'], x: -200, z: -293 }, { n: ['Silvanus sétány', 'Silvanus sétány'], x: 300, z: 60 }, { n: ['Váci Mihály tér', 'Váci Mihály tér'], x: 395, z: 30 }, { n: ['Aquincum, HÉV', 'Aquincum station'], x: -452, z: 170 }, { n: ['Vízimolnár utca', 'Vízimolnár utca'], x: -205, z: 60 }, { n: ['Pók utca', 'Pók utca'], x: 60, z: 352 },
+  { n: ['Kadosa utca', 'Kadosa utca'], x: -200, z: -293 }, { n: ['Silvanus sétány', 'Silvanus sétány'], x: 300, z: 60 }, { n: ['Váci Mihály tér', 'Váci Mihály tér'], x: 395, z: 30 }, { n: ['Aquincum, HÉV', 'Aquincum station'], x: -452, z: 170 }, { n: ['Vízimolnár utca', 'Vízimolnár utca'], x: -205, z: 60 }, { n: ['Pók utca', 'Pók utca'], x: 60, z: 352 }, { n: ['Lőpormalom utca, szervizút', 'Lőpormalom utca, service lane'], x: 26, z: 214 },
 ];
 const JOBS = [
   [-215, -170, ['Két kifli, egy kakaó. A lift megint nem jár.', 'Two kifli and a cocoa. The lift is out again.']], [250, -170, ['Fél kiló fehér kenyér Erzsi néninek. Csöngess hosszan.', 'Half a loaf for Aunt Erzsi. Ring for a long time.']], [-330, -270, ['Pogácsa a házibulira. Tegnap kezdődött.', 'Pogácsa for the house party. It began yesterday.']],
