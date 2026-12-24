@@ -13,18 +13,21 @@ Először ezt olvasd, utána: `CLAUDE.md`, `docs/visszajelzesek.md`, `docs/utca-
 - **A helyi `main` előrébb jár, nincs kiadva:** Vitorla utca beolvasztva; a szabállyal kitett 119 kapuelőtető kivéve (75 kapuhoz volt fotó, egyen látszott: 158_11); a 148 déli falának nem látható földszintje üres. Fizikai hiba 0; kapu 296, elzárt 0, burkolt út nélkül 106. **A fotó-pontszám ezen még nem futott.**
 - Mérce (`tools/baseline.json`): növényzet 71,5, épület 53,2, égbolt 49,0, talaj 75,7; legfeljebb 0,3-mal lehet alatta.
 
+## Állapot 2026-12-24 délután
+- A helyi `main` (`a8498a6`) már a Vitorla utcát, a Vízimalom sétányt és a Városfal utcát is tartalmazza, nincs kiadva. Fizikai hiba 0; kapu 299, elzárt 0, burkolt út nélkül 100.
+- **A kiadási kapu megáll:** talaj 75,2 (alap 75,7; az utolsó kiadás, `17f83dd`, ugyanazzal a méréssel 75,5). Esés: Vitorla −0,26 (az agent szerint a sáv a házfalakhoz jó, a fotók GPS-helye téved 1–4 m), Vízimalom −0,13, Városfal −0,1, a többi telep kb. −0,1 (valószínűleg a véletlen alakok eltolódása). Döntés a felhasználónál: a mérés tűrje a fotók helyhibáját, vagy a Vitorla s 130–173 újramérése.
+- Eszköz a cellánkénti talajváltozáshoz: egy rendereléspár `tools/groundwrong.py`-jal, vagy régi kiadás tiszta worktree-ben (a `git checkout <c> -- src` nem törli a később hozzáadott utcafájlokat!), a `tests/photo.mjs`-t a főmappából futtatva `PORT=` és kimeneti fájl megadásával.
+
 ## Félkész utcák (saját worktree és ág, `.claude/worktrees/agent-…`)
 | Utca | Worktree | Állapot |
 |---|---|---|
-| Vízimalom sétány (148, 192, 193) | `agent-a59f4d2e638042832` | 3 commit + 1 módosítás commit nélkül (`src/streets/vizimalom-setany.js`); jelentés nincs; az ág a harmadik hullám előtti mainről indul |
 | Amfiteátrum utca (27) | `agent-a4edaf4d47d962a3d` | 1 commit (úttest, a 65-ös ház előtere, parkolók, autók); jelentés nincs |
 | Kanóc utca (145, 147, 311, 33) | `agent-a1ca8b30052387914` | commit nincs; 4 módosított fájl és az új `src/streets/kanoc-utca.js`. A 110-es ház erkélyei túl bordók; az átírt kapuktól függő helyeket ellenőrizni kell |
-| Városfal utca | `agent-a9aa36ecea05aa692` | nem kezdődött el |
 
-Folytatáskor az ágba először a friss `main`-t kell beolvasztani. Félbehagyott agent munkáját használat előtt nézd át.
+Az `isolation: worktree` agent a régi kiadásról (`origin/main`) indul: első lépése a `git merge main` legyen. Folytatáskor az ágba először a friss `main`-t kell beolvasztani. Félbehagyott agent munkáját használat előtt nézd át.
 
 ## Hátravan
-Városfal utca (1, 577, 186; kb. 940 m), Vízimolnár utca (kb. 1565 m), Silvanus sétány (32, 37, 172), Arató Emil tér, Péter utca, Római tér, Római sétány, majd a szélső utcák (Nánási út, Kadosa, Sóvári, Palicsi, Ányos, Torma Károly): ezekhez előbb `tools/fetch-street.py`. A 90–91. út (gyalogút, x 323–461) gazdátlan. A hiánylista: `docs/hianyzik.md`.
+Vízimolnár utca (kb. 1565 m), Silvanus sétány (32, 37, 172), Arató Emil tér, Péter utca, Római tér, Római sétány, majd a szélső utcák (Nánási út, Kadosa, Sóvári, Palicsi, Ányos, Torma Károly): ezekhez előbb `tools/fetch-street.py`. A 90–91. út (gyalogút, x 323–461) gazdátlan. A hiánylista: `docs/hianyzik.md`.
 
 ## Amit az utolsó hullám tanított
 - A csomópontok torkolata szélesebb a sávoknál (`asphalt` mező); keresés: `tools/groundwrong.py x0 z0 x1 z1`.
