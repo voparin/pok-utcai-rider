@@ -268,3 +268,10 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Új szabály: „sovenyfal az uton”, vagyis lerakott nyírt sövényszakasz, amelynek közepe a sövény fél vastagságánál (0,45 m) mélyebben van az úttesten vagy a parkolón. Előtte 10 a 455 utcafájlbeli szakaszból (Csónakház 2, Pakász 3, Városfal köz 2, Varsa 3). A fotó szerint nincs ott sövény: Pakász 277–281, −150…−146 (nyitott útcsatlakozás) és Varsa s 33,7 (parkoló autók); ezek törölve. A többi valódi sövény vége, amely a rajzolt szélen túllóg: ezeket a szakaszokat a lerakás kihagyja. Utána a szabály 0.
 - Nincs ellenőrizve: a `HEDGES` (növénysor) 4 eleme a parkolón; 127 fa a parkolón (105 illesztett, 22 kézi) tárgyanként, fotón (agent).
 - Fejlesztési hiba: a dev szerver a fájlok módosítása után régi modulpéldányt ad a `/src/...` importra (üres `planted`). Módosítás után újra kell indítani.
+
+## 45. A tárgylista újraépíthető (2026-12-25)
+
+- Kockázat: az utcaagentek a `src/things.json`-t kézzel írták át (fotó alapján). A `tools/build-things.mjs` újraépítése visszahozott volna 6 kukát, 1 szekrényt, 1 régi helyű tűzcsapot, 7 táblát, és két kuka darabszámát átírta volna.
+- Javítás: a kézi módosítások listája a `tools/things-hand.json` (drop: 8 kuka, 1 tűzcsap, 1 szekrény, 9 tábla; add: 2 kuka, 2 tábla). Az építőszkript a végén alkalmazza, és kiírja, ha egy törlendő elemet nem talál. Ellenőrizve: újraépítés után a tartalom elemről elemre azonos a kiadottal (0 eltérés; csak a sorrend más, ezért a kiadott fájl maradt).
+- Szabály mostantól: tárgyat kézzel a `tools/checked-add.json` (új, fotóval) vagy a `tools/things-hand.json` (javítás) fájlba írunk, és újraépítünk; a `src/things.json`-t nem szerkesztjük kézzel.
+- A kiadás első próbája megállt („doors 0”), mert az újraépítés próbája futás közben átírta a `src/things.json`-t; nem a játék hibája.

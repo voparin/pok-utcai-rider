@@ -16,5 +16,9 @@ const c = new Array(K * M).fill(0); let S = 0; for (let j = 0; j < t.nz; j++) fo
 const mean = c[0] / S, coef = c.map((v, i) => +((i ? v / S : 0)).toFixed(4)); out.terrain = { x0: t.x0, z0: t.z0, w: W, d: D, k: K, m: M, c: coef };
 const H = (x, z) => { let s = 0; for (let m = 0; m < M; m++) for (let k = 0; k < K; k++) s += coef[m * K + k] * Math.cos(Math.PI * k * (x - t.x0) / W) * Math.cos(Math.PI * m * (z - t.z0) / D); return s; };
 { const old = JSON.parse(fs.readFileSync('src/things.json')); out.hills = old.hills; out.mounds = old.mounds; }   // put there by hand (hills.py, mound.py)
+// changes made by hand after checking a photo (street work): tools/things-hand.json, drop then add
+{ const Hd = JSON.parse(fs.readFileSync('tools/things-hand.json')), at = k => k.startsWith('signs.') ? (signs[k.slice(6)] ||= []) : (out[k] ||= []), same = (p, q) => p.length === q.length && p.every((v, i) => typeof v === 'number' ? Math.abs(v - q[i]) < .05 : v === q[i]);
+  for (const [k, L] of Object.entries(Hd.drop)) { const A = at(k); for (const q of L) { const i = A.findIndex(p => same(p, q)); if (i < 0) console.log('kezi torles nem talalt', k, JSON.stringify(q)); else A.splice(i, 1); } }
+  for (const [k, L] of Object.entries(Hd.add)) at(k).push(...L); }
 fs.writeFileSync('src/things.json', JSON.stringify(out)); let g = 0, lo = 9, hi = -9; for (let z = -540; z < 410; z += 10) for (let x = -580; x < 500; x += 10) { const h = H(x, z); lo = Math.min(lo, h); hi = Math.max(hi, h); g = Math.max(g, Math.hypot(H(x + 1, z) - h, H(x, z + 1) - h)); }
 console.log('atlag', mean.toFixed(1), 'terep', lo.toFixed(2), hi.toFixed(2), 'legnagyobb lejtes %', (g * 100).toFixed(1)); console.log(Object.entries(out).filter(e => Array.isArray(e[1])).map(e => e[0] + ' ' + e[1].length).join(', '), 'tablak', Object.entries(signs).map(e => e[0] + ' ' + e[1].length).join(', '));

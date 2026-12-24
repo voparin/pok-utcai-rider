@@ -80,6 +80,7 @@ Gyephézagos kő: `gridStone(zöld)` a `build` készletéből, uv = méter / 1,1
 - Ahol a fotón aszfalt van (csomópont torkolata, kiszélesedés, kapubehajtó, aszfaltos előtér, udvar, parkoló), ott a játékban ne legyen fű: `asphalt` sokszög. A kiadási mérés (talaj) ezt megfogja, és a határ szűk.
 - Az úttestet házfalhoz igazítsd, ne a kamera helyéhez: a fotók GPS-e 1–4 m-t, sorozatonként akár 8 m-t is téved.
 - A gépi tárgyakat (parkoló aszfaltja, fa, lógó korona, lámpa, autó, kuka a `src/things.json`-ban) is nézd meg a fotón; ami nincs ott, vedd ki (`nobays`, `clear`, `nolamps`, `known`).
+- A `src/things.json`-t ne szerkeszd kézzel. Ha egy kuka, pad, tűzcsap, szekrény vagy tábla a fotón nincs ott, vagy máshol áll, írd a `tools/things-hand.json`-ba (`drop` és `add`, ugyanazokkal a mezőkkel). Ha egy fotón látott tárgy hiányzik, a `tools/checked-add.json`-ba írd. Utána futtasd: `node tools/build-things.mjs`.
 - Az autók számát hasonlítsd a fotóhoz mindkét oldalon, a teljes hosszon.
 - Ha az utcafájl maga rajzol ajtót (bolt, kapu), a `build`-ben kapott `door(x, z, nx, nz)` függvénnyel jelentsd be, kifelé mutató normálissal (minta: `src/streets/kanoc-utca.js`, `addDoor`), különben a `tests/doors.mjs` nem látja.
 - Hosszú utcánál inkább legyen kész és ellenőrzött egy összefüggő rész, és a többi kihagyottként a jelentésben, mint az egész félkész.
