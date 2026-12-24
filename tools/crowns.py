@@ -4,7 +4,7 @@ Run after plant.py:  python crowns.py photos ; node tests/planted.mjs ; python c
 import sys, os, json, base64, ctypes, subprocess, tempfile; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, place as A, facades as F
 from scipy import ndimage as nd; from scipy.spatial import cKDTree
-R, NR, K, FAR, f_ = A.R, 42, 1.1, 60., ctypes.c_float   # K: the leaves of the game reach this much beyond the ellipsoid (measured on its own pictures)
+E0 = 20; R, NR, K, FAR, f_ = A.R, 42 + E0, 1.1, 60., ctypes.c_float   # E0: rows below the horizon the fit also sees (there the photo shows the ground under a crown that does not hang low)   # K: the leaves of the game reach this much beyond the ellipsoid (measured on its own pictures)
 SPEC = dict(broad=(7.2, 3.7, 3.9), birch=(6.6, 2.3, 4.4), poplar=(11.6, 1.75, 9.6), pine=(6.4, 2.7, 5.8), spruce=(7.4, 2.9, 7.2), thuja=(4.2, 1.25, 4.1), plum=(4, 2.4, 2.2), golden=(4.9, 2.9, 2.4), willow=(6.6, 5, 5.4), juniper=(.7, 1.9, .8), plane=(10, 4.6, 6.4), silver=(7.4, 2.9, 7.2), bush=(.75, 1, .8))   # as in src/nature.js
 z = np.load(R + 'photos/placed.npz'); V = {i: v for i, v in zip(z['ids'], z['v'])}; mode = sys.argv[1]; dec = lambda s: np.frombuffer(base64.b64decode(s), np.uint8).reshape(90, 360)
 # Every good photo of a cell is used, not the best two: on the left-out fifth 70.8 % against 69.0 %. Crown radius may reach 8 m (it was 5.5: 57 % of the crowns stopped at that bound;
@@ -17,7 +17,7 @@ if mode == 'photos':
         C.setdefault((int(v[0] // 6), int(v[1] // 6)), []).append((v[3] + (DATE[q[0]] > '2025') * .8, q[0], v, q[5]))
     T = [t for c in C.values() for t in sorted(c, key=lambda t: -t[0])]; json.dump([[t[1], *map(float, t[2][:3])] for t in T], open(R + 'photos/train.json', 'w')); np.savez_compressed(R + 'photos/train.npz', m=np.array([t[3] for t in T], np.uint8))
     P = np.array([v[:2] for v in V.values() if v[3] >= .9]); json.dump(P.round(2).tolist(), open(R + 'photos/cams.json', 'w')); print(len(T), 'photos to learn from,', len(P), 'camera places'); sys.exit()
-SDK = '/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk'; lib = tempfile.mkdtemp() + '/crowns.so'; subprocess.run(['clang', '-O3', '-ffast-math', '-march=native', '-shared', '-fPIC', *(['-isysroot', SDK] if os.path.isdir(SDK) else []), '-o', lib, R + 'tools/crowns.c'], check=True); C = ctypes.CDLL(lib)
+SDK = '/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk'; lib = tempfile.mkdtemp() + '/crowns.so'; subprocess.run(['clang', '-O3', '-ffast-math', '-march=native', '-shared', '-fPIC', *(['-isysroot', SDK] if os.path.isdir(SDK) else []), f'-DE0={E0}', '-o', lib, R + 'tools/crowns.c'], check=True); C = ctypes.CDLL(lib)
 def fp(a): assert a.flags['C_CONTIGUOUS']; return a.ctypes.data_as(ctypes.c_void_p)
 c_ = lambda a, t=np.float32: np.ascontiguousarray(a, t)
 W = c_([[*b['p'][k:k + 2], *(b['p'] + b['p'][:2])[k + 2:k + 4], h] for b, h in zip(A.M['b'], A.RH) for k in range(0, len(b['p']), 2)]); P = json.load(open(R + 'photos/planted.json')); L = json.load(open(R + 'photos/ref.json')); n = len(L); h = np.array(P['h'])
@@ -28,9 +28,9 @@ blk = lambda q: np.floor(q[:, 0] / 40).astype(int) * 7919 + np.floor(q[:, 1] / 4
 def scene(v, h):
     cam = c_(np.c_[v[:, 0], v[:, 1], h + 1.8, v[:, 2]]); d = np.empty((len(cam), 360, NR), np.float32); C.depth(len(cam), fp(cam), len(W), fp(W), fp(d)); return cam, d
 def cover(cam, d, far): o = np.zeros(d.shape, np.uint16); C.cover(len(cam), fp(cam), fp(d), len(T), fp(T), f_(far), fp(o)); return o
-cam, dep = scene(tv[use], h[n:][use]); rc, rd = scene(v, h[:n]); lab = np.full(tm.shape, 2, np.uint8); lab[tm == 1] = 1; lab[np.isin(tm, (3, 4, 6))] = 0; veg = c_(lab[use][:, 30:72].transpose(0, 2, 1), np.uint8); rv = np.array([dec(q[5])[30:72].T == 1 for q in L])
+cam, dep = scene(tv[use], h[n:][use]); rc, rd = scene(v, h[:n]); lab = np.full(tm.shape, 2, np.uint8); lab[tm == 1] = 1; lab[np.isin(tm, (3, 4, 6, 8, 9, 10))] = 0; veg = c_(lab[use][:, 30 - E0:72].transpose(0, 2, 1), np.uint8); rv = np.array([dec(q[5])[30:72].T == 1 for q in L]); rvl = np.array([dec(q[5])[30 - E0:30].T == 1 for q in L])
 def report(name):
-    c = cover(rc, rd, 110) > 0; f = lambda m: m.astype(np.float32).reshape(len(m), 60, 6, 7, 6).mean((2, 4)); s = lambda k: 100 * np.minimum(f(rv[k]), f(c[k])).sum() / np.maximum(f(rv[k]), f(c[k])).sum(); print(f'{name}: greenery agrees {s(slice(None)):.1f} %' + (f', where no photo was used {s(hr):.1f} %' if hr.any() else ''), flush=True)
+    cc = cover(rc, rd, 110) > 0; c = cc[:, :, E0:]; f = lambda m: m.astype(np.float32).reshape(len(m), 60, 6, 7, 6).mean((2, 4)); s = lambda k: 100 * np.minimum(f(rv[k]), f(c[k])).sum() / np.maximum(f(rv[k]), f(c[k])).sum(); print(f'{name}: greenery agrees {s(slice(None)):.1f} %' + (f', where no photo was used {s(hr):.1f} %' if hr.any() else ''), flush=True); fl = lambda m: m.astype(np.float32).reshape(len(m), 60, 6, E0 // 4, 4).mean((2, 4)); sl = lambda k: 100 * np.minimum(fl(rvl[k]), fl(cc[k][:, :, :E0])).sum() / np.maximum(fl(rvl[k]), fl(cc[k][:, :, :E0])).sum(); print(f'{name}: greenery below the horizon agrees {sl(slice(None)):.1f} %' + (f', where no photo was used {sl(hr):.1f} %' if hr.any() else ''), flush=True)
 report('before'); T0 = T.copy(); cnt = cover(cam, dep, FAR + 1); lim = c_([1, 8, 2.5, 24]); g = np.random.default_rng(0); mov = src >= 0; new = np.zeros(len(T), bool)
 def fit(step): o = c_(g.permutation(np.where(mov)[0]), np.int32); s = np.zeros(len(o), np.float32); C.fit(len(cam), fp(cam), fp(dep), fp(veg), fp(cnt), len(T), fp(T), fp(T0), len(o), fp(o), fp(lim), f_(FAR), f_(60), f_(step), fp(s))
 def value(Q, there): o = np.zeros((len(Q), 3), np.float32); C.value(len(cam), fp(cam), fp(dep), fp(veg), fp(cnt), len(Q), fp(Q), there, f_(FAR), fp(o)); return o

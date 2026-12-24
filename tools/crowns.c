@@ -1,13 +1,17 @@
 // Fits every tree crown (radius, top, bottom) to the greenery outlines of the 360 photos. Called by crowns.py.
-// Photo = 360 azimuths x NR rows of 1 degree from the horizon up. A crown is an upright ellipsoid; a house hides what is behind it.
+// Photo = 360 azimuths x NR rows of 1 degree, from E0 degrees below the horizon up to 42 above (below the horizon the photo shows the ground where no crown hangs low). A crown is an upright ellipsoid; a house hides what is behind it.
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#define NR 42
+#ifndef E0
+#define E0 0
+#endif
+#define NR (42 + E0)
+#define MID(e) ((TANR[e] + TANR[(e) + 1]) / 2)
 #define RAD 0.017453292519943295
 typedef unsigned char u8;
 static float TANR[NR + 1];
-static void init(void) { if (!TANR[NR]) for (int i = 0; i <= NR; i++) TANR[i] = tanf(i * RAD); }
+static void init(void) { if (!TANR[NR]) for (int i = 0; i <= NR; i++) TANR[i] = tanf((i - E0) * RAD); }
 // distance to the nearest house in every pixel; walls: x0 z0 x1 z1 top(above sea)
 void depth(int np, const float *cam, int nw, const float *w, float *out) {
   init();
@@ -15,12 +19,12 @@ void depth(int np, const float *cam, int nw, const float *w, float *out) {
     for (int k = 0; k < nw; k++) { const float *s = w + k * 5; float ax = s[0] - c[0], az = s[1] - c[1], bx = s[2] - c[0], bz = s[3] - c[1]; float mx = (ax + bx) / 2, mz = (az + bz) / 2, hl = hypotf(ax - bx, az - bz) / 2; if (hypotf(mx, mz) - hl > 160) continue;
       float a = atan2f(ax, -az) - c[3], b = atan2f(bx, -bz) - c[3], d = b - a; while (d > M_PI) d -= 2 * M_PI; while (d < -M_PI) d += 2 * M_PI; if (d < 0) { a = b; d = -d; }
       int i0 = (int)ceilf(a / RAD - .5f), i1 = (int)floorf((a + d) / RAD - .5f); float ex = bx - ax, ez = bz - az;
-      for (int i = i0; i <= i1; i++) { float t = (i + .5f) * RAD + c[3], dx = sinf(t), dz = -cosf(t), den = dx * ez - dz * ex; if (fabsf(den) < 1e-6f) continue; float r = (ax * ez - az * ex) / den; if (r < .3f) continue; float m = (s[4] - c[2]) / r; int j = ((i % 360) + 360) % 360; for (int e = 0; e < NR && (TANR[e] + TANR[e + 1]) / 2 < m; e++) if (r < o[j * NR + e]) o[j * NR + e] = r; } } } }
+      for (int i = i0; i <= i1; i++) { float t = (i + .5f) * RAD + c[3], dx = sinf(t), dz = -cosf(t), den = dx * ez - dz * ex; if (fabsf(den) < 1e-6f) continue; float r = (ax * ez - az * ex) / den; if (r < .3f) continue; float m = (s[4] - c[2]) / r; int j = ((i % 360) + 360) % 360; for (int e = 0; e < NR && MID(e) < m; e++) if (!(MID(e) < 0 && 1.8f / -MID(e) < r) && r < o[j * NR + e]) o[j * NR + e] = r; } } } }
 // pixels covered by one crown: calls add on each
 #define EACH(BODY) { float dx = x - c[0], dz = z - c[1], d = hypotf(dx, dz), H = top - bot, yc = (top + bot) / 2 + gy - c[2], hh = H / 2; float t0 = atan2f(dx, -dz) - c[3]; int full = d < r * .98f; float hw = full ? 3.1415f : asinf(fminf(.9999f, r / d)); int i0 = (int)ceilf((t0 - hw) / RAD - .5f), i1 = (int)floorf((t0 + hw) / RAD - .5f); if (full) { i0 = 0; i1 = 359; } \
   for (int i = i0; i <= i1; i++) { float g = (i + .5f) * RAD - t0, q = d * sinf(g), n = d * cosf(g), f = 1 - q * q / (r * r); if (f <= 0) continue; float a = r * sqrtf(f), b = hh * sqrtf(f), A = n * n - a * a, lo, hi, D2; if (A <= 1e-3f) { if (n + a <= 0) continue; float up = yc + b; if (n < a && fabsf(yc) < b * sqrtf(fmaxf(0, 1 - n * n / (a * a)))) { lo = -9; hi = 99; } else if (yc > 0) { lo = yc / (n + a); hi = 99; } else continue; (void)up; } \
-    else { if (n < 0) continue; D2 = yc * yc * n * n - A * (yc * yc - b * b); if (D2 < 0) continue; D2 = sqrtf(D2); lo = (n * yc - D2) / A; hi = (n * yc + D2) / A; } if (hi <= 0) continue; \
-    int j = ((i % 360) + 360) % 360; float nd = fmaxf(n - a * .6f, .5f); int e = 0; float th = lo; while (e < NR && (TANR[e] + TANR[e + 1]) / 2 < th) e++; for (; e < NR && (TANR[e] + TANR[e + 1]) / 2 < hi; e++) { long k = j * NR + e; if (nd < dep[k]) { BODY } } } }
+    else { if (n < 0) continue; D2 = yc * yc * n * n - A * (yc * yc - b * b); if (D2 < 0) continue; D2 = sqrtf(D2); lo = (n * yc - D2) / A; hi = (n * yc + D2) / A; } if (hi <= TANR[0]) continue; \
+    int j = ((i % 360) + 360) % 360; float nd = fmaxf(n - a * .6f, .5f); int e = 0; float th = lo; while (e < NR && (TANR[e] + TANR[e + 1]) / 2 < th) e++; for (; e < NR && MID(e) < hi; e++) { if (MID(e) < 0 && 1.8f / -MID(e) < nd) continue; long k = j * NR + e; if (nd < dep[k]) { BODY } } } }
 void cover(int np, const float *cam, const float *depA, int nt, const float *t, float far, unsigned short *cnt) {
   init(); for (int p = 0; p < np; p++) { const float *c = cam + p * 4, *dep = depA + (long)p * 360 * NR; unsigned short *n_ = cnt + (long)p * 360 * NR; for (int k_ = 0; k_ < nt; k_++) { const float *q_ = t + k_ * 6; float x = q_[0], z = q_[1], gy = q_[2], r = q_[3], top = q_[4], bot = q_[5]; if (hypotf(x - c[0], z - c[1]) > far) continue; EACH(n_[k]++;) } } }
 // cost change of a crown on its own, given all the others: +1 where it covers what the photo shows as free, -1 where it covers green nobody else covers
