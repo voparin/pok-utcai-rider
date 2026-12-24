@@ -30,7 +30,7 @@ const NAMES = { // one wall a line; a street file may add its own with `names`
   '50_8': ['5. ŐRLŐ KÖZ'],
   '52_5': ['12. VÍZIMOLNÁR KÖZ'],
   '52_6': ['9. TÓGA UTCA'],
-  '53_6': ['ŐRLŐ U. 21'],
+  '53_6': ['ŐRLŐ U. 21', 'ŐRLŐ U. 23'],
   '53_7': ['VÍZIMOLNÁR U. 33'],
   '53_8': ['SULYOK U. 8', 'SULYOK U. 6'],
   '54_5': ['SULYOK UTCA 5', 'SULYOK UTCA 7'],
@@ -39,6 +39,11 @@ const NAMES = { // one wall a line; a street file may add its own with `names`
   '84_5': ['TÓGA U. 8'],
   '84_6': ['TÓGA U. 6', 'TÓGA U. 4'],
   '84_8': ['SULYOK U. 1', 'SULYOK U. 3'],
+  '75_4': [null, 'ŐRLŐ U. 3', 'ŐRLŐ U. 5'],
+  '75_0': [null, null, 'ŐRLŐ U. 1'],
+  '82_4': [null, 'ŐRLŐ U. 9', 'ŐRLŐ U. 11'],
+  '82_0': [null, null, 'ŐRLŐ U. 7'],
+  '79_0': [null, null, 'ŐRLŐ UTCA 13'],
   ...Object.assign({}, ...STREETS.map(s => s.names || {})),
 };
 const slope = z => Y * (1 - Math.max(0, Math.min(1, (z - LAND) / (DEEP - LAND))));
@@ -52,7 +57,22 @@ export function gable(y, deep, tile = '#7d3a2a') { // brown board front under a 
 function steps(side) { const out = [tint(box(2 * HALF, Y + .6, LAND, 0, (Y - .6) / 2, LAND / 2), '#b3aa9b')];
   for (let i = 1; i < N; i++) { const h = Y - i * Y / N, z0 = LAND + (i - 1) * TREAD, c = i % 2 ? '#b5ac9e' : '#aaa193'; out.push(tint(box(2 * HALF, h + .6, TREAD, 0, (h - .6) / 2, z0 + TREAD / 2), c)); const f = i - 6; if (f > 0 && side) out.push(tint(new T.CylinderGeometry(f * TREAD, f * TREAD, h + .6, 6, 1, false, side > 0 ? 0 : -Math.PI / 2, Math.PI / 2).translate(side * HALF, (h - .6) / 2, DEEP - 3 * TREAD).toNonIndexed(), c)); }
   return out; }
+// Őrlő utca 1-17: a landing on the wall and a wide flight turned aside, boards along both; degrees the flight is turned, in the order of the doors along the wall
+const TURN = { '75_0': [-45, -40], '75_4': [-45], '79_0': [-45, -25], '79_4': [-45], '82_0': [-45, 0], '82_4': [-45] }, BOARD = { 75: '#6d3022', 79: '#33241f', 82: '#33241f' };
+export const footOf = (id, e, i) => { const t = (TURN[id + '_' + e]?.[i] ?? 0) * Math.PI / 180, l = 1 + 9 * .3 + .9; return [Math.sin(t) * l, .8 + Math.cos(t) * l]; }; // where the flight meets the ground, from the door
+function turned(e, i) {
+  const c = BOARD[e.id], w = .95, a = (TURN[e.id + '_' + e.e][i] || 0) * Math.PI / 180, out = [], F = [tint(box(2 * w, .22, 1.1, 0, Y - .11, .45), '#b3aa9b')];
+  for (let k = 1; k < N; k++) { const h = Y - k * Y / N; F.push(tint(box(2 * w, .3, .33, 0, h - .15, 1 + (k - .5) * .3), k % 2 ? '#c3bbad' : '#b8b0a2')); }
+  const s0 = z => Y * (1 - Math.max(0, Math.min(1, (z - 1) / 2.7)));
+  for (const s of [-1, 1]) { F.push(tint(plate([[.1, Y - .24], [1, Y - .24], [3.7, -.24], [3.7, .92], [1, Y + .92], [.1, Y + .92]], .05, s * (w + .03)), c));
+    for (let k = 0; k < 16; k++) { const z = .2 + k * .225, d = new T.Color(c).multiplyScalar(.62); F.push(tint(plate([[z, s0(z) + .06], [z + .04, s0(z + .04) + .06], [z + .44 > 3.7 ? 3.7 : z + .44, s0(z + .4) + .86], [z + .4 > 3.66 ? 3.66 : z + .4, s0(z + .36) + .86]], .065, s * (w + .03)), d)); }
+    for (const z of [1, 3.66]) F.push(tint(box(.1, 1.05, .1, s * (w + .03), s0(z) + .48, z), c)); }
+  out.push(...F.map(g => g.rotateY(a).translate(0, 0, .8)), tint(box(2, .24, 1.25, 0, Y - .12, .62), '#b3aa9b'), tint(box(1.5, Y + .5, .9, 0, (Y - .5) / 2 - .13, .45), '#8f887c'));
+  if (e.id !== 82) out.push(tint(new T.CylinderGeometry(.8, .8, .9, 10, 1, true, -.95, 1.9).rotateX(-Math.PI / 2).toNonIndexed().translate(0, Y + 1.75, .45), '#a9b3b2')); // small arched canopy
+  return out;
+}
 function porch(e, side) {
+  if (BOARD[e.id]) return turned(e, e.nth);
   if (e.low) { const out = [], h = .7; for (let i = 0; i < 4; i++) out.push(tint(box(1.6, h - i * .175 + .6, i ? TREAD : LAND, 0, (h - i * .175 - .6) / 2, i ? LAND + (i - .5) * TREAD : LAND / 2), '#b3aa9b')); return out; }
   const out = steps(side);
   if (e.pitched) { for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const y = .12 + k * .15; out.push(tint(plate([[0, Y + y], [LAND, Y + y], [DEEP, y], [DEEP, y + .1], [LAND, Y + y + .1], [0, Y + y + .1]], .04, s * .8), '#3b2820')); } for (const s of [-1, 1]) for (const z of [.06, LAND, DEEP - .05]) out.push(tint(box(.08, 1.05, .08, s * .8, slope(z) + .5, z), '#3b2820')); return out.concat(gable(Y + 2.25, 1.45)); }
@@ -70,9 +90,9 @@ function porch(e, side) {
 export function createPorches(scene, list, grounds) { // list: stair entrances, grounds: street-level doors of the pitched-roof houses
   const walls = new Map(), names = []; for (const e of [...list, ...grounds]) { const k = e.id + '_' + e.e; if (!walls.has(k)) walls.set(k, []); walls.get(k).push(e); }
   const geo = []; for (const [k, W] of walls) W.sort((a, b) => a.t - b.t).forEach((e, i) => {
-    const c = (SIDE[k] || 'R')[i] ?? '-', side = e.ground || e.pitched || e.low ? 0 : c === 'R' ? 1 : c === 'L' ? -1 : 0, put = g => g.rotateY(Math.atan2(e.nx, e.nz)).translate(e.x, e.y, e.z); e.side = side;
+    const c = (SIDE[k] || 'R')[i] ?? '-', side = e.ground || e.pitched || e.low ? 0 : c === 'R' ? 1 : c === 'L' ? -1 : 0, put = g => g.rotateY(Math.atan2(e.nx, e.nz)).translate(e.x, e.y, e.z); e.side = side; e.nth = i;
     const parts = e.ground ? gable(2.4, 1.2, e.id === 49 ? '#3b302b' : undefined) : porch(e, side); geo.push(...parts.map(put)); const at = (x, z) => [e.x + e.nx * z + e.nz * x, e.z + e.nz * z - e.nx * x];
-    if (!e.ground) for (const z of e.low ? [.5, 1.4] : [.6, 1.8, 3]) addObstacle(...at(0, z), .85, 'stair'); if (side) for (const z of [.7, 1.5]) addObstacle(...at(side * 1.52, z), .8, 'stair');
+    if (BOARD[e.id] && !e.ground) { const [X, Z] = footOf(e.id, e.e, i), l = Math.hypot(X, Z - .8); for (const q of [.2, 1.2, 2.2, 3]) addObstacle(...at(X * q / l, .8 + (Z - .8) * q / l), .85, 'stair'); } else if (!e.ground) for (const z of e.low ? [.5, 1.4] : [.6, 1.8, 3]) addObstacle(...at(0, z), .85, 'stair'); if (side) for (const z of [.7, 1.5]) addObstacle(...at(side * 1.52, z), .8, 'stair');
     const n = NAMES[k]?.[i]; if (n) names.push([n, e]);
   });
   const M = new T.Mesh(mergeGeometries(geo), new T.MeshStandardMaterial({ vertexColors: true, roughness: .75, side: T.DoubleSide })); M.castShadow = M.receiveShadow = true; scene.add(M);

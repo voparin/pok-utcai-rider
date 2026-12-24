@@ -30,7 +30,8 @@ const cellOf = { off: false };
 export const entries = [], doors = []; // every stair entrance, for the checks; doors: those and the street doors
 export const onSteps = (x, z, m) => entries.find(e => { const u = (x - e.x) * e.nz - (z - e.z) * e.nx, v = (x - e.x) * e.nx + (z - e.z) * e.nz; return v > -.5 && v < (e.low ? 2.1 : 3.8) + m && u > (e.side < 0 ? -2.4 : -.9) - m && u < (e.side > 0 ? 2.4 : .9) + m; }); // is this spot under a flight of steps or its shed?
 export const stepsAt = (x, z) => { let d = 9; for (const e of entries) { if (Math.abs(x - e.x) + Math.abs(z - e.z) > 14) continue; const u = (x - e.x) * e.nz - (z - e.z) * e.nx, v = (x - e.x) * e.nx + (z - e.z) * e.nz, a = e.side < 0 ? -2.4 : -.9, b = e.side > 0 ? 2.4 : .9, p = Math.abs(u - (a + b) / 2) - (b - a) / 2, q = Math.abs(v - 1.9) - 1.9; d = Math.min(d, Math.hypot(Math.max(p, 0), Math.max(q, 0)) + Math.min(Math.max(p, q), 0)); } return d; }; // metres to the nearest hall steps or bin shed
-const GATED = new Set([47, 48, 49, 50, 51, 52, 53, 54, 79, 84]); // street doors under a small gable, by photo
+const IVY = new Set(); // walls grown over with ivy, 'building_wall', only from photos; until 2026-12-24 dice chose them
+const GATED = new Set([47, 48, 49, 50, 51, 52, 53, 54, 75, 79, 82, 84]); // street doors under a small gable, by photo
 export function instanced(scene, geo, mat, list, { shadow = true } = {}) { // list: {x,y,z,r,s:[x,y,z]|n,c}
   if (!list.length) return null;
   if (list.length > 60 && !cellOf.off) { // split into map cells so the camera and shadow frusta can cull them
@@ -103,7 +104,7 @@ export function createBuildings(scene, noise) {
           B.u.push(u0, v1 - s, u0 + s, v1 - s, u0 + s, v1, u0, v1); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kf); B.l.push(lit); B.a.push(...doorC); } B.i.push(q, q + 1, q + 2, q, q + 2, q + 3);
           if (c === C.balcony) {
             const W = w * .94, at = (o, y) => ({ x: bx + nx * o, z: bz + nz * o, y, r: rot });
-            slabs.push({ ...at(.62, y0), s: [W, 1, 1] }); (LK.solid ? para : id - 1 === 47 || id - 1 === 79 ? diag : style === 5 ? slats : rails).push({ ...at(1.2, y0), s: [W, 1, 1], c: LK.r }); if (style === 5 && f === L - 1) gables.push({ ...at(.1, H - .1), s: [w * 1.12, 1, 1] });
+            slabs.push({ ...at(.62, y0), s: [W, 1, 1] }); (LK.solid ? para : [47, 75, 79, 82].includes(id - 1) ? diag : style === 5 ? slats : rails).push({ ...at(1.2, y0), s: [W, 1, 1], c: LK.r }); if (style === 5 && f === L - 1) gables.push({ ...at(.1, H - .1), s: [w * 1.12, 1, 1] });
             for (const d of [-1, 1]) sides.push({ x: bx + nx * .62 + ux * d * W / 2, z: bz + nz * .62 + uz * d * W / 2, y: y0, r: rot, c: LK.s });
             const v = r(), sx = (r() - .5) * W * .5;
             if (v < .16) laundry.push({ x: bx + nx * .95 + ux * sx, z: bz + nz * .95 + uz * sx, y: y0 + 1.95, r: rot, c: ['#e8e6e0', '#5e86b0', '#c65a4a', '#e3c25a', '#7aa07a'][(r() * 5) | 0], s: [.6 + r() * .6, .5 + r() * .4, 1] });
@@ -120,7 +121,7 @@ export function createBuildings(scene, noise) {
           if (face && door) { doors.push({ id: id - 1, e: i, x: bx, z: bz, nx, nz }); front.doors.push({ id: id - 1, x: bx, z: bz, nx, nz, b, p }); b.door ??= { x: bx + nx * 1.6, z: bz + nz * 1.6, n: [nx, nz] }; }
           if (f === 0 && door && c === C.door) { doors.push({ id: id - 1, e: i, x: bx, z: bz, nx, nz }); if (pitchedRoof && GATED.has(id - 1)) grounds.push({ id: id - 1, e: i, t: t0 + w / 2, x: bx, z: bz, nx, nz, ground: 1, b }); else if (id - 1 !== 56 && id - 1 !== 60) canopies.push({ x: bx + nx * .75, z: bz + nz * .75, y: 2.72, r: rot, c: LK?.u ?? LK.g, s: [w * .95, 1, 1] }); if (id - 1 !== 49 && !['53_8', '54_5', '50_5', '84_8'].includes((id - 1) + '_' + i)) steps.push({ x: bx + nx * .7, z: bz + nz * .7, r: rot, s: [w * .85, 1, 1] }); /* 49, Városfal köz 1-5 and Sulyok utca 1-8: the doors are level with the pavement on the photos */ b.door ??= { x: bx + nx * 1.6, z: bz + nz * 1.6, n: [nx, nz] }; }
         }
-        if (j === 0 && panel && L < 10 && len > 5 && !toRoad && r() < .025) { const e0 = ivy.p.length / 3, hh2 = H * (.55 + r() * .45), O = .07; for (const [t, y] of [[len, 0], [0, 0], [0, hh2], [len, hh2]]) { ivy.p.push(a[0] + ux * t + nx * O, y, a[1] + uz * t + nz * O); ivy.n.push(nx, .3, nz); ivy.c.push(1, 1, 1); ivy.u.push((len - t) / 1.5, y / 1.5); } ivy.i.push(e0, e0 + 1, e0 + 2, e0, e0 + 2, e0 + 3); }
+        if (j === 0 && panel && L < 10 && len > 5 && !toRoad && (r(), IVY.has((id - 1) + '_' + i))) { const e0 = ivy.p.length / 3, hh2 = H * (.55 + r() * .45), O = .07; for (const [t, y] of [[len, 0], [0, 0], [0, hh2], [len, hh2]]) { ivy.p.push(a[0] + ux * t + nx * O, y, a[1] + uz * t + nz * O); ivy.n.push(nx, .3, nz); ivy.c.push(1, 1, 1); ivy.u.push((len - t) / 1.5, y / 1.5); } ivy.i.push(e0, e0 + 1, e0 + 2, e0, e0 + 2, e0 + 3); }
         if (big && r() < .1) gutters.push({ x: a[0] + ux * t0 + nx * .08, z: a[1] + uz * t0 + nz * .08, y: 0, s: [1, H, 1] });
       }
     }
