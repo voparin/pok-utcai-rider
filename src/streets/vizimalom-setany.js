@@ -34,7 +34,7 @@ export default ({ on }) => {
       poly(148, [38, 5.6], [42, 5.6], [42.6, 12], [39.2, 12]), // drive of number 10
       [29.2, -8.2, 22.8, -6.6, 12, -7.6, 12, -4.4, 22.5, -3, 22.6, 4, 24.6, 4, 25, 0, 28.7, -.8]],
     nobays: [strip(148, 5, 83, k(-7), k(10)), strip(193, 22, 44, k(3), k(12))],
-    area: [strip(193, 20, 48, k(-8), k(11)), strip(192, 1, 13, k(1.4), k(12)), strip(192, 28, 58, k(-3.6), k(4)), strip(148, 1, 84, k(-7), k(13)), strip(148, 104, 134, k(-3), k(10)), strip(148, 180, 199, k(-11), k(3))],
+    area: [strip(193, 20, 48, k(-8), k(11)), strip(192, 1, 13, k(1.4), k(12)), strip(192, 28, 58, k(-3.6), k(4)), strip(148, 1, 84, k(-7), k(13)), strip(148, 104, 134, k(-3), k(10)), strip(148, 180, 199, k(-11), k(3)), strip(193, 94, 113, k(2), k(14))],
     cars: [car(193, 24.6, -4.6), ...[29.4, 33.6, 36.6, 40].map(s => car(193, s, 6.8)), car(193, 46.4, -5), car(192, 6.4, 4.7), car(192, 9.4, 4.8), car(192, 32, -2.2, 1), car(192, 38, -.7, 1), car(192, 43.6, .1, 1), car(192, 50.4, .4, 1), ...[8.5, 18.4, 28, 36.5, 41.9, 47.2, 53, 58.4, 63.6, 73, 78.6].map(s => car(148, s, 1.15, 1)), car(148, 6, 8.9), car(148, 9, 8.9),
       car(148, 108.2, 5.9), car(148, 111, 6), car(148, 114, 6.1), car(148, 127.5, 5.2, 1), ...[184, 187, 191, 193.8].map(s => car(148, s, -6.6))],
     gutters: [[34.6, -19.5, 34.9, -21.5, 35, -23.4, 35.8, -25.4, 37, -27.1, 38.4, -28.4, 40, -29.3, 40.3, -28.9, 38.7, -28, 37.4, -26.8, 36.2, -25.2, 35.45, -23.3, 35.35, -21.4, 35.05, -19.4]], // laid bricks round the bend before house 118
@@ -45,9 +45,11 @@ export default ({ on }) => {
       [2.4, ...on(148, 44, 5.6), -53, -80.6, -53.6, -79.2], [1.6, -54.4, -79.3, -51.2, -79, -49.4, -78.4, -34.6, -76.6, -32, -76.4], [1.1, ...on(148, 48.6, 5.4), -48, -78.6], [1.2, -49.4, -78.4, -47.4, -78.2], // number 10, the strip along the wall and the slab path to its middle door
       [2.6, -16.4, -71.4, -14.7, -75.5, ...on(148, 83.5, 5.4)], [.8, -9.2, -66, -10.6, -69.3, -14.9, -74], [1, -9.1, -66.4, -10, -57], // number 6 and the shop doors round the corner
       [1.3, -17, -71.6, -22, -72, -31, -73],
+      [1.8, -313.9, 14.15, -308, 14.8], [1.1, -308, 15.2, -299.4, 16.1], // the paved strip along the bakery front
       [1.1, ...on(148, 139.5, 4.2), -5, -42.6], [1.5, ...on(148, 180.8, -3.2), ...on(148, 181.2, -12)],
     ],
     known: [
+      [35, -24.5, 'broad', [4.5, 14.5, 3.4], null, [40.6, -28]], // the big tree inside the bend before house 118 (measured from -19 and -24; the machine had it on the asphalt)
       [-232.5, -29.5, 'broad', [5.5, 24, 4.5], null, [-234.2, -26.1]], [-242.5, -27.5, 'broad', [3.8, 11, 3], null, [-241.2, -25.7]], [-231.5, -39.5, 'broad', [3.4, 8.8, 2.6], null, [-233.9, -37.3]],
       ...[[-80.5, -95.5, 21], [-54.5, -91.5, 41], [-46.2, -90.8, 50.7], [-42.8, -91.2, 55], [-26.5, -88.5, 66], [-13, -87.5, 83.6]].map(([x, z, s], i) => [x, z, 'broad', [4 + i % 2 * .5, 9.5 + i % 3 * .7, 3], null, on(148, s, s > 80 ? -1.4 : -1.9)]),
       [-72.2, -85.8, 'broad', [3.6, 11, 3], null, [-74.2, -80.6]], [-68.8, -81.8, 'broad', [3.2, 10, 3], null, [-69.4, -81.4]],
@@ -60,15 +62,16 @@ export default ({ on }) => {
       ...[34.4, 46, 59.6, 72.5, 78].map((s, i) => ['broad', ...on(148, s, -1.9), .8, [3.6, 9 + i % 3 * .6, 3]]),
       ['broad', 5.4, -78, .8, [3.4, 8.2, 2.2]], ['broad', 10.2, -72.6, .7, [3, 7.6, 1.6]], ['broad', -.6, -64.4, .8, [3, 11, 4]],
       // lilacs and hibiscus, taller than a man, between the lane and the house
+      ...[[109, 5.2], [106, 5], [101, 4.6]].map(([s, v]) => ['bush', ...on(193, s, v), 1, [1, 1.3, .05]]), // the shrub bed beside the walk, s 96-112
       ...[14.6, 17.2, 20, 22.8, 29.6, 32.2, 34.8, 50.8, 53.4, 56, 58.8, 61, 71, 73.6, 76.2].map((s, i) => ['bush', ...on(148, s, 7.5 + i % 2 * .5), 1.5, [1.3, 3.4 + i * 5 % 4 * .3, .1]]),
     ],
-    clear: [[-64.2, -81.8, 1.2], [-56.8, -80.8, 1.2], [-43.2, -80.2, 1.2], [-27.2, -77.2, 1.2]], // tall trunks the machine put between lane and house; photos show shrubs there
+    clear: [[36.5, -32, .6], [-64.2, -81.8, 1.2], [-56.8, -80.8, 1.2], [-43.2, -80.2, 1.2], [-27.2, -77.2, 1.2]], // tall trunks the machine put between lane and house; photos show shrubs there
     lowclear: [...every(4, 178, 3).map(s => [...on(193, s, (FL(s) + FR(s)) / 2), 3.4]), ...every(4, 66, 3).map(s => [...on(192, s, (GL(s) + GR(s)) / 2), 3.2]), ...every(26, 42, 3).map(s => [...on(193, s, 7), 3.4]), ...every(8, 86, 3).map(s => [...on(148, s, 4.2), 3.2]), ...every(98, 146, 3).map(s => [...on(148, s, 2), 3])],
     earth: [...every(6, 18, 3).map(s => [...on(148, s, -3.2), 2.1])],
     hedges: [[1.9, ...on(148, 74.5, -3.2), ...on(148, 86, -3.2)]],
     nolamps: [[-181.1, -52.3], [-249.2, -21.8], [35.2, -22.6], [34.6, -16.7], [35, -12.4], [36.6, -5.7], [30.6, 12], [23.5, -42.4], [25.5, -36.7], [9.9, -57.2], [-2.4, -81.4]],
     hydrants: [[-308.1, 12.1]],
-    lamps: [[-177.2, -56.6, 5.3, null], [-245.5, -23.6, 3.8, null], [34.6, -13, 5.2, null], [25.5, 2, 5.2, null], [25.3, -37, 5.2, null], [9.5, -56.6, 5.5, null], [-6.8, -84.2, 5.3, null], [-56, -81.4, 5, null], [-78, -83.2, 5, null], [-25.7, -76.8, 5, null]],
+    lamps: [[-216.6, -24.8, 5.2, null], [-177.2, -56.6, 5.3, null], [-245.5, -23.6, 3.8, null], [34.6, -13, 5.2, null], [25.5, 2, 5.2, null], [25.3, -37, 5.2, null], [9.5, -56.6, 5.5, null], [-6.8, -84.2, 5.3, null], [-56, -81.4, 5, null], [-78, -83.2, 5, null], [-25.7, -76.8, 5, null]],
     build: ({ T, map, scene, put, box, tint, addObstacle, canvas, tex }) => {
       const one = (g, c, x, z, a = 0, y) => put(tint(g.index ? g.toNonIndexed() : g, c), x, z, a, y), cyl = (a, b, h, n = 8) => new T.CylinderGeometry(a, b, h, n).translate(0, h / 2, 0);
       // street name frames of white tube, two plates each, read off the photos
@@ -79,11 +82,11 @@ export default ({ on }) => {
       // warning triangles: two-way traffic, danger
       for (const [s, v, a, m] of [[12.8, 6.7, -1.45, '⇅'], [42.4, -2.1, 1.6, '!']]) { const [x, z] = on(148, s, v); one(cyl(.03, .03, 2.75), '#a5a9aa', x, z); addObstacle(x, z, .06, 'post'); const [c, g] = canvas(256); g.clearRect(0, 0, 256, 256); for (const [r, f] of [[124, '#b8352c'], [88, '#eceae4']]) { g.fillStyle = f; g.beginPath(); for (let i = 0; i < 3; i++) g[i ? 'lineTo' : 'moveTo'](128 + r * Math.sin(i * 2.0944), 150 - r * Math.cos(i * 2.0944)); g.fill(); } g.fillStyle = '#222'; g.font = '700 90px Barlow, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m, 128, 158);
         const M = new T.Mesh(new T.PlaneGeometry(.9, .9), new T.MeshStandardMaterial({ map: tex(c), alphaTest: .5, side: T.DoubleSide, roughness: .6 })); M.position.set(x + Math.sin(a) * .04, 2.45, z + Math.cos(a) * .04); M.rotation.y = a; scene.add(M); }
+      // the green slatted store with a lean roof against the north face of number 6, by the shop corner (photos from 2,-73 and 5,-70)
+      { const x = -12.3, z = -67.45, a = Math.atan2(.12, -.99); one(box(1.8, 1.75, 1.15, 0, .88, 0), '#2f6b3a', x, z, a); for (let y = .2; y < 1.7; y += .16) one(box(1.7, .05, .02, 0, y, .585), '#5c9a62', x, z, a); one(box(.05, 1.7, .02, 0, .87, .6), '#1f4a28', x, z, a); one(box(1.84, .35, 1.18, 0, 1.93, 0), '#d8d6bd', x, z, a); one(box(2, .08, 1.35, 0, 2.16, 0), '#2b2f2a', x, z, a); for (const e of [-.5, .5]) addObstacle(x + Math.cos(a) * e, z - Math.sin(a) * e, .65, 'bin'); }
       // pairs of wheeled bins beside the stairs, blue lid and yellow lid
       for (const [x, z, a] of [[-66, -77.7, 0], [-49.2, -78.6, .1], [-34.8, -77.4, 0], [-18.9, -71.7, .1]]) for (const [e, c] of [[-.34, '#2c62b0'], [.34, '#d9b92c']]) { const X = x + e * Math.cos(a), Z = z - e * Math.sin(a), r = a + Math.PI; one(box(.56, .92, .62, 0, .54, 0), '#23272b', X, Z, r); one(box(.6, .09, .72, 0, 1.04, 0), c, X, Z, r); one(box(.5, .16, .16, 0, .09, -.26), '#121314', X, Z, r); addObstacle(X, Z, .34, 'bin'); }
       { const [x, z] = on(148, 68.4, .4), a = -deg(148, 68) * Math.PI / 180 + Math.PI; one(box(1.3, .95, .95, 0, .72, 0), '#8d9294', x, z, a); one(new T.CylinderGeometry(.5, .5, 1.34, 12, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(0, 1.17, 0), '#9aa0a2', x, z, a); addObstacle(x - .35, z, .5, 'bin'); addObstacle(x + .35, z, .5, 'bin'); } // the tall grey container at the nursery gate
-      for (const [s, v] of [[83.2, .1], [86, .4]]) { const [x, z] = on(148, s, v - 1); one(box(1.1, .16, .8, 0, .06, 0), '#b9b3a6', x, z, .1); one(box(.8, .04, .55, 0, .15, 0), '#5d6a60', x, z, .1); } // raised chamber lids
-      for (const [x, z, r] of [[-1.2, -72.6, .3], [-1.9, -72.2, .2], [...on(148, 104.6, 4.3), .4], [...on(148, 103.6, 4.5), .25]]) one(new T.IcosahedronGeometry(r, 1).scale(1.3, .75, 1), '#a89f8c', x, z, x);
       // ---- walk past the tall houses. Yellow strip of the cyclists: one line where it is narrow, two dashed ones elsewhere
       { const P = [], I = [], dash = (w, a, b, f, g) => { const n = Math.max(1, Math.ceil((b - a) / 1.5)); for (let i = 0; i < n; i++) { const e = P.length / 3; for (const [s, d] of [[a + (b - a) * i / n, -.06], [a + (b - a) * (i + 1) / n, -.06], [a + (b - a) * (i + 1) / n, .06], [a + (b - a) * i / n, .06]]) { const [x, z] = on(w, s, f(s) + d); P.push(x, .015, z); } I.push(e, e + 2, e + 1, e, e + 3, e + 2); } };
         const inner = [[13, -.2], [26, -.4], [30.5, -1.3], [34, -1.5], [38, -1.2], [45, -.9], [52, -1.1], [92, -1.1], [104, -.5], [113, .2], [120, -.3], [128, -.7], [137, -1], [160, -2.1], [178, -2.4]], outer = [[15, -1.6], [28, -1.8], [45, -2.1], [66, -2.3], [92, -2.3], [126, -2], [137, -2.3], [160, -3.4], [178, -3.7]], at = q => s => lerp(q, s);
@@ -92,6 +95,7 @@ export default ({ on }) => {
       // low rails of round timber on short posts
       const rail = (P, c = '#54453a', h = .45) => { for (let i = 2; i < P.length; i += 2) { const ax = P[i - 2], az = P[i - 1], dx = P[i] - ax, dz = P[i + 1] - az, l = Math.hypot(dx, dz), n = Math.max(1, Math.round(l / 2.6)), a = Math.atan2(dx, dz); for (let j = 0; j < n; j++) { const x = ax + dx * (j + .5) / n, z = az + dz * (j + .5) / n; one(new T.CylinderGeometry(.065, .075, l / n + .25, 8).rotateX(Math.PI / 2).translate(j % 2 * .1 - .05, h, 0), c, x, z, a); one(cyl(.07, .08, h + .08, 7), '#40352d', ax + dx * j / n, az + dz * j / n); for (const e of [-.8, 0, .8]) addObstacle(x + dx / l * e, z + dz / l * e, .1, 'rail'); } one(cyl(.07, .08, h + .08, 7), '#40352d', P[i], P[i + 1]); } };
       rail([[50.6, -3.3], [55, -3.6], [60, -4], [65, -4.2]].flatMap(q => on(193, ...q)), '#9a8f80'); rail([[21.5, 2.3], [26, 2.5], [31, 3], [38, 3.6], [45, 3.8], [52, 4.1], [56.5, 4.5]].flatMap(q => on(192, ...q))); rail([...on(192, 56.5, 4.5), -271.7, .6, -270.6, 3.4, -270.6, 8.3]);
+      rail([-162, -55.6, -166, -53.8, -170, -52.2, -173.8, -50.8], '#6e5c48', .08); for (const [x, z] of [[-163.2, -55.1], [-170, -52.2]]) { one(cyl(.07, .08, .55, 7), '#7a6248', x, z); addObstacle(x, z, .09, 'post'); } // round logs edging the shrub bed, two stakes
       rail([[30, -5.4], [36, -5.2]].flatMap(q => on(192, ...q))); rail([[42.6, -2.1], [46, -2], [52, -1.8], [57, -1.6], [63.5, -2.4]].flatMap(q => on(192, ...q))); rail([-270.2, -14, -268.5, -15.2]);
       for (const [x, z] of [[-242.9, -27.9], [-241.7, -28.9], [-240.8, -29.5], [-239.8, -30]]) { one(cyl(.05, .06, .7, 7), '#40352d', x, z); addObstacle(x, z, .08, 'post'); }
       // red tube rail at the corner of the bakery
@@ -116,8 +120,18 @@ export default ({ on }) => {
       for (const [a, b] of [[8.3, 10.7], [12.7, 14.5]]) board(74, 7, a, b, .15, .85, say('#1d7fae', ['Eladó - kiadó ingatlanok', `500 .15px ${SA}`, .3, '#e8f3f8'], ['Ingatlanközvetítés', `500 .15px ${SA}`, .6, '#e8f3f8']));
       board(76, 7, 12, 14.4, 2.2, 2.9, say('#1f1d24', ['NŐI - FÉRFI - GYERMEK', `700 .2px ${SA}`, .3, '#d9d4e4'], ['FODRÁSZAT', `700 .26px ${SA}`, .72, '#d9d4e4']));
       board(118, 16, .8, 2.7, 2.25, 2.8, say('#c3cf7a', ['Ildikó kozmetika', 'italic .34px "Brush Script MT", "Snell Roundhand", cursive', .45, '#3a4030']));
+      // white pilasters between the glazing of the four gable ends (head-on photos of each); metres from the left end seen from outside
+      for (const [b, e, c, T0] of [[72, 7, '#dddcd4', [.2, 2.9, 6.45, 8.1, 11.55, 14.55]], [74, 7, '#d6cfae', [.25, 2.4, 6.1, 8, 10.95, 12.55, 14.6]], [76, 7, '#dddcd4', [.25, 2.55, 6.2, 8.55, 11.85, 14.55]], [143, 5, '#dddcd4', [.35, 3.7, 7.4, 9.2, 12.6, 14.65]]]) { const [P, N] = face(b, e), r = Math.atan2(N[0], N[1]); for (const t of T0) { const [x, z] = P(t); one(box(.4, 2.45, .24, 0, 1.22, 0), c, x + N[0] * .12, z + N[1] * .12, r); } }
+      { const [P, N] = face(76, 7), [x, z] = P(7.4); one(cyl(.2, .2, 1.9, 12).translate(0, 2.5, 0), '#a9adae', x + N[0] * .22, z + N[1] * .22); } // the steel flue above the stair slot of 76
+      // the bakery: black fascia over its part of the north front, the air conditioner, and the fin with the upright boards at the corner
+      board(143, 5, 9, 14.9, 2.45, 3.05, fill('#24262a'), .06);
+      { const [P, N] = face(143, 5), [x, z] = P(11.9); one(box(.85, .55, .3, 0, 2.15, 0), '#d8d8d4', x + N[0] * .2, z + N[1] * .2, Math.atan2(N[0], N[1])); }
+      { const x = -314.4, z = 15.5, W = Math.atan2(-.994, -.109), side = (a, list, w) => { const [c0, g] = canvas(220, 660); g.fillStyle = '#e4e3dd'; g.fillRect(0, 0, 220, 660); g.textAlign = 'center'; g.textBaseline = 'middle'; list.forEach((word, i) => { const X = 220 * (i + .5) / list.length; g.fillStyle = '#17181a'; g.fillRect(X - 26, 140, 52, 500); g.fillStyle = '#f2f1ec'; g.font = `800 46px Barlow, sans-serif`; [...word].forEach((l, j, all) => g.fillText(l, X, 165 + j * 450 / Math.max(1, all.length - 1))); });
+          const M = new T.Mesh(new T.PlaneGeometry(w, 2.45), new T.MeshStandardMaterial({ map: tex(c0), roughness: .7 })); M.position.set(x + Math.sin(a) * .356, 1.22, z + Math.cos(a) * .356); M.rotation.y = a; scene.add(M); };
+        one(box(.7, 2.45, .7, 0, 1.22, 0), '#dddcd4', x, z, W); addObstacle(x, z, .4, 'wall'); side(W, ['FAGYIZÓ', 'SZENDVICS', 'CUKRÁSZDA'], .68); side(W - Math.PI / 2, ['PIZZA'], .68); }
+      { const x = -201.95, z = -38.85, a = Math.atan2(-.99, -.12); for (const [w, h] of [[.7, .22], [.22, .7]]) one(box(.1, h, w, 0, 2.9, 0), '#2f9e48', x, z, a + Math.PI / 2); one(box(.06, .06, .4, 0, 2.9, 0), '#8d9092', x + .02, z + .2, 0); } // the pharmacy's green cross at the corner of 72
       const plate2 = n => (g, w, h) => { fill('#e9e8e2')(g, w, h); g.strokeStyle = '#2b2b2b'; g.lineWidth = .025; g.strokeRect(.05, .05, w - .1, h - .1); g.fillStyle = '#222'; g.font = `800 .42px ${SA}`; g.fillText(n, w / 2, h * .42); g.font = `500 .1px ${SA}`; g.fillText('Vízimolnár u.', w / 2, h * .82); };
-      board(74, 6, .5, 1.2, 3, 3.7, plate2('6')); board(76, 6, .5, 1.2, 3, 3.7, plate2('10'));
+      board(74, 6, .5, 1.2, 3, 3.7, plate2('6')); board(76, 6, .5, 1.2, 3, 3.7, plate2('10')); board(72, 6, .5, 1.2, 3, 3.7, plate2('8'));
     },
   };
 };
