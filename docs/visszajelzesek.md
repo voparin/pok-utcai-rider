@@ -22,6 +22,9 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | A házakhoz nem lehet értelmesen bemenni | Csak az úttestet, a járdát és az autókat mértük; a bejáratot és a hozzá vezető utat semmi nem nézte | `tests/doors.mjs`: minden ajtótól burkolt úton el kell jutni az utcáig; a szám csak csökkenhet |
 | Néhány méterrel lejjebb van, nincsenek lejtők | A domborzat 60-100 m-es léptékű adat, a ház két oldala közti 1,85 m elveszett benne. Az első méréseim is rosszak voltak: a fotósorozatok 1-6°-ot dőlnek, és ezt nem javítottam | `tools/plumb.py`: magasságot csak a házak élei alapján függőlegesre állított képről szabad leolvasni; lépcső és kétféle szintű bejárat mindig szintkülönbséget jelent |
 | (Saját lelet) Autó áll a garázskihajtón | A parkolósáv egyetlen folytonos sáv volt, 2,5 méterenként autóval | „auto a kihajton”: a zsebek és kihajtók külön mérve (`tools/streets.py`) |
+| A visszapillantó tükrök nem működnek | A tükör egy festett színátmenet volt, nem a jelenet | `tests/mirrors.mjs`: minden jármű minden tükre a jelenetből rajzol, tükrözve, mozgásra változik, és a mögénk tett piros tábla a jó oldalon látszik (`src/mirrors.js`) |
+| Kutyával, macskával nem lehet játékot dobni | Hiányzó funkció | `tests/toy.mjs`: billentyűn és telefonon dob; 400 dobás az egész telepen: a talajon és falon nem megy át, megáll, az állat odaér |
+| Befagyás az elején | A fényszóró a test elrejtésével együtt tűnt el, ezért az „Indulás” után az összes shader újrafordult; a járművek, shaderek és a hang csak játék közben épültek fel | `tests/startup.mjs`: a játék láthatóvá válása után egyetlen képkocka sem lehet 100 ms-nál hosszabb |
 
 ## Egy utca feldolgozása (sorrend, nem hagyható ki lépés)
 
