@@ -220,3 +220,6 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Váci Mihály tér: „GelleR” felirat és a déli tábla házszáma olvashatatlan; ház 122 többi oldala; a 90-91. gyalogút (x 323-461) gazdátlan; ívelt szegély 304,-68-nál
 - [ ] Őrlő köz: 2 m-es bokor 2.9,90.6; két fel nem ismert tárgy -13,99.5 és -13.4,100.8; a korlát déli oldala; az 53-as és 79-es ház kapuszámai; esővízcsövek vörösbarna alja
 - [ ] Sulyok utca: a betonkő folyóka mellett sötét árok látszik, a fotón egy szintben van az úttal; jukka, talajtakaró ágyás; a 84-es ház 13. garázsa; a Tóga utca felőli kőoszlopok 73.1,111.7 és 75.8,112.9 (nálunk egy áll 89.6,108.4-nél)
+- [ ] Őrlő utca: burkolt út a 66_1, 66_3, 66_14, 68_3, 68_14, 69_3, 69_14 kapuhoz; a 66, 68, 69 első emelete; a 66 és 68 kerítései; két tábla a 82-esen; a két tűzcsap (-200.2,121.1 és -202.9,125.3) közül csak egy valódi
+- [ ] Borostyánnal befutott falak: fotóról összeírni (eddig véletlen volt, törölve)
+- [ ] Klímák, szárítókötelek, virágládák, parabolák helye a falakon még véletlen, nem fotóról van

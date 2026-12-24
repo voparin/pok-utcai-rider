@@ -156,3 +156,10 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Autó és növény formája közös véletlensorból jött, egy utca átrendezte a többit. Most a saját helyéből számolódik.
 - Kétoldalas talajlapok fordítva feküdtek, és sötétek voltak (folyóka, térkő, útfolt).
 - Panelfal színe 268 fotózott fal mediánjából; gyephézagos kő mintája felülnézeti fotóból (37 cm-es lap, három 23 x 6 cm-es rés, egy keresztrés).
+
+## 28. Második hullám: Váci Mihály tér, Őrlő köz, Sulyok utca, Őrlő utca (2026-12-24)
+
+- Beolvasztás után: autó 1869, fa 4151, bokor 9849; bejárat 288 (1 elzárt, 119 burkolt út nélkül); fizikai hiba 0.
+- **Elvi hiba:** a borostyánfalakat véletlen osztotta a házakra (`src/buildings.js`). Törölve az egész telepről; ezután csak fotóval igazolt fal kerülhet az `IVY` listába.
+- A Váci Mihály tér földszintjén 24 kitalált garázskapu állt; a Sulyok utcai parkon úttest ment át. Mindkettő javítva.
+- Új mezők az utcafájlokban: `names`, `pavers`, `nobays`, `nobenches`, `earth`, 0 széles út = rés.
