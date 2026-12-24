@@ -14,28 +14,29 @@ export default ({ on }) => {
     nobays: [poly([-12, 9], [77, 9], [77, 20], [-12, 20])],
     gutters: [[[-2, 73.5], 4.85, 5.35], [[-2.6, 74.3], 8.6, 9.1]].map(([[a, b], c, d]) => poly([a, c], [b, c], [b, d], [a, d])),
     ground: [{ way: W,
-      patch: [patch(38.7, 42.5, 5.45, 6.6, 1), patch(66, 73, 5.4, 6.1, 1)], grate: [sv(-6, 7.6)],
-      seam: [seam(-1, 8.05, 15, 8.05), seam(16, 8.1, 44, 8.05), seam(44, 8, 73, 8.05), seam(48.4, 5.35, 48.4, 8.6), seam(59.6, 5.35, 59.3, 8.6), seam(68.3, 5.35, 68.3, 8.6), seam(-5.6, 5.8, -5.2, 9.4)],
+      patch: [patch(38.7, 42.5, 5.45, 6.6, 1), patch(66, 73, 5.4, 6.1, 1)], grate: [sv(-7.3, 7.6)],
+      seam: [seam(48.4, 5.35, 48.4, 8.6), seam(59.6, 5.35, 59.3, 8.6), seam(68.3, 5.35, 68.3, 8.6), seam(-5.6, 5.8, -5.2, 9.4)],
       line: BAYS.flatMap(([a, b]) => Array.from({ length: Math.floor((b - a) / 2.5) + 1 }, (_, i) => { const [s, v] = sv(a + .15 + i * 2.5, 9.35); return [s - .05, s + .05, v - .22, v + .22]; })) }],
-    walks: [[1.35, ...P(10.2, .68), ...P(75.9, .68)], ...PATHS.map(([m, w]) => [w, ...P(m, .7), ...P(m, 5)]), [1.05, ...P(door(8) + .3, .7), ...P(door(8) - .4, 5)], [1.3, ...P(door(21), .7), ...P(55.2, 5)], [2, ...P(door(28), .7), ...P(door(28), 5.3)]],
+    walks: [[1.35, ...P(10.2, .68), ...P(75.1, .68)], ...PATHS.map(([m, w]) => [w, ...P(m, .7), ...P(m, 5)]), [1.05, ...P(door(8) + .3, .7), ...P(door(8) - .4, 5)], [1.3, ...P(door(21), .7), ...P(55.2, 5)], [2, ...P(door(28), .7), ...P(door(28), 5.3)]],
     bays: BAYS.map(([a, b]) => poly([a, 8.9], [b, 8.9], [b, 14], [a, 14])),
     area: [poly([-4, 1.5], [76, 1.5], [76, 18], [-9.6, 18], [-9.6, 9.6], [-4, 9.6])],
     cars: [...[-1.4, 1.1, 3.6, 6.1, 8.6, 11.1, 13.6, 16.1, 28, 30.4, 32.8, 35.4, 38.1, 40.6, 52.4, 58.4, 61, 65.9].map(m => [...P(m, 11.55), 263.2, 1]), ...[25.2, 43.1, 51.4, 69.4].map(m => [...P(m, 5.75), 173.2, 0])],
-    known: [
-      [303.8, -15.8, 'broad', [3.7, 8.2, 2.5], [1.15, 1.2, .8], P(50.6, 3)],      // big heart-shaped leaves, straight trunk
-      [302.8, -7.8, 'plum', [2.8, 6.8, 1.9], null, P(53.3, 3.1)],
-      [305.2, -24.8, 'pine', [3, 8.8, 2.1], [1.3, 1.25, 1.1], P(38.9, 3.2)]],     // old juniper with a twisted trunk
+    clear: [[303.8, -15.8, .4], [302.8, -7.8, .4], [305.2, -24.8, .4]], // three trees of the canopy map, 1-3 m off: set below at the place of their trunks
     plants: [
+      ['broad', ...P(-4.8, 12), .3, [1.15, 1.6, -.2], [1.1, .95, .8]],             // loose shrub behind the dead-end sign
+      ['broad', ...P(50.6, 3), .8, [3.7, 8.2, 2.5], [1.15, 1.2, .8]],               // big heart-shaped leaves, straight trunk
+      ['plum', ...P(53.3, 3.1), .9, [2.8, 6.8, 1.9], [.55, .42, .7]], ['pine', ...P(38.9, 3.2), .8, [3, 8.8, 2.1], [1.3, 1.25, 1.1]], // the second an old juniper with a twisted trunk
+      ...[[22.3, 10.2, 1.1, 1.9], [23.8, 11, 1.2, 2.2], [25, 10.6, 1, 1.9]].map(([m, w, R, t]) => ['broad', ...P(m, w), .3, [R, t, -.2], [.85, 1.1, .75]]), // sumac thicket at the park path
       ['thuja', ...P(-4.8, 4), .4, [.7, 2.6, -.2]], ['thuja', ...P(1.2, 2.3), .8, [1.25, 6.2, -.2], [.7, .8, .75]], ['spruce', ...P(1.6, 3.8), .5, [1.2, 6.8, .4]],
       ['broad', ...P(8.3, 2.6), .45, [1.3, 4.9, 2.4]], ['thuja', ...P(8.9, 3.3), .5, [1.5, 2.6, -.4]],
       ['thuja', ...P(16.4, 3.3), .7, [1.35, 5.1, -.3], [.7, .8, .7]],              // dense clipped column beside door 4
       ['plum', ...P(23.4, 3), .3, [.45, 1.1, -.2]], ['thuja', ...P(24.8, 2.7), .3, [1, 1.55, -.4], [.8, .85, .8]], ['golden', ...P(26.5, 2.3), .3, [.5, 1.5, .1]],
       ['thuja', ...P(31.2, 3.8), .3, [.52, 1.8, -.25], [.7, .8, .7]], ['thuja', ...P(34.3, 3.2), .3, [.45, .85, -.3], [.8, .85, .8]], ['thuja', ...P(40.7, 3), .3, [.35, .9, -.2]],
       ...[42, 43.4, 44.8].map(m => ['thuja', ...P(m, 3), .3, [1.35, 1.35, -.7]]),   // spreading juniper
-      ['thuja', ...P(57.2, 2.8), .7, [1.1, 6, .9], [2.3, 1.25, .7]], ['thuja', ...P(60.4, 2.8), .8, [1.3, 6.8, 1.9]], ['thuja', ...P(61.6, 3.4), .8, [1.3, 6.8, 1.7]], ['thuja', ...P(65.2, 2.7), .8, [1.3, 6.8, 1.7]],
+      ['thuja', ...P(57.2, 2.8), .7, [1.1, 6, .9], [2.3, 1.25, .7]], ['thuja', ...P(60.4, 2.8), .8, [1.3, 6.8, 1.9], [1.7, 1.3, .8]], ['thuja', ...P(61.6, 3.4), .8, [1.3, 6.8, 1.7], [1.7, 1.3, .8]], ['thuja', ...P(65.2, 2.7), .8, [1.3, 6.8, 1.7], [1.7, 1.3, .8]],
       ['thuja', ...P(69.7, 2.9), .5, [1.75, 1.95, -.9], [1.5, 1.5, .8]],           // wide bright green juniper before the garage doors
       ...SHRUBS.map(([m, w, R, top, dye]) => ['broad', ...P(m, w), .3, [R, top, -.3], dye || [.95, 1, .8]])],
-    hedges: [[1.6, ...P(68.4, 10.6), ...P(74, 11)], [1.8, ...P(68.4, 12.4), ...P(73, 13)]],
+    hedges: [[1, ...P(68.4, 10.6), ...P(74, 11)], [1.4, ...P(68.4, 12.4), ...P(73, 13)]],
     lowclear: [...Array.from({ length: 53 }, (_, i) => [...P(-2 + i * 1.5, 3), 2.1]), // the machine's bushes stood up to 4 m off along the beds: every shrub here is placed from the photos above
       ...BAYS.flatMap(([a, b]) => Array.from({ length: Math.ceil((b - a) / 2) + 1 }, (_, i) => [...P(Math.min(b, a + i * 2), 11.2), 2.6]))],
     nolamps: [[301.8, -48.3], [298.3, -21]], lamps: [[...P(18.1, 9.65), 5.4, 83], [...P(45.3, 9.65), 5.4, 83]],
@@ -68,7 +69,7 @@ export default ({ on }) => {
       tile('red', g => leaves(g, GREEN, (l, j) => j < 2 ? ['#2a3132'] : ['#6a3a33'])); tile('mesh', g => { leaves(g, GREEN, () => ['#39504e']); R(g, '#8fb0a8', 22, 134, 76, 44); g.strokeStyle = 'rgba(20,50,44,.6)'; g.lineWidth = 1; for (let i = 0; i < S; i += 12) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke(); } });
       const bars = (g, y0 = 0, w = () => ['#2a2c2b']) => leaves(g, PALE, w, '#e9e8e2'); tile('bars', g => { bars(g); R(g, '#e8dcdc', 52, 96, 34, 18); }); tile('bars2', g => bars(g, 0, (l, j) => j > 1 ? ['#8d9a9a', '#b5bfbd'] : ['#33302a']));
       tile('salon', g => { bars(g); R(g, '#e9ebee', 6, 4, 244, 122); g.save(); g.beginPath(); g.rect(6, 4, 244, 122); g.clip(); g.fillStyle = '#efa79a'; for (const [x, y, w, h, a] of [[130, 34, 82, 14, -.05], [118, 54, 84, 16, -.1], [140, 74, 86, 14, -.12], [104, 92, 60, 10, -.12]]) { g.beginPath(); g.ellipse(x, y, w, h, a, 0, 7); g.fill(); } g.translate(128, 68); g.rotate(-.13); g.fillStyle = '#4a3b3c'; g.textAlign = 'center'; g.font = '44px "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive'; g.fillText('GelleR Szalon', 0, 10, 218); g.restore(); R(g, '#1d1d20', 222, 102, 12, 14); R(g, '#1d1d20', 226, 92, 4, 10); });
-      tile('studio', g => { R(g, '#e9ebeb', 0, 0, S, S); const q = g.createLinearGradient(10, 10, 10, 200); q.addColorStop(0, '#cdbda6'); q.addColorStop(.75, '#b9a48e'); q.addColorStop(.76, '#6d7674'); q.addColorStop(1, '#8d9592'); g.fillStyle = q; g.fillRect(12, 12, 106, 190); g.fillStyle = 'rgba(110,72,54,.55)'; for (const [x, y, a, b] of [[38, 40, 20, 15], [95, 46, 17, 26], [32, 96, 14, 14], [62, 106, 16, 20], [96, 98, 17, 24]]) { g.beginPath(); g.ellipse(x, y, a, b, .3, 0, 7); g.fill(); } glass(g, 142, 14, 92, 188, '#1f2829'); for (let i = 0; i < 40; i += 6) R(g, i % 12 ? '#9fb5ac' : '#8aa39a', 184 + i, 14, 6, 188); R(g, 'rgba(70,76,78,.5)', 126, 0, 3, S); R(g, '#8b9091', 134, 126, 5, 22); });
+      tile('studio', g => { R(g, '#e9ebeb', 0, 0, S, S); const q = g.createLinearGradient(10, 10, 10, 200); q.addColorStop(0, '#cdbda6'); q.addColorStop(.75, '#b9a48e'); q.addColorStop(.76, '#6d7674'); q.addColorStop(1, '#8d9592'); g.fillStyle = q; g.fillRect(12, 12, 106, 190); g.fillStyle = 'rgba(120,84,66,.32)'; for (const [x, y, a, b] of [[38, 40, 20, 15], [95, 46, 17, 26], [32, 96, 14, 14], [62, 106, 16, 20], [96, 98, 17, 24]]) { g.beginPath(); g.ellipse(x, y, a, b, .3, 0, 7); g.fill(); } glass(g, 142, 14, 92, 188, '#1f2829'); for (let i = 0; i < 40; i += 6) R(g, i % 12 ? '#9fb5ac' : '#8aa39a', 184 + i, 14, 6, 188); R(g, 'rgba(70,76,78,.5)', 126, 0, 3, S); R(g, '#8b9091', 134, 126, 5, 22); });
       tile('book', g => { R(g, '#e0e2e2', 0, 0, S, S); R(g, '#642a24', 14, 12, 98, 88); R(g, '#d9dcda', 60, 34, 14, 10); R(g, '#5a2b27', 14, 120, 98, 58); R(g, '#a7a8a4', 14, 178, 98, 34); R(g, '#5a2b27', 14, 212, 98, 32); R(g, '#aab0b1', 146, 12, 92, 92); R(g, '#a2a8a9', 146, 116, 92, 126); g.fillStyle = '#33363c'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(192, 58); g.quadraticCurveTo(192 + s * 14, 36, 192 + s * 34, 40); g.lineTo(192 + s * 28, 66); g.quadraticCurveTo(192 + s * 12, 62, 192, 80); g.fill(); } R(g, 'rgba(70,76,78,.55)', 128, 0, 3, S); R(g, '#777d7e', 136, 128, 5, 22); });
       const solid = (g, f) => { R(g, TEAL, 0, 0, S, S); for (const x of [10, 136]) glass(g, x, 12, 110, 48, '#4b5452'); for (const y of [72, 134, 196]) R(g, 'rgba(10,40,34,.45)', 0, y, S, 2); R(g, 'rgba(0,0,0,.5)', 126, 0, 4, S); R(g, '#18342e', 98, 100, 24, 5); R(g, '#18342e', 134, 100, 24, 5); f?.(); };
       tile('gate', g => solid(g)); tile('gateL', g => solid(g, () => R(g, '#eceeee', 38, 24, 34, 24))); tile('gateX', g => solid(g, () => { g.strokeStyle = '#e6d6bf'; g.lineWidth = 7; g.beginPath(); g.moveTo(24, 54); g.lineTo(62, 18); g.lineTo(100, 54); g.moveTo(150, 18); g.lineTo(178, 54); g.moveTo(178, 18); g.lineTo(150, 54); g.moveTo(186, 36); g.lineTo(206, 18); g.lineTo(236, 54); g.moveTo(186, 36); g.lineTo(206, 54); g.lineTo(236, 18); g.stroke(); }));
