@@ -221,3 +221,9 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Beolvasztva: burkolat a csarnok keleti oldalán, a délnyugati sarkon és a gyógyszertár előtt; a 498 nyitott sarka; földszinti homlokzatok (csarnok, Lipóti, 124, 138); virágoszlopok, stand, napernyők, asztalok, ágyás, karózott fák, két tuja; a sétányon szürke, cikcakkos térkő (22 × 11 cm, `src/ground.js`), kerítés, ágyás, szegély, folyóka, sziklák. Kapu 313, elzárt 0, burkolt út nélkül 88.
 - A kapu először megállt: növényzet 71,0 (határ 71,2), égbolt 48,7. Ok: 115 cserje törlése és 117 korona emelése a sétányon, valamint a csarnok öblében a burkolat eltüntetett 9 cserjét. Visszaállítva (a cserjetörlésből 14 maradt, a koronaemelés teljesen visszavonva).
 - Kiadási ellenőrzés átment: növényzet 71,3, épület 53,2, égbolt 48,9, talaj 81,4. Az égbolt 0,1-gyel az alap alatt.
+
+## 38. Vízimolnár utca mellékútjai (2026-12-24)
+
+- A 38., 36. és 354. úton a 6 m-es gépi úttest helyett mért, 3,7–4,3 m-es aszfaltsáv került folyókával, gyephézagos előterekkel és a fotók szerinti autókkal. A 38. északi ferde parkolója, a 36. fordulója, a 101. hiányzó nyugati autósora és rönkkorlátja megépült. A 366. keleti szakasza 2,2 m-es gyalogút (fotón mért aszfalt, 1,7–2,0 m, szegéllyel 2,2 m). A 25. út nem változott.
+- A kiadási ellenőrzés kétszer megállt (talaj 81,3, határ 81,4). Okok: a 366. gyalogútja 0,5 m-rel északabbra volt, és egy lekerekített aszfaltos sarok fű volt; a 36. csatlakozásainál a fotón aszfalt volt, a játékban fű; egy gépi öböl fedte a füves szigetet; a 38. sávjába a folyóka is beleszámolt. Mind javítva.
+- Kiadási ellenőrzés átment: fizikai hiba 0, kapu 313, elzárt 0, burkolt út nélkül 88, kimaradt autó 44; növényzet 71,2, épület 53,2, égbolt 48,9, talaj 81,4. A növényzet 0,3-del, az égbolt 0,1-gyel, a talaj 0,3-del az alap alatt (a határon).
