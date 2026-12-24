@@ -22,7 +22,9 @@ export default () => {
       [20, ...back(WEST).flat()], [109, ...EAST.flat()],
       [21, 291, -187.6, 5, ...[-191, -206, -220, -232].flatMap(z => [N(z), z, 5.5]), 295.7, -235.5, 7.5, 295.9, -238.5, 11, 296.1, -242.6, 12],
     ],
-    gutters: [strip(A, -141, -82.5, -1.87, -1.42), strip(A, -141, -82.5, 1.42, 1.87), strip(B, -231, -191, 2.75, 3.4), gutter(WEST, 1, 10), gutter(EAST, 2, 10), gutter(back(EAST), 2, 9), ...[-.63, -.21, .21].map(v => [...PATH(274.2, v), ...PATH(302.9, v), ...PATH(302.9, v + .42), ...PATH(274.2, v + .42)])],
+    asphalt: [[258, -169.6, 262, -170.3, 265.6, -172.4, 268, -174.2, 271, -177.2, 274.8, -178.9, 274, -172, 273, -163.5, 270, -160.8, 265, -163, 258, -163.8], // where Varsa utca comes in, and the south mouth of the loop
+      [277.2, -156.4, 280.5, -156.3, 284, -155.5, 294, -154.6, 296, -152, 288, -146, 285.5, -142, 280, -143, 277, -152]],
+    gutters: [strip(A, -141, -82.5, -1.87, -1.42), strip(A, -141, -82.5, 1.42, 1.87), strip(B, -231, -191, 2.75, 3.4), gutter(WEST, 2, 10), gutter(EAST, 2, 9), gutter(back(EAST), 2, 9), ...[-.63, -.21, .21].map(v => [...PATH(274.2, v), ...PATH(302.9, v), ...PATH(302.9, v + .42), ...PATH(274.2, v + .42)])],
     nobays: [[262, -146, 290.4, -146, 290.4, -72, 262, -72], [290.4, -146, 296, -146, 296, -124.5, 290.4, -124.5], [277, -236, 309, -236, 309, -188, 277, -188]],
     bays: [strip(A, -124, -100.3, -8.7, -1.8), strip(A, -96.3, -91.5, -8.7, -1.8), strip(A, -123.6, -96.8, 1.8, 9.9), strip(A, -142.6, -130.6, -6.9, -1.8), strip(A, -142.4, -130.2, 1.8, 6.9), strip(A, -93.3, -87.7, 1.4, 2.45), // yards of 145 and 146, parking under the trees
       strip(B, -233.5, -191.5, -9.1, -2.7), strip(B, -231, -190.8, 3.35, 7.9)],
@@ -72,9 +74,9 @@ export default () => {
         P.forEach(([x, z], i) => { put(tint(new T.CylinderGeometry(post, post, h + .06, 7).translate(0, h / 2, 0).toNonIndexed(), c), x, z); addObstacle(x, z, .12, 'post'); if (!i) return; const [X, Z] = P[i - 1], l = Math.hypot(x - X, z - Z); put(tint(new T.CylinderGeometry(thick, thick, l + thick, 7).rotateZ(Math.PI / 2).translate(0, h, 0).toNonIndexed(), thick > .02 ? c : '#8b8d8a'), (x + X) / 2, (z + Z) / 2, Math.atan2(-(z - Z), x - X)); }); };
       const inW = off(WEST, 1.2), inE = off(EAST, 1.2); // both sides facing the park
       const cut = (L, f) => L.filter(f);
-      rail(cut(inW, p => p[1] > -164 && p[1] < -152), .55, .05, 2.2, wood, .05); rail(cut(inW, p => p[1] < -168.5 && p[0] < 287), .55, .05, 2.2, wood, .05);
-      rail(cut(inE, p => p[1] < -164.8 && p[0] > 292.5), .55, .05, 2.2, wood, .05); rail(cut(inE, p => p[1] > -160.5 && p[0] > 287), .55, .05, 2.2, wood, .05);
-      rail(off(back(WEST), 1, 2, 6), .95, .006, 1.7, '#7d6f5c', .075);
+      rail(cut(inW, p => p[1] > -164 && p[1] < -156.5), .55, .05, 2.2, wood, .05); rail(cut(inW, p => p[1] < -168.5 && p[0] < 287), .55, .05, 2.2, wood, .05);
+      rail(cut(inE, p => p[1] < -164.8 && p[0] > 292.5), .55, .05, 2.2, wood, .05); rail([...cut(inE, p => p[1] > -160.5 && p[0] > 297), [294.2, -155.8], [284.3, -156.6]], .55, .05, 2.2, wood, .05);
+      rail([...off(back(WEST), 1, 2, 5), [270.4, -178.1], [267.5, -174.9], [265.4, -173.3]], .95, .006, 1.7, '#7d6f5c', .075);
       put(tint(new T.CylinderGeometry(.27, .32, .2, 11).translate(0, .08, 0).toNonIndexed(), '#8a7760'), 291.3, -169); // stump of a felled tree
       { // ring of upright logs under the willow and a sheet of rules on a post beside the path (photos of 18 December 2026); its small print cannot be read
         for (const [x, z] of [[290.2, -159.2], [288.7, -157.8], [287.2, -157.7], [286.2, -159.2], [286.3, -161.3], [287.1, -162.1], [290.1, -161]]) { const a = Math.atan2(x - 288.2, z + 159.9); for (let i = -2; i <= 2; i++) { const h = .3 + r() * .1; put(tint(new T.CylinderGeometry(.065, .07, h, 7).translate(i * .145, h / 2, 0).toNonIndexed(), ['#77695a', '#685b4d', '#857664'][(i + 2) % 3]), x, z, a); } addObstacle(x, z, .35, 'post'); }
