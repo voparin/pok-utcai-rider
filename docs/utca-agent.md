@@ -40,6 +40,7 @@ export default ({ on }) => ({          // on(way, s, v) -> [x, z]
   area: [[x, z, …]], cars: [[x, z, irányfok, 1 merőleges | 0 hosszanti]], // az area sokszögön belül csak a cars autói állnak
   known: [[x, z, fajta, [koronasugár, teteje, alja] | null, [r, g, b] | null, [új x, új z]?]], // meglévő mért fa javítása; x, z pontosan a src/trees.json szerint
   plants: [[fajta, x, z, méret, [sugár, teteje, alja]?, [r, g, b]?]],  // új fa: broad birch poplar pine spruce thuja plum golden willow plane silver juniper bush
+  nobays: [[x, z, …]],                            // sokszög, ahol a gépi parkolók rosszak, és az utca maga rajzolja a sajátját
   earth: [[x, z, r]],                             // földkivágás a burkolatban egy fa vagy bokor körül
   clear: [[x, z, r]], lowclear: [[x, z, r]],     // ide nem kerül fa és bokor / csak bokor
   hedges: [[magasság, x, z, x, z, …]], clipped: [[magasság, x0, z0, x1, z1]], // laza / egyenesre nyírt sövény
@@ -54,7 +55,7 @@ Gyephézagos kő: `gridStone(zöld)` a `build` készletéből, uv = méter / 1,1
 
 **Közös fájl csak akkor,** ha a hiba ott van, és csak a saját házad, utcád sora: `src/layouts.js` (ablak- és kapurend falanként), `src/looks.js` (színek), `src/porches.js` (kapuk, STYLE), `src/signs.js` (leolvasott táblák), `tools/streets.py` és `src/streets.json` ne. A `docs/hianyzik.md`-hez, `docs/naplo.md`-hez, `src/map.json`-hoz, `src/trees.json`-hoz, `src/roadfit.json`-hoz ne nyúlj.
 
-Garázskapuk színe balról jobbra, kívülről nézve: `GARAGE_DOORS` a `src/looks.js`-ben (kulcs: ház_fal, mint a `src/layouts.js`-ben).
+`src/layouts.js` kódjai közt az `o` beugró kapu (minta: 122_1). Garázskapuk színe balról jobbra, kívülről nézve: `GARAGE_DOORS` a `src/looks.js`-ben (kulcs: ház_fal, mint a `src/layouts.js`-ben).
 
 ## A munka sorrendje
 

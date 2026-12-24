@@ -217,3 +217,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Vízimolnár köz: zöld kukák kb. 197,119; piros lombú kis fa 189.5,185.5; karózott fa 259,181; fehér garázskapu az 52-esen; átlós erkélylécek a 48-ason és az 52-esen
 - [ ] Városfal köz: az 51-es földszintjének északi 4,9 m-e; a 49-es északi garázsai 0,35 m-rel a járda fölött ülnek
 - [ ] Tóga: 8 oszlopos tuja a gyeprácsban; lapos tető (91, 96), manzárdtető és napelem (94), redőnyök (92); bordó lombú fa a déli végén
+- [ ] Váci Mihály tér: „GelleR” felirat és a déli tábla házszáma olvashatatlan; ház 122 többi oldala; a 90-91. gyalogút (x 323-461) gazdátlan; ívelt szegély 304,-68-nál
