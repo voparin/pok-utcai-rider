@@ -24,7 +24,7 @@ export const SIGNS = {
   'Buda Döner Kebab': S('#1f1c1a', 3, .62, ['Buda', SERIF, .3, '#efe9dc', .32], ['Döner Kebab', SERIF, .17, '#efe9dc', .74]), 'Római Madonna Szépségszalon': S('#1d3566', 2.1, .75, ['SZÉPSÉGSZALON', SANS, .24, '#eef1f6', .36], ['Római Madonna', SANS, .17, '#d9574c', .74]),
   'Csónakház Élelmiszer Üzlet': S('#a5261f', 3.2, .5, ['ÉLELMISZER ÜZLET', SERIF, .3, '#f0e2cc', .52]), 'BarberFox & Foxy': S('#5a5d5c', 4, .45, ['BARBERFOX & FOXY', BLOCK, .32, '#1e1f20', .52]),
 };
-export const NONE = [[-56.3, -5.2], [-443.5, 16.7], [458, -323.4]];   // same name as another shop, but no such board on the photos (at the second one hangs ginkgo biobolt)
+export const NONE = [[308.6, -52.2], [-56.3, -5.2], [-443.5, 16.7], [458, -323.4]];   // same name as another shop, but no such board on the photos (at the second one hangs ginkgo biobolt)
 export const EXTRA = [ // boards on the photos that the map does not know; places good to a few metres
   { n: 'Fitness', p: [-331, 66.5], sign: S('#e8ebee', 5.6, .85, ['FITNESS', SANS, .42, '#1c1d20', .33, .33], ['&', SANS, .42, '#c4252b', .33, .58], ['GYM', SANS, .42, '#1c1d20', .33, .74], ['ÓRÁK   SZEMÉLYI EDZÉS', SANS, .19, '#1c1d20', .79]) },
   { n: 'Ötvös', p: [-307, 32], sign: S('#3d4f86', 4.6, .7, ['ÖTVÖS', SERIF, .3, '#dfe3ee', .32], ['ÉKSZERÜZLET', SERIF, .24, '#dfe3ee', .75]) },
