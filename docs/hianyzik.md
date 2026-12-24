@@ -218,3 +218,5 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Városfal köz: az 51-es földszintjének északi 4,9 m-e; a 49-es északi garázsai 0,35 m-rel a járda fölött ülnek
 - [ ] Tóga: 8 oszlopos tuja a gyeprácsban; lapos tető (91, 96), manzárdtető és napelem (94), redőnyök (92); bordó lombú fa a déli végén
 - [ ] Váci Mihály tér: „GelleR” felirat és a déli tábla házszáma olvashatatlan; ház 122 többi oldala; a 90-91. gyalogút (x 323-461) gazdátlan; ívelt szegély 304,-68-nál
+- [ ] Őrlő köz: 2 m-es bokor 2.9,90.6; két fel nem ismert tárgy -13,99.5 és -13.4,100.8; a korlát déli oldala; az 53-as és 79-es ház kapuszámai; esővízcsövek vörösbarna alja
+- [ ] Sulyok utca: a betonkő folyóka mellett sötét árok látszik, a fotón egy szintben van az úttal; jukka, talajtakaró ágyás; a 84-es ház 13. garázsa; a Tóga utca felőli kőoszlopok 73.1,111.7 és 75.8,112.9 (nálunk egy áll 89.6,108.4-nél)
