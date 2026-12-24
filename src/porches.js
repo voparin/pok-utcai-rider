@@ -34,9 +34,9 @@ const TURN = { '75_0': [-45, -40], '75_4': [-45], '79_0': [-45, -25], '79_4': [-
 export const footOf = (id, e, i) => { const t = (TURN[id + '_' + e]?.[i] ?? 0) * Math.PI / 180, l = 1 + 9 * .3 + .9; return [Math.sin(t) * l, .8 + Math.cos(t) * l]; }; // where the flight meets the ground, from the door
 function turned(e, i) {
   const c = BOARD[e.id], w = .95, a = (TURN[e.id + '_' + e.e][i] || 0) * Math.PI / 180, out = [], F = [tint(box(2 * w, .22, 1.1, 0, Y - .11, .45), '#b3aa9b')];
-  for (let k = 1; k < N; k++) { const h = Y - k * Y / N; F.push(tint(box(2 * w, h + .6, .31, 0, (h - .6) / 2, 1 + (k - .5) * .3), k % 2 ? '#c3bbad' : '#b8b0a2')); }
+  for (let k = 1; k < N; k++) { const h = Y - k * Y / N; F.push(tint(box(2 * w, .3, .33, 0, h - .15, 1 + (k - .5) * .3), k % 2 ? '#c3bbad' : '#b8b0a2')); }
   const s0 = z => Y * (1 - Math.max(0, Math.min(1, (z - 1) / 2.7)));
-  for (const s of [-1, 1]) { F.push(tint(plate([[.1, Y + .02], [1, Y + .02], [3.7, .02], [3.7, .92], [1, Y + .92], [.1, Y + .92]], .05, s * (w + .03)), c));
+  for (const s of [-1, 1]) { F.push(tint(plate([[.1, Y - .24], [1, Y - .24], [3.7, -.24], [3.7, .92], [1, Y + .92], [.1, Y + .92]], .05, s * (w + .03)), c));
     for (let k = 0; k < 16; k++) { const z = .2 + k * .225, d = new T.Color(c).multiplyScalar(.62); F.push(tint(plate([[z, s0(z) + .06], [z + .04, s0(z + .04) + .06], [z + .44 > 3.7 ? 3.7 : z + .44, s0(z + .4) + .86], [z + .4 > 3.66 ? 3.66 : z + .4, s0(z + .36) + .86]], .065, s * (w + .03)), d)); }
     for (const z of [1, 3.66]) F.push(tint(box(.1, 1.05, .1, s * (w + .03), s0(z) + .48, z), c)); }
   out.push(...F.map(g => g.rotateY(a).translate(0, 0, .8)), tint(box(2, .24, 1.25, 0, Y - .12, .62), '#b3aa9b'), tint(box(1.5, Y + .5, .9, 0, (Y - .5) / 2 - .13, .45), '#8f887c'));

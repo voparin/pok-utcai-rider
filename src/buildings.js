@@ -102,7 +102,7 @@ export function createBuildings(scene, noise) {
           B.u.push(u0, v1 - s, u0 + s, v1 - s, u0 + s, v1, u0, v1); for (let z = 0; z < 4; z++) { B.n.push(nx, 0, nz); B.c.push(...kf); B.l.push(lit); B.a.push(...doorC); } B.i.push(q, q + 1, q + 2, q, q + 2, q + 3);
           if (c === C.balcony) {
             const W = w * .94, at = (o, y) => ({ x: bx + nx * o, z: bz + nz * o, y, r: rot });
-            slabs.push({ ...at(.62, y0), s: [W, 1, 1] }); (LK.solid ? para : id - 1 === 47 ? diag : style === 5 ? slats : rails).push({ ...at(1.2, y0), s: [W, 1, 1], c: LK.r }); if (style === 5 && f === L - 1) gables.push({ ...at(.1, H - .1), s: [w * 1.12, 1, 1] });
+            slabs.push({ ...at(.62, y0), s: [W, 1, 1] }); (LK.solid ? para : [47, 75, 79, 82].includes(id - 1) ? diag : style === 5 ? slats : rails).push({ ...at(1.2, y0), s: [W, 1, 1], c: LK.r }); if (style === 5 && f === L - 1) gables.push({ ...at(.1, H - .1), s: [w * 1.12, 1, 1] });
             for (const d of [-1, 1]) sides.push({ x: bx + nx * .62 + ux * d * W / 2, z: bz + nz * .62 + uz * d * W / 2, y: y0, r: rot, c: LK.s });
             const v = r(), sx = (r() - .5) * W * .5;
             if (v < .16) laundry.push({ x: bx + nx * .95 + ux * sx, z: bz + nz * .95 + uz * sx, y: y0 + 1.95, r: rot, c: ['#e8e6e0', '#5e86b0', '#c65a4a', '#e3c25a', '#7aa07a'][(r() * 5) | 0], s: [.6 + r() * .6, .5 + r() * .4, 1] });
