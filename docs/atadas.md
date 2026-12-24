@@ -13,16 +13,14 @@ Először ezt olvasd, utána: `CLAUDE.md`, `docs/visszajelzesek.md`, `docs/utca-
 - **A helyi `main` előrébb jár, nincs kiadva:** Vitorla utca beolvasztva; a szabállyal kitett 119 kapuelőtető kivéve (75 kapuhoz volt fotó, egyen látszott: 158_11); a 148 déli falának nem látható földszintje üres. Fizikai hiba 0; kapu 296, elzárt 0, burkolt út nélkül 106. **A fotó-pontszám ezen még nem futott.**
 - Mérce (`tools/baseline.json`): növényzet 71,5, épület 53,2, égbolt 49,0, talaj 75,7; legfeljebb 0,3-mal lehet alatta.
 
-## Állapot 2026-12-24 délután
-- A helyi `main` (`a8498a6`) már a Vitorla utcát, a Vízimalom sétányt és a Városfal utcát is tartalmazza, nincs kiadva. Fizikai hiba 0; kapu 299, elzárt 0, burkolt út nélkül 100.
-- **A kiadási kapu megáll:** talaj 75,2 (alap 75,7; az utolsó kiadás, `17f83dd`, ugyanazzal a méréssel 75,5). Esés: Vitorla −0,26 (az agent szerint a sáv a házfalakhoz jó, a fotók GPS-helye téved 1–4 m), Vízimalom −0,13, Városfal −0,1, a többi telep kb. −0,1 (valószínűleg a véletlen alakok eltolódása). Döntés a felhasználónál: a mérés tűrje a fotók helyhibáját, vagy a Vitorla s 130–173 újramérése.
-- Eszköz a cellánkénti talajváltozáshoz: egy rendereléspár `tools/groundwrong.py`-jal, vagy régi kiadás tiszta worktree-ben (a `git checkout <c> -- src` nem törli a később hozzáadott utcafájlokat!), a `tests/photo.mjs`-t a főmappából futtatva `PORT=` és kimeneti fájl megadásával.
+## Állapot 2026-12-24 este
+- A helyi `main` (`3de20ec`) kiadásra kész, de **nincs kiadva** (a `tools/ship.sh` futtatásához a felhasználó engedélye kell): Vitorla utca, Vízimalom sétány, Városfal utca, Kanóc utca, Amfiteátrum utca. A kiadási ellenőrzés átment: fizikai hiba 0; kapu 307, elzárt 0, burkolt út nélkül 92; növényzet 71,4, épület 53,3, égbolt 49,1, talaj 81,5.
+- A talaj mérése új szabállyal megy (napló 30.): minden fotó legfeljebb 3 m-rel elmozdulhat a GPS-hiba miatt; alap 81,7.
+- Az utcafájlok a saját ajtóikat a `build` `door(x, z, nx, nz)` függvényével jelentik be (napló 31.).
 
 ## Félkész utcák (saját worktree és ág, `.claude/worktrees/agent-…`)
 | Utca | Worktree | Állapot |
 |---|---|---|
-| Amfiteátrum utca (27) | `agent-a4edaf4d47d962a3d` | 1 commit (úttest, a 65-ös ház előtere, parkolók, autók); jelentés nincs |
-| Kanóc utca (145, 147, 311, 33) | `agent-a1ca8b30052387914` | commit nincs; 4 módosított fájl és az új `src/streets/kanoc-utca.js`. A 110-es ház erkélyei túl bordók; az átírt kapuktól függő helyeket ellenőrizni kell |
 
 Az `isolation: worktree` agent a régi kiadásról (`origin/main`) indul: első lépése a `git merge main` legyen. Folytatáskor az ágba először a friss `main`-t kell beolvasztani. Félbehagyott agent munkáját használat előtt nézd át.
 
