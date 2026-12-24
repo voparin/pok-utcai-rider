@@ -76,6 +76,13 @@ Gyephézagos kő: `gridStone(zöld)` a `build` készletéből, uv = méter / 1,1
 
 ## Tanulságok, amelyek már egyszer hibát okoztak
 
+- **Első lépés:** `git merge main`. Az `isolation: worktree` munkamásolat egy régi kiadásról indul, és a tesztek számai csak a friss mainnel összehasonlíthatók.
+- Ahol a fotón aszfalt van (csomópont torkolata, kiszélesedés, kapubehajtó, aszfaltos előtér, udvar, parkoló), ott a játékban ne legyen fű: `asphalt` sokszög. A kiadási mérés (talaj) ezt megfogja, és a határ szűk.
+- Az úttestet házfalhoz igazítsd, ne a kamera helyéhez: a fotók GPS-e 1–4 m-t, sorozatonként akár 8 m-t is téved.
+- A gépi tárgyakat (parkoló aszfaltja, fa, lógó korona, lámpa, autó, kuka a `src/things.json`-ban) is nézd meg a fotón; ami nincs ott, vedd ki (`nobays`, `clear`, `nolamps`, `known`).
+- Az autók számát hasonlítsd a fotóhoz mindkét oldalon, a teljes hosszon.
+- Ha az utcafájl maga rajzol ajtót (bolt, kapu), a `build`-ben kapott `door(x, z, nx, nz)` függvénnyel jelentsd be, kifelé mutató normálissal (minta: `src/streets/kanoc-utca.js`, `addDoor`), különben a `tests/doors.mjs` nem látja.
+- Hosszú utcánál inkább legyen kész és ellenőrzött egy összefüggő rész, és a többi kihagyottként a jelentésben, mint az egész félkész.
 - A fotósorozatok 1-6°-ot dőlnek, a helyük 1-4 m-t tévedhet: helyet két irányból, lehetőleg két sorozatból mérj. Ha a ház sarka a hálós képen nem a helyén van, a mérést a házhoz igazítsd.
 - A `streetstrip.py` 2026-12-23-ig nem javította a kamera dőlését, és 2-3 m-rel elcsúszott utat mutatott. A mostani javítja, de a `v` értékeket akkor is ellenőrizd egy házfalhoz mérve.
 - A kamera magassága nem mindig 1,8 m (a Malomkerék utcában 1,63 volt): ha a két házfal távolsága a hálón nem jön ki, a távolságokat arányosan javítsd.
