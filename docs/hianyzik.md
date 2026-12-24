@@ -229,3 +229,6 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Csónakház utca: a bolt második cégtáblája, a 148 táblája (nem olvasható), a 146/148 legyezős lépcsőfokai; aknafedelek jó helye 378,-212.8; 376.3,-199.3; 375.7,-191.2
 - [ ] Kadosa utca torkolat (kb. 381.6,-222.7): elsőbbségadás és lakó-pihenő tábla ide való
 - [ ] Garázssorok szintje: 139 kb. 0,5 m-rel, 140 és 141 kb. 0,3 m-rel magasabb az útnál; a játékban lapos
+- [ ] Vitorla utca: a 148 déli falának keleti fele (x 398–419): a földszint nincs fotón, üresen maradt; valószínű második kapu x≈398-nál; tábla (377,-59), piros reklámtábla (455,-57), zöld kapu a sövényben (131,-94), névtábla (196,-92), táblakeret (110,-158), hajós festés az óvoda falán
+- [ ] Utcaszinti kapuk: 119-ből 44-hez nincs jó fotó, ott előtető lehet; most egyik sincs megrajzolva. Bolti előtetők: 72_4 (-198,-8, íves), 74_6 (-259,5, csíkos)
+- [ ] Földszinti átjárók (árkádok), amelyeken átlátni és át lehet menni: 110_1, 110_3, 110_5, 72_4, 73_0, 74_6, 80_0, 143_10; a játékban ajtó van a helyükön
