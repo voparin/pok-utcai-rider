@@ -69,6 +69,10 @@ export const WALLS = {
   // Sulyok utca, read off straightened photos of 2025-26: 14 equal bays; _ on the ground = the glazed garage doors drawn in src/streets/sulyok-utca.js
   '53_8': ['N B3.4 W2.7 N P3 B3.4 N W2.7 B3.4 N W2.7 N N B3.4', 'g g g d g g g g g d g g _ _'], '54_5': ['B3.4 N N W2.7 N B3.4 W2.7 N B3.4 W2.7 N P3 B3.4 N', '_ _ g g d g g g g g d g g g'],
   '50_5': ['_ _ N W2.7 N B3.4 W2.7 N B3.4 W2.7 N P3 B3.4 N', '_ _ g g d g g g g g d g g g'], '84_8': ['N B3.4 W2.7 N P3 B3.4 N W2.7 B3.4 N W2.7 N _ _', 'g g g d g g g g g d g g _ _'],
+  // Pákász utca, read off straightened photos of 2025-26: 139 and 141 have 14 equal bays, one door up steps and one at street level; the bay marked _ on 141_8 is hidden by a shrub, the doors marked o and the red frames are drawn in src/streets/pakasz-utca.js
+  '141_8': ['W N W H W N N W W B N W N W', 'g g _ e w g g g g w o g g g'], '139_0': ['W N W N B W W N N W H W N W', 'g g g o w g g g g g e w g g'], '139_9': ['_', '_'], '146_15': ['_', '_'],
+  '145_5': ['_5.7 W2.7 H2.7 W2.6 F2.5 _.7 F2.5 N2.2 W2.95 H2.7 W2.3 W2.5 _', '_.3 g2.6 _.2 g2.5 _2.8 e2.7 g2.75 g2.6 g2.7 g2.9 w2.55 e2.7 g2.3 g2.4 _'],
+  '146_14': ['_.5 W2.8 W2.8 H2.7 W2.9 N2.2 F2.6 _.7 F2.5 W2.7 H2.7 W2.7 _', '_.6 g2.6 g2.9 e2.7 w2.9 g2.8 g2.7 g2.7 g2.5 e2.7 w2.7 _'],
   '52_6': [garden[0], 'w g g g g g g d g g g g g g g g g w'],
   // school: rows of wide windows, blank end walls
   ...Object.fromEntries(['121_1', '121_6', '121_19'].map((k, i) => [k, i ? Array(2).fill('_.4' + ' W2.6 W2.6 N1.3 N1.3 W2.6'.repeat(4)) : ['_.6 W2.5 W2.6 W2.6 N1.3 N1.3 W2.6 W2.6 W2.6', '_.6 N1.3 N1.3 W2.6 W2.6 N1.3 N1.3 N1.3 N1.3 W2.6 W2.6']])), '121_5': ['_', '_'], '121_26': ['_', '_'],
@@ -92,7 +96,7 @@ export const WALLS = {
 export const storeys = (b, i) => FOUR.has(i) ? 4 : b.k === 'apartments' && b.r === 'hipped' && b.l === 3 ? 4 : b.l;
 export const FLATS = new Set(Object.keys(WALLS).map(k => +k.split('_')[0]).filter(i => ![121, 185, 186, 187].includes(i))); // blocks of flats, even where the map does not say so
 // Side of the shed for each door, in the order of growing distance along the wall: R right of the steps as you face them, L left, - hidden on every photo
-export const SIDE = { '112_4': 'RRL', '113_4': 'RRL', '112_10': 'LRLR', '113_10': 'LRLR', '118_34': 'LRLR', '112_7': 'LLL', '113_7': 'RLL', '114_5': '-LR', '114_8': 'RR', '118_31': 'LL', '118_24': 'L', '148_12': 'LRR', '146_8': 'LL-', '148_19': 'RLR', '145_11': 'LRR', '149_18': 'LLR', '146_14': 'RR', '64_18': 'L', '64_20': 'L', '64_22': 'L', '136_4': 'L', '136_8': 'L', '135_26': '-' };
+export const SIDE = { '112_4': 'RRL', '113_4': 'RRL', '112_10': 'LRLR', '113_10': 'LRLR', '118_34': 'LRLR', '112_7': 'LLL', '113_7': 'RLL', '114_5': '-LR', '114_8': 'RR', '118_31': 'LL', '118_24': 'L', '148_12': 'LRR', '146_8': 'LL-', '148_19': 'RLR', '145_11': 'LRR', '149_18': 'LLR', '146_14': 'RR', '145_5': 'LL', '141_8': '-', '139_0': '-', '64_18': 'L', '64_20': 'L', '64_22': 'L', '136_4': 'L', '136_8': 'L', '135_26': '-' };
 const cache = {};
 export function bays(key, len) { // [[from, to, letter] ...] along the edge direction, or null; [upper, ground]
   const w = WALLS[key] || (len < 8.9 && PANEL.has(+key.split('_')[0]) ? ['_', len > 4.4 ? '_ w2.6 _' : '_'] : null); if (!w) return null;   // short corner pieces are bare if (cache[key]) return cache[key];
