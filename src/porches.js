@@ -16,7 +16,7 @@ const STYLE = {
   112: { c: '#e0d3b4', base: '#5a332a', r: '#5a332a', p: 1, roof: 'glass' }, 113: { c: '#cfa984', r: RED, t: GREEN, l: '#e4e0d6', p: 1, roof: 'glass' }, 114: { c: '#3f6b45', r: RED, l: '#8c3a30', p: 1, roof: 'glass' },
   118: { c: '#dcdad0', r: GREEN, l: '#23483a', p: 1, roof: 'tray' }, 135: { r: GREY }, 136: { c: '#cf8544', r: '#b9804f', l: '#e4e0d6' },
   140: { r: '#b4552e', roof: 'shed' }, 141: { r: '#8f3527', roof: 'shed' },
-  145: { c: '#9cae98', r: RED, l: '#e4e0d6', p: 1, roof: 'glass' }, 146: { c: '#55843f', r: RED, p: 1, roof: 'glass' }, 148: { c: '#4a7a3f', r: GREY, l: '#e4e0d6', p: 1, roof: 'glass' }, 149: { c: '#3f7d3a', r: GREEN, p: 1 },
+  145: { c: '#9cae98', r: RED, l: '#e4e0d6', p: 1, roof: 'glass' }, 146: { c: '#55843f', r: RED, p: 1, roof: 'glass' }, 148: { c: '#4a7a3f', r: GREY, l: '#e4e0d6', p: 1, roof: 'glass' }, 149: { c: '#3f7d3a', r: GREEN, p: 1, roof: 'glass' },
 };
 // Names painted on the gables where a photo shows them, or the door's house number is in OpenStreetMap
 const NAMES = { // one wall a line; a street file may add its own with `names`
