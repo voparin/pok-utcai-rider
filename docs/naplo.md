@@ -187,3 +187,9 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 
 - Beolvasztva (a félbehagyott munka és egy Sonnet agent befejezése). A 73, 77, 80 és 110-es ház földszinti boltjait az utcafájl rajzolja, ezért a bejárati teszt 11 ajtót nem látott (299 → 288 kapu, 100 → 93 burkolatlan): **a mérés gyengült.** Javítva: az utcafájlok a `build`-ben kapott `door(x, z, nx, nz)` függvénnyel bejelentik a saját ajtóikat (`src/streetkit.js`), és a `tests/doors.mjs` ezeket is ellenőrzi. Most kapu 304, elzárt 0, burkolt út nélkül 94 (egy új: -216,-108).
 - Kiadási ellenőrzés átment: növényzet 71,3 (alap 71,5), épület 53,3, égbolt 49,1, talaj 81,5 (alap 81,7). Romlott a növényzet −0,2 és a talaj −0,2, a határon belül; utcánként nem bontottam.
+
+## 32. Amfiteátrum utca (2026-12-24)
+
+- Beolvasztva (a félbehagyott munka és egy Sonnet agent befejezése): a 67 léckerítése, névtábla, irányjelző tábla, tűzcsap, járda a 80/110 előtt, a 65 előterének tárgyai, lámpák. Kapu 307, elzárt 0, burkolt út nélkül 92. Fizikai hiba 0.
+- Kiadási ellenőrzés átment: növényzet 71,4, épület 53,3, égbolt 49,1, talaj 81,5 (alap 71,5 / 53,2 / 49,0 / 81,7).
+- Megnézve és elvetve: autó ott, ahol a fotós állt (s 95, s 421). A középpont 0,9 m-re a szegélytől, a fotós helyek 1,5 m-en belül nincsenek; a telepen 5 autó áll két fotós hely 0,8 m-es körében, mind a GPS-hiba tartományában. Szabály nem lett belőle.

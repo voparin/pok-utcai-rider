@@ -72,7 +72,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Szomorúfűzek a parkoló mellett: kb. -341, 140; -260, 244; -265, 234
 - [ ] Vérszilvák: kb. -314, 208 és -321, 221
 - [ ] Gyeprácsos parkoló: kb. -328, 123
-- [ ] Utcanévtábla fehér csőkereten („Amfiteátrum utca”): kb. -248, -111; fa keretes tábla: kb. -289, 9
+- [ ] Fa keretes tábla: kb. -289, 9 (az „Amfiteátrum utca” névtábla megépült)
 - [ ] Díszfüves-virágos ágyás: kb. -245, -40
 - [ ] Piros tűzcsap: kb. -251, -133
 - [ ] Zöld pollersor a megálló mellett: kb. -125, -298
@@ -238,3 +238,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Vitorla utca, Pákász-sarok: kötélkorlát (kb. 258…268,-78); betonlapos járda a Pákász utca keleti szélén (274…277,-84…-76, a Pákász utcáé)
 - [ ] Kanóc utca: a tér keleti falai és lépcsője (-395,-78; -385,-78); további padok a tér déli oldalán (-404,-58…-65); piros virágos oszlop és karózott fa (-409,-55); „Kicsi kozmetika” tábla (-57,-207) és „Pink Lady's” felirat (-60,-212); víznyelők, aknafedők a Vízimalom-torkolatban (-95,-150); a 110 előtti fa valódi helye (-45,-217); bolti ajtó burkolt út nélkül (-216,-108)
 - [ ] Kanóc utcai tér (-405…-380, -78…-65): a burkolat a fotókon szürke betonkő, a játékban rózsaszínes (a téri burkolat közös színe; más tereken fotóval kell ellenőrizni, mielőtt átszínezzük); a fehér gömbtetős konténer helyén a fotón fekvő, hengeres horganyzott tartály (311. út s 33)
+- [ ] Amfiteátrum utca: a 110 földszinti pillérsora és átjárója (-69,-243; a játékban fal és ajtó), falfirka a garázskapukon; a 67 fehér üvegezett előtere (-208,-161); sárga sraffozás és betonvályú a névtáblánál (-251,-119; -250.5,-113.7); bódé a nyugati végen (-345,-203); házszámtáblák (23, 27), a 80 sárga cégtáblái; a sarki irányjelző tábla szövege (-332,-202)
