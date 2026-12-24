@@ -260,3 +260,7 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Agent, fotóról: a kézi listából 13 fa törölve, 13 mért koronát kapott, 3 áthelyezve; 4 gépi fa törölve, 18 mért koronát kapott; 14 új fa; 64 gépi bokor ki, 56 a fotó szerinti magassággal vissza; az s 102–121 sövény törölve. Az s 210–246 zöld alagút maradt (a fotón is sűrű).
 - Kiadási ellenőrzés: fizikai hiba 0, kapu 317 / 0 / 88; greenery low 47,2 → 47,1, növényzet 73,2 → 73,0, épület 53,6 → 53,7, égbolt 49,7 → 49,6, talaj 81,4. A kis visszaesés az alapértéken belül van; a szervizúton a fal szemre megszűnt.
 - Hibafajta a közös kódban, nincs javítva: a `src/nature.js` eldobja a mért fát, ha 3 m-en belül kézi növény (akár bokor) áll. Az agent itt 8 fát ezért `plants`-ként írt be. Ellenőrzés és javítás: `docs/terv-adatok.md` 0. fázis.
+
+## Évszakok (2026-12-25)
+
+Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként vegyesen sárga, narancs, vörös, olajzöld); a falra futó zöld növények faja (mind vadszőlőnek véve, csak a 146-os ház déli harmadánál van rá feljegyzés); cseresznyefa a fajlistában nincs; a bokrok lombhullató vagy örökzöld volta (mind lombhullatónak véve, a boróka kivételével). Az őszi, téli és tavaszi színeket nem vetettük össze fotóval. A `src/streets/` saját, kézzel épített növényei (nád, kardlevelűek, gazok) nem változnak az évszakkal, csak a hó ül meg rajtuk.
