@@ -185,7 +185,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 ## Páros képek, 2026-12-23 (a fotón látszik, a játékból hiányzik vagy eltér)
 
 - [ ] Parkoló autók hiányoznak: Városfal utca 261,272; 201,290; 133,301; 87,305; -381,184; Zaránd utca 311,-369; 306,-310; Drótos utca 386,-262; Ányos utca -393,-247 (ott a játékban fű és járda van a merőleges állások helyén); Keve utca 142,-412; Kadosa utca 91,-269; Vízimolnár utca 285,114; Silvanus sétány 263,6; Vízimalom sétány -299,8
-- [ ] Sárga kerékpársáv felfestés: Kanóc utca -114,-145; -168,-114; -224,-88; Vízimalom sétány -183,-51
+- [ ] Sárga kerékpársáv piktogramjai (a vonalak megépültek): Kanóc utca -114,-145; -168,-114; -224,-88
 - [ ] Szaggatott felezővonal: Kadosa utca 356,-233
 - [ ] Pók utca északi oldala: betonfalú árok és földes padka, a játékban sima fű: -362,292; -310,301
 - [ ] Térkövezett járda a kerítésig, a játékban fű: Palicsi utca -123,-379
@@ -236,3 +236,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Vízimalom sétány, a 148./193. út csomópontja: két fehér csőkorlát (kb. -100,-78 és -97,-78), kerek szegélyes ágyás fával (kb. -93,-85), kiskockás térkő a torkolatban (kb. -100…-95, -95…-89), parkoló autók (kb. -96…-92, -86…-80)
 - [ ] Városfal utca: lásd docs/utcak/varosfal-utca.md: KRESZ-táblák (1. út s 712–736), zászlók és sorompó (kb. 180,305), drótkerítés a vasút felől (s 570–760), zöld drótkapu (s 450–458), a déli ház barna deszkakerítése (s 0–60), öntözőzsákok a karózott fákon; 3 autó lejtőn (134,301; 127,302; 106,303)
 - [ ] Vitorla utca, Pákász-sarok: kötélkorlát (kb. 258…268,-78); betonlapos járda a Pákász utca keleti szélén (274…277,-84…-76, a Pákász utcáé)
+- [ ] Kanóc utca: a tér keleti falai és lépcsője (-395,-78; -385,-78); további padok a tér déli oldalán (-404,-58…-65); piros virágos oszlop és karózott fa (-409,-55); „Kicsi kozmetika” tábla (-57,-207) és „Pink Lady's” felirat (-60,-212); víznyelők, aknafedők a Vízimalom-torkolatban (-95,-150); a 110 előtti fa valódi helye (-45,-217); bolti ajtó burkolt út nélkül (-216,-108)

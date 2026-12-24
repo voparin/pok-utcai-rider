@@ -182,3 +182,8 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - **Új szabály** (`tools/compare.py`): a talajt a játék saját talajtérképéhez mérjük, és minden fotó egyben, legfeljebb 3 m-rel elmozdulhat (1 m-es lépés), oda, ahol a legjobban illik. A régi érték „ground, unmoved” néven tovább látszik. Ugyanezzel mérve: `17f83dd` 81,7 (régi szabállyal 75,5), most 81,6 (75,2). Utcánként: Vitorla −0,05, Vízimalom −0,02, Vízimolnár −0,02, Városfal +0,02. A talaj alapja 81,7 lett (a kiadott állapot értéke az új szabállyal).
 - Tanulság: a `git checkout <c> -- src` nem törli a később hozzáadott utcafájlokat, így régi állapotot csak tiszta worktree-ben szabad mérni.
 - Romlott: növényzet 71,5 → 71,4, égbolt 49,0 → 48,9 (a határon belül). Nem ellenőrzött: a Városfal utca s 213-as autója a sávban állhat.
+
+## 31. Kanóc utca (2026-12-24)
+
+- Beolvasztva (a félbehagyott munka és egy Sonnet agent befejezése). A 73, 77, 80 és 110-es ház földszinti boltjait az utcafájl rajzolja, ezért a bejárati teszt 11 ajtót nem látott (299 → 288 kapu, 100 → 93 burkolatlan): **a mérés gyengült.** Javítva: az utcafájlok a `build`-ben kapott `door(x, z, nx, nz)` függvénnyel bejelentik a saját ajtóikat (`src/streetkit.js`), és a `tests/doors.mjs` ezeket is ellenőrzi. Most kapu 304, elzárt 0, burkolt út nélkül 94 (egy új: -216,-108).
+- Kiadási ellenőrzés átment: növényzet 71,3 (alap 71,5), épület 53,3, égbolt 49,1, talaj 81,5 (alap 81,7). Romlott a növényzet −0,2 és a talaj −0,2, a határon belül; utcánként nem bontottam.
