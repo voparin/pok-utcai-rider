@@ -1,5 +1,6 @@
 // Stair entrances of the panel blocks: ten steps up to the hall door, the bin shed built against them, parapet or tube rail, porch roof.
 // Colours, sides and shapes read off 360-degree street photos (tools/fronts.py); the number of doors per wall checked against OpenStreetMap house numbers.
+import { STREETS } from './streets/index.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { addObstacle } from './geo.js';
@@ -17,7 +18,29 @@ const STYLE = {
   145: { c: '#9cae98', r: RED, l: '#e4e0d6', p: 1, roof: 'glass' }, 146: { c: '#55843f', r: RED, p: 1, roof: 'glass' }, 148: { c: '#4a7a3f', r: GREY, l: '#e4e0d6', p: 1, roof: 'glass' }, 149: { c: '#3f7d3a', r: GREEN, p: 1 },
 };
 // Names painted on the gables where a photo shows them, or the door's house number is in OpenStreetMap
-const NAMES = { '48_7': ['5. VÍZIMOLNÁR KÖZ', '7. VÍZIMOLNÁR KÖZ', '9. VÍZIMOLNÁR KÖZ'], '47_5': [null, '6. VÍZIMOLNÁR KÖZ'], '52_5': ['12. VÍZIMOLNÁR KÖZ'], '48_6': ['1. VÍZIMOLNÁR KÖZ', '3. VÍZIMOLNÁR KÖZ'], '52_6': ['9. TÓGA UTCA'], '49_5': ['1. VÁROSFAL KÖZ'], '49_6': ['3. VÁROSFAL KÖZ', '5. VÁROSFAL KÖZ'], '53_6': ['ŐRLŐ U. 21'], '53_7': ['VÍZIMOLNÁR U. 33'], '54_6': ['VÍZIMOLNÁR U. 35'], '54_7': ['TÓGA U. 14'], '84_6': ['TÓGA U. 6', 'TÓGA U. 4'], '84_5': ['TÓGA U. 8'], '47_8': ['7. TÓGA UTCA'], '50_7': ['1. ŐRLŐ KÖZ', '3. ŐRLŐ KÖZ'], '50_8': ['5. ŐRLŐ KÖZ'] };
+const NAMES = { // one wall a line; a street file may add its own with `names`
+  '47_5': [null, '6. VÍZIMOLNÁR KÖZ'],
+  '47_8': ['7. TÓGA UTCA'],
+  '48_6': ['1. VÍZIMOLNÁR KÖZ', '3. VÍZIMOLNÁR KÖZ'],
+  '48_7': ['5. VÍZIMOLNÁR KÖZ', '7. VÍZIMOLNÁR KÖZ', '9. VÍZIMOLNÁR KÖZ'],
+  '49_5': ['1. VÁROSFAL KÖZ'],
+  '49_6': ['3. VÁROSFAL KÖZ', '5. VÁROSFAL KÖZ'],
+  '50_5': ['4. SULYOK U.', '2. SULYOK U.'],
+  '50_7': ['1. ŐRLŐ KÖZ', '3. ŐRLŐ KÖZ'],
+  '50_8': ['5. ŐRLŐ KÖZ'],
+  '52_5': ['12. VÍZIMOLNÁR KÖZ'],
+  '52_6': ['9. TÓGA UTCA'],
+  '53_6': ['ŐRLŐ U. 21'],
+  '53_7': ['VÍZIMOLNÁR U. 33'],
+  '53_8': ['SULYOK U. 8', 'SULYOK U. 6'],
+  '54_5': ['SULYOK UTCA 5', 'SULYOK UTCA 7'],
+  '54_6': ['VÍZIMOLNÁR U. 35'],
+  '54_7': ['TÓGA U. 14'],
+  '84_5': ['TÓGA U. 8'],
+  '84_6': ['TÓGA U. 6', 'TÓGA U. 4'],
+  '84_8': ['SULYOK U. 1', 'SULYOK U. 3'],
+  ...Object.assign({}, ...STREETS.map(s => s.names || {})),
+};
 const slope = z => Y * (1 - Math.max(0, Math.min(1, (z - LAND) / (DEEP - LAND))));
 const tube = (a, b, r = .025) => { const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), l = d.length(); return new T.CylinderGeometry(r, r, l, 6).translate(0, l / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(...a).toNonIndexed(); };
 const plate = (pts, w, x) => { const s = new T.Shape(pts.map(p => new T.Vector2(-p[0], p[1]))); return new T.ExtrudeGeometry(s, { depth: w, bevelEnabled: false }).rotateY(Math.PI / 2).translate(x - w / 2, 0, 0).toNonIndexed(); }; // outline in z,y, thickness along x

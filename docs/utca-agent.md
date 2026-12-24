@@ -33,13 +33,16 @@ Koordináták: méter, x kelet, z dél. Vetítés: `d = 1,8·f/(y−horizont)`; 
 export default ({ on }) => ({          // on(way, s, v) -> [x, z]
   ground: [{ way, patch: [[s0, s1, v0, v1, 1 világosabb | 0 sötétebb]], seam: [[s0, v0, s1, v1]], grate: [[s, v]],
              line: [[s0, s1, v0, v1]] /* fehér festés */, pave: [[s0, s1, v0, v1]] /* kis térkő */, tone: [r, g, b] /* a térkő színe a szürkéhez képest, alap: 20, 4, -10 */, kerb: [[s0, s1, v, magasság?]] /* kiemelt szegély */ }],
-  roads: [[way, x, z, w, x, z, w, …]],           // az úttest mért középvonala és szélessége, ha a gépi mérés (src/roadfit.json) rossz; a teljes vonalat add meg, a csatlakozó végpontok maradjanak a szomszéd utcánál
+  roads: [[way, x, z, w, x, z, w, …]],   /* w = 0: rés, ott nincs úttest */        // az úttest mért középvonala és szélessége, ha a gépi mérés (src/roadfit.json) rossz; a teljes vonalat add meg, a csatlakozó végpontok maradjanak a szomszéd utcánál
   gutters: [[x, z, …]],                          // betonkő folyóka: egyik széle végig, majd a másik széle visszafelé
   walks: [[szélesség, x, z, x, z, …]],           // járda, kapuhoz vezető út
   bays: [[x, z, x, z, …]],                       // aszfaltos parkoló sokszögként
   area: [[x, z, …]], cars: [[x, z, irányfok, 1 merőleges | 0 hosszanti]], // az area sokszögön belül csak a cars autói állnak
   known: [[x, z, fajta, [koronasugár, teteje, alja] | null, [r, g, b] | null, [új x, új z]?]], // meglévő mért fa javítása; x, z pontosan a src/trees.json szerint
   plants: [[fajta, x, z, méret, [sugár, teteje, alja]?, [r, g, b]?]],  // új fa: broad birch poplar pine spruce thuja plum golden willow plane silver juniper bush
+  names: { 'ház_fal': ['felirat a kapuoromra', null, …] }, // sorrend a fal mentén; ne a src/porches.js-be írd
+  pavers: [[x, z, …]],                            // gyephézagos kő sokszög a talajrajzolóval
+  nobenches: [[x, z]],                            // gépi pad, amely a fotókon nincs ott
   nobays: [[x, z, …]],                            // sokszög, ahol a gépi parkolók rosszak, és az utca maga rajzolja a sajátját
   earth: [[x, z, r]],                             // földkivágás a burkolatban egy fa vagy bokor körül
   clear: [[x, z, r]], lowclear: [[x, z, r]],     // ide nem kerül fa és bokor / csak bokor
