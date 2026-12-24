@@ -23,6 +23,13 @@ export function lookFor(b, i, list) { // unphotographed neighbours borrow from t
 // Garage doors in the order they stand along a wall, left to right from outside, where photos show every one (key as in layouts.js); null = not seen, stays as the rule paints it
 const DK = '#1f4f3b', KH = '#7d8054', OL = '#3f4a33', GN = '#5b8f4c';
 export const GARAGE_DOORS = {
+  // Varsa utca, photos of 2026
+  '149_18': ['#1d6b60', '#6aa47a', '#a39a82', '#17683c', '#76a64c', '#1d5738', '#1f5a48', '#336864', '#44756f', '#76887a', '#1f5a44', '#23684e'],
+  '145_11': ['#1f5f3a', '#5a7a3c', '#145a34', '#1f6a44', '#3c4444', '#8a8a72', '#3f7f7c', '#3f8480', '#128a50', '#69a89c', '#1f4a3c', '#1f4a3a'],
+  '140_7': ['#7a2a20', '#d8642c', '#cf5a2c', '#c4566a', '#c23a56', '#c4284a', '#c8602c', '#a83a28', '#6b3426', '#5e1f1c', '#241a19', '#a31f20', '#5e1f1e', '#651f1e', '#2c1a18', '#823024', '#4a201b', '#6b1f1c'],
+  '140_6': ['#8a2a22', '#8a4434', '#d9602a', '#c99a98', '#8a4434', '#cf6433', '#b8483c', '#b52a2c', '#a5502e', '#8a4a2c', '#c9302e', '#4a2e24', '#c8564f', '#7a3c2c', '#b0542c', '#4e3026', '#8a4434', '#a83c30'],
+  '141_6': [null, null, '#8a2c24', '#8a2c24', '#7a3026', '#86281f', '#861f1c', '#8a1c1c', '#8a2c24', '#94402e', '#94302a', '#a8372e', '#8f2c24', '#8a2c24', '#8f2c24', '#7a241f'],
+  '141_5': ['#6e221c', '#7d2a20', '#c23a2a', '#b83426', '#2b1d19', '#5a1e1a'],
   '118_34': [null, DK, '#6f8a3e', '#9a9365', '#86a877', '#2ba3ad', '#a9bdb8', '#3f6470', DK, '#9a9365', DK, OL, GN, DK, KH, KH], // Malomkerék utca, photos of 2025-26
   '84_6': Array(15).fill('#7c3a30'), '47_7': [...Array(4).fill('#8a5a38'), ...Array(11).fill('#6e3a30')], '47_8': Array(4).fill('#3c2822'), // Tóga utca: every door the same red-brown, photos of 2025-26
   '53_8': ['#4e352d', '#4e352d', '#4e352d', '#6a432c', ...Array(6).fill('#4e352d')], '54_5': ['#57392c', '#57392c', '#57392c', '#57392c', '#57392c', '#57392c', '#66382c', '#3c2a24', '#2f2421', '#2f2421'], // Sulyok utca, photos of 2025-26
