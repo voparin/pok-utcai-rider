@@ -275,3 +275,7 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Javítás: a kézi módosítások listája a `tools/things-hand.json` (drop: 8 kuka, 1 tűzcsap, 1 szekrény, 9 tábla; add: 2 kuka, 2 tábla). Az építőszkript a végén alkalmazza, és kiírja, ha egy törlendő elemet nem talál. Ellenőrizve: újraépítés után a tartalom elemről elemre azonos a kiadottal (0 eltérés; csak a sorrend más, ezért a kiadott fájl maradt).
 - Szabály mostantól: tárgyat kézzel a `tools/checked-add.json` (új, fotóval) vagy a `tools/things-hand.json` (javítás) fájlba írunk, és újraépítünk; a `src/things.json`-t nem szerkesztjük kézzel.
 - A kiadás első próbája megállt („doors 0”), mert az újraépítés próbája futás közben átírta a `src/things.json`-t; nem a játék hibája.
+
+## 46. Évszakok (2026-12-25)
+
+Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként vegyesen sárga, narancs, vörös, olajzöld); a falra futó zöld növények faja (mind vadszőlőnek véve, csak a 146-os ház déli harmadánál van rá feljegyzés); cseresznyefa a fajlistában nincs; a bokrok lombhullató vagy örökzöld volta (mind lombhullatónak véve, a boróka kivételével). Az őszi, téli és tavaszi színeket nem vetettük össze fotóval. A `src/streets/` saját, kézzel épített növényei (nád, kardlevelűek, gazok) nem változnak az évszakkal, csak a hó ül meg rajtuk.

@@ -41,6 +41,6 @@ export function createFronts(scene) {
     for (const [m, z, w, h, t] of cut) { if (Math.min(road(m, z), parking(m, z)) < -.45) continue; hedgeCuts.push([m, z]); const y = height(m, z);
         core.push(tint(box(w + .03, h - .06, .84, 0, h / 2 - .06, 0), '#33481f').rotateY(t).translate(m, y, z)); for (const d of [0, .05]) { const g = new T.BoxGeometry(w + .03, h + d, .9 + 2 * d).toNonIndexed(), P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv; for (let k = 0; k < P.count; k++) U.setXY(k, (Math.abs(N.getX(k)) > .5 ? P.getZ(k) : P.getX(k) + m) / 1.1 + d * 9, (Math.abs(N.getY(k)) > .5 ? P.getZ(k) : P.getY(k)) / 1.1 + d * 5); skin.push(g.rotateY(t).translate(m, y + (h + d) / 2 - .06, z)); }
         for (const u of [-.35, .35]) addObstacle(m + Math.cos(t) * u, z - Math.sin(t) * u, .5, 'hedge'); }
-    const S = new T.Mesh(mergeGeometries(skin), new T.MeshStandardMaterial({ map: photo.leaf_ivy, alphaTest: .12, color: '#e2f0b4', emissive: '#141c08', roughness: .9, side: T.DoubleSide })); S.castShadow = S.receiveShadow = true; scene.add(S); G.push(...core); }
+    const S = new T.Mesh(mergeGeometries(skin), new T.MeshStandardMaterial({ map: photo.leaf_ivy, alphaTest: .12, color: '#e2f0b4', emissive: '#141c08', roughness: .9, side: T.DoubleSide })); S.castShadow = S.receiveShadow = true; S.material.userData.hedge = true; scene.add(S); G.push(...core); }
   const M = new T.Mesh(mergeGeometries(G), new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, side: T.DoubleSide })); M.castShadow = M.receiveShadow = true; scene.add(M);
 }
