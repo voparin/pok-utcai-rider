@@ -14,14 +14,14 @@ Térórás hely a padokkal, napernyők, virágoszlop a téren; nyolcszögű szö
 - Térórás: a repkényes oszlop helyett két tuja (`src/street.js`).
 - Sétány: sötét kétkorlátos kerítés a megállótér mögött (480. út s 12–24), emelt téglaszegélyű ágyás (s 138–146, keletre), alacsony betonszegély (310. út s 4–20) és hosszú betonfolyóka (s 206–230), négy szikla, fehér tetejű szemetes és fehér doboz (310. út s 210–213).
 - Burkolat (`src/ground.js`): a fotókon felülről nézve kb. 22 × 11 cm-es, cikcakkos oldalú szürke térkő, az út irányában (nem nagy betonlap); a téri kő a téren maradt.
-- Sétány menti fák (9 m-en belül): 117 lombos fa koronája (sugár, tető, alj) szakaszonként a fotókról (`known`), 115 gépi cserje törölve, ahol a fotón csupasz föld vagy gyep van, 3 nem létező törzs törölve.
+- Sétány menti fák: 14 gépi cserje törölve, ahol a fotók osztályozott képein nincs zöld, és 2 törzs törölve, ahol csupasz a föld. A korábbi 117 koronamódosítást, a többi cserje és a harmadik törzs (kb. -425, 122, bizonytalan) törlését visszavontam: a növényzetpontszám esett, a fotók zöldet mutatnak.
 
 ## A hiánylistából megépült
 - „Nagy szikla a füvön: kb. -323, -286”
 
 ## Hiányzik (fotón látszik)
 - A 498 nyitott sarkába nem lehet bemenni (az ütközés az alaprajzot követi): kb. -463, -10.
-- A sétány fái szakaszonként (nem fánként) vannak mérve; a lomb sűrűbb a fotóénál (közös famodell), és a fotókon látott törzsek egy része nincs a gépi fák között (480. út s 200–265).
+- A sétány fáinak koronáját nem mértem fánként; a fotókon látott törzsek egy része nincs a gépi fák között (480. út s 200–265).
 - Barna deszkakerítés és kapu a narancs ház kertjénél: kb. -418, 45.
 - Sorban álló fekete székek a terasznál: kb. -391, -57 (hiánylista: -383, -54).
 - A 138-as ház tetőablakai, az emeleti ablakok plakátjai, a kék cégér: kb. -414, 15.
@@ -47,4 +47,4 @@ Magasságot nem mértem, a terephez nem nyúltam.
 ## Ellenőrzés
 Fizikai hiba 0, kapu 313 (+5: fodrászat, pékség, két gyógyszertári ajtó, narancs homlokzat), elzárt 0, burkolt út nélkül 88 (változatlan), mérésből kihagyott autó 44 (változatlan). `tools/compare.py` és `tests/photo.mjs` nem futott: a talaj- és növényzetpontszám kiadás előtt ellenőrzendő.
 
-Páros képek: `tests/out/romai-paros.jpg`; a sétány fotó / előtte / utána: `tests/out/romai-setany.jpg`.
+Páros képek: `tests/out/romai-paros.jpg`; a sétány fotó / előtte / utána: `tests/out/romai-setany.jpg`; a növényzet visszaállítása: `tests/out/romai-zold.jpg`.
