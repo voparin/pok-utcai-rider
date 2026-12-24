@@ -210,3 +210,8 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 - Beolvasztva: parkoló az iskola nyugati oldalán (aszfalt, 6 autó, ágyás, pollerek), a bölcsőde homlokzata, nyírt sövény, fekete rács, festett padok, sorompó. Kapu 308, elzárt 0, burkolt út nélkül 88. Közös fájlok: `src/places.js`, `src/layouts.js` (111), `src/fences.json`.
 - **Hibafajta, az egész telepen javítva:** a téri térkő (óratér, szökőkút körüli tér, iskola előtti tér: a `src/ground.js` `beh` maszkja) lilás-rózsaszín volt, a fotókon világos meleg szürke. Napos részen mérve: fotó 183/171/160, játék 198/184/183 → most 190/176/165. Mindhárom tér fotón és játékban megnézve.
 - Kiadási ellenőrzés átment: növényzet 71,3, épület 53,2, égbolt 49,0, talaj 81,4.
+
+## 36. Péter utca (2026-12-24)
+
+- Beolvasztva: mért úttest (5 / 6,4 m), kiemelt szegélyek, járdák, térkősáv a torkolatban, 19 autó a fotók szerint, a családi házak kerítései, öt ház színe és szintje. Közös fájlok: `src/looks.js` (95, 99, 100, 105, 109), `src/streets/vizimolnar-utca.js` (a 432. járda szegély mögé).
+- Kiadási ellenőrzés: fizikai hiba 0; kapu 308, elzárt 0, burkolt út nélkül 88; mérésből kihagyott autó 44; növényzet 71,3, épület 53,2, égbolt 49,0, talaj 81,4.
