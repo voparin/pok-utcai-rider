@@ -15,5 +15,7 @@ for i, q in enumerate(N):
     if all(math.hypot(q[0] - o[0], q[1] - o[1]) > (1.4 if k in ('wheelie', 'green') else 2) for o in L): L.append([q[0], q[1], k, max(1, min(3, round(q[7] / .62))) if k in ('wheelie', 'green') else 1])
 out['bins'] = L; size = {'big': W('0 5 6 14 16 19 40 47 54'), 'small': W('1 2 8 9 11 13 18 22 28 31 32 33 52 53 55 56'), 'triple': [4], 'station': W('12 20 27 34'), 'shaft': W('25 48 50 58'), 'toilet': [10]}
 out['boxes'] = [[X[i][0], X[i][1], k] for k, V in size.items() for i in V]; bad = W('7 21 30 31 33 34 42 45 49 50 53 55 59 61 63'); out['hydrants'] = [q[:2] for i, q in enumerate(Y[:64]) if i not in bad]; out['racks'] = [q[:2] for q in O['rack'] if IN(q)]
+A = json.load(open(R + 'tools/checked-add.json'))   # second round (25 Dec): detections the game lacked, seen on their photos; listed places the photos put elsewhere are dropped
+for k, v in A['add'].items(): out[k] = [q for q in out.get(k, []) if q not in A['drop'].get(k, [])] + v
 json.dump(out, open(R + 'tools/checked.json', 'w'), separators=(',', ':')); print({k: len(v) for k, v in out.items()})
 import collections; print(collections.Counter(q[2] for q in L))
