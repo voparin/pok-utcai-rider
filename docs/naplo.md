@@ -388,3 +388,12 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - A nyomok megmaradnak, de egyszerre legfeljebb 8000 sáv van (telefonon 3000), a legrégebbi tűnik el elsőnek. Évszakváltáskor a nyomok törlődnek.
 - Új teszt: `tests/tracks.mjs`. Rendben van: nyáron nincs nyom, télen mind az öt kerekes mód hagy nyomot úton is és gyepen is, tavaszra a nyomok eltűnnek. A startup, crash, outside és seasons teszt is rendben.
 - Kapu: 0 fizikai hiba, pontszámok változatlanok.
+
+## 60. Körbejárás külső nézetben (2026-12-25)
+
+- Külső nézetben (C) a húzás teljes körben forgatja a kamerát a jármű körül, föl-le is. A görgő és a kétujjas csippentés közelít és távolít, a vessző és a pont billentyű forgat (az E a csengőé).
+- Álló járműnél a kamera ott marad, ahova forgatták; menet közben visszaáll a jármű mögé. A távolság megmarad a következő C-ig.
+- Zúzós módban ütközés után a kamera egyszer az ütött oldal felé fordul, 3,5 másodpercig. Kérésre próbaképpen került be, `b.peek` a `src/bike.js`-ben; ha nem kell, a körülötte lévő `onHit` burkolóval együtt kivehető.
+- A kamera falba és parkoló autóba nem megy bele, hanem fölé emelkedik. Fákra és bokrokra ez nem figyel.
+- Új teszt: `tests/orbit.mjs`. A kétujjas csippentést nem próbáltam telefonon, és teszt sincs rá.
+- Kapu: 0 fizikai hiba, pontszámok változatlanok.

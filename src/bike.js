@@ -5,7 +5,10 @@ import { MODES } from './modes.js';
 import { buildRide } from './rides.js';
 import { createPets } from './pets.js';
 import { canvas, tex } from './textures.js';
-export function createBike(scene, camera, onHit) {
+export function createBike(scene, camera, onHit0) {
+  // a blow that bent the vehicle, seen from outside: the camera swings once to the struck side, at an angle, to show the damage
+  const onHit = (kind, s, nx, nz, at) => { const n0 = b.dmg?.blows || 0; onHit0(kind, s, nx, nz, at); if (!b.outside || (b.dmg?.blows || 0) <= n0 || nx === undefined) return;
+    const side = Math.atan2(nx, nz) + Math.PI, turn = Math.atan2(Math.sin(side - b.a), Math.cos(side - b.a)); b.peek = { look: turn + Math.PI + (turn > 0 ? -.9 : .9), t: 3.5 }; };
   const rig = new T.Group(), body = new T.Group(); scene.add(rig); rig.add(body); // the body is hidden on the intro screen, the headlamp never: a light coming or going rebuilds every shader
   const spot = new T.SpotLight('#ffe9c4', 0, 45, .5, .7, 1.4); spot.position.set(0, .75, -.3); spot.target.position.set(0, -.2, -12); rig.add(spot, spot.target);
   // the speed shown on every instrument
@@ -43,17 +46,20 @@ export function createBike(scene, camera, onHit) {
       const kmh = Math.round(sp * 3.6); if (kmh !== shown) { shown = kmh; sg.fillStyle = '#b9c4a4'; sg.fillRect(0, 0, 128, 80); sg.fillStyle = '#1c2318'; sg.font = '600 62px Barlow Condensed'; sg.textAlign = 'center'; sg.fillText(kmh, 50, 62); sg.font = '500 20px Barlow'; sg.fillText('km/h', 102, 62); st.needsUpdate = true; }
     },
     // key C: a camera outside, behind and above, so the vehicle and what a crash did to it can be seen; a wall behind pulls it in and up
-    outside: false, view(v = !b.outside) { b.outside = v; chase = null; body.traverse(o => { if (o.name === 'head') o.material = v ? o.userData.shown : o.userData.hidden; if (o.name === 'shell') o.visible = v; }); inside(); return v; },
+    outside: false, zoom: 1, peek: null, view(v = !b.outside) { b.outside = v; chase = null; b.peek = null; b.look = b.pitch = 0; b.zoom = 1; body.traverse(o => { if (o.name === 'head') o.material = v ? o.userData.shown : o.userData.hidden; if (o.name === 'shell') o.visible = v; }); inside(); return v; },
     show(v) { if (body.visible !== v) { body.visible = v; b.setNight(b.night); } },
     pose(dt, t) {
       const foot = !!M.step, k = foot ? Math.min(1, Math.abs(b.v) / 1.5) : 0, j = b.rough * (foot ? 0 : b.mode === 'car' ? .0025 : .006), sway = foot ? 0 : b.mode === 'bike' ? Math.sin(b.ph) * b.pedal * (.012 + b.stand * .05) : 0, bob = foot ? (Math.abs(Math.sin(b.ph)) - .5) * .045 * k * (1 + Math.max(0, b.v - 2) * .35) : b.mode === 'bike' ? Math.abs(Math.cos(b.ph)) * b.pedal * (.008 + b.stand * .035) : 0, jy = (Math.sin(t * 43) + Math.sin(t * 61.7)) * j + (M.engine ? Math.sin(t * 90) * .0004 : 0);
       const gy = height(b.x, b.z), roll = b.mode === 'car' ? b.steer * Math.min(1, b.v * b.v / 60) * .35 : -b.lean; hill += (Math.atan(slope(b.x, b.z, b.a)) - hill) * Math.min(1, dt * 8); rig.position.set(b.x, gy + jy, b.z); rig.rotation.set(0, b.a + Math.PI, 0); rig.rotateX(hill); rig.rotateZ(roll - sway * .8); rides[b.mode].pose(b, t); b.dmg?.pose(); if (M.pet && rides[b.mode].hand) { rig.updateMatrixWorld(true); pets.update(b, dt, t, rides[b.mode].hand.getWorldPosition(hand)); }
       const h = M.eye + b.stand * .2 + bob + jy * (b.mode === 'car' ? 1 : .6), back = M.back - b.stand * .06, off = M.side - (-b.lean * .5 + sway * .3) + (foot ? Math.cos(b.ph) * .014 * k : 0); camera.position.set(b.x - Math.sin(b.a) * back - Math.cos(b.a) * off, gy + h - Math.sin(hill) * back, b.z - Math.cos(b.a) * back + Math.sin(b.a) * off);
       camera.rotation.set(0, 0, 0); camera.rotateY(b.a + Math.PI + b.look - (foot ? 0 : b.steer * .35)); camera.rotateX((foot ? b.mode === 'pram' ? -.2 : -.06 : b.mode === 'car' ? -.05 : b.mode === 'scooter' ? -.24 : -.17) + hill * Math.cos(b.look) + b.pitch - b.stand * .1); camera.rotateZ(-b.lean * .5);
-      if (b.outside) { const car = b.mode === 'car', foot = !!M.step, far = car ? 6.2 : foot ? 3 : 3.6, up = car ? 2.4 : 1.9, at = gy + (car ? .9 : 1);
-        if (!chase) chase = { a: b.a, d: far }; chase.a += Math.atan2(Math.sin(b.a - chase.a), Math.cos(b.a - chase.a)) * Math.min(1, dt * 3.5); const ya = chase.a + b.look;
-        let d = far; for (let s = .5; s <= far; s += .25) if (bld(b.x - Math.sin(ya) * s, b.z - Math.cos(ya) * s) < .35) { d = Math.max(car ? 3.4 : 1.7, s - .3); break; } chase.d = d < chase.d ? d : chase.d + (d - chase.d) * Math.min(1, dt * 2);
-        const cx = b.x - Math.sin(ya) * chase.d, cz = b.z - Math.cos(ya) * chase.d; camera.position.set(cx, Math.max(height(cx, cz) + .5, at + up + (far - chase.d) * .9), cz); camera.lookAt(b.x, at + b.pitch * 2, b.z); }
+      if (b.outside) { // orbit: drag (look, pitch) turns it round the vehicle and up or down, zoom pulls it in or out
+        const car = b.mode === 'car', foot = !!M.step, far = (car ? 6.2 : foot ? 3 : 3.6) * b.zoom, at = gy + (car ? .9 : 1);
+        if (!chase) chase = { a: b.a, d: far }; chase.a += Math.atan2(Math.sin(b.a - chase.a), Math.cos(b.a - chase.a)) * Math.min(1, dt * 3.5);
+        if (b.peek) { const q = b.peek.look - b.look; b.look += Math.atan2(Math.sin(q), Math.cos(q)) * Math.min(1, dt * 2.5); if ((b.peek.t -= dt) <= 0) b.peek = null; }
+        const ya = chase.a + b.look, el = Math.max(.08, Math.min(1.35, Math.atan2(car ? 2.4 : 1.9, car ? 6.2 : foot ? 3 : 3.6) + b.pitch * .8)), ce = Math.cos(el), near = car ? 3.4 : 1.7;
+        let d = far; for (let s = .5; s <= far * ce; s += .25) if (bld(b.x - Math.sin(ya) * s, b.z - Math.cos(ya) * s) < .35 || s > M.r + 1 && obstacles(b.x - Math.sin(ya) * s, b.z - Math.cos(ya) * s).some(o => o.r > .6 && Math.hypot(o.x - b.x + Math.sin(ya) * s, o.z - b.z + Math.cos(ya) * s) < o.r + .3)) { d = Math.max(Math.min(far, near), (s - .3) / ce); break; } chase.d = d < chase.d ? d : chase.d + (d - chase.d) * Math.min(1, dt * 2);
+        const cx = b.x - Math.sin(ya) * chase.d * ce, cz = b.z - Math.cos(ya) * chase.d * ce; camera.position.set(cx, Math.max(height(cx, cz) + .4, at + chase.d * Math.sin(el) + Math.max(0, far - chase.d) * .9), cz); camera.lookAt(b.x, at, b.z); }
       const f = (camera.aspect < 1 ? 86 : 72) + Math.min(14, Math.max(0, b.v - 5) * (M.engine ? .9 : 1.6)); if (Math.abs(camera.fov - f) > .05) { camera.fov += (f - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
     } };
   function hit(nx, nz, pen, kind, at) { b.x += nx * pen; b.z += nz * pen; const into = -(Math.sin(b.a) * nx + Math.cos(b.a) * nz) * Math.sign(b.v || 1); if (into > 0) { const s = Math.abs(b.v) * into; if (s > .8) onHit(kind, s, nx, nz, at); b.v *= 1 - Math.min(1, into * (into > .6 ? 1 : .35)); const tx = -nz, tz = nx, sg = Math.sign(Math.sin(b.a) * tx + Math.cos(b.a) * tz) || 1; if (into < .85) { const ta = Math.atan2(tx * sg, tz * sg); b.a += Math.atan2(Math.sin(ta - b.a), Math.cos(ta - b.a)) * .12; } } }
