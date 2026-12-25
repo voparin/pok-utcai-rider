@@ -292,3 +292,10 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Kitalált, névtelen alakok; valódi személy nincs köztük. Az útvonalak kockája és a létszám (84, mobilon 36) változatlan; aki a jármű közelében megáll, most áll, nem menetel helyben.
 - Rajzolási hívás az emberekre 12-ről 2-re (árnyékkal együtt); háromszög 381 ezerről kb. 420 ezerre.
 - Nincs gépi szabály a kinézetre: szemmel ellenőrizve (sorfal elölről, oldalról, hátulról, járás közben, nyáron és télen; játékbeli nézet nyáron és ősszel, telefonméretben is).
+## 49. Rejtett zúzós mód (2026-12-25)
+
+- Kérés: G billentyűre a jármű élethűen törik, ha nekimegyünk valaminek; gyalogosan nincs változás. A súgóban, menüben nem szerepel, csak a rövid felirat mutatja a be- és kikapcsolást. Telefonon és játékvezérlőn nincs kapcsolója.
+- `src/crash.js`: az ütés helyén és irányában, a sebességgel arányosan horpad a jármű (a lemez csak ott oszlik finomabbra, ahol ütés éri), a sérülés halmozódik. Autó: motorháztető, sárvédő, ajtó, megrepedő szélvédő, leszakadó külső tükör, ferde kormány. Kerékpár, roller, motor: nyolcasra hajló kerék, elfordult kormány, hajlott villa; motoron leszakad a tükör. A lecsukódott lámpa nem világít. Szilánk, műanyag, festék, tükör a földre esik, 60 mp-ig marad (legfeljebb 160 + 110 darab és 4 egész alkatrész).
+- Vezetés: a sérült jármű félrehúz, rázkódik (két keréken), a végsebesség legfeljebb 45 %-kal csökken. Módváltás, ugrás a térképről és a G kikapcsolása ép járművet ad.
+- Egyszerűsítés: emberrel való ütközés nem töri a járművet. Az autó kerekei a saját nézetből nem látszanak, csak a lemezzel együtt nyomódnak; a fényszóróknak nincs külön modellje. Törés közben nincs külön hang (a meglévő koppanás szól). A szélvédő csak törött állapotban látszik (épen nincs üveg a modellben).
+- Ellenőrzés: `tests/crash.mjs` OK; startup OK (leghosszabb képkocka 17 ms); visszapillantó 5/5; spawn 108/108; bejárat 317, elzárt 0, burkolt út nélkül 88 (nem változott, a világ nem módosult). Egy ütés feldolgozása fejnélküli Chrome-ban 11–33 ms, új shader nem fordul. Telefonon nincs mérve.
