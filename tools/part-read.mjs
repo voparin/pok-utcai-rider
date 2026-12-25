@@ -1,0 +1,54 @@
+// Readings off the photos of the Romai part (photos/part, winter 2026-12): what stands on each map outline. Heights in metres above the ground there, good to about 0.3 m
+// (read off walls rectified onto the outline, tools/partwalls.py; camera height taken as 1.8 m). s runs along a wall from its left end as seen from outside.
+// id: OpenStreetMap way; h: eave; roof: flat | gable | hip (top: ridge height) | canvas (cream cloth) | open roof on posts; d: flat rectangles [edge, s0, s1, y0, y1, colour];
+// p: other flat shapes [edge, [[s, y], ...], colour]; sign: [edge, s centre, y bottom, width, height, lines, ground, letters]. What is not listed here was not read and is not built.
+const SH = '#dedcd4', WHITE = '#dad8d1', DOOR = '#4b2f22';
+const shutters = (e, list, y0 = 1.05, y1 = 2.75) => list.flatMap(([a, b]) => [[e, a - .06, b + .06, y0 - .08, y1 + .1, '#c9c6bc'], [e, a, b, y0, y1, SH]]);
+export const HOUSES = [
+  { id: 340892429, h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
+    d: [[8, 0, 4, 2.55, 3.05, '#b03028'], [10, 0, 8.7, 2.7, 3.15, '#b03028'], [11, 0, 9.1, 2.8, 3.1, WHITE], ...shutters(10, [[1, 3.4], [4, 6.4]], 1.1, 2.4)],
+    sign: [[10, 4.2, 2.72, 3.6, .4, ['HEKKMESTER'], '#b03028', '#f6f2ea'], [8, 2, 2.6, 3.2, .4, ['HEKKMESTER'], '#b03028', '#f6f2ea'], [11, 4.4, 2.75, 3.2, .55, ['Római Gelato'], '#ecebe6', '#2f3b36']] },
+  { id: 340892437, h: 2.8, roof: 'open', wall: '#4d2c1f', rc: '#3c3b30' },                  // dark timber terrace on the river side (photo 764,-589)
+  { id: 340892433, h: 2.55, roof: 'flat', wall: '#1d2220', rc: '#6a4a30' },                  // shed hung with black netting (747,-520)
+  { id: 333385417, h: 3.05, roof: 'hip', top: 4.9, wall: '#1f6676', rc: '#8a4b37',           // teal gluten-free kiosk (746,-502; 747,-520)
+    d: [[2, 0, 8.5, 0, .9, '#24505e'], [2, .4, 7.8, 2.55, 2.95, '#d99a2c'], ...shutters(2, [[1.2, 3], [3.6, 5.4]], 1.05, 2.5)], sign: [[2, 4, 3.55, 3.2, .85, ['Party Sörkert free'], '#2b7f90', '#f4f2ea'], [2, 3, .3, 4, .45, ['GLUTÉN és LAKTÓZMENTESEN'], '#24505e', '#eef0ee']] },
+  { id: 354700461, h: 2.6, roof: 'canvas', top: 3.1, wall: '#e8e6e0', rc: '#d9d0b4', sign: [[1, 8, 1.9, 2.4, .65, ['ÜDVÖZLÜNK A', 'TERASZUNKON'], '#2f7f93', '#f2f4f2']] },  // white frame and cream cloth (746,-502)
+  { id: 340892444, h: 3.1, roof: 'hip', top: 4.7, wall: '#62a9c4', rc: '#7d4634',            // Leander Terasz (746,-502)
+    d: [[1, 0, 9, 2.72, 3.12, '#17191c'], ...shutters(1, [[1.3, 3.9], [4.6, 8.2]], 1.15, 2.7), [1, 3.95, 4.55, .9, 2.7, '#bfe0ea'], [1, 0, 1.2, 1, 2.6, '#dfeef2']],
+    sign: [[1, 3, 2.74, 4.4, .36, ['LEANDER TERASZ'], '#17191c', '#f4f4f0'], [1, 3.4, 3.7, 4.6, 1.1, ['LEANDER  TERASZ', 'Ahol a part és az ízek találkoznak'], '#b9d3e6', '#1d3a5c']] },
+  { id: 340892441, h: 2.7, roof: 'hip', top: 4.4, wall: '#9b8266', rc: '#8a4b37',            // Party Sörkert's counter (744,-485; 745,-493): tan stone, shutters, a cream banner on posts
+    d: [[1, 0, 10, 0, 1.1, '#8d735a'], ...shutters(1, [[2.6, 4.6], [5.2, 7.2], [7.8, 9.4]], 1.15, 2.35)].map(q => q[5] === SH ? [...q.slice(0, 5), '#a79276'] : q),
+    sign: [[1, 5.1, 2.5, 10.2, .6, ['ITAL KIADÁS        PARTYSÖRKERT'], '#e6e0d0', '#a8323a']] },
+  { id: 354700531, h: 2.6, roof: 'canvas', top: 3.3, wall: '#4a3324', rc: '#d6cca9', sign: [[2, 4, 2.45, 3, .45, ['PARTY SÖRKERT'], '#d6cca9', '#3a332a']] },  // covered tables behind (745,-493)
+  { id: 354700548, h: 2.45, roof: 'canvas', top: 3.25, wall: '#1d4a33', rc: '#ded5b4', rail: '#1d4a33', sign: [[0, 6.5, 2.2, 3.4, .5, ['PARTY SÖRKERT'], '#ded5b4', '#2a2620']] }, // cream tents, green railing (744,-476; 743,-467)
+  { id: 331333844, h: 5.35, roof: 'flat', wall: '#cfccc3', rc: '#8b877d',                     // Lido squash hall (743,-448): pale render, an ochre zigzag; the north end rises to 7.6 m
+    d: [[5, 5.6, 17, 5.35, 7.6, '#cfccc3'], [5, 5.6, 17, 7.1, 7.6, '#b7924f'], [5, 0, 7, 4.85, 5.35, '#8e7a4e'], [5, .1, 1.6, 0, 2.9, '#23282a']],
+    pf: [[5, [[5.6, 7.6], [6.8, 7.6], [9.4, 5.35], [8.2, 4.85], [7, 4.85], [8, 5.35]], '#b7924f'], [5, [[1.6, 4.85], [3, 4.85], [5.6, 0], [4.4, 0]], '#b7924f']] },
+  { id: 340482628, h: 3.6, roof: 'flat', wall: '#d8cda4', rc: '#77736a',                      // cream pavilion with arched coloured windows (746,-406)
+    d: [0, 1, 2, 3].flatMap(i => [[6, .5 + i * 1.45, 1.6 + i * 1.45, 1.1, 2.6, ['#5b5f9a', '#8a4358'][i % 2]], [6, .42 + i * 1.45, 1.68 + i * 1.45, 2.6, 2.75, '#3d8f8a']]) },
+  { id: 333248211, h: 6.3, roof: 'flat', wall: '#8b8e91', rc: '#3a3b3d',                      // Csillag boathouse (744,-358): blue doors below, a red upper floor, an outside stair
+    d: [1, 3, 5, 7].flatMap(e => [[e, 0, 30, 0, .15, '#777'], [e, 0, 30, 3.15, 3.35, '#4d5258'], [e, 0, 30, 3.5, 5.9, '#a8382c']]).concat([3, 5, 7].flatMap(e => [[e, .4, 2, 0, 2.3, '#3f6ea8'], [e, 2.5, 4.1, 0, 2.3, '#3f6ea8']])),
+    sign: [] },
+  { id: 333248205, h: 3, roof: 'gable', top: 5.3, wall: '#43302a', rc: '#5a544c', d: [1, 3].flatMap(e => [[e, .5, 9, 3, 4.3, '#d8cdb0'], [e, .5, 9, 0, 2.2, '#241c18']]) }, // timber boathouse with cream cloth, a terrace (739,-310)
+  { id: 333248220, h: 3.3, roof: 'flat', wall: '#33241c', rc: '#2c2622',                      // Orange Garden bar (727,-256)
+    sign: [[1, 6, 1.5, 7.5, 1.3, ['ORANGE GARDEN', 'BAR'], '#33241c', '#d9602a']] },
+  { id: 340892445, h: 2.7, roof: 'flat', wall: '#34241b', rc: '#2a2420', sign: [[1, 3.6, 1.75, 4.2, .55, ['ORANGE  BAR'], '#34241b', '#d6562e']] },
+  ...[[333248244], [1051016888, 1]].map(([id, south]) => ({ id, h: 3.3, roof: 'gable', top: 5.7, wall: WHITE, rc: '#77767a', gable: '#35241c', // the two BIBIC boathouses (712,-230)
+    d: [[1, 1, 2.9, 0, 2.3, DOOR], [1, 4.7, 6.8, 0, 2.5, DOOR], [1, 8.6, 10.2, 0, 2.3, DOOR], [1, 1.93, 1.97, 0, 2.3, '#2c1b13'], [1, 5.73, 5.77, 0, 2.5, '#2c1b13'], [1, 9.38, 9.42, 0, 2.3, '#2c1b13']],
+    sign: south ? [] : [[1, 5.5, 3.4, 2.8, 1.25, ['BIBIC Csónakház', '1031 Budapest, Római part 26.'], '#e9e7e0', '#22262b']] })),
+  ...[340892435, 340892430].map(id => ({ id, h: 2.85, roof: 'flat', wall: WHITE, rc: '#4b4642', d: [0, 1, 2, 3].flatMap(e => [[e, 0, 9.2, 0, .45, '#a8342c'], [e, 1.2, 2.3, 0, 2.2, '#a8342c'], [e, 5.6, 6.7, 0, 2.2, '#a8342c']]) })), // white kiosks, red doors and plinth (723,-240)
+  { id: 333248209, h: 2.7, roof: 'gable', top: 4.3, wall: '#3a261d', rc: '#3b332f' },          // dark timber huts by the water (712,-230; 707,-198)
+  { id: 333248206, h: 2.6, roof: 'gable', top: 4.1, wall: '#3a261d', rc: '#46342c' },
+  { id: 265940290, h: 6.2, roof: 'gable', top: 8.8, wall: '#d6d4cc', rc: '#6d6a66', gable: '#3d8a80', // BIBIC I boathouse (709,-186): white with teal timber balconies
+    d: [[3, 0, 19, 2.9, 3.25, '#3d8a80'], [3, 0, 19, 4.0, 4.12, '#3d8a80'], ...Array.from({ length: 6 }, (_, i) => [3, 1 + i * 3, 2.6 + i * 3, 3.25, 5.4, '#2d3a3e']), ...Array.from({ length: 7 }, (_, i) => [3, .15 + i * 3, .35 + i * 3, 3.25, 6.2, '#3d8a80']), ...Array.from({ length: 5 }, (_, i) => [3, 1 + i * 3.7, 2.4 + i * 3.7, .6, 2.2, '#4a4f52'])] },
+  ...[[265940289, 15.6], [265940288, 16.6]].map(([id]) => ({ id, h: 12.2, roof: 'flat', wall: '#dedcd6', rc: '#6a6a68', // the white blocks behind (709,-148): dark brick ground floor, three floors with glass balconies
+    d: [6, 7, 8].flatMap(e => [[e, 0, 30, 0, 3, '#4b362c'], ...[3, 6, 9].flatMap(y => [[e, .6, 3.6, y + .2, y + 2.4, '#3d4750'], [e, 4.6, 6, y + .2, y + 2.4, '#3d4750'], [e, 0, 30, y - .12, y + .08, '#b9b6ae']])]), balcony: [[6, 3], [6, 6], [6, 9], [7, 3], [7, 6], [7, 9]] })),
+  { id: 340892431, h: 2.75, roof: 'gable', top: 3.9, wall: '#d9d2c2', rc: '#3f4347', d: [[1, 1, 4.4, 0, 2.3, '#2c2a28'], [1, 1.1, 4.3, 0, 2.2, SH], [1, 5.4, 7, 1.2, 2.4, '#2c2a28'], [1, 5.5, 6.9, 1.3, 2.3, SH]] }, // cream house with shutters (706,-87)
+  { id: 340892449, h: 4.4, roof: 'flat', wall: '#cfd0cc', rc: '#8a8a86' },                    // the white site cabin behind the wall (705,-77)
+  { id: 340892432, h: 2.5, roof: 'gable', top: 3.7, wall: '#3c2418', rc: '#33221c', d: [[1, .8, 3.8, 1, 2, '#1c1512']], sign: [[1, 2.4, 2.05, 2.8, .32, ['PALACSINTA · LÁNGOS'], '#2c1c12', '#d8b866']] }, // wooden stall (694,-5)
+  { id: 333248222, h: 6.2, roof: 'hip', top: 7.4, wall: '#dbd9d2', rc: '#2d2e30', eave: '#242527', // white house with black eaves and a balcony (685,86)
+    d: [[1, 2, 3.2, 3.3, 5.6, '#2f3438'], [1, 4.2, 5.4, 3.3, 5.6, '#2f3438'], [1, 7.5, 9, 3.3, 5.6, '#2f3438']], balcony: [[1, 3.2]] },
+  { id: 333248213, h: 12, roof: 'flat', wall: '#54433a', rc: '#47423e', d: [13, 4].flatMap(e => [3, 6, 9].map(y => [e, 0, 30, y - .1, y + .12, '#cfcabe'])).concat([13].flatMap(e => [3, 6, 9].flatMap(y => Array.from({ length: 7 }, (_, i) => [e, 1 + i * 4, 3 + i * 4, y + .3, y + 2.3, '#2f3840'])))) }, // brown four-storey block with timber slats (673,145)
+  { id: 333248212, h: 12.4, roof: 'flat', wall: '#cdbd8f', rc: '#8a867c', d: [0, 1, 2].flatMap(e => [3, 6, 9].map(y => [e, .6, 9, y + .15, y + 2.4, '#55606a'])), balcony: [[1, 3], [1, 6], [1, 9], [2, 3], [2, 6], [2, 9]] }, // yellow block with glass balconies (665,200)
+  { id: 333248229, h: 2.5, roof: 'hip', top: 3.6, wall: '#4a3428', rc: '#4e3a2e' },           // brown pavilion (657,223)
+];

@@ -1,6 +1,7 @@
 // Turns the sources of the Romai part strip (photos/part: raw OpenStreetMap data) and the readings below into src/part.json.
 // Coordinates as everywhere: metres, x east, z south. Run: node tools/build-part.mjs
 import fs from 'node:fs';
+import { HOUSES } from './part-read.mjs';
 const P = 'photos/part/', raw = JSON.parse(fs.readFileSync(P + 'osm-raw.json')), map = JSON.parse(fs.readFileSync('src/map.json'));
 const LAT = 47.5686801, LON = 19.0554418, KX = 111320 * Math.cos(LAT * Math.PI / 180), KZ = 111180, r1 = v => Math.round(v * 10) / 10;
 const xz = g => [r1((g.lon - LON) * KX), r1((LAT - g.lat) * KZ)], way = e => e.geometry.filter(Boolean).map(xz), E = raw.elements, W = E.filter(e => e.type === 'way');
@@ -27,6 +28,9 @@ const rects = (p, h) => p.slice(1).map((b, i) => { const a = p[i], L = Math.hypo
 const LINKS = [[5, [[444, 398.5], [500, 404], [544, 409], [573.1, 411]]], [5, [[456.8, 319.4], [545.1, 310], [600, 312], [644.7, 312.4]]], [6, [[487, -410], [503, -500], [511, -545], [519, -587]]], [5.5, [[519, -586.8], [600, -572], [680, -558], [741, -547], [752, -545]]]];
 const allow = [band(-620, 395, 15, z => promX(z) - 9, z => Math.min(shoreX(z) - 8, promX(z) + 27)), ...rects(prom, 7), ...LINKS.flatMap(([h, p]) => rects(p, h))];
 const bare = [band(-800, 520, 20, z => shoreX(z) - 18, z => shoreX(z) + 60)], clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
-const out = { prom, shore, roads, allow, bare, clear, solid: [] };
+// the houses: map outlines (the closing point dropped, turning so that outside is to the right of each edge) with the readings of part-read.mjs
+const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); return { ...q, p }; });
+const solid = houses.filter(h => h.roof !== 'open').map(h => h.p);
+const out = { prom, shore, roads, allow, bare, clear, houses, solid };
 fs.writeFileSync('src/part.json', JSON.stringify(out));
 console.log('promenade', prom.length, 'points', prom[0], prom.at(-1), '| shore', shore.length, '| roads', roads.length);
