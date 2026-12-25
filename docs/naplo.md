@@ -355,3 +355,7 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 ## 54. Fordított kormány az autóban (2026-12-25)
 
 - Jelzés: az autóban fordítva fordul a kormány. Új ellenőrzés: `tests/steer.mjs` (kerékpár, roller, motor, autó). Előtte 3/4 jó, az autó rossz (a kerék teteje 0,125 m-t balra ment jobbra kanyarban); a `rides.js`-ben a kormánykerék forgatásának előjele megfordítva, utána 4/4 jó. A zúzós mód ferde kormánya ugyanabba az irányba mutat, amerre a sérült autó húz.
+
+## 55. A futópálya rajza és mezője ugyanaz a vonal (2026-12-25)
+
+- Jelzés: fa és kuka az út közepén. A Vízimalom sétány parkjában a futópályát a `track.js` íves (Catmull–Rom) vonalon rajzolta, a távolságmező, a fák lerakása és az ellenőrzések viszont a töréspontos vonalat használták, ezért a kanyarokban a kettő eltért. Most mind a `TRACK.line` íves vonalat használja. Utána: a pályán nincs fa (nézetek: scratchpad `track.jpg`), a fizikai hibák száma 0. A pálya közepén álló kuka (-225, -61,8) a `things.json`-ból jön, a fotó szerint a pálya szélén van: a többi gyalogúton álló tárggyal együtt egy agent javítja.

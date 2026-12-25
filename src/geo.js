@@ -1,4 +1,5 @@
 // Map data, distance fields and road graph. Everything else asks this module "what is here?".
+import { CatmullRomCurve3, Vector3 } from 'three';
 import streets_ from './streets.json';
 import roadfit from './roadfit.json';
 import fenceLines from './fences.json';
@@ -23,7 +24,7 @@ const within = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 2; i
 // the running track of the park, traced on the photos: its line replaces two mapped footpaths that only follow it roughly
 export const TRACK = { w: 2.3, p: [[-236, -45], [-232, -52], [-227.5, -58], [-221.5, -69], [-216, -76], [-209, -81.7], [-200, -87], [-190, -92.5], [-180, -97], [-170, -100], [-160, -100.5], [-151, -99.5], [-140, -102.5], [-132, -105], [-120, -108], [-113, -113], [-108, -122], [-105, -129], [-100.5, -133], [-97.6, -130], [-97.6, -120], [-99, -111], [-102.5, -105], [-108, -102], [-120, -101.5], [-129, -103.8]],
   dark: [[-226, -59.5, 3.2], [-155, -100, 9]], stairs: [-147, -113.2, -149, -106.4] };
-{ const first = r => Math.round(r.p[0]) + ',' + Math.round(r.p[1]) + ',' + Math.round(r.p.at(-2)) + ',' + Math.round(r.p.at(-1)); map.roads = map.roads.filter(r => !['-236,-45,-213,-90', '-151,-102,-93,-150'].includes(first(r))); map.roads.push({ k: 'footway', w: TRACK.w, p: TRACK.p.flat() }, { k: 'footway', w: 2, p: [-93, -147, -95.5, -141, -100.5, -133] }, { k: 'footway', w: 2, p: [-96, -98, -99, -101, -104, -103.6] }); }
+{ const first = r => Math.round(r.p[0]) + ',' + Math.round(r.p[1]) + ',' + Math.round(r.p.at(-2)) + ',' + Math.round(r.p.at(-1)); map.roads = map.roads.filter(r => !['-236,-45,-213,-90', '-151,-102,-93,-150'].includes(first(r))); TRACK.line = new CatmullRomCurve3(TRACK.p.map(([x, z]) => new Vector3(x, 0, z)), false, 'centripetal').getSpacedPoints(600).map(v => [v.x, v.z]); /* the track as it is drawn (track.js): the field, the checks and the planting follow the same curve, not the corners it was traced by */ map.roads.push({ k: 'footway', w: TRACK.w, p: TRACK.line.flat() }, { k: 'footway', w: 2, p: [-93, -147, -95.5, -141, -100.5, -133] }, { k: 'footway', w: 2, p: [-96, -98, -99, -101, -104, -103.6] }); }
 for (const st of streets_) { // streets measured from the photos (tools/streets.py): the line, the widths, the pavement behind the kerb
   const to = new Map(st.move.map(([a, b, c, d]) => [a + ',' + b, [c, d]])), no = new Set([...st.drop, ...st.side].map(q => q.join())), old = map.roads.findIndex(r => r.n === st.n), { p: _, w: __, ...rest } = map.roads[old]; map.roads.splice(old, 1);
   for (const r of [...map.roads]) { let hit = 0; for (let i = 0; i < r.p.length; i += 2) if (no.has(r.p[i] + ',' + r.p[i + 1])) hit++;

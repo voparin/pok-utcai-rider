@@ -5,7 +5,7 @@ const V = (x, y, z) => new T.Vector3(x, y, z);
 const X0 = -245, Z0 = -140, W = 156, H = 100, K = 8; let map;
 // painted into the ground itself (ground.js), so it lies on the mound without gaps
 export const trackArea = new T.Vector4(X0, Z0, W, H);
-export function trackMap() { if (map) return map; const c = document.createElement('canvas'); c.width = W * K; c.height = H * K; const g = c.getContext('2d'), q = new T.CatmullRomCurve3(TRACK.p.map(([x, z]) => V(x, 0, z)), false, 'centripetal').getSpacedPoints(600); g.scale(K, K); g.translate(-X0, -Z0); g.lineJoin = 'round';
+export function trackMap() { if (map) return map; const c = document.createElement('canvas'); c.width = W * K; c.height = H * K; const g = c.getContext('2d'), q = TRACK.line.map(([x, z]) => V(x, 0, z)); g.scale(K, K); g.translate(-X0, -Z0); g.lineJoin = 'round';
   const line = (w, col) => { g.beginPath(); for (const v of q) g.lineTo(v.x, v.z); g.lineWidth = w; g.strokeStyle = col; g.stroke(); }; line(TRACK.w + .2, '#b4b3ad'); line(TRACK.w, '#b98f52');
   for (const [x, z, r] of TRACK.dark) { g.save(); g.beginPath(); g.arc(x, z, r, 0, 7); g.clip(); line(TRACK.w, '#3b3e42'); g.restore(); }
   map = new T.CanvasTexture(c); map.flipY = false; map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; return map; }
