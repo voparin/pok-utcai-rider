@@ -5,7 +5,8 @@ import * as T from 'three';
 import { photo } from './photos.js';
 import { uLitter } from './season.js';
 import TREES from './trees.json';
-import { HILLS, MOUNDS } from './terrain.js';
+import { HILLS, MOUNDS, shoreX } from './terrain.js';
+import PART from './part.json';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { A, B, N, NX, SIZE, SIZE_X, OX, OZ, map, pts, road, path, parking, DRIVE, rng, mobile, polySD } from './geo.js'; import { all } from './streets/index.js';
 const field = d => { const t = new T.DataTexture(d, NX, N); t.magFilter = T.LinearFilter; t.minFilter = T.LinearFilter; t.needsUpdate = true; return t; };
@@ -30,10 +31,14 @@ vec4 leaves(vec2 p, float dens, float far){ float best=0.; vec3 c=vec3(0.);
 // The height of the ground as it is drawn: the flat triangle of the mesh under (x, z). Between the vertices, metres apart, it can lie
 // well above or below height(), which buries or floats anything that has to sit exactly on the snow (the sled).
 let gridX, gridZ;
+// On the Danube bank the columns of the mesh lean with the water line, so that the foot and the top of the bank stay along mesh lines: column r stands at x = r + lean(r) * (shoreX(z) - 735).
+const LEAN = [[505, 0], [650, 1], [760, 1], [1000, 0]], lean = r => { if (r <= 505 || r >= 1000) return 0; let i = 1; while (r > LEAN[i][0]) i++; const [a, b] = [LEAN[i - 1], LEAN[i]]; return a[1] + (b[1] - a[1]) * (r - a[0]) / (b[0] - a[0]); };
+const unlean = (x, sh) => { if (x <= 505 || x >= 1000) return x; let i = 1; while (i < 3 && x > LEAN[i][0] + LEAN[i][1] * sh) i++; const [a, b] = [LEAN[i - 1], LEAN[i]], A = a[0] + a[1] * sh, B = b[0] + b[1] * sh; return a[0] + (b[0] - a[0]) * (x - A) / (B - A); };
 const cell = (L, v) => { let a = 0, b = L.length - 1; while (b - a > 1) { const m = a + b >> 1; if (L[m] > v) b = m; else a = m; } return a; };
 export function drawn(x, z) {
-  const i = cell(gridX, x), j = cell(gridZ, z), x0 = gridX[i], x1 = gridX[i + 1], z0 = gridZ[j], z1 = gridZ[j + 1], u = (x - x0) / (x1 - x0), v = (z - z0) / (z1 - z0), a = height(x0, z0), c = height(x1, z1);
-  if (v >= u) { const b = height(x0, z1); return a + (b - a) * v + (c - b) * u; } const b = height(x1, z0); return a + (b - a) * u + (c - b) * v;
+  const j = cell(gridZ, z), z0 = gridZ[j], z1 = gridZ[j + 1], v = (z - z0) / (z1 - z0), s0 = shoreX(z0) - 735, s1 = shoreX(z1) - 735, r = unlean(x, s0 + (s1 - s0) * v), i = cell(gridX, r), x0 = gridX[i], x1 = gridX[i + 1], u = (r - x0) / (x1 - x0);
+  const h = (q, zz, sh) => height(q + lean(q) * sh, zz), a = h(x0, z0, s0), c = h(x1, z1, s1);
+  if (v >= u) { const b = h(x0, z1, s1); return a + (b - a) * v + (c - b) * u; } const b = h(x1, z0, s0); return a + (b - a) * u + (c - b) * v;
 }
 export function createGround(scene, noise) {
   uFields.fA.value = field(A); uFields.fB.value = field(B);
@@ -88,8 +93,8 @@ gB=mix(.42,1.,smoothstep(-.1,2.6,a.w)); col*=gB; diffuseColor.rgb=col;`)
   };
   // the mounds with a measured foot: mesh lines every 2 m over their whole extent, or the flat triangles cut off tops and fill hollows (up to 1 m)
   const ext = { x: [], z: [] }; { const B = MOUNDS.map(() => [1e9, -1e9, 1e9, -1e9]), H = q => (x, z) => q.e.every(([X, Z, nx, nz]) => (x - X) * nx + (z - Z) * nz > 0); MOUNDS.forEach((q, n) => { const f = H(q), b = B[n]; for (let x = -680; x < 600; x += 2) for (let z = -660; z < 620; z += 2) if (f(x, z)) { b[0] = Math.min(b[0], x); b[1] = Math.max(b[1], x); b[2] = Math.min(b[2], z); b[3] = Math.max(b[3], z); } for (let v = b[0] - 2; v <= b[1] + 2; v += 2) ext.x.push(v); for (let v = b[2] - 2; v <= b[3] + 2; v += 2) ext.z.push(v); }); }
-  const line = (a, b) => { const o = [a - 1900]; for (let v = a; v <= b; v += 10) o.push(v); o.push(b + 1900); return o; }, fine = (L, k) => [...new Set([...L, ...ext[k], ...HILLS.flatMap(q => { const o = [], n = Math.ceil(q.r / 2.5); for (let i = -n; i <= n; i++) o.push(Math.round((q[k] + i * 2.5) * 10) / 10); return o; }), ...(k === 'x' ? Array.from({ length: 111 }, (_, i) => -72 + i * 2.5).concat(Array.from({ length: 145 }, (_, i) => 500 + i * 2.5)) /* the Danube bank */ : Array.from({ length: 53 }, (_, i) => 180 + i).concat(Array.from({ length: 24 }, (_, i) => -800 + i * 10)))])].sort((a, b) => a - b), X = fine(line(-700, 700), 'x'), Z = fine(line(-560, 560), 'z'), P = [], Nn = [], I = [];
-  Z.forEach((z, j) => X.forEach((x, i) => { P.push(x, 0, z); Nn.push(0, 1, 0); if (i && j) { const e = j * X.length + i, u = e - X.length; I.push(u - 1, e - 1, e, u - 1, e, u); } }));
+  const line = (a, b) => { const o = [a - 1900]; for (let v = a; v <= b; v += 10) o.push(v); o.push(b + 1900); return o; }, fine = (L, k) => [...new Set([...L, ...ext[k], ...HILLS.flatMap(q => { const o = [], n = Math.ceil(q.r / 2.5); for (let i = -n; i <= n; i++) o.push(Math.round((q[k] + i * 2.5) * 10) / 10); return o; }), ...(k === 'x' ? Array.from({ length: 111 }, (_, i) => -72 + i * 2.5).concat([505, 715, 722, 733, 747, 760, 1000], Array.from({ length: 21 }, (_, i) => 650 + i * 5)) /* the Danube bank */ : Array.from({ length: 53 }, (_, i) => 180 + i).concat(Array.from({ length: 24 }, (_, i) => -800 + i * 10), PART.shore.map(q => q[1])))])].sort((a, b) => a - b), X = fine(line(-700, 700), 'x'), Z = fine(line(-560, 560), 'z'), P = [], Nn = [], I = [];
+  Z.forEach((z, j) => X.forEach((x, i) => { P.push(x + lean(x) * (shoreX(z) - 735), 0, z); Nn.push(0, 1, 0); if (i && j) { const e = j * X.length + i, u = e - X.length; I.push(u - 1, e - 1, e, u - 1, e, u); } }));
   gridX = X; gridZ = Z;
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(Nn, 3)); g.setIndex(I); const m = new T.Mesh(g, mat); m.receiveShadow = true; scene.add(m);
   kerbsAndPaint(scene);

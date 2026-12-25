@@ -231,6 +231,9 @@ export const noCars = (x, z) => x > 11 && x < 91 && z > 77 && z < 131 && polySD(
 const cells = new Map(), CS = 8;
 export const placed = []; // [kind, x, z, radius of the lowest foliage or heading]: what the reality checks look at
 export function addObstacle(x, z, r, kind) { const k = Math.floor(x / CS) + ',' + Math.floor(z / CS); if (!cells.has(k)) cells.set(k, []); cells.get(k).push({ x, z, r, kind }); }
+// a plant taken out again: its obstacle and its entry in `placed` go with it
+export function unplace(x, z) { const same = q => Math.abs(q.x - x) < .01 && Math.abs(q.z - z) < .01 && (q.kind === 'tree' || q.kind === 'bush'), c = cells.get(Math.floor(x / CS) + ',' + Math.floor(z / CS)); if (c) for (let i = c.length - 1; i >= 0; i--) if (same(c[i])) c.splice(i, 1);
+  for (let i = placed.length - 1; i >= 0; i--) if (placed[i][1] === x && placed[i][2] === z && (placed[i][0] === 'tree' || placed[i][0] === 'bush')) placed.splice(i, 1); }
 export function obstacles(x, z) { const o = [], i = Math.floor(x / CS), j = Math.floor(z / CS); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const c = cells.get((i + a) + ',' + (j + b)); if (c) o.push(...c); } return o; }
 
 // The Romai part lies outside BOUNDS: there one may go only inside these polygons (the promenade up to the water's edge and the streets that lead to it)

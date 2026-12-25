@@ -1,7 +1,7 @@
 import { bankY } from './bank.js'; import { height } from './terrain.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { track, map, pts, rng, isGrass, isGrassOld, road, path, bld, placed, wood, pitch, play, dirt, parking, addObstacle, mobile, BOUNDS, OX, OZ, allowed, polySD } from './geo.js';
+import { track, map, pts, rng, isGrass, isGrassOld, road, path, bld, placed, wood, pitch, play, dirt, parking, addObstacle, unplace, mobile, BOUNDS, OX, OZ, allowed, polySD } from './geo.js';
 import { barkTex, canvas } from './textures.js';
 import { uLitter } from './season.js';
 import { photo } from './photos.js';
@@ -90,8 +90,8 @@ export function createNature(scene) {
   for (let i = 0; i < (mobile ? 1500 : 4200); i++) { const x = BOUNDS.x0 + r() * (BOUNDS.x1 - BOUNDS.x0), z = BOUNDS.z0 + r() * (BOUNDS.z1 - BOUNDS.z0), b = bld(x, z); if (!(x > -558 && x < 518 && z > -468 && z < 388) && isGrassOld(x, z, .9) && b > 1.1 && ((b < 3 && r() < .5) || wood(x, z) < 0 || r() < .02) && !(x < -485 && z < 250)) put(b > 2.6 && r() < .22 ? 'juniper' : 'bush', x, z, .6 + r() * .9); }
   // The Romai part (docs/naplo.md 61): nothing placed by rule stays there; what stands is what was marked on the panoramas. Height and crown follow the trunk's width: not measured.
   // (and what the dice put where one of the part's streets now runs goes too)
-  const inPart = t => PART.clear.some(p => polySD(p, t.x, t.z) < 0) || isGrassOld(t.x, t.z, 0) && !isGrass(t.x, t.z, 0);
-  for (const k in T_) T_[k] = T_[k].filter(t => !inPart(t));
+  const inPart = t => PART.clear.some(p => polySD(p, t.x, t.z) < 0) || isGrassOld(t.x, t.z, .6) && !isGrass(t.x, t.z, .6);
+  for (const k in T_) T_[k] = T_[k].filter(t => !inPart(t) || void unplace(t.x, t.z));
   const plant = (k, x, z, s) => { const wk = (x, z) => Math.min(path(x, z), road(x, z)), need = SPEC[k].h ? SPEC[k].trunk * s + .3 : SPEC[k].rx * s + .1; for (let i = 0; i < 14 && wk(x, z) < need; i++) { const gx = wk(x + .3, z) - wk(x - .3, z), gz = wk(x, z + .3) - wk(x, z - .3), l = Math.hypot(gx, gz) || 1; x += gx / l * .25; z += gz / l * .25; } if (wk(x, z) >= need - .15 && bld(x, z) > .5) put(k, x, z, s); };
   cur = 1;
   for (const q of PT.things) { const w = Math.min(1.1, q.w || .4);

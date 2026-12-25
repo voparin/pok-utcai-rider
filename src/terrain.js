@@ -20,7 +20,7 @@ export function low(x, z) { if (x < -72 || x > 204 || z < 170 || z > 335) return
 // Heights (y of the model): the promenade is level at L (the public elevation data is level along it); the water stands 2.4 m below it, read off the water's edge in the photos (+-0.7 m).
 export const PART_LEVEL = -1.8, WATER = PART_LEVEL - 2.4;
 const PROF = [[-12, -4.6], [2, -2.55], [13, -1.9], [20, 0]];   // [metres west of the shore line, height relative to the promenade]
-const SH = PART.shore, shoreX = z => { let x = SH[0][0]; for (let i = 1; i < SH.length; i++) x += (SH[i][0] - SH[i - 1][0]) * cl((z - SH[i - 1][1]) / (SH[i][1] - SH[i - 1][1]), 0, 1); return x; };
+const SH = PART.shore; export const shoreX = z => { let x = SH[0][0]; for (let i = 1; i < SH.length; i++) x += (SH[i][0] - SH[i - 1][0]) * cl((z - SH[i - 1][1]) / (SH[i][1] - SH[i - 1][1]), 0, 1); return x; };
 const prof = d => { let y = PART_LEVEL + PROF[0][1]; for (let i = 1; i < PROF.length; i++) y += (PROF[i][1] - PROF[i - 1][1]) * cl((d - PROF[i - 1][0]) / (PROF[i][0] - PROF[i - 1][0]), 0, 1); return y; };
 export const shoreDist = (x, z) => shoreX(z) - x;
 const bank = (x, z, s) => { if (x <= 505) return s; const d = shoreX(z) - x, w = ss(505, 575, x) * (1 - ss(75, 130, d)); return s + (prof(d) - s) * w; };
