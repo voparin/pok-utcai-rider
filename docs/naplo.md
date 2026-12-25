@@ -279,3 +279,9 @@ Közös hibák, amelyek közben kiderültek, és az egész telepre javítva vann
 ## 46. Évszakok (2026-12-25)
 
 Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként vegyesen sárga, narancs, vörös, olajzöld); a falra futó zöld növények faja (mind vadszőlőnek véve, csak a 146-os ház déli harmadánál van rá feljegyzés); cseresznyefa a fajlistában nincs; a bokrok lombhullató vagy örökzöld volta (mind lombhullatónak véve, a boróka kivételével). Az őszi, téli és tavaszi színeket nem vetettük össze fotóval. A `src/streets/` saját, kézzel épített növényei (nád, kardlevelűek, gazok) nem változnak az évszakkal, csak a hó ül meg rajtuk.
+
+## 47. Indulási nézet (2026-12-25)
+
+- Felhasználói jelzés (képpel): motorral indulva egy szürke, bordás forma takarja a képet; gyalog, babakocsival, biciklivel és rollerrel egy kék, fényes felület. Ok: a betöltéskori bemelegítés mind a 9 járművet láthatóra építette, és az első módváltásig egymásra rajzolva maradtak; a Római téri kezdőpont tető alatt volt. Javítva (`src/bike.js`, `src/main.js`, `src/game.js`).
+- Új teszt: `tests/spawn.mjs` (9 mód, kezdőpont és 11 ugráspont). Előtte 108-ból 108 indulás takart, utána 0. Kiadási ellenőrzés: fizikai hiba 0, a pontszámok változatlanok (greenery low 47,1, növényzet 73,0, épület 53,9, égbolt 49,5, talaj 81,4). Startup, visszapillantó, játékdobás, évszak: OK.
+- A `spawn.mjs` más tesztekkel párhuzamosan futtatva túllépi a 30 mp-es határt (TimeoutError); egyedül futtatva átment.
