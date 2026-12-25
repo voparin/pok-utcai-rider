@@ -410,6 +410,30 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Új teszt: `tests/orbit.mjs`. A kétujjas csippentést nem próbáltam telefonon, és teszt sincs rá.
 - Kapu: 0 fizikai hiba, pontszámok változatlanok.
 
+## 61. Római part (2026-12-25)
+
+A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m), összekötve a lakóteleppel a Nánási úttól, a Nánási közön és a töltés alatti úton.
+
+**Keret.** A mező 3072×3072-ről 3600×3072-re nőtt (mobilon 2048 → 2400). A BOUNDS nem változott; a sávban csak a `PART.allow` sokszögeiben lehet járni. A terep kapott egy külön partrézsű-tagot (terrain.js), ami a régi lakótelepen nulla. A talajháló oszlopai a parton a vízvonallal dőlnek, hogy a rézsű törései hálóvonalra essenek.
+
+**Források és módszer.** Térkép (photos/part/osm-raw.json), 298 körpanoráma, 350 sík fotó. Házak: leolvasás a kiterített falakról (tools/partwalls.py → tools/part-read.mjs). Fák, oszlopok, padok, táblák, kerítések: talppontok a kiterített panorámákon (tools/partstrip.py, tools/part-marks.txt → tools/part-things.py). Utak szélessége és burkolata: felülnézet (tools/partview.py).
+
+**Számok.** 34 ház, 11 móló, 4 sólya, 8 térképi kerítés; 363 jelölés → 332 tárgy (114 lombos fa, 9 nyár, 5 fűz, 3 tűlevelű, 67 bokor, 37 oszlop, 18 kuka, 13 pad, 9 lámpa, 8 tábla, a többi egyedi); 26 jelölt kerítés- és falvonal, 351 m.
+
+**Pontosság (becslés, nem mérés független alappal).** Jelölt tárgy helye ±0,5–2 m (24 m-nél messzebbi jelölés kimarad); falmagasság ±0,3 m; útszél ±0,5 m; vízszint a sétány alatt 2,4 m, ±0,7 m; híd ±1,5 m. A térkép helyenként 2–3 m-t téved, ott a fotó döntött.
+
+**Csak térképről.** z < −630 (északi vég) és z > 378 (déli vég) burkolata; a mólók; a meg nem jelölt kerítések; a túlsó part csak sziluett.
+
+**Nem mértük.** Fák magassága és koronája (a törzsvastagságból számolt); a terep méteres részletei (durva nyilvános magasságadat); téli, lombtalan összevetés (a fotók decemberiek).
+
+**Próbák.** physical 0 hiba (a „rajzolt talaj elter” szabály a sávra is fut: x 500…820, z −640…420); part.mjs: hat útvonal elakadás nélkül, 104 nekifutás a folyónak, a legközelebbi 5,3 m-re a víztől, JS és shader magasság eltérése 0, a talajra fektetett csíkok 232 896 pontjából 0 van a talaj alatt; doors, steer, outside, tracks, orbit, sled, startup rendben.
+
+**Ára (a mainhez mérve).** Fájl 4989 → 5085 kB (gzip 2669 → 2696). Talajháló 225 702 → 232 062 háromszög. Indulás asztali gépen nem mérhetően lassabb (7,7–9,4 s mindkettőn), mobil-emulációban kb. +0,4–0,6 s; memória +5 MB heap, +32 MB (mobilon +20 MB) puffer. Képkocka a sávon 16,7 ms (vsync-korlátos mérés).
+
+**Régi lakótelep.** A kerítések (2201) és 12 636 magasságpont azonos; a BOUNDS-on belül minden elhelyezett és ültetett tárgy azonos. A BOUNDS-on kívül, az új utcák helyén 19 növény kimaradt, 1 új.
+
+**Javított saját hibák.** Az új utcák eltolták a régi lakótelep növényeit (isGrassOld); a kivett növény akadálya ott maradt (unplace); a parti utak a rézsű pereme alá süllyedtek, és a térképi burkolat aszfaltcsíkként látszott a kavics mellett.
+
 ## 62. Szánkó a babakocsi helyett (2026-12-25)
 
 - **Kérés:** babakocsi helyett szánkóval közlekedés. A babakocsi mód kikerült; a szánkó (ródli: két hajlított fatalp vassal, léces ülés, húzókötél) a helyén van (második gomb, 2-es billentyű). A tárolt „babakocsi” beállítás nem rontja el az indulást: biciklivel indul. A módgomboknak a játékban nincs ikonja, ezért a szánkónak sincs.
