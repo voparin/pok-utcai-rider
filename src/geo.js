@@ -173,17 +173,30 @@ function stampPoly(buf, ch, p) {
 }
 const PAVED = new Set(['footway', 'pedestrian', 'cycleway', 'steps']);
 export function buildFields() {
-  for (const r of map.roads) {
+  const lay = part => { for (const r of map.roads) { if (!!r.part !== part) continue;
     const p = pts(r.p), [b, c] = DRIVE.has(r.k) ? [A, 0] : PAVED.has(r.k) ? [A, 1] : [A, 2];
     for (let i = 1; i < p.length; i++) stampSeg(b, c, ...p[i - 1], ...p[i], r.w / 2);
-  }
+  } };
+  lay(false);
   const ch = { parking: 0, pitch: 1, play: 2, wood: 3 };
   for (const a of map.areas) { const p = pts(a.p); if (a.k === 'plaza') stampPoly(A, 1, p); else if (a.k in ch) stampPoly(B, ch[a.k], p); }
   for (const p of all('asphalt')) stampPoly(A, 0, pts(p)); // mouths of junctions wider than the two lanes that meet there
   for (const [x, z, r] of [[6.6, -188.6, 1.3], [17.6, -179.4, 1.5], [11.6, -175.6, 1.3], [...onL(265.5, 11), 1.5], ...all('earth')]) for (let j = Math.floor((z - r - 2 - OZ) / PX); j < (z + r + 2 - OZ) / PX; j++) for (let i = Math.floor((x - r - 2 - OX) / PX); i < (x + r + 2 - OX) / PX; i++) { const k = (j * NX + i) * 4 + 1; A[k] = Math.max(A[k], enc(r - Math.hypot(OX + (i + .5) * PX - x, OZ + (j + .5) * PX - z))); } // earth round the trees of the school yard, and round the golden rain tree among the pavers of Lőpormalom utca (photo -13,170)
   for (const b of map.b) { b.poly = pts(b.p); if (b.k !== 'roof') stampPoly(A, 3, b.poly); }
   for (const p of PART.solid || []) stampPoly(A, 3, p);          // Romai part: its own houses
+  // the streets of the Romai part last, after a copy of what was there without them (isGrassOld)
+  for (let j = 0; j < N; j++) kept.set(A.subarray((j * NX + W0) * 4, (j * NX + W1) * 4), j * (W1 - W0) * 4);
+  lay(true);
   for (const p of PART.bare || []) stampPoly(B, 2, p);           // sand, water and trodden earth: no grass grows there
+}
+// isGrass as it was before the Romai part's streets were painted: src/nature.js throws its dice by it, so the plants of the estate stay where they were
+const W0 = Math.floor((370 - OX) / PX), W1 = Math.ceil((600 - OX) / PX), kept = new Uint8Array((W1 - W0) * N * 4);
+export function isGrassOld(x, z, m = 0) {
+  const i = Math.floor((x - OX) / PX - .5), j = Math.floor((z - OZ) / PX - .5);
+  if (i < W0 || i >= W1 - 1 || j < 0 || j >= N - 1) return isGrass(x, z, m);
+  const u = (x - OX) / PX - .5 - i, v = (z - OZ) / PX - .5 - j, w = (W1 - W0) * 4;
+  for (let c = 0; c < 3; c++) { const k = (j * (W1 - W0) + i - W0) * 4 + c; if ((((kept[k] * (1 - u) + kept[k + 4] * u) * (1 - v) + (kept[k + w] * (1 - u) + kept[k + w + 4] * u) * v) / 255 * 2 - 1) * RANGE <= m) return false; }
+  return parking(x, z) > m && pitch(x, z) > m && play(x, z) > m;
 }
 // Signed distance (m, clamped to ±4) to a surface; negative means inside.
 export function sd(buf, ch, x, z) {
