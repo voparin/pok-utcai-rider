@@ -16,7 +16,7 @@ const MODELS = [
   { L: 4.45, W: 1.82, hood: 1.06, H: 1.64, cab: [1.42, .42, -1.7, -2.12], tail: 1.12 },   // family van
 ];
 const lerp = (a, b, t) => a + (b - a) * t;
-function carGeo(m, lo) { // one smooth lofted shell; glass, lamps and seams are drawn on it by the shader below
+function carGeo(m, lo, own) { // one smooth lofted shell; glass, lamps and seams are drawn on it by the shader below
   const h = m.L / 2, wz = h * .62, wr = .32, [c0, c1, c2, c3] = m.cab, Y0 = .2, key = [[-h, m.tail - .34], [-h + .07, m.tail - .08], [-h + .2, m.tail], [c3, m.tail + .01], [c2, m.H - .02], [(c1 + c2) / 2, m.H + .015], [c1, m.H - .03], [c0, m.hood + .01], [h - .55, m.hood - .06], [h - .16, m.hood - .17], [h - .04, m.hood - .27], [h, m.hood - .38]].sort((a, b) => a[0] - b[0]);
   const raw = z => { let i = 1; while (i < key.length - 1 && key[i][0] < z) i++; const [a, b] = [key[i - 1], key[i]]; return lerp(a[1], b[1], Math.max(0, Math.min(1, (z - a[0]) / (b[0] - a[0] || 1)))); };
   const top = z => { let s = 0; for (let k = -3; k <= 3; k++) s += raw(Math.max(-h, Math.min(h, z + k * .035))); return s / 7; }, belt = m.hood - .02;
@@ -28,7 +28,7 @@ function carGeo(m, lo) { // one smooth lofted shell; glass, lamps and seams are 
   const strip = g => { const n = g.index ? g.toNonIndexed() : g; n.deleteAttribute('uv'); return n; }, W = m.W, D = [], c = (g, k) => D.push(tint(g, k)), cy = (r, w, x, z, s) => new T.CylinderGeometry(r, r, w, s).rotateZ(Math.PI / 2).translate(x, wr, z);
   if (lo) for (const x of [-1, 1]) for (const z of [-wz, wz]) { c(cy(wr, .2, x * (W / 2 - .1), z, 10), '#121214'); c(cy(wr * .62, .21, x * (W / 2 - .1), z, 8), '#7d8184'); }
   else for (const x of [-1, 1]) for (const z of [-wz, wz]) { const X = x * (W / 2 - .1); c(cy(wr, .2, X, z, mobile ? 12 : 18), '#121214'); c(cy(wr * .7, .205, X, z, 14), '#9a9ea1'); c(cy(wr * .6, .208, X, z, 14), '#2a2c2e'); for (let k = 0; k < 5; k++) c(box(.212, .05, wr * .62, 0, 0, wr * .33).rotateX(k * 1.2566 + z).translate(X, wr, z), '#a9adb0'); c(cy(.05, .216, X, z, 10), '#8d9194'); }
-  for (const x of [-1, 1]) c(new T.SphereGeometry(.1, 10, 8).scale(.9, .7, .6).translate(x * (W / 2 + .05), belt + .1, c0 - .32), '#17191b'); c(box(.5, .11, .02, 0, .42, h + .075), '#eef0ee'); c(box(.5, .11, .02, 0, m.van ? .6 : .66, -h - .055), '#eef0ee'); c(box(W * .8, .1, m.L * .9, 0, .2, 0), '#0c0d0e');
+  if (!own) for (const x of [-1, 1]) c(new T.SphereGeometry(.1, 10, 8).scale(.9, .7, .6).translate(x * (W / 2 + .05), belt + .1, c0 - .32), '#17191b'); c(box(.5, .11, .02, 0, .42, h + .075), '#eef0ee'); c(box(.5, .11, .02, 0, m.van ? .6 : .66, -h - .055), '#eef0ee'); c(box(W * .8, .1, m.L * .9, 0, .2, 0), '#0c0d0e');
   return [paint, mergeGeometries(D.map(strip))];
 }
 function carPaint(m, base) { // which part of the shell is glass, lamp, tyre arch or sheet metal, decided per pixel
@@ -56,6 +56,13 @@ bc=mix(bc,vec3(.13,.145,.155),hl); bc=mix(bc,vec3(.75,.8,.84),max(lamp,day)); bc
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=1.-cD;\n#endif');
   };
   M.customProgramCacheKey = () => 'car' + MODELS.indexOf(m); return M;
+}
+// the player's own car seen from outside (key C): the hatchback's shell in its blue, ride frame (-z forward), its nose where the bonnet
+// inside ends; the wing mirrors are the ride's own, so that a crash can tear them off
+export function carShell(colour) {
+  const m = MODELS[0], [shell, parts] = carGeo(m, false, true), pm = carPaint(m, new T.MeshPhysicalMaterial({ roughness: .42, metalness: .3, clearcoat: 1, clearcoatRoughness: .05 })), g = new T.Group();
+  pm.color.set(colour); g.add(new T.Mesh(shell, pm), new T.Mesh(parts, new T.MeshStandardMaterial({ vertexColors: true, roughness: .22, metalness: .1 })));
+  g.name = 'shell'; g.rotation.y = Math.PI; g.position.z = m.L / 2 - 2.15; g.traverse(o => { o.castShadow = o.receiveShadow = !!o.isMesh; }); return g;
 }
 const PAINT = ['#b4b8bb', '#b4b8bb', '#c6c9ca', '#83888b', '#5a5f63', '#5a5f63', '#eeeeeb', '#eeeeeb', '#e6e6e3', '#eeeeeb', '#15171a', '#15171a', '#1c1e21', '#1b2a46', '#1b2a46', '#3b6ea5', '#7a1518', '#b3221f', '#b3221f', '#8c8272', '#c8501f', '#1d4a48', '#e2ab12']; // roughly the mix parked on the estate in 2026
 export function createTraffic(scene) {

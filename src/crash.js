@@ -69,6 +69,8 @@ export function createCrash(scene, bike) {
   // cracks in the windscreen of the car: a sheet in the frame between the two front pillars, drawn on as the blows add up
   const [cc, cg] = canvas(1024, 512), ct = tex(cc), screen = new T.Mesh(new T.BufferGeometry(), new T.MeshBasicMaterial({ map: ct, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false }));
   screen.geometry.setAttribute('position', new T.Float32BufferAttribute([-.77, .955, -1.015, .77, .955, -1.015, -.62, 1.425, -.33, .62, 1.425, -.33], 3)); screen.geometry.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 1, 1], 2)); screen.geometry.setIndex([0, 1, 2, 1, 3, 2]); screen.name = 'cracks'; screen.visible = false;
+  // the same cracks on the outer shell's windscreen, seen from outside (key C; bike.js shows it only there)
+  { const o = new T.Mesh(new T.BufferGeometry(), screen.material); o.geometry.setAttribute('position', new T.Float32BufferAttribute([-.74, 1.045, -1.255, .74, 1.045, -1.255, -.58, 1.485, -.455, .58, 1.485, -.455], 3)); o.geometry.setAttribute('uv', screen.geometry.attributes.uv); o.geometry.setIndex([0, 1, 2, 1, 3, 2]); o.name = 'cracks-out'; o.visible = false; screen.add(o); }
   bike.build('car').g.add(screen); standalone(screen);
   const crack = (u, v, k) => {
     const x = u * 1024, y = (1 - v) * 512, R = 90 + k * 520, N = Math.round(9 + k * 16), A = []; cg.lineCap = 'round';

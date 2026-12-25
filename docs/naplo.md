@@ -370,3 +370,13 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Kivételek: `tools/onpath-ok.json`, 166 bejegyzés (tárgy 61, építmény 35, fatörzs 70), ebből 36 `eldontetlen`. A fatörzsek többsége a sétány szélén áll, csak a törzs széle lóg be; a lapok 5–18 m-ről készültek, a törzs helyét deciméterre nem igazolják.
 - A barna csőkorlátot a képernyőkép helye nélkül nem sikerült azonosítani: a keresés nem talált a járdát keresztező barna csőkorlátot. A -19,157 körüli rozsdás korlát a fotón is az ágyás szélén áll.
 - Nem futott: `tools/compare.py` (a növényzet pontja ellenőrizetlen), `tools/release-check.sh`.
+
+## 57. Külső nézet (C) (2026-12-25)
+
+- A C billentyű átvált egy járművet követő, mögötte és fölötte haladó kamerára, és vissza. Gyalog is működik. A szünet képernyőn szerepel, a G (zúzós mód) továbbra is rejtett.
+- Kívülről a vezető feje is látszik: bőrszínű, motoron sötét bukósisak. Belső nézetben továbbra is csak árnyékot vet.
+- Az autónak eddig csak utastere volt, ahogy a vezetőülésből látszik. Kívülre a parkoló autók ferdehátú karosszériája került a játékos kék színében (`carShell`, `src/traffic.js`). Ez is behorpad ütközéskor, a szélvédő repedése a héj szélvédőjén is megjelenik. Külső nézetben az utastér rejtve van, mert átütne a héjon.
+- Ha fal van a jármű mögött, a kamera nem jön 3,4 m-nél (két keréken 1,7 m-nél) közelebb, inkább megemelkedik.
+- Új teszt: `tests/outside.mjs` (öt mód ki- és vissza, ütközés kívülről). Rendben: outside, startup, steer, crash, mirrors.
+- Nem a valóságból mért: a játékos autója nem egy konkrét lakótelepi autó; a ferdehátú forma a forgalmi modellekből jön.
+- Kapu: 0 fizikai hiba, pontszámok változatlanok (növényzet 74,3, épület 54,3, égbolt 50,4, talaj 81,4, szemmagasság alatti zöld 47,2).
