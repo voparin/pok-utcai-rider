@@ -351,3 +351,7 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Eredmény két 20-as próbán (odébb tolt fák és megtartott mért fák): mindkettőben 1 fa lett meghatározva. A megtartott fák felénél (11/20) nincs eredeti panoráma a közelben (a 14 ezerből kb. 10,7 ezer van meg nagy felbontásban), a többinél a felismerő a fotók kb. harmadán-felén találja meg a törzset, így ritkán jön ki 3 egyező nézet. Fánként kb. 12 s.
 - A megtalált fa (1910) 3,5 m-re van a mért helytől, és a kivágás közepén valóban törzs áll, de egy esetből nem lehet általánosítani. A módszer így nem éri meg a gépidőt; a játék nem változott.
 - Ami még javíthatna: több fotó fánként (gépidő ×2), a hiányzó eredeti panorámák letöltése, vagy szegmentáló modell a dobozok helyett.
+
+## 54. Fordított kormány az autóban (2026-12-25)
+
+- Jelzés: az autóban fordítva fordul a kormány. Új ellenőrzés: `tests/steer.mjs` (kerékpár, roller, motor, autó). Előtte 3/4 jó, az autó rossz (a kerék teteje 0,125 m-t balra ment jobbra kanyarban); a `rides.js`-ben a kormánykerék forgatásának előjele megfordítva, utána 4/4 jó. A zúzós mód ferde kormánya ugyanabba az irányba mutat, amerre a sérült autó húz.
