@@ -434,6 +434,33 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 
 **Javított saját hibák.** Az új utcák eltolták a régi lakótelep növényeit (isGrassOld); a kivett növény akadálya ott maradt (unplace); a parti utak a rézsű pereme alá süllyedtek, és a térképi burkolat aszfaltcsíkként látszott a kavics mellett.
 
+### 61.2 Második kör (2026-12-25/26)
+
+- **Burkolat szakaszonként** (24 m-enkénti nézetek), északról: taposott föld (z −630…−575), világos zúzottkő (−575…−232), föld (−232…−183), szürke térkő süllyesztetlen betonszegéllyel (−183…−88), zúzottkő (−88…240), szürke térkő (240…312), aszfalt (312…385), mellette a töltés taposott csapása. A térkép parti vonala itt már nincs felfestve.
+- **Aranyhegyi-patak:** kb. 22 m széles, 3 m mély burkolt meder a terepben (JS és shader azonos), fehér korlátos beton gyaloghíd és két lépcső (csak díszlet: a mederhez 10,8 m-nél közelebb nem lehet menni), tujasövény az északi oldalon. Mélység ±0,5 m, szélesség ±1 m.
+- **Hekkmester:** a sarok nyitott terasza lépcsőkkel, két piros oszlop, nagy és kis tábla, étlaptábla, Coca-Cola hűtő, fagylaltos bódé; a YU grill nádtetője. Egy panoráma talppontjaiból, ±0,7 m.
+- **Törzsek:** 30 törzset olvastam le 1,3 m-en: medián 0,41 m, a talpnál jelölt szélesség 0,84-szerese. A játék törzse most ennyi, és világosabb.
+- **A lakótelep keleti szélén** a szabály által nyílt terepre tett fák kikerültek (térképi erdő maradt); a BOUNDS-on belül minden növény azonos a maival.
+- **Bizonyíték-nyilvántartás** (`tools/part-evidence.py` → `tools/part-evidence.json`): minden jelölt tárgyhoz a fotók és irányok, kereszteződés esetén a maradék. **A vizuális átvizsgálás nem készült el**; a panorámák letöltése még tartott.
+
+| z szakasz | jelölés | keresztezett (≥2 hely) | egy fotó ≤12 m | egy fotó >12 m (átvizsgálandó) | elvetve |
+|---|---|---|---|---|---|
+| -630…-530 | 31 | 8 | 15 | 8 | 0 |
+| -530…-430 | 28 | 13 | 13 | 2 | 0 |
+| -430…-330 | 40 | 7 | 18 | 15 | 0 |
+| -330…-230 | 29 | 7 | 9 | 13 | 0 |
+| -230…-130 | 34 | 5 | 10 | 18 | 1 |
+| -130…-30 | 34 | 6 | 12 | 16 | 0 |
+| -30…70 | 31 | 3 | 9 | 19 | 0 |
+| 70…170 | 44 | 4 | 10 | 30 | 0 |
+| 170…270 | 29 | 2 | 11 | 16 | 0 |
+| 270…370 | 29 | 4 | 21 | 4 | 0 |
+| 370…470 | 3 | 1 | 1 | 1 | 0 |
+
+Összesen 332: 60 keresztezett, 129 egy fotós, 142 még átvizsgálandó, 1 elvetve (a Dunába esett). Ismeretlen (nem keresett): a szakaszonkénti méteres újraolvasás nem történt meg.
+
+**Visszatartott ötöd** (csak felismerhető osztályok, 10 m-en belül; találat/mulasztás, oldalirányú medián): oszlop 35/73, 0,24 m; lámpa 9/11, 0,57 m; tábla 4/19, 0,39 m; pad 3/42, 0,23 m; kuka 1/30; akna 0/9; kerékpártartó 0/3. A sok mulasztás a felismerő hiányosságát és a tárgylista hibáit együtt tartalmazza, ezeket nem választottam szét; fára, bokorra nincs felismerő.
+
 ## 62. Szánkó a babakocsi helyett (2026-12-25)
 
 - **Kérés:** babakocsi helyett szánkóval közlekedés. A babakocsi mód kikerült; a szánkó (ródli: két hajlított fatalp vassal, léces ülés, húzókötél) a helyén van (második gomb, 2-es billentyű). A tárolt „babakocsi” beállítás nem rontja el az indulást: biciklivel indul. A módgomboknak a játékban nincs ikonja, ezért a szánkónak sincs.

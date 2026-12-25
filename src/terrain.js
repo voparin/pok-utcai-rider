@@ -24,7 +24,7 @@ const SH = PART.shore; export const shoreX = z => { let x = SH[0][0]; for (let i
 const prof = d => { let y = PART_LEVEL + PROF[0][1]; for (let i = 1; i < PROF.length; i++) y += (PROF[i][1] - PROF[i - 1][1]) * cl((d - PROF[i - 1][0]) / (PROF[i][0] - PROF[i - 1][0]), 0, 1); return y; };
 export const shoreDist = (x, z) => shoreX(z) - x;
 const bank = (x, z, s) => { if (x <= 505) return s; const d = shoreX(z) - x, w = ss(505, 575, x) * (1 - ss(75, 130, d)); return s + (prof(d) - s) * w; };
-// The Aranyhegyi stream (docs/naplo.md 64): a lined channel about 22 m across and 3 m deep under the footbridge, then down to the Danube. Line: the map's stream; depth and width:
+// The Aranyhegyi stream (docs/naplo.md 61): a lined channel about 22 m across and 3 m deep under the footbridge, then down to the Danube. Line: the map's stream; depth and width:
 // panoramas round 572,413 (+-0.5 m in depth, +-1 m in width). [x, z] of its middle:
 export const STREAM = [[458.5, 409.7], [583.5, 424.5], [649.6, 444.5]], BED = PART_LEVEL - 3.0, BED_HALF = 1.5, BANK_SLOPE = .33;
 export const streamZ = x => { let z = STREAM[0][1]; for (let i = 1; i < STREAM.length; i++) z += (STREAM[i][1] - STREAM[i - 1][1]) * cl((x - STREAM[i - 1][0]) / (STREAM[i][0] - STREAM[i - 1][0]), 0, 1); return z; };
