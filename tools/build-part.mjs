@@ -11,7 +11,7 @@ const byZ = (p, tol) => rdp([...p].sort((a, b) => a[1] - b[1]).filter((q, i, a) 
 // the promenade: the chain of ways from the north end down to Nanasi koz and on along the cycle path to the railway bridge
 const ids = [833311196, 672765746, 1387105136, 299269385], chain = (a, b) => { const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]); if (!a) return b; const e = a.at(-1); return [...a, ...(d(e, b[0]) < d(e, b.at(-1)) ? b : [...b].reverse()).slice(1)]; };
 const mapProm = rdp(ids.map(id => way(W.find(e => e.id === id))).reduce((a, w) => chain(a, a ? w : [...w].sort((p, q) => p[1] - q[1])), null), .8);
-const seen = WAYS.flatMap(w => w.s.map(([z, a, b]) => [r1((a + b) / 2), z])).filter((q, i, a) => !i || q[1] > a[i - 1][1] + 1);
+const seen = WAYS.filter(w => !w.side).flatMap(w => w.s.map(([z, a, b]) => [r1((a + b) / 2), z])).filter((q, i, a) => !i || q[1] > a[i - 1][1] + 1);
 const prom = [...mapProm.filter(q => q[1] < seen[0][1] - 5), ...seen, ...mapProm.filter(q => q[1] > seen.at(-1)[1] + 8)];
 // the Danube's west bank line: members of the water relation beside the strip
 const shore = byZ(E.filter(e => e.type === 'relation').flatMap(e => e.members.flatMap(m => (m.geometry || []).filter(Boolean).map(xz))).filter(([x, z]) => z > -800 && z < 520 && x > 560 && x < 815), 1.2);
@@ -44,7 +44,9 @@ for (const q of [mapProm.filter(q => q[1] < seen[0][1] + 5), mapProm.filter(q =>
     end(); if (!cut) out.push(r); else for (const q of runs) { const s = rdp(q, .4); if (Math.hypot(s.at(-1)[0] - s[0][0], s.at(-1)[1] - s[0][1]) > 4) out.push({ ...r, p: s.flat() }); } }
   roads.length = 0; roads.push(...out); }
 // the paved field under each measured way lies inside its ribbon piece by piece (one mean width showed asphalt beside the gravel wherever the way is narrower than the mean)
-for (const w of WAYS) for (let i = 1; i < w.s.length; i++) { const [a, b] = [w.s[i - 1], w.s[i]]; roads.push({ k: 'footway', w: r1(Math.min(a[2] - a[1], b[2] - b[1]) - .7), n: '', surf: '', p: [r1((a[1] + a[2]) / 2), a[0], r1((b[1] + b[2]) / 2), b[0]] }); }
+// from the end of the measured ways to the footbridge: the map's line, brought over to where the walk ends
+roads.push({ k: 'cycleway', w: 2.2, n: '', surf: '', p: [633.5, 385, 627.6, 391.5, 621.9, 401.1, 616.2, 409, 610, 412.8, 594, 412, 573.1, 411] });
+for (const w of WAYS.filter(w => !w.side)) for (let i = 1; i < w.s.length; i++) { const [a, b] = [w.s[i - 1], w.s[i]]; roads.push({ k: 'footway', w: r1(Math.min(a[2] - a[1], b[2] - b[1]) - .7), n: '', surf: '', p: [r1((a[1] + a[2]) / 2), a[0], r1((b[1] + b[2]) / 2), b[0]] }); }
 const piers = W.filter(w => w.tags?.man_made === 'pier').map(w => way(w));
 const byId = id => way(W.find(w => w.id === id)), slips = SLIPS.map(([id, w, rails]) => ({ w, rails, p: byId(id) })), fences = FENCES.map(byId);
 const out = { prom, shore, roads, allow, bare, clear, houses, solid, ways: WAYS, piers, slips, fences };

@@ -29,10 +29,20 @@ function grain(base, spots, n, seed, big = 2) {
 }
 const over = (map, o = {}) => new T.MeshStandardMaterial({ map, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: T.DoubleSide, ...o });
 
+// grey concrete pavers in staggered courses; one tile is 1.6 m
+function pavers() {
+  const [c, g] = canvas(256), r = rng(29), w = 32, h = 16; g.fillStyle = '#77756f'; g.fillRect(0, 0, 256, 256);
+  for (let j = 0; j < 16; j++) for (let i = 0; i < 9; i++) { const v = 148 + r() * 22 | 0; g.fillStyle = `rgb(${v},${v - 2},${v - 7})`; g.fillRect(i * w - (j % 2) * w / 2 + 1, j * h + 1, w - 2, h - 2); }
+  const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
+}
 // the ways as measured, each in its own surface
 function ways(scene) {
-  const M = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), paved: over(grain('#9a9892', ['#86847e', '#aaa8a2', '#76746f'], 1800, 29, 1)), slab: over(grain('#b3afa5', ['#9f9b92', '#c2beb5', '#8d8980'], 1200, 37)) };
-  for (const w of PART.ways) { const zs = w.s.map(q => q[0]), L = lin(w.s.map(q => [q[1], q[0]])), R = lin(w.s.map(q => [q[2], q[0]])); ribbon(scene, zs[0], zs.at(-1), 1, Array.from({ length: 9 }, (_, i) => z => L(z) + (R(z) - L(z)) * i / 8) /* the way lies over the crest of the bank: a flat strip from edge to edge sank into it */, M[w.kind], .035, 2.5); }
+  const M = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), earth: over(grain('#76695a', ['#655849', '#857766', '#554a3e', '#94866f', '#8a6238', '#7a4f2e'], 2600, 31, 3)), blocks: over(pavers()), asphalt: over(grain('#6e6e6c', ['#5f5f5e', '#80807d', '#4f4f4f'], 1800, 41, 1)) };
+  const kerb = new T.MeshStandardMaterial({ color: '#8f8c84', roughness: .95 });
+  for (const w of PART.ways) { const zs = w.s.map(q => q[0]), L = lin(w.s.map(q => [q[1], q[0]])), R = lin(w.s.map(q => [q[2], q[0]]));
+    ribbon(scene, zs[0], zs.at(-1), 1, Array.from({ length: 9 }, (_, i) => z => L(z) + (R(z) - L(z)) * i / 8) /* the way lies over the crest of the bank: a flat strip from edge to edge sank into it */, M[w.kind], w.side ? .03 : .035, w.kind === 'blocks' ? 1.6 : 2.5);
+    if (w.kerb) for (const E of [L, R]) { const g = []; for (let z = zs[0]; z < zs.at(-1); z += 1) { const a = E(z), b = E(Math.min(zs.at(-1), z + 1)), l = Math.min(1, zs.at(-1) - z), x = (a + b) / 2, q = new T.BoxGeometry(.14, .1, Math.hypot(b - a, l)).rotateY(Math.atan2(b - a, l)).translate(x, drawn(x, z + l / 2) - height(x, z + l / 2) + .05, z + l / 2); g.push(q); }
+      const m = new T.Mesh(mergeGeometries(g), kerb); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); } }
 }
 function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)

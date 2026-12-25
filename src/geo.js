@@ -173,10 +173,9 @@ function stampPoly(buf, ch, p) {
 }
 const PAVED = new Set(['footway', 'pedestrian', 'cycleway', 'steps']);
 export function buildFields() {
-  const lay = part => { for (const r of map.roads) { if (!!r.part !== part) continue;
-    const p = pts(r.p), [b, c] = DRIVE.has(r.k) ? [A, 0] : PAVED.has(r.k) ? [A, 1] : [A, 2];
-    for (let i = 1; i < p.length; i++) stampSeg(b, c, ...p[i - 1], ...p[i], r.w / 2);
-  } };
+  const stamp = r => { const p = pts(r.p), [b, c] = DRIVE.has(r.k) ? [A, 0] : PAVED.has(r.k) ? [A, 1] : [A, 2]; for (let i = 1; i < p.length; i++) stampSeg(b, c, ...p[i - 1], ...p[i], r.w / 2); };
+  // The map's line of the bank path is 2-3 m off and doubled the walk measured on the photos (PART.roads): it counts for isGrassOld and the map, it is not painted.
+  const mapBank = r => r.n === 'Római part' && r.k === 'cycleway', lay = part => { for (const r of map.roads) if (!!r.part === part && !mapBank(r)) stamp(r); };
   lay(false);
   const ch = { parking: 0, pitch: 1, play: 2, wood: 3 };
   for (const a of map.areas) { const p = pts(a.p); if (a.k === 'plaza') stampPoly(A, 1, p); else if (a.k in ch) stampPoly(B, ch[a.k], p); }
@@ -185,7 +184,11 @@ export function buildFields() {
   for (const b of map.b) { b.poly = pts(b.p); if (b.k !== 'roof') stampPoly(A, 3, b.poly); }
   for (const p of PART.solid || []) stampPoly(A, 3, p);          // Romai part: its own houses
   // the streets of the Romai part last, after a copy of what was there without them (isGrassOld)
+  const i0 = Math.floor((555 - OX) / PX), i1 = Math.ceil((660 - OX) / PX), j0 = Math.floor((295 - OZ) / PX), j1 = Math.ceil((425 - OZ) / PX), rows = [];
+  for (let j = j0; j < j1; j++) rows.push(A.slice((j * NX + i0) * 4, (j * NX + i1) * 4));
+  map.roads.filter(mapBank).forEach(stamp);
   for (let j = 0; j < N; j++) kept.set(A.subarray((j * NX + W0) * 4, (j * NX + W1) * 4), j * (W1 - W0) * 4);
+  rows.forEach((q, k) => A.set(q, ((j0 + k) * NX + i0) * 4));
   lay(true);
   for (const p of PART.bare || []) stampPoly(B, 2, p);           // sand, water and trodden earth: no grass grows there
 }
