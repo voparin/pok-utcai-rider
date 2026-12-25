@@ -13,6 +13,7 @@ import { createProps } from './props.js';
 import { createTraffic } from './traffic.js';
 import { createBike } from './bike.js';
 import { createCrash } from './crash.js';
+import { createTracks } from './tracks.js';
 import { createMirrors } from './mirrors.js';
 import { createToy } from './toy.js';
 import { createAudio } from './audio.js';
@@ -29,7 +30,7 @@ async function boot() {
   await tick(4); await loadPhotos(); await tick(12); buildFields(); await tick(30); const noise = noiseTex(); await tick(38); const cls = k => { for (const o of scene.children) o.userData.cls ??= k; }, sky = createSky(scene, renderer, mobile); cls('sky'); createGround(scene, noise); cls('ground'); await tick(48); const grass = createGrass(scene); cls('grass'); createBuildings(scene, noise); cls('building'); await tick(68); const lampsAt = createProps(scene); cls('other'); await tick(76); const traffic = createTraffic(scene); cls('car'); await tick(84); const trees = createNature(scene), fluff = createFluff(scene); cls('veg'); const climbers = createClimbers(scene); looseBounds(scene); await tick(92);
   const audio = createAudio(); audio.prepare(); const mirrors = createMirrors(renderer, scene); let edgeT = 0, bumped = 0;
   const riders = scene.children.length, bike = createBike(scene, camera, (k, s, nx, nz, at) => { if (k !== 'edge') crash.hit(k, s, nx, nz, at); if (k === 'edge') { if (performance.now() - edgeT > 5000) ui.toast(t('edge')); edgeT = performance.now(); } else if (performance.now() - bumped > 250) { bumped = performance.now(); audio.thud(s); shake = Math.min(.05, s * .01); } });
-  const crash = createCrash(scene, bike);
+  const crash = createCrash(scene, bike); const tracks = createTracks(scene);
   const toy = createToy(scene, bike.pets, k => audio.bell(k)), toss = () => { if (state === 'ride') toy.toss(bike); };
   let shake = 0, state = 'intro', timeI = 0, clock = 0, fly = 0, idle = 0;
   // open sky above the eyes: no eave, arcade or upper floor reaching out over where we are put down
@@ -68,7 +69,7 @@ async function boot() {
     if (state === 'ride') {
       const g = pads(); inp.turn = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0) || touch.turn || g.turn; inp.go = K.KeyW || K.ArrowUp ? 1 : touch.go || g.go; inp.brake = !!(K.KeyS || K.ArrowDown || touch.brake || g.brake); inp.sprint = !!(K.ShiftLeft || K.ShiftRight || g.sprint || runOn);
       inp.movers = []; for (const c of traffic.cars) if (Math.hypot(c.x - bike.x, c.z - bike.z) < 9) for (const o of [-1.3, 0, 1.3]) inp.movers.push({ x: c.x + Math.sin(c.a) * o, z: c.z + Math.cos(c.a) * o, r: .9, kind: 'car' }); for (const { L } of traffic.crowd) for (const m of L) if (Math.abs(m.x - bike.x) < 4 && Math.abs(m.z - bike.z) < 4) inp.movers.push({ x: m.x, z: m.z, r: .25, kind: 'person' });
-      bike.update(dt, inp); crash.update(dt); toy.update(bike, dt); if (!drag) { idle += dt; if (idle > .5 && Math.abs(bike.v) > 1.5) { bike.look *= 1 - Math.min(1, dt * 2.2); bike.pitch *= 1 - Math.min(1, dt * 2.2); } } jobs.update(clock); ringT = Math.max(0, ringT - dt * 3); bike.bell.rotation.y = Math.sin(ringT * 30) * ringT * .1; if (bike.dist > 60) body.classList.add('learned');
+      bike.update(dt, inp); tracks.update(bike); crash.update(dt); toy.update(bike, dt); if (!drag) { idle += dt; if (idle > .5 && Math.abs(bike.v) > 1.5) { bike.look *= 1 - Math.min(1, dt * 2.2); bike.pitch *= 1 - Math.min(1, dt * 2.2); } } jobs.update(clock); ringT = Math.max(0, ringT - dt * 3); bike.bell.rotation.y = Math.sin(ringT * 30) * ringT * .1; if (bike.dist > 60) body.classList.add('learned');
       const near = traffic.cars.reduce((m, c) => Math.max(m, c.v > .5 ? 1 - Math.hypot(c.x - bike.x, c.z - bike.z) / 45 : 0), 0), tr = traffic.hev.trains.reduce((m, q) => Math.max(m, ...q.cars.map(c => c.visible ? 1 - Math.hypot(c.position.x - bike.x, c.position.z - bike.z) / 150 : 0)), 0); audio.update(dt, bike, { car: near, train: tr }, sky.t.night);
     }
     if (state !== 'pause' && state !== 'map') traffic.update(dt, clock, bike);
@@ -86,6 +87,6 @@ async function boot() {
   let lt = performance.now(), slow = 0, frames = 0; renderer.setAnimationLoop(now => {
     const raw = Math.min(.25, (now - lt) / 1000); lt = now; let dt = Math.min(.1, raw); const n = Math.max(1, Math.ceil(dt / .034)); for (let i = 0; i < n - 1; i++) if (state === 'ride') { inp.movers.length = 0; bike.update(dt / n, inp); } step(dt / n * (state === 'ride' ? 1 : n)); mirrors.update(bike); renderer.render(scene, camera);
     if (++frames > 60) { slow = slow * .96 + raw * .04; if (frames % 90 === 0 && slow > 1 / 38 && pr > .75) { pr = Math.max(.75, pr - .25); size(); slow = 1 / 60; } } });
-  if (import.meta.env.DEV || location.hash === '#debug') window.__ride = { T, mirrors, crash, toy, toss, near: (x, z) => { trees({ x, z }, null); traffic.near({ x, z }); }, bike, go, setTime, setSeason, setMode, renderer, scene, camera, state: () => state, traffic, start, jobs, inp, K, set, info: () => ({ ...renderer.info.render, pr, ms: Math.round(slow * 1e4) / 10 }) };
+  if (import.meta.env.DEV || location.hash === '#debug') window.__ride = { T, mirrors, crash, tracks, toy, toss, near: (x, z) => { trees({ x, z }, null); traffic.near({ x, z }); }, bike, go, setTime, setSeason, setMode, renderer, scene, camera, state: () => state, traffic, start, jobs, inp, K, set, info: () => ({ ...renderer.info.render, pr, ms: Math.round(slow * 1e4) / 10 }) };
 }
 boot().catch(e => { console.error(e); $('#sub').textContent = 'WebGL 2: ' + e.message; });

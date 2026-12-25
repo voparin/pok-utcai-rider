@@ -380,3 +380,11 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Új teszt: `tests/outside.mjs` (öt mód ki- és vissza, ütközés kívülről). Rendben: outside, startup, steer, crash, mirrors.
 - Nem a valóságból mért: a játékos autója nem egy konkrét lakótelepi autó; a ferdehátú forma a forgalmi modellekből jön.
 - Kapu: 0 fizikai hiba, pontszámok változatlanok (növényzet 74,3, épület 54,3, égbolt 50,4, talaj 81,4, szemmagasság alatti zöld 47,2).
+
+## 58. Keréknyom a hóban (2026-12-25)
+
+- Télen minden kerekes jármű nyomot hagy, kerekenként egy sávot. Az autónál ez négy, motornál, biciklinél és rollernél kettő, a babakocsinál négy. Gyalog nincs nyom. A sávok szélessége a gumi szélessége (`src/tracks.js`).
+- Gyepen és földön a nyom lenyomott, árnyékos hó. Járdán és úton, ahol a hó már latyak, sötét, nedves keréknyom.
+- A nyomok megmaradnak, de egyszerre legfeljebb 8000 sáv van (telefonon 3000), a legrégebbi tűnik el elsőnek. Évszakváltáskor a nyomok törlődnek.
+- Új teszt: `tests/tracks.mjs`. Rendben van: nyáron nincs nyom, télen mind az öt kerekes mód hagy nyomot úton is és gyepen is, tavaszra a nyomok eltűnnek. A startup, crash, outside és seasons teszt is rendben.
+- Kapu: 0 fizikai hiba, pontszámok változatlanok.
