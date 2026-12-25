@@ -52,7 +52,7 @@ for row in open(ROOT + '/tools/part-marks.txt'):
         if not -30 < el < 8: sys.exit(f'mark off its row: {pid} {side} {tok}')
         r = foot(cam, az, el)
         if not r or r[2] > 24: continue
-        e = {'k': kind, 'x': round(r[0], 1), 'z': round(r[1], 1), 'd': round(r[2], 1), 'face': round((az + 180) % 360)}
+        e = {'k': kind, 'x': round(r[0], 1), 'z': round(r[1], 1), 'd': round(r[2], 1), 'face': round((az + 180) % 360), 'from': i, 'az': round(az % 360, 1)}
         if w: e['w'] = round(2 * r[2] * math.tan(math.radians(w / 20)), 2)
         pts.append(e)
 # one thing seen from two places
@@ -60,9 +60,10 @@ group = lambda k: 'tree' if k in 'tpvc' else k
 out = []
 for e in sorted(pts, key=lambda e: e['d']):
     tol = {'tree': 1.4 + e['d'] * .08, 'bs': 2.2, 'u': 2 + e['d'] * .1, 'k': 2.2, 'fp': 1.2, 'l': 1.6}.get(group(e['k']), 1.8 + e['d'] * .08)
-    if any(group(o['k']) == group(e['k']) and math.hypot(o['x'] - e['x'], o['z'] - e['z']) < tol for o in out): continue
+    same = next((o for o in out if group(o['k']) == group(e['k']) and math.hypot(o['x'] - e['x'], o['z'] - e['z']) < tol), None)
+    if same: same.setdefault('also', []).append([e['from'], e['az']]); continue
     out.append(e)
-json.dump({'things': out, 'lines': lines}, open(ROOT + '/src/part-things.json', 'w'))
+json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
 import collections
 c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')
 w = sorted(e['w'] for e in out if e['k'] in 'tpv' and 'w' in e); print('trunk widths', w[0], w[len(w) // 2], w[-1])

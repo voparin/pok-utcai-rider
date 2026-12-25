@@ -57,6 +57,11 @@ const stream = await p.evaluate(async () => { const { height, STREAM, streamZ } 
     runs++; const d = height(x, 405) - height(bike.x, bike.z); deep = Math.max(deep, d); }
   return { runs, deep }; });
 say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got below the bank is ${stream.deep.toFixed(2)} m`);
+// every thing on the bank has its evidence record (tools/part-evidence.py) and none stands in the water. Houses, piers, fences and lines have no records yet.
+{ const fs = await import('node:fs'), root = new URL('..', import.meta.url), J = f => JSON.parse(fs.readFileSync(new URL(f, root))), R = J('tools/part-evidence.json'), T = J('src/part-things.json').things, S = J('src/part.json').shore;
+  const sx = z => { let i = 1; while (i < S.length - 1 && z > S[i][1]) i++; const a = S[i - 1], b = S[i]; return a[0] + (b[0] - a[0]) * Math.max(0, Math.min(1, (z - a[1]) / (b[1] - a[1] || 1))); };
+  const bare = T.filter(t => !R.some(r => r.k === t.k && r.x === t.x && r.z === t.z)), wet = T.filter(t => sx(t.z) - t.x < 1), n = {}; for (const r of R) n[r.how] = (n[r.how] || 0) + 1;
+  say(!bare.length && !wet.length, `${T.length} things on the bank: ${bare.length} without an evidence record, ${wet.length} in the water; records ${JSON.stringify(n)} ('none': one photo from over 12 m, still to be looked for in others)`); }
 const gap = await p.evaluate(async () => {
   const { T } = __ride, H = await import('/src/terrain.js'), W = 200, pts = []; for (let z = -660; z <= 600; z += 9) for (let x = -600; x <= 830; x += 7) pts.push(x, z);
   const n = pts.length / 2, rows = Math.ceil(n / W), d = new Float32Array(W * rows * 4); for (let i = 0; i < n; i++) { d[i * 4] = pts[i * 2]; d[i * 4 + 1] = pts[i * 2 + 1]; }
