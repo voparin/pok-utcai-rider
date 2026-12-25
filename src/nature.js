@@ -8,6 +8,8 @@ import { photo } from './photos.js';
 import { tint, onSteps, boards } from './buildings.js';
 import { KNOWN, PLANTS, HEDGES, CLEAR, LOWCLEAR } from './plants.js';
 import TREES from './trees.json';
+import PART from './part.json';
+import PT from './part-things.json';
 export const wind = { value: 0 }, planted = [], handFit = new Set(), treeFate = []; // treeFate: [reason, x, z, i] for every measured tree that was moved or left out by a rule (tests/physical.mjs counts them)
    // handFit: planted rows whose crown a street file measured by hand   // planted: every tree and shrub as it stands, for tools/crowns.py
 export const SPEC = { // unit trees are built at real size, then scaled a little per instance
@@ -86,6 +88,15 @@ export function createNature(scene) {
     if (isGrass(x, z, .9) && bld(x, z) > 3.4 && !near(x, z, w ? 3.5 : 6) && r() < (w ? .85 : .4)) put(w && r() < .4 ? 'poplar' : calm(pick(x, z), x, z), x, z);
   }
   for (let i = 0; i < (mobile ? 1500 : 4200); i++) { const x = BOUNDS.x0 + r() * (BOUNDS.x1 - BOUNDS.x0), z = BOUNDS.z0 + r() * (BOUNDS.z1 - BOUNDS.z0), b = bld(x, z); if (!(x > -558 && x < 518 && z > -468 && z < 388) && isGrass(x, z, .9) && b > 1.1 && ((b < 3 && r() < .5) || wood(x, z) < 0 || r() < .02) && !(x < -485 && z < 250)) put(b > 2.6 && r() < .22 ? 'juniper' : 'bush', x, z, .6 + r() * .9); }
+  // The Romai part (docs/naplo.md 61): nothing placed by rule stays there; what stands is what was marked on the panoramas. Height and crown follow the trunk's width: not measured.
+  const inPart = t => PART.clear.some(p => polySD(p, t.x, t.z) < 0);
+  for (const k in T_) T_[k] = T_[k].filter(t => !inPart(t));
+  const plant = (k, x, z, s) => { for (let i = 0; i < 8 && path(x, z) < .5; i++) { const gx = path(x + .3, z) - path(x - .3, z), gz = path(x, z + .3) - path(x, z - .3), l = Math.hypot(gx, gz) || 1; x += gx / l * .25; z += gz / l * .25; } if (bld(x, z) > .3) put(k, x, z, s); };
+  cur = 1;
+  for (const q of PT.things) { const w = Math.min(1.1, q.w || .4);
+    if (q.k === 't') plant('broad', q.x, q.z, Math.max(.75, Math.min(1.55, .75 + .7 * w))); else if (q.k === 'p') plant('birch', q.x, q.z, 1.45); else if (q.k === 'v') plant('willow', q.x, q.z, 1); else if (q.k === 'c') plant('thuja', q.x, q.z, 1.1); else if (q.k === 'bs') plant('bush', q.x, q.z, 1.5); }
+  for (const l of PT.lines) if (l.k === 'H') for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1], b = l.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 14) for (let s = 0; s < L; s += .8) plant('bush', a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, 1.3); }
+  cur = 0;
   const THIN = 'if(fract(sin(float(gl_VertexID/4)*12.9898+ph)*43758.5453)<uThin) transformed=vec3(0.);';   // drops whole sprigs: a sparser crown without another geometry
   const shaderSway = m => { const u = m.userData.season = { uThin: { value: 0 }, uGrey: { value: 0 } }; m.onBeforeCompile = s => { s.uniforms.wind = wind; Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wind,uThin;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2; float sw=position.y*.006; transformed.x+=sin(wind*1.1+ph)*sw+sin(wind*3.7+position.x*2.+position.y)*.025; transformed.z+=cos(wind*.9+ph)*sw+cos(wind*3.1+position.z*2.)*.02; ' + THIN + '\n#endif'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGrey;').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(sampledDiffuseColor.rgb,vec3(.3,.6,.1))*7.),uGrey);').replace('#include <alphatest_fragment>', '{ vec2 a=dFdx(vMapUv*512.),b=dFdy(vMapUv*512.); diffuseColor.a*=1.+max(0.,.25*log2(max(dot(a,a)*dot(b,b),1e-6)))*.32; vec3 fc=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))); diffuseColor.a*=smoothstep(.12,.34,abs(dot(fc,normalize(vViewPosition))))*smoothstep(.5,1.3,length(vViewPosition)); }\n#include <alphatest_fragment>').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS>0\nreflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*pow(max(dot(-geometryViewDir,directionalLights[0].direction),0.),3.)*.22;\n#endif'); }; return m; };
   const shade = m => { const d = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), u = m.userData.season; d.onBeforeCompile = s => { s.uniforms.uThin = u.uThin; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uThin;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2; ' + THIN + '\n#endif'); }; return d; };

@@ -1,7 +1,7 @@
 // Turns the sources of the Romai part strip (photos/part: raw OpenStreetMap data) and the readings below into src/part.json.
 // Coordinates as everywhere: metres, x east, z south. Run: node tools/build-part.mjs
 import fs from 'node:fs';
-import { HOUSES } from './part-read.mjs';
+import { HOUSES, WAYS } from './part-read.mjs';
 const P = 'photos/part/', raw = JSON.parse(fs.readFileSync(P + 'osm-raw.json')), map = JSON.parse(fs.readFileSync('src/map.json'));
 const LAT = 47.5686801, LON = 19.0554418, KX = 111320 * Math.cos(LAT * Math.PI / 180), KZ = 111180, r1 = v => Math.round(v * 10) / 10;
 const xz = g => [r1((g.lon - LON) * KX), r1((LAT - g.lat) * KZ)], way = e => e.geometry.filter(Boolean).map(xz), E = raw.elements, W = E.filter(e => e.type === 'way');
@@ -10,14 +10,16 @@ function rdp(p, tol) { if (p.length < 3) return p; const [ax, az] = p[0], [bx, b
 const byZ = (p, tol) => rdp([...p].sort((a, b) => a[1] - b[1]).filter((q, i, a) => !i || q[1] - a[i - 1][1] > .5), tol);
 // the promenade: the chain of ways from the north end down to Nanasi koz and on along the cycle path to the railway bridge
 const ids = [833311196, 672765746, 1387105136, 299269385], chain = (a, b) => { const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]); if (!a) return b; const e = a.at(-1); return [...a, ...(d(e, b[0]) < d(e, b.at(-1)) ? b : [...b].reverse()).slice(1)]; };
-const prom = rdp(ids.map(id => way(W.find(e => e.id === id))).reduce((a, w) => chain(a, a ? w : [...w].sort((p, q) => p[1] - q[1])), null), .8);
+const mapProm = rdp(ids.map(id => way(W.find(e => e.id === id))).reduce((a, w) => chain(a, a ? w : [...w].sort((p, q) => p[1] - q[1])), null), .8);
+const seen = WAYS.flatMap(w => w.s.map(([z, a, b]) => [r1((a + b) / 2), z])).filter((q, i, a) => !i || q[1] > a[i - 1][1] + 1);
+const prom = [...mapProm.filter(q => q[1] < seen[0][1] - 5), ...seen, ...mapProm.filter(q => q[1] > seen.at(-1)[1] + 8)];
 // the Danube's west bank line: members of the water relation beside the strip
 const shore = byZ(E.filter(e => e.type === 'relation').flatMap(e => e.members.flatMap(m => (m.geometry || []).filter(Boolean).map(xz))).filter(([x, z]) => z > -800 && z < 520 && x > 560 && x < 815), 1.2);
 // roads of the map that src/map.json does not carry (it ends at x = 600)
 const same = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1.5, have = p => map.roads.some(r => { const a = r.p.slice(0, 2), b = r.p.slice(-2); return same(a, p[0]) && same(b, p.at(-1)) || same(b, p[0]) && same(a, p.at(-1)); });
 const WIDTH = { residential: 6.6, service: 4, footway: 2.2, path: 1.3, cycleway: 2.4, pedestrian: 6, steps: 2.2, living_street: 6 }, roads = [];
 for (const e of W) { const t = e.tags || {}; if (!WIDTH[t.highway] || t.tunnel === 'yes' || t.area === 'yes' || t.indoor) continue; const p = way(e);
-  if (have(p) || !p.some(([x, z]) => x > 560 && x < 800 && z > -700 && z < 430)) continue; roads.push({ k: t.highway, w: +t.width || WIDTH[t.highway], n: t.name || '', surf: t.surface || '', p: p.flat() }); }
+  if (ids.includes(e.id) || have(p) || !p.some(([x, z]) => x > 560 && x < 800 && z > -700 && z < 430)) continue; roads.push({ k: t.highway, w: +t.width || WIDTH[t.highway], n: t.name || '', surf: t.surface || '', p: p.flat() }); }
 // ---- where one may go, and where no grass grows
 const lin = P => z => { let i = 1; while (i < P.length - 1 && z > P[i][1]) i++; const a = P[i - 1], b = P[i]; return a[0] + (b[0] - a[0]) * Math.max(0, Math.min(1, (z - a[1]) / (b[1] - a[1] || 1))); };
 const shoreX = lin(shore), promX = lin(prom.filter((q, i, a) => !i || q[1] > a[i - 1][1] + 3));
@@ -31,6 +33,8 @@ const bare = [band(-800, 520, 20, z => shoreX(z) - 18, z => shoreX(z) + 60)], cl
 // the houses: map outlines (the closing point dropped, turning so that outside is to the right of each edge) with the readings of part-read.mjs
 const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); return { ...q, p }; });
 const solid = houses.filter(h => h.roof !== 'open').map(h => h.p);
-const out = { prom, shore, roads, allow, bare, clear, houses, solid };
+for (const q of [mapProm.filter(q => q[1] < seen[0][1] + 5), mapProm.filter(q => q[1] > seen.at(-1)[1] - 8)]) if (q.length > 1) roads.push({ k: 'cycleway', w: 2.4, n: '', surf: '', p: q.flat() });
+for (const w of WAYS) roads.push({ k: 'footway', w: r1(w.s.reduce((a, q) => a + q[2] - q[1], 0) / w.s.length), n: '', surf: '', p: w.s.flatMap(([z, a, b]) => [r1((a + b) / 2), z]) });
+const out = { prom, shore, roads, allow, bare, clear, houses, solid, ways: WAYS };
 fs.writeFileSync('src/part.json', JSON.stringify(out));
 console.log('promenade', prom.length, 'points', prom[0], prom.at(-1), '| shore', shore.length, '| roads', roads.length);

@@ -1,0 +1,68 @@
+"""Turns tools/part-marks.txt (feet marked on unrolled panoramas) into src/part-things.json: a ray from the camera (1.8 m over the ground where it stood) through the mark, down to the
+ground of src/terrain.js. Marks farther than 24 m are dropped (a pixel there is over a metre); of the same thing seen twice the nearer sight counts."""
+import json, math, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+L = {m['id']: m for m in json.load(open(ROOT + '/photos/part/list.json'))}
+PART = json.load(open(ROOT + '/src/part.json'))
+import numpy as np, cv2
+DET = {}
+for l in open(ROOT + '/photos/part/detections.jsonl'):
+    try: d = json.loads(l)
+    except Exception: continue
+    DET[d['id']] = d
+# the pictures are levelled by their solved rotation (partview.uv), so az/elevation on the strip are world angles already
+def shoreX(z):
+    P = PART['shore']; i = 1
+    while i < len(P) - 1 and z > P[i][1]: i += 1
+    a, b = P[i - 1], P[i]; return a[0] + (b[0] - a[0]) * max(0, min(1, (z - a[1]) / ((b[1] - a[1]) or 1)))
+PROF = [[-12, -4.6], [2, -2.55], [17, -1.9], [27, 0]]
+def drop(x, z):
+    d = shoreX(z) - x
+    if d >= PROF[-1][0]: return 0
+    for a, b in zip(PROF, PROF[1:]):
+        if d <= b[0]: t = max(0, (d - a[0]) / (b[0] - a[0])); return a[1] + (b[1] - a[1]) * t
+    return 0
+def foot(cam, az, el):
+    y0 = drop(*cam) + 1.8; s, c = math.sin(math.radians(az)), math.cos(math.radians(az)); t = math.tan(math.radians(el)); d = .5
+    while d < 40:
+        x, z = cam[0] + s * d, cam[1] - c * d
+        if y0 + d * t <= drop(x, z): return x, z, d
+        d += .1
+    return None
+pts, lines = [], []
+for row in open(ROOT + '/tools/part-marks.txt'):
+    row = row.strip()
+    if not row or row[0] == '#': continue
+    head, body = row.split('|'); k, pid, side = head.split()
+    i = next(q for q in L if q.startswith(pid) and os.path.exists(ROOT + '/photos/part/pano/' + q + '.jpg')); m = L[i]; cam = (m['x'], m['z'])
+    a0, off = (0, 0) if side == 'E' else (180, 306); off += 612 * int(k)
+    ang = lambda x, y: (a0 + x / 10, 8 - (y - off) / 10)
+    for tok in body.split():
+        f = tok.split(',')
+        if f[0] == 'L':
+            q = []
+            for p in f[2:]:
+                x, y = map(float, p.split('/')); r = foot(cam, *ang(x, y))
+                if r and r[2] < 26: q.append([round(r[0], 1), round(r[1], 1)])
+                elif len(q) > 1: lines.append({'k': f[1], 'p': q, 'from': pid}); q = []
+                else: q = []
+            if len(q) > 1: lines.append({'k': f[1], 'p': q, 'from': pid})
+            continue
+        kind, x, y, w = f[0], float(f[1]), float(f[2]), float(f[3]); az, el = ang(x, y)
+        if not -30 < el < 8: sys.exit(f'mark off its row: {pid} {side} {tok}')
+        r = foot(cam, az, el)
+        if not r or r[2] > 24: continue
+        e = {'k': kind, 'x': round(r[0], 1), 'z': round(r[1], 1), 'd': round(r[2], 1), 'face': round((az + 180) % 360)}
+        if w: e['w'] = round(2 * r[2] * math.tan(math.radians(w / 20)), 2)
+        pts.append(e)
+# one thing seen from two places
+group = lambda k: 'tree' if k in 'tpvc' else k
+out = []
+for e in sorted(pts, key=lambda e: e['d']):
+    tol = {'tree': 1.4 + e['d'] * .08, 'bs': 2.2, 'u': 2 + e['d'] * .1, 'k': 2.2, 'fp': 1.2, 'l': 1.6}.get(group(e['k']), 1.8 + e['d'] * .08)
+    if any(group(o['k']) == group(e['k']) and math.hypot(o['x'] - e['x'], o['z'] - e['z']) < tol for o in out): continue
+    out.append(e)
+json.dump({'things': out, 'lines': lines}, open(ROOT + '/src/part-things.json', 'w'))
+import collections
+c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')
+w = sorted(e['w'] for e in out if e['k'] in 'tpv' and 'w' in e); print('trunk widths', w[0], w[len(w) // 2], w[-1])

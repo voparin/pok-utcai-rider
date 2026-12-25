@@ -1,6 +1,7 @@
 // The Romai part: the Danube bank from the railway bridge to Rozgonyi Piroska utca (docs/naplo.md 61). The land, the roads and what may be entered are in src/part.json (tools/build-part.mjs).
 import * as T from 'three';
 import PART from './part.json';
+import THINGS from './part-things.json';
 import { height, standalone, WATER, PART_LEVEL, shoreDist } from './terrain.js';
 import { canvas, tex } from './textures.js';
 import { rng, addObstacle } from './geo.js';
@@ -24,10 +25,15 @@ function grain(base, spots, n, seed, big = 2) {
 }
 const over = (map, o = {}) => new T.MeshStandardMaterial({ map, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: T.DoubleSide, ...o });
 
+// the ways as measured, each in its own surface
+function ways(scene) {
+  const M = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), paved: over(grain('#9a9892', ['#86847e', '#aaa8a2', '#76746f'], 1800, 29, 1)), slab: over(grain('#b3afa5', ['#9f9b92', '#c2beb5', '#8d8980'], 1200, 37)) };
+  for (const w of PART.ways) { const zs = w.s.map(q => q[0]), L = lin(w.s.map(q => [q[1], q[0]])), R = lin(w.s.map(q => [q[2], q[0]])); ribbon(scene, zs[0], zs.at(-1), 1.5, [L, R], M[w.kind], .035, 2.5); }
+}
 function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
   const sand = over(grain('#b5a283', ['#a08d6e', '#c4b394', '#8c7a60', '#cfc1a4'], 2600, 11));
-  const at = d => z => shoreX(z) - d; ribbon(scene, -800, 520, 4, [17.5, 14, 10, 7, 4, 2, -2, -8].map(at), sand, .02, 3);
+  const at = d => z => shoreX(z) - d; ribbon(scene, -800, 520, 4, [11.5, 9, 7, 5, 3, 1, -2, -8].map(at), sand, .02, 3);
   // water: a level sheet with two drifting ripple fields; the far bank is out of reach of the map
   const u = { tm: wind, nz: { value: noise } };
   const water = new T.MeshStandardMaterial({ color: '#66747a', roughness: .14, metalness: .55, envMapIntensity: 1.1 }); water.defines = { NO_TERRAIN: '', NO_SNOW: '' };
@@ -96,6 +102,56 @@ function houses(scene) {
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
   boards(scene, signs);
 }
+// ---- what was marked on the panoramas (tools/part-marks.txt -> src/part-things.json): benches, bins, poles, boards, fences and the rest
+function paint(g, colour) { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const c = new T.Color(colour), a = []; for (let i = 0; i < g.attributes.position.count; i++) a.push(c.r, c.g, c.b); g.setAttribute('color', new T.Float32BufferAttribute(a, 3)); return g; }
+function things(scene) {
+  const G = [], signs = [];
+  for (const q of THINGS.things) {
+    if (/^(t|p|v|c|bs)$/.test(q.k)) continue; // the plants are set by nature.js
+    const { x, z } = q, y = height(x, z), a = -q.face * Math.PI / 180 + Math.PI, M = new T.Matrix4().makeRotationY(a).setPosition(x, y, z); // local +z looks back at the camera
+    const add = (g, colour) => G.push(paint(g, colour).applyMatrix4(M)), box = (w, h, d, X, Y, Z, colour, tilt = 0) => add(new T.BoxGeometry(w, h, d).rotateZ(tilt).translate(X, Y, Z), colour), cyl = (r0, r1, h, X, Y, Z, colour, n = 8) => add(new T.CylinderGeometry(r1, r0, h, n).translate(X, Y + h / 2, Z), colour);
+    let solid = 0;
+    switch (q.k) {
+      case 'b': for (const X of [-.7, .7]) box(.12, .8, .45, X, .35, 0, '#b9b6ac'); for (const d of [.06, -.12]) box(1.8, .05, .15, 0, .48, d, '#2f6b3f'); box(1.8, .18, .05, 0, .8, -.22, '#2f6b3f'); solid = .5; break;
+      case 'pb': for (const Y of [.1, .28]) box(1.2, .12, .8, 0, Y, 0, '#8a7a62'); solid = .5; break;
+      case 'n': cyl(.04, .04, .9, 0, 0, -.2, '#4a4d4a'); cyl(.19, .22, .55, 0, .45, 0, '#4ea82e'); solid = .25; break;
+      case 'u': box(.3, 8, .2, 0, 4, 0, '#8f8d87'); for (let h = .8; h < 7.4; h += .55) box(.12, .3, .22, 0, h, 0, '#55544f'); solid = .2; break;
+      case 'l': cyl(.06, .045, 2.7, 0, 0, 0, '#1f2b23'); cyl(.11, .19, .34, 0, 2.7, 0, '#d9d5c4', 4); cyl(.24, .02, .18, 0, 3.04, 0, '#1f2b23', 4); solid = .12; break;
+      case 'i': for (const X of [-.5, .5]) cyl(.035, .035, 1.9, X, 0, 0, '#d5d6d2'); box(1.1, .85, .05, 0, 1.5, 0, '#dcdcd6'); solid = .5;
+        if (q.d < 5 && q.w === undefined && Math.abs(x - 767) > 30) signs.push({ at: [[-.5, 1.1], [.5, 1.1], [.5, 1.9], [-.5, 1.9]].map(([X, Y]) => new T.Vector3(X, Y, .04).applyMatrix4(M).toArray()), w: 1, h: .8, lines: [''], bg: '#c9d4d2', fg: '#333' }); break;
+      case 'x': cyl(.07, .07, .8, 0, 0, 0, '#8d2f28'); solid = .1; break;
+      case 'k': for (const X of [-.9, .9]) for (const Z of [-.7, .7]) box(.12, 2.1, .12, X, 1.05, Z, '#6e3a26'); for (const s of [-1, 1]) add(new T.BoxGeometry(1.35, .07, 1.9).rotateZ(-s * .48).translate(s * .58, 2.38, 0), '#8c3232'); box(1.4, .07, .7, 0, .75, 0, '#7a432c'); for (const Z of [-.55, .55]) box(1.4, .06, .25, 0, .45, Z, '#7a432c'); solid = 1; break;
+      case 'pl': add(new T.CylinderGeometry(1.1, 1.15, .42, 14, 1, true).translate(0, .21, 0), '#a39a86'); add(new T.RingGeometry(.8, 1.12, 14).rotateX(-Math.PI / 2).translate(0, .42, 0), '#b5ac97'); solid = 1.1; break;
+      case 'pk': box(.95, .5, .5, 0, .25, 0, '#7b4527'); solid = .45; break;
+      case 'fp': cyl(.05, .035, 7, 0, 0, 0, '#dfe0dc', 6); solid = .1; break;
+      case 'h': { const P = []; for (let i = 0; i <= 48; i++) { const t = i / 48 * Math.PI * 2; P.push(new T.Vector3(1.55 * Math.sin(t) ** 3, 1.35 + (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * .09, 0)); } add(new T.TubeGeometry(new T.CatmullRomCurve3(P, true), 90, .14, 6, true), '#4d2b22'); solid = .4; break; }
+      case 'g': cyl(.32, .36, .06, 0, 0, 0, '#999892'); cyl(.03, .03, .8, 0, 0, 0, '#c8c8c4'); cyl(.02, .2, .75, 0, .75, 0, '#e0813f'); for (let i = 0; i < 4; i++) cyl(.21 - i * .045, .17 - i * .045, .17, 0, 1.5 + i * .16, 0, i % 2 ? '#3a2a24' : '#f1efe8'); solid = .35; break;
+      case 'dm': { const g = new T.EdgesGeometry(new T.IcosahedronGeometry(1.8, 1)).attributes.position, v = i => new T.Vector3().fromBufferAttribute(g, i); for (let i = 0; i < g.count; i += 2) { const p = v(i), r = v(i + 1); if (p.y < -.3 || r.y < -.3) continue; const d = r.clone().sub(p); add(new T.CylinderGeometry(.018, .018, d.length(), 4).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize())).translate((p.x + r.x) / 2, (p.y + r.y) / 2 + .55, (p.z + r.z) / 2), '#e9ecec'); } solid = 1.7; break; }
+      case 'sw': for (const X of [-1.3, 1.3]) for (const s of [-1, 1]) add(new T.BoxGeometry(.1, 2.6, .1).rotateX(s * .3).translate(X, 1.22, s * .38), '#a83a2c'); box(2.9, .12, .12, 0, 2.45, 0, '#a83a2c'); for (const X of [-.5, .5]) box(.45, .05, .2, X, .55, 0, '#333'); solid = 1.3; break;
+      case 'r': for (let i = -2; i < 3; i++) { for (const Z of [-.35, .35]) cyl(.03, .03, .7, i * .5, 0, Z, '#9a9ea0', 5); box(.05, .05, .75, i * .5, .7, 0, '#9a9ea0'); } solid = .8; break;
+      case 'lg': add(new T.CylinderGeometry(.2, .24, 2.2, 8).rotateZ(Math.PI / 2).translate(0, .2, 0), '#6d5c48'); solid = .6; break;
+      case 'bx': cyl(.06, .06, .5, 0, 0, 0, '#2a4f9c'); box(.4, .85, .28, 0, .92, 0, '#2a4f9c'); box(.48, .08, .34, 0, 1.38, 0, '#23427f'); solid = .25; break;
+      case 'um': cyl(.04, .04, 1.1, 0, 0, 0, '#777'); cyl(.3, .03, 1.5, 0, 1.0, 0, '#1f5c40'); solid = .3; break;
+      case 'py': for (const X of [-.4, .4]) for (const Z of [-.4, .4]) box(.09, 11, .09, X, 5.5, Z, '#83878a'); for (let h = 1; h < 11; h += 1.4) { box(.9, .06, .06, 0, h, .4, '#83878a'); box(.9, .06, .06, 0, h, -.4, '#83878a'); box(.06, .06, .9, .4, h, 0, '#83878a'); box(.06, .06, .9, -.4, h, 0, '#83878a'); } solid = .6; break;
+      case 'mh': box(1.5, .45, 1.2, 0, .22, 0, '#96928a'); box(1.35, .06, 1.05, 0, .48, 0, '#5d666b'); solid = .9; break;
+      case 'bt': for (const X of [-.8, .8]) add(new T.CylinderGeometry(.3, .3, .18, 10).rotateZ(Math.PI / 2).translate(X, .3, 0), '#222'); box(1.5, .1, 3.4, 0, .5, 0, '#555a5e'); box(1.8, .75, 4.2, 0, 1.0, 0, '#dfe2e2'); box(1.3, .45, 1.6, 0, 1.6, -.4, '#c9ced2'); solid = 1.4; break;
+    }
+    if (solid) addObstacle(x, z, solid, 'wall');
+  }
+  // fences and walls along the marked lines: [height, post spacing, post size, post colour, rails [y, h], rail colour, bars spacing]
+  const F = { S: [.95, 1.3, .55, '#8f877a', [[0, .5]], '#9a9284'], F: [1.7, 2.8, .45, '#9c9180', [[0, .5], [1.45, .05], [.6, .05]], '#1d211f', .14], P: [1.1, 1.8, .1, '#5a3a26', [[.3, .08], [.8, .08]], '#5a3a26', .13], R: [1.05, 1.6, .07, '#20201f', [[.98, .05], [.12, .04]], '#20201f', .13], X: [1.0, 1.4, .13, '#5a3524', [[.85, .1], [.2, .1], [.5, .08]], '#5a3524'],
+    O: [1.2, 1.6, .2, '#d8875c', [[.95, .13], [.25, .13]], '#d8875c'], W: [1.75, 3, .3, '#c57f5f', [[0, 1.7]], '#c98566'], G: [1.6, 3, .12, '#27553f', [[1.5, .08], [0, .55]], '#27553f', .15], K: [2.6, 3, .12, '#2a2420', [[0, 2.6]], '#332a24'], B: [1.4, 2.6, .07, '#4c4a46', [[1.3, .015], [.9, .015], [.5, .015], [.15, .015]], '#6b6a66'], M: [1.8, 2.2, .07, '#e2e3df', [[1.72, .04], [1, .02], [.15, .04]], '#e2e3df', .2], H: [0, 0] };
+  for (const l of THINGS.lines) {
+    const [h, step, t, pc, rails, rc, bars] = F[l.k]; if (!h) continue;
+    for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1], b = l.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .2 || L > 14) continue; const at = s => [a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L], g = s => height(...at(s));
+      for (let s = 0; s <= L; s += Math.min(step, L)) { const [x, z] = at(s); G.push(post(x, g(s) - .05, g(s) + h, z, t, pc)); if (step > L) break; }
+      for (let s = 0; s < L - .05; s += 1.5) { const e = Math.min(L, s + 1.5), y = Math.min(g(s), g(e)); for (const [ry, rh] of rails) G.push(beam(at(s), at(e), y + ry, rh, rh > .3 ? .22 : .045, rc)); }
+      if (bars) for (let s = bars; s < L; s += bars) { const [x, z] = at(s); G.push(post(x, g(s) + .12, g(s) + h - .06, z, .022, rc)); }
+      for (let s = 0; s <= L; s += .45) addObstacle(...at(s), .18, 'wall'); }
+  }
+  const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'post'; standalone(M); scene.add(M);
+  if (signs.length) boards(scene, signs);
+}
 // every board that was read, lettered on one sheet
 export function boards(scene, signs) {
   const [c, g] = canvas(1024, Math.ceil(signs.length / 2) * 128), P = [], U = [], I = [];
@@ -107,5 +163,5 @@ export function boards(scene, signs) {
   const m = new T.Mesh(geo, new T.MeshStandardMaterial({ map: tex(c), roughness: .7, side: T.DoubleSide })); m.userData.cls = 'building'; standalone(m); scene.add(m);
 }
 export function createPart(scene, noise) {
-  river(scene, noise); houses(scene);
+  river(scene, noise); ways(scene); houses(scene); things(scene);
 }
