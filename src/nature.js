@@ -1,7 +1,7 @@
 import { bankY } from './bank.js'; import { height } from './terrain.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { track, map, pts, rng, isGrass, road, path, bld, placed, wood, pitch, play, dirt, parking, addObstacle, mobile, BOUNDS, OX, OZ, SIZE } from './geo.js';
+import { track, map, pts, rng, isGrass, road, path, bld, placed, wood, pitch, play, dirt, parking, addObstacle, mobile, BOUNDS, OX, OZ, allowed, polySD } from './geo.js';
 import { barkTex, canvas } from './textures.js';
 import { uLitter } from './season.js';
 import { photo } from './photos.js';
@@ -81,7 +81,7 @@ export function createNature(scene) {
     if (T_[K].length > n) { const t = T_[K].at(-1); t.src = i; if (fit) t.fit = know?.[3] ? fit : pruned(X, Z, fit); if (know?.[3]) t.hand = 1; if (know?.[4]) t.dye = know[4]; }
   }
   // The canopy map ends at the edge of the estate; beyond it woods are filled loosely
-  for (let gz = OZ + 10; gz < OZ + SIZE - 10; gz += 7) for (let gx = OX + 10; gx < OX + SIZE - 10; gx += 7) {
+  for (let gz = OZ + 10; gz < OZ + 1270; gz += 7) for (let gx = OX + 10; gx < OX + 1270; gx += 7) { // the old 1280 m square: the same dice as before the field grew
     const x = gx + r() * 7, z = gz + r() * 7, w = wood(x, z) < 0; if (x > -558 && x < 518 && z > -468 && z < 388) continue;
     if (isGrass(x, z, .9) && bld(x, z) > 3.4 && !near(x, z, w ? 3.5 : 6) && r() < (w ? .85 : .4)) put(w && r() < .4 ? 'poplar' : calm(pick(x, z), x, z), x, z);
   }

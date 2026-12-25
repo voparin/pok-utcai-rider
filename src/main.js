@@ -10,6 +10,7 @@ import { createBuildings, uNight, signGlow } from './buildings.js';
 import { createNature, createFluff, wind } from './nature.js';
 import { snow, noSnow, createClimbers } from './season.js';
 import { createProps } from './props.js';
+import { createPart } from './part.js';
 import { createTraffic } from './traffic.js';
 import { createBike } from './bike.js';
 import { createCrash } from './crash.js';
@@ -27,7 +28,7 @@ async function boot() {
   const renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: true, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.toneMapping = T.ACESFilmicToneMapping;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(72, 1, .06, 1600); let pr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
   const size = () => { renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();
-  await tick(4); await loadPhotos(); await tick(12); buildFields(); await tick(30); const noise = noiseTex(); await tick(38); const cls = k => { for (const o of scene.children) o.userData.cls ??= k; }, sky = createSky(scene, renderer, mobile); cls('sky'); createGround(scene, noise); cls('ground'); await tick(48); const grass = createGrass(scene); cls('grass'); createBuildings(scene, noise); cls('building'); await tick(68); const lampsAt = createProps(scene); cls('other'); await tick(76); const traffic = createTraffic(scene); cls('car'); await tick(84); const trees = createNature(scene), fluff = createFluff(scene); cls('veg'); const climbers = createClimbers(scene); looseBounds(scene); await tick(92);
+  await tick(4); await loadPhotos(); await tick(12); buildFields(); await tick(30); const noise = noiseTex(); await tick(38); const cls = k => { for (const o of scene.children) o.userData.cls ??= k; }, sky = createSky(scene, renderer, mobile); cls('sky'); createGround(scene, noise); cls('ground'); createPart(scene, noise); cls('other'); await tick(48); const grass = createGrass(scene); cls('grass'); createBuildings(scene, noise); cls('building'); await tick(68); const lampsAt = createProps(scene); cls('other'); await tick(76); const traffic = createTraffic(scene); cls('car'); await tick(84); const trees = createNature(scene), fluff = createFluff(scene); cls('veg'); const climbers = createClimbers(scene); looseBounds(scene); await tick(92);
   const audio = createAudio(); audio.prepare(); const mirrors = createMirrors(renderer, scene); let edgeT = 0, bumped = 0;
   const riders = scene.children.length, bike = createBike(scene, camera, (k, s, nx, nz, at) => { if (k !== 'edge') crash.hit(k, s, nx, nz, at); if (k === 'edge') { if (performance.now() - edgeT > 5000) ui.toast(t('edge')); edgeT = performance.now(); } else if (performance.now() - bumped > 250) { bumped = performance.now(); audio.thud(s); shake = Math.min(.05, s * .01); } });
   const crash = createCrash(scene, bike); const tracks = createTracks(scene);

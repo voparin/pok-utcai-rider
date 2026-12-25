@@ -1,7 +1,7 @@
 // A toy to throw on a walk: a tennis ball for the dog, a ball of yarn for the cat. It flies, bounces, rolls, and stops against
 // walls and posts; the dog brings it back, the cat catches it and plays with it. All of it is drawn from simple shapes here.
 import * as T from 'three';
-import { bld, obstacles, BOUNDS } from './geo.js';
+import { bld, obstacles, keepIn } from './geo.js';
 import { height, standalone } from './terrain.js';
 const G = 9.81, WALL = .33; // the same margin off the facades as the walker's (bike.js)
 const KINDS = { dog: { r: .05, bounce: .55, roll: 1.4, speed: 5.5 }, cat: { r: .055, bounce: .3, roll: 1.8, speed: 4.6 } };
@@ -25,7 +25,7 @@ export function createToy(scene, pets, onCatch) {
       const ox = s.x, oz = s.z; s.x += s.vx * h; s.z += s.vz * h;
       const w = K.r + WALL, d = bld(s.x, s.z); if (d < w) { const e = .4, gx = bld(s.x + e, s.z) - bld(s.x - e, s.z), gz = bld(s.x, s.z + e) - bld(s.x, s.z - e), l = Math.hypot(gx, gz); s.x = ox; s.z = oz; if (l > .05) { bounceOff(gx / l, gz / l); if (bld(ox, oz) < w) { s.x += gx / l * (w - bld(ox, oz)); s.z += gz / l * (w - bld(ox, oz)); } } else { s.vx *= -.4; s.vz *= -.4; } }
       for (const o of obstacles(s.x, s.z)) { const dx = s.x - o.x, dz = s.z - o.z, l = Math.hypot(dx, dz), m = o.r + K.r; if (l < m && l > .001) { s.x = o.x + dx / l * m; s.z = o.z + dz / l * m; bounceOff(dx / l, dz / l); } }
-      s.x = Math.max(BOUNDS.x0, Math.min(BOUNDS.x1, s.x)); s.z = Math.max(BOUNDS.z0, Math.min(BOUNDS.z1, s.z));
+      [s.x, s.z] = keepIn(s.x, s.z);
       s.vy -= G * h; s.y += s.vy * h; const floor = height(s.x, s.z) + K.r;
       if (s.y <= floor + .002) {
         s.y = floor; if (s.vy < -.9) { s.vy *= -K.bounce; s.vx *= .75; s.vz *= .75; continue; } s.vy = 0; // bounce, or roll

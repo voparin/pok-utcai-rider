@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { road, path, bld, surface, obstacles, BOUNDS, noCars } from './geo.js';
+import { road, path, bld, surface, obstacles, keepIn, noCars } from './geo.js';
 import { height, slope, standalone } from './terrain.js';
 import { MODES } from './modes.js';
 import { buildRide } from './rides.js';
@@ -41,7 +41,7 @@ export function createBike(scene, camera, onHit0) {
         const w = M.r + .33, X = b.x + fx * at, Z = b.z + fz * at, d = bld(X, Z); if (d < w) { const e = .4, gx = bld(X + e, Z) - bld(X - e, Z), gz = bld(X, Z + e) - bld(X, Z - e), l = Math.hypot(gx, gz); if (l > .05) hit(gx / l, gz / l, w - d, 'wall', at); else { b.x = ox; b.z = oz; b.v = 0; } }
         for (const o of near) { const dx = b.x + fx * at - o.x, dz = b.z + fz * at - o.z, l = Math.hypot(dx, dz), m = o.r + M.r; if (l < m && l > .001) hit(dx / l, dz / l, m - l, o.kind, at); }
       }
-      const cx = Math.max(BOUNDS.x0, Math.min(BOUNDS.x1, b.x)), cz = Math.max(BOUNDS.z0, Math.min(BOUNDS.z1, b.z)); if (cx !== b.x || cz !== b.z) { b.x = cx; b.z = cz; b.v *= .9; onHit('edge', 0); }
+      const [cx, cz] = keepIn(b.x, b.z); if (cx !== b.x || cz !== b.z) { b.x = cx; b.z = cz; b.v *= .9; onHit('edge', 0); }
       b.dist += Math.abs(b.v) * dt; b.spin += b.v * dt / .34; if (M.step) b.ph += b.v * dt * Math.PI / (M.step * (1 + sp * .16)); else if (inp.go > 0) b.ph += dt * (3 + b.v * .75); if (M.engine) { const G = b.mode === 'car' ? 6.4 : 5.2, q = sp / G, gear = Math.min(4, Math.floor(Math.sqrt(q * 1.4))), lo = gear * gear / 1.4, hi = (gear + 1) ** 2 / 1.4, want = sp < .5 ? .14 + b.pedal * .2 : .24 + .6 * (q - lo) / (hi - lo) + b.pedal * .1; b.rpm += (want - b.rpm) * Math.min(1, dt * 7); } b.rough = ({ road: .15, path: .3, dirt: 1, grass: 1.5 })[b.surf] * Math.min(1, sp / 5); if (D) b.rough += D.wobble * 1.3 * Math.min(1, sp / 4);
       const kmh = Math.round(sp * 3.6); if (kmh !== shown) { shown = kmh; sg.fillStyle = '#b9c4a4'; sg.fillRect(0, 0, 128, 80); sg.fillStyle = '#1c2318'; sg.font = '600 62px Barlow Condensed'; sg.textAlign = 'center'; sg.fillText(kmh, 50, 62); sg.font = '500 20px Barlow'; sg.fillText('km/h', 102, 62); st.needsUpdate = true; }
     },

@@ -1,0 +1,32 @@
+// Turns the sources of the Romai part strip (photos/part: raw OpenStreetMap data) and the readings below into src/part.json.
+// Coordinates as everywhere: metres, x east, z south. Run: node tools/build-part.mjs
+import fs from 'node:fs';
+const P = 'photos/part/', raw = JSON.parse(fs.readFileSync(P + 'osm-raw.json')), map = JSON.parse(fs.readFileSync('src/map.json'));
+const LAT = 47.5686801, LON = 19.0554418, KX = 111320 * Math.cos(LAT * Math.PI / 180), KZ = 111180, r1 = v => Math.round(v * 10) / 10;
+const xz = g => [r1((g.lon - LON) * KX), r1((LAT - g.lat) * KZ)], way = e => e.geometry.filter(Boolean).map(xz), E = raw.elements, W = E.filter(e => e.type === 'way');
+function rdp(p, tol) { if (p.length < 3) return p; const [ax, az] = p[0], [bx, bz] = p.at(-1), L = Math.hypot(bx - ax, bz - az) || 1; let m = 0, k = 0;
+  p.forEach(([x, z], i) => { const d = Math.abs((x - ax) * (bz - az) - (z - az) * (bx - ax)) / L; if (d > m) { m = d; k = i; } }); return m > tol ? [...rdp(p.slice(0, k + 1), tol).slice(0, -1), ...rdp(p.slice(k), tol)] : [p[0], p.at(-1)]; }
+const byZ = (p, tol) => rdp([...p].sort((a, b) => a[1] - b[1]).filter((q, i, a) => !i || q[1] - a[i - 1][1] > .5), tol);
+// the promenade: the chain of ways from the north end down to Nanasi koz and on along the cycle path to the railway bridge
+const ids = [833311196, 672765746, 1387105136, 299269385], chain = (a, b) => { const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]); if (!a) return b; const e = a.at(-1); return [...a, ...(d(e, b[0]) < d(e, b.at(-1)) ? b : [...b].reverse()).slice(1)]; };
+const prom = rdp(ids.map(id => way(W.find(e => e.id === id))).reduce((a, w) => chain(a, a ? w : [...w].sort((p, q) => p[1] - q[1])), null), .8);
+// the Danube's west bank line: members of the water relation beside the strip
+const shore = byZ(E.filter(e => e.type === 'relation').flatMap(e => e.members.flatMap(m => (m.geometry || []).filter(Boolean).map(xz))).filter(([x, z]) => z > -800 && z < 520 && x > 560 && x < 815), 1.2);
+// roads of the map that src/map.json does not carry (it ends at x = 600)
+const same = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1.5, have = p => map.roads.some(r => { const a = r.p.slice(0, 2), b = r.p.slice(-2); return same(a, p[0]) && same(b, p.at(-1)) || same(b, p[0]) && same(a, p.at(-1)); });
+const WIDTH = { residential: 6.6, service: 4, footway: 2.2, path: 1.3, cycleway: 2.4, pedestrian: 6, steps: 2.2, living_street: 6 }, roads = [];
+for (const e of W) { const t = e.tags || {}; if (!WIDTH[t.highway] || t.tunnel === 'yes' || t.area === 'yes' || t.indoor) continue; const p = way(e);
+  if (have(p) || !p.some(([x, z]) => x > 560 && x < 800 && z > -700 && z < 430)) continue; roads.push({ k: t.highway, w: +t.width || WIDTH[t.highway], n: t.name || '', surf: t.surface || '', p: p.flat() }); }
+// ---- where one may go, and where no grass grows
+const lin = P => z => { let i = 1; while (i < P.length - 1 && z > P[i][1]) i++; const a = P[i - 1], b = P[i]; return a[0] + (b[0] - a[0]) * Math.max(0, Math.min(1, (z - a[1]) / (b[1] - a[1] || 1))); };
+const shoreX = lin(shore), promX = lin(prom.filter((q, i, a) => !i || q[1] > a[i - 1][1] + 3));
+const band = (z0, z1, step, L, R) => { const l = [], r = []; for (let z = z0; z <= z1 + .1; z += step) { l.push([r1(L(z)), z]); r.push([r1(R(z)), z]); } return [...l, ...r.reverse()]; };
+const rects = (p, h) => p.slice(1).map((b, i) => { const a = p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, q = (e, t, s) => [r1(e[0] + ux * t - uz * s), r1(e[1] + uz * t + ux * s)];
+  return [q(a, -h, -h), q(b, h, -h), q(b, h, h), q(a, -h, h)]; });
+// streets that lead from the estate to the bank (map lines): the path under the railway, Nanasi koz, Nanasi ut north of the estate and Rozgonyi Piroska utca
+const LINKS = [[5, [[444, 398.5], [500, 404], [544, 409], [573.1, 411]]], [5, [[456.8, 319.4], [545.1, 310], [600, 312], [644.7, 312.4]]], [6, [[487, -410], [503, -500], [511, -545], [519, -587]]], [5.5, [[519, -586.8], [600, -572], [680, -558], [741, -547], [752, -545]]]];
+const allow = [band(-620, 395, 15, z => promX(z) - 9, z => Math.min(shoreX(z) - 8, promX(z) + 27)), ...rects(prom, 7), ...LINKS.flatMap(([h, p]) => rects(p, h))];
+const bare = [band(-800, 520, 20, z => shoreX(z) - 18, z => shoreX(z) + 60)], clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
+const out = { prom, shore, roads, allow, bare, clear, solid: [] };
+fs.writeFileSync('src/part.json', JSON.stringify(out));
+console.log('promenade', prom.length, 'points', prom[0], prom.at(-1), '| shore', shore.length, '| roads', roads.length);

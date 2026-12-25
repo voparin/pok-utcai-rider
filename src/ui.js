@@ -1,8 +1,8 @@
-import { map, pts, streets, DRIVE, BOUNDS } from './geo.js';
+import { map, pts, streets, DRIVE, BOUNDS, SIZE_X } from './geo.js';
 import { t, PLACES, getLang } from './game.js';
 const $ = s => document.querySelector(s);
 export function paintMap(size, pad = 0) { // plan view shared by the minimap and the big map
-  const c = document.createElement('canvas'), k = size / 1280; c.width = c.height = size; const g = c.getContext('2d'); g.fillStyle = '#39473a'; g.fillRect(0, 0, size, size); g.setTransform(k, 0, 0, k, 680 * k, 660 * k); g.lineCap = g.lineJoin = 'round';
+  const c = document.createElement('canvas'), k = size / 1280; c.width = size * SIZE_X / 1280; c.height = size; const g = c.getContext('2d'); g.fillStyle = '#39473a'; g.fillRect(0, 0, c.width, size); g.setTransform(k, 0, 0, k, 680 * k, 660 * k); g.lineCap = g.lineJoin = 'round';
   const poly = f => { g.beginPath(); for (let i = 0; i < f.length; i += 2) i ? g.lineTo(f[i], f[i + 1]) : g.moveTo(f[0], f[1]); };
   for (const a of map.areas) { g.fillStyle = { wood: '#2f3f31', park: '#40543f', parking: '#6d7270', pitch: '#7a5c48', play: '#8a7658', plaza: '#8d9089' }[a.k]; poly(a.p); g.fill(); }
   for (const w of map.roads) if (!DRIVE.has(w.k)) { g.strokeStyle = '#7f8a7d'; g.lineWidth = 1.6; poly(w.p); g.stroke(); }
@@ -12,7 +12,7 @@ export function paintMap(size, pad = 0) { // plan view shared by the minimap and
 }
 export function createUI(actions) {
   const mini = paintMap(1536), mc = $('#mini'), mg = mc.getContext('2d'), big = $('#bigmap'), bg = big.getContext('2d'); let last = 0, tt, kmh = -1, lastN = '';
-  const D = Math.min(2, devicePixelRatio || 1); mc.width = mc.height = 132 * D; const V = { x0: -600, z0: -560, w: 1120, h: 1000 }; big.width = 1680; big.height = 1500;
+  const D = Math.min(2, devicePixelRatio || 1); mc.width = mc.height = 132 * D; const V = { x0: -600, z0: -620, w: 1420, h: 1060 }; big.width = 2009; big.height = 1500;
   const bm = paintMap(2560);
   big.onclick = e => { const r = big.getBoundingClientRect(); actions.jump(V.x0 + (e.clientX - r.left) / r.width * V.w, V.z0 + (e.clientY - r.top) / r.height * V.h); };
   const ui = {

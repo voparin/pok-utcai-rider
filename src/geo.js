@@ -10,6 +10,7 @@ import fix from './ground.json';
 import { bankY, TUNNELS } from './bank.js';
 import { height } from './terrain.js';
 import { all, STREETS } from './streets/index.js';
+import PART from './part.json';
 export const map = raw;
 export const DRIVE = new Set(['primary', 'primary_link', 'secondary', 'tertiary', 'residential', 'living_street', 'service']);
 // grass pavers in front of the garages are parking places, though the ground treats them like paving
@@ -56,6 +57,7 @@ const SWALK = pts(streets_[0].walk); export const southWalk = x => { for (let i 
   const to = new Map([[-130.7, -254.1, -135.9, -253], [-130.6, -250.3, -135.5, -248.5], [-132.9, -257.4, -137, -256.6], [-134.9, -259.1, -139.5, -258.9], [-132.1, -244.6, -134.9, -243.5], [-186.3, -250.5, -187.6, -250.5], [-185, -217.7, -185.6, -217.7], [215.8, -3.7, 217, -3.7], [210.3, 40.7, 211.4, 40.7]].map(([a, b, c, d]) => [a + ',' + b, [c, d]]));
   for (const r of raw.roads) { if (r.k === 'living_street' && (r.p.includes(-250.5) && r.p.includes(-217.7))) r.w = 4.6; if (r.k === 'living_street' && r.p.includes(-286.2) && r.p.includes(-114.4)) r.w = 5.4; for (let i = 0; i < r.p.length; i += 2) { const q = to.get(r.p[i] + ',' + r.p[i + 1]); if (q) [r.p[i], r.p[i + 1]] = q; } } }
 export const SIZE = 1280, OX = -680, OZ = -660;           // field covers OX..OX+SIZE, OZ..OZ+SIZE
+export const SIZE_X = 1500;                              // the field is wider than high: it reaches over the Danube bank of the Romai part
 export const BOUNDS = { x0: -585, x1: 505, z0: -545, z1: 415 };
 map.areas.push({ k: 'plaza', p: Array.from({ length: 16 }, (_, i) => i % 2 ? -82.2 + 7.6 * Math.sin((i >> 1) * Math.PI / 4 + .39) : -400.2 + 7.6 * Math.cos((i >> 1) * Math.PI / 4 + .39)) }); // paving round the fountain
 for (const r of map.roads) if (r.k === 'path' && r.p.some((v, i) => i % 2 === 0 && Math.hypot(v + 222, r.p[i + 1] + 64) < 9)) { r.w = 2.8; r.track = 1; } // running path
@@ -130,13 +132,14 @@ const RANGE = 4;                                            // metres either sid
 export const mobile = matchMedia('(pointer:coarse)').matches;
 export const N = mobile ? 2048 : 3072;
 const PX = SIZE / N;
-export const A = new Uint8Array(N * N * 4).fill(255);      // road, paved path, dirt path, building
-export const B = new Uint8Array(N * N * 4).fill(255);      // parking, pitch, playground, wood
+export const NX = Math.round(SIZE_X / PX);
+export const A = new Uint8Array(NX * N * 4).fill(255);      // road, paved path, dirt path, building
+export const B = new Uint8Array(NX * N * 4).fill(255);      // parking, pitch, playground, wood
 const enc = d => d <= -RANGE ? 0 : d >= RANGE ? 255 : (d / RANGE * .5 + .5) * 255;
 
 function stampSeg(buf, ch, ax, az, bx, bz, hw) {
   const m = hw + RANGE;
-  const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - m - OX) / PX)), i1 = Math.min(N - 1, Math.ceil((Math.max(ax, bx) + m - OX) / PX));
+  const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - m - OX) / PX)), i1 = Math.min(NX - 1, Math.ceil((Math.max(ax, bx) + m - OX) / PX));
   const j0 = Math.max(0, Math.floor((Math.min(az, bz) - m - OZ) / PX)), j1 = Math.min(N - 1, Math.ceil((Math.max(az, bz) + m - OZ) / PX));
   const dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz || 1e-6;
   for (let j = j0; j <= j1; j++) {
@@ -144,7 +147,7 @@ function stampSeg(buf, ch, ax, az, bx, bz, hw) {
     for (let i = i0; i <= i1; i++) {
       const x = OX + (i + .5) * PX;
       let t = ((x - ax) * dx + (z - az) * dz) / L; t = t < 0 ? 0 : t > 1 ? 1 : t;
-      const v = enc(Math.hypot(x - ax - t * dx, z - az - t * dz) - hw), k = (j * N + i) * 4 + ch;
+      const v = enc(Math.hypot(x - ax - t * dx, z - az - t * dz) - hw), k = (j * NX + i) * 4 + ch;
       if (v < buf[k]) buf[k] = v;
     }
   }
@@ -161,10 +164,10 @@ export function polySD(p, x, z) {
 }
 function stampPoly(buf, ch, p) {
   const xs = p.map(q => q[0]), zs = p.map(q => q[1]);
-  const i0 = Math.max(0, Math.floor((Math.min(...xs) - RANGE - OX) / PX)), i1 = Math.min(N - 1, Math.ceil((Math.max(...xs) + RANGE - OX) / PX));
+  const i0 = Math.max(0, Math.floor((Math.min(...xs) - RANGE - OX) / PX)), i1 = Math.min(NX - 1, Math.ceil((Math.max(...xs) + RANGE - OX) / PX));
   const j0 = Math.max(0, Math.floor((Math.min(...zs) - RANGE - OZ) / PX)), j1 = Math.min(N - 1, Math.ceil((Math.max(...zs) + RANGE - OZ) / PX));
   for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-    const v = enc(polySD(p, OX + (i + .5) * PX, OZ + (j + .5) * PX)), k = (j * N + i) * 4 + ch;
+    const v = enc(polySD(p, OX + (i + .5) * PX, OZ + (j + .5) * PX)), k = (j * NX + i) * 4 + ch;
     if (v < buf[k]) buf[k] = v;
   }
 }
@@ -177,15 +180,17 @@ export function buildFields() {
   const ch = { parking: 0, pitch: 1, play: 2, wood: 3 };
   for (const a of map.areas) { const p = pts(a.p); if (a.k === 'plaza') stampPoly(A, 1, p); else if (a.k in ch) stampPoly(B, ch[a.k], p); }
   for (const p of all('asphalt')) stampPoly(A, 0, pts(p)); // mouths of junctions wider than the two lanes that meet there
-  for (const [x, z, r] of [[6.6, -188.6, 1.3], [17.6, -179.4, 1.5], [11.6, -175.6, 1.3], [...onL(265.5, 11), 1.5], ...all('earth')]) for (let j = Math.floor((z - r - 2 - OZ) / PX); j < (z + r + 2 - OZ) / PX; j++) for (let i = Math.floor((x - r - 2 - OX) / PX); i < (x + r + 2 - OX) / PX; i++) { const k = (j * N + i) * 4 + 1; A[k] = Math.max(A[k], enc(r - Math.hypot(OX + (i + .5) * PX - x, OZ + (j + .5) * PX - z))); } // earth round the trees of the school yard, and round the golden rain tree among the pavers of Lőpormalom utca (photo -13,170)
+  for (const [x, z, r] of [[6.6, -188.6, 1.3], [17.6, -179.4, 1.5], [11.6, -175.6, 1.3], [...onL(265.5, 11), 1.5], ...all('earth')]) for (let j = Math.floor((z - r - 2 - OZ) / PX); j < (z + r + 2 - OZ) / PX; j++) for (let i = Math.floor((x - r - 2 - OX) / PX); i < (x + r + 2 - OX) / PX; i++) { const k = (j * NX + i) * 4 + 1; A[k] = Math.max(A[k], enc(r - Math.hypot(OX + (i + .5) * PX - x, OZ + (j + .5) * PX - z))); } // earth round the trees of the school yard, and round the golden rain tree among the pavers of Lőpormalom utca (photo -13,170)
   for (const b of map.b) { b.poly = pts(b.p); if (b.k !== 'roof') stampPoly(A, 3, b.poly); }
+  for (const p of PART.solid || []) stampPoly(A, 3, p);          // Romai part: its own houses
+  for (const p of PART.bare || []) stampPoly(B, 2, p);           // sand, water and trodden earth: no grass grows there
 }
 // Signed distance (m, clamped to ±4) to a surface; negative means inside.
 export function sd(buf, ch, x, z) {
   let u = (x - OX) / PX - .5, v = (z - OZ) / PX - .5;
-  if (u < 0 || v < 0 || u >= N - 1 || v >= N - 1) return RANGE;
+  if (u < 0 || v < 0 || u >= NX - 1 || v >= N - 1) return RANGE;
   const i = u | 0, j = v | 0; u -= i; v -= j;
-  const k = (j * N + i) * 4 + ch, w = N * 4;
+  const k = (j * NX + i) * 4 + ch, w = NX * 4;
   return (((buf[k] * (1 - u) + buf[k + 4] * u) * (1 - v) + (buf[k + w] * (1 - u) + buf[k + w + 4] * u) * v) / 255 * 2 - 1) * RANGE;
 }
 export const road = (x, z) => sd(A, 0, x, z), path = (x, z) => sd(A, 1, x, z), dirt = (x, z) => sd(A, 2, x, z), bld = (x, z) => sd(A, 3, x, z);
@@ -215,6 +220,19 @@ export const placed = []; // [kind, x, z, radius of the lowest foliage or headin
 export function addObstacle(x, z, r, kind) { const k = Math.floor(x / CS) + ',' + Math.floor(z / CS); if (!cells.has(k)) cells.set(k, []); cells.get(k).push({ x, z, r, kind }); }
 export function obstacles(x, z) { const o = [], i = Math.floor(x / CS), j = Math.floor(z / CS); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const c = cells.get((i + a) + ',' + (j + b)); if (c) o.push(...c); } return o; }
 
+// The Romai part lies outside BOUNDS: there one may go only inside these polygons (the promenade up to the water's edge and the streets that lead to it)
+for (const r of PART.roads) map.roads.push({ ...r, part: 1 });
+export const allowed = (x, z) => x >= BOUNDS.x0 && x <= BOUNDS.x1 && z >= BOUNDS.z0 && z <= BOUNDS.z1 || PART.allow.some(p => polySD(p, x, z) < 0);
+// the nearest allowed point: (x, z) itself when it is allowed
+export function keepIn(x, z) {
+  if (allowed(x, z)) return [x, z];
+  let best = [Math.max(BOUNDS.x0, Math.min(BOUNDS.x1, x)), Math.max(BOUNDS.z0, Math.min(BOUNDS.z1, z))], d = Math.hypot(best[0] - x, best[1] - z);
+  for (const p of PART.allow) for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [ax, az] = p[j], ex = p[i][0] - ax, ez = p[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))), e = Math.hypot(x - ax - ex * t, z - az - ez * t);
+    if (e < d) { d = e; best = [ax + ex * t, az + ez * t]; }
+  }
+  return best;
+}
 const named = map.roads.filter(r => r.n && r.k !== 'steps').map(r => ({ n: r.n, p: pts(r.p) }));
 export function streets(x, z) {
   const best = new Map();

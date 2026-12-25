@@ -6,10 +6,10 @@ import { uLitter } from './season.js';
 import TREES from './trees.json';
 import { HILLS } from './terrain.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { A, B, N, SIZE, OX, OZ, map, pts, road, path, parking, DRIVE, rng, mobile, polySD } from './geo.js'; import { all } from './streets/index.js';
-const field = d => { const t = new T.DataTexture(d, N, N); t.magFilter = T.LinearFilter; t.minFilter = T.LinearFilter; t.needsUpdate = true; return t; };
+import { A, B, N, NX, SIZE, SIZE_X, OX, OZ, map, pts, road, path, parking, DRIVE, rng, mobile, polySD } from './geo.js'; import { all } from './streets/index.js';
+const field = d => { const t = new T.DataTexture(d, NX, N); t.magFilter = T.LinearFilter; t.minFilter = T.LinearFilter; t.needsUpdate = true; return t; };
 export const uFields = { fA: { value: null }, fB: { value: null } };
-export const GLSL_FIELDS = `uniform sampler2D fA,fB; vec4 fld(sampler2D t,vec2 w){vec2 u=(w-vec2(${OX}.,${OZ}.))/${SIZE}.; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(4.); return (texture2D(t,u)*2.-1.)*4.;}`;
+export const GLSL_FIELDS = `uniform sampler2D fA,fB; vec4 fld(sampler2D t,vec2 w){vec2 u=(w-vec2(${OX}.,${OZ}.))/vec2(${SIZE_X}.,${SIZE}.); if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(4.); return (texture2D(t,u)*2.-1.)*4.;}`;
 // How deep in tree shade every spot is: under the crowns the estate has bare, leaf-strewn earth instead of lawn
 let shadeT; function shadeMap() {
   if (shadeT) return shadeT;
@@ -77,7 +77,7 @@ gB=mix(.42,1.,smoothstep(-.1,2.6,a.w)); col*=gB; diffuseColor.rgb=col;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')
       .replace('#include <normal_fragment_maps>', `{ vec2 q=mix(texture2D(tGn,wp/1.9).rg*2.-1.,(texture2D(tAn,wp/2.6).rg*2.-1.)*.9,gK); normal=normalize(normal+(viewMatrix*vec4(q.x,0.,q.y,0.)).xyz*(1.-far*.7)*(1.-.7*uSnow.x)); }`);
   };
-  const line = (a, b) => { const o = [a - 1900]; for (let v = a; v <= b; v += 10) o.push(v); o.push(b + 1900); return o; }, fine = (L, k) => [...new Set([...L, ...HILLS.flatMap(q => { const o = [], n = Math.ceil(q.r / 2.5); for (let i = -n; i <= n; i++) o.push(Math.round((q[k] + i * 2.5) * 10) / 10); return o; }), ...(k === 'x' ? Array.from({ length: 111 }, (_, i) => -72 + i * 2.5) : Array.from({ length: 53 }, (_, i) => 180 + i))])].sort((a, b) => a - b), X = fine(line(-700, 700), 'x'), Z = fine(line(-560, 560), 'z'), P = [], Nn = [], I = [];
+  const line = (a, b) => { const o = [a - 1900]; for (let v = a; v <= b; v += 10) o.push(v); o.push(b + 1900); return o; }, fine = (L, k) => [...new Set([...L, ...HILLS.flatMap(q => { const o = [], n = Math.ceil(q.r / 2.5); for (let i = -n; i <= n; i++) o.push(Math.round((q[k] + i * 2.5) * 10) / 10); return o; }), ...(k === 'x' ? Array.from({ length: 111 }, (_, i) => -72 + i * 2.5).concat(Array.from({ length: 145 }, (_, i) => 500 + i * 2.5)) : Array.from({ length: 53 }, (_, i) => 180 + i))])].sort((a, b) => a - b), X = fine(line(-700, 700), 'x'), Z = fine(line(-560, 560), 'z'), P = [], Nn = [], I = [];
   Z.forEach((z, j) => X.forEach((x, i) => { P.push(x, 0, z); Nn.push(0, 1, 0); if (i && j) { const e = j * X.length + i, u = e - X.length; I.push(u - 1, e - 1, e, u - 1, e, u); } }));
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(Nn, 3)); g.setIndex(I); const m = new T.Mesh(g, mat); m.receiveShadow = true; scene.add(m);
   kerbsAndPaint(scene);
