@@ -35,6 +35,7 @@ const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) t
 const solid = houses.filter(h => h.roof !== 'open').map(h => h.p);
 for (const q of [mapProm.filter(q => q[1] < seen[0][1] + 5), mapProm.filter(q => q[1] > seen.at(-1)[1] - 8)]) if (q.length > 1) roads.push({ k: 'cycleway', w: 2.4, n: '', surf: '', p: q.flat() });
 for (const w of WAYS) roads.push({ k: 'footway', w: r1(w.s.reduce((a, q) => a + q[2] - q[1], 0) / w.s.length), n: '', surf: '', p: w.s.flatMap(([z, a, b]) => [r1((a + b) / 2), z]) });
-const out = { prom, shore, roads, allow, bare, clear, houses, solid, ways: WAYS };
+const piers = W.filter(w => w.tags?.man_made === 'pier').map(w => way(w));
+const out = { prom, shore, roads, allow, bare, clear, houses, solid, ways: WAYS, piers };
 fs.writeFileSync('src/part.json', JSON.stringify(out));
 console.log('promenade', prom.length, 'points', prom[0], prom.at(-1), '| shore', shore.length, '| roads', roads.length);

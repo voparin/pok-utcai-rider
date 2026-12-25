@@ -5,6 +5,7 @@ import THINGS from './part-things.json';
 import { height, standalone, WATER, PART_LEVEL, shoreDist } from './terrain.js';
 import { canvas, tex } from './textures.js';
 import { rng, addObstacle } from './geo.js';
+import { BANKS } from './bank.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { wind } from './nature.js';
 
@@ -106,11 +107,18 @@ function houses(scene) {
 function paint(g, colour) { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const c = new T.Color(colour), a = []; for (let i = 0; i < g.attributes.position.count; i++) a.push(c.r, c.g, c.b); g.setAttribute('color', new T.Float32BufferAttribute(a, 3)); return g; }
 function things(scene) {
   const G = [], signs = [];
+  // the lettered boards: [bottom, width, height, lines, ground, letters]
+  const BOARDS = { Smotor: [2.6, 3, 1.55, ['KIRÁLY MOTORCSÓNAK', 'YACHT SZERVIZ', '◀  ◀  ◀'], '#2c3f86', '#f4f4f8'], Sesem: [.7, 2.4, 1.5, ['CSÓNAKHÁZ', 'Mulató', 'RENDEZVÉNYHÁZ'], '#eceae4', '#2d4a72'], Skalacs: [2.0, 1.8, .4, ['Kürtőskalács'], '#e8e4da', '#2a2420'],
+    Spadel: [.75, 2, .55, ['Padel Garden'], '#1f5238', '#eef2ee'], Smuzli: [2.55, 4.6, .5, ['MÜZLI GRILL TERASZ'], '#b3221f', '#f7f2ec'], Smuzli2: null };
   for (const q of THINGS.things) {
     if (/^(t|p|v|c|bs)$/.test(q.k)) continue; // the plants are set by nature.js
     const { x, z } = q, y = height(x, z), a = -q.face * Math.PI / 180 + Math.PI, M = new T.Matrix4().makeRotationY(a).setPosition(x, y, z); // local +z looks back at the camera
     const add = (g, colour) => G.push(paint(g, colour).applyMatrix4(M)), box = (w, h, d, X, Y, Z, colour, tilt = 0) => add(new T.BoxGeometry(w, h, d).rotateZ(tilt).translate(X, Y, Z), colour), cyl = (r0, r1, h, X, Y, Z, colour, n = 8) => add(new T.CylinderGeometry(r1, r0, h, n).translate(X, Y + h / 2, Z), colour);
     let solid = 0;
+    if (q.k[0] === 'S') { const b = BOARDS[q.k]; if (q.k.startsWith('Smuzli')) { cyl(.06, .06, 3.1, 0, 0, 0, '#e4e4e0'); addObstacle(x, z, .1, 'wall'); } if (!b) continue; const [y0, w, h, lines, bg, fg] = b, o = q.k === 'Smuzli' ? 1 : 0;
+      if (!o && q.k !== 'Spadel') for (const X of [-w / 2, w / 2]) cyl(.04, .04, y0 + h, X, 0, -.03, '#8d9094');
+      const e = q.k === 'Smuzli' ? THINGS.things.find(t => t.k === 'Smuzli2') : null, turn = e ? Math.atan2(e.x - x, e.z - z) - Math.PI / 2 : a, mid = e ? [(x + e.x) / 2, (z + e.z) / 2] : [x, z], N = new T.Matrix4().makeRotationY(turn).setPosition(mid[0], height(...mid), mid[1]);
+      signs.push({ at: [[-w / 2, y0], [w / 2, y0], [w / 2, y0 + h], [-w / 2, y0 + h]].map(([X, Y]) => new T.Vector3(X, Y, .04).applyMatrix4(N).toArray()), w, h, lines, bg, fg }); continue; }
     switch (q.k) {
       case 'b': for (const X of [-.7, .7]) box(.12, .8, .45, X, .35, 0, '#b9b6ac'); for (const d of [.06, -.12]) box(1.8, .05, .15, 0, .48, d, '#2f6b3f'); box(1.8, .18, .05, 0, .8, -.22, '#2f6b3f'); solid = .5; break;
       case 'pb': for (const Y of [.1, .28]) box(1.2, .12, .8, 0, Y, 0, '#8a7a62'); solid = .5; break;
@@ -138,6 +146,8 @@ function things(scene) {
     }
     if (solid) addObstacle(x, z, solid, 'wall');
   }
+  // jetties on the lines of the map: a timber deck just over the water on floats
+  for (const l of PART.piers) for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i]; G.push(beam(a, b, WATER + .25, .2, 2, '#7a6a55'), beam(a, b, WATER - .1, .35, 1.6, '#4b5256')); }
   // fences and walls along the marked lines: [height, post spacing, post size, post colour, rails [y, h], rail colour, bars spacing]
   const F = { S: [.95, 1.3, .55, '#8f877a', [[0, .5]], '#9a9284'], F: [1.7, 2.8, .45, '#9c9180', [[0, .5], [1.45, .05], [.6, .05]], '#1d211f', .14], P: [1.1, 1.8, .1, '#5a3a26', [[.3, .08], [.8, .08]], '#5a3a26', .13], R: [1.05, 1.6, .07, '#20201f', [[.98, .05], [.12, .04]], '#20201f', .13], X: [1.0, 1.4, .13, '#5a3524', [[.85, .1], [.2, .1], [.5, .08]], '#5a3524'],
     O: [1.2, 1.6, .2, '#d8875c', [[.95, .13], [.25, .13]], '#d8875c'], W: [1.75, 3, .3, '#c57f5f', [[0, 1.7]], '#c98566'], G: [1.6, 3, .12, '#27553f', [[1.5, .08], [0, .55]], '#27553f', .15], K: [2.6, 3, .12, '#2a2420', [[0, 2.6]], '#332a24'], B: [1.4, 2.6, .07, '#4c4a46', [[1.3, .015], [.9, .015], [.5, .015], [.15, .015]], '#6b6a66'], M: [1.8, 2.2, .07, '#e2e3df', [[1.72, .04], [1, .02], [.15, .04]], '#e2e3df', .2], H: [0, 0] };
@@ -162,6 +172,23 @@ export function boards(scene, signs) {
   const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); geo.setIndex(I); geo.computeVertexNormals();
   const m = new T.Mesh(geo, new T.MeshStandardMaterial({ map: tex(c), roughness: .7, side: T.DoubleSide })); m.userData.cls = 'building'; standalone(m); scene.add(m);
 }
+// The Ujpest railway bridge and the stretch of bank that leads to it from where src/bank.js ends. Line: the map. Four piers and the trusses' look: photos (572,413; 663,221): bearings
+// put piers 40, 132, 221 and 315 m out from the bank end; farther ones could not be sighted and are not built. Deck and truss heights are good to about 1.5 m.
+function railBridge(scene) {
+  const G = [], A = [575, 487], B = [1219, 753], L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uz = (B[1] - A[1]) / L, at = (s, v) => [A[0] + ux * s - uz * v, A[1] + uz * s + ux * v];
+  const bar = (p, q, t, colour) => { const d = q.clone().sub(p); G.push(paint(new T.BoxGeometry(t, d.length(), t), colour).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize())).translate((p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2)); };
+  const P = (s, v, y) => { const [x, z] = at(s, v); return new T.Vector3(x, y, z); }, END = 640, STEP = 10, GREEN = '#5d8470';
+  for (const v of [-2.9, 2.9]) { bar(P(0, v, 6.1), P(END, v, 6.1), .7, GREEN); bar(P(STEP / 2, v, 14.6), P(END - STEP / 2, v, 14.6), .5, GREEN);
+    for (let s = 0; s < END - 1; s += STEP) { bar(P(s, v, 6.1), P(s + STEP / 2, v, 14.6), .32, GREEN); bar(P(s + STEP / 2, v, 14.6), P(s + STEP, v, 6.1), .32, GREEN); } }
+  bar(P(0, 0, 5.9), P(END, 0, 5.9), .5, '#3f5248'); for (const v of [-.76, .76]) bar(P(-8, v, 6.66), P(END, v, 6.66), .12, '#7c6f66');
+  for (const s of [40, 132, 221, 315]) { const [x, z] = at(s, 0); G.push(paint(new T.BoxGeometry(3.4, 14, 10), '#a29d92').rotateY(Math.atan2(ux, uz) + Math.PI / 2 * 0).translate(x, -1.6, z)); }
+  G.push(paint(new T.BoxGeometry(8, 10, 9), '#8d887c').rotateY(Math.atan2(ux, uz)).translate(at(-2, 0)[0], .8, at(-2, 0)[1]));
+  const line = [[276, null], [306, 422], [397, 438], [447, 447], [495, 458], [520, 466], [553, 478], [575, 487]]; line[0][1] = (BANKS[2].nT(276)[0] + BANKS[2].sT(276)[0]) / 2;
+  for (let i = 1; i < line.length; i++) { const a = line[i - 1], b = line[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, Q = (p, v, y) => [p[0] + nx * v, y ?? height(p[0] + nx * v, p[1] + nz * v) - .2, p[1] + nz * v];
+    for (const [v0, v1, colour, y0, y1] of [[-11, -3.2, '#6d6a48', undefined, 6.5], [-3.2, 3.2, '#7b7469', 6.5, 6.5], [3.2, 11, '#6d6a48', 6.5, undefined]]) G.push(shape([Q(a, v0, y0), Q(b, v0, y0), Q(b, v1, y1), Q(a, v1, y1)], colour));
+    for (const v of [-.76, .76]) bar(new T.Vector3(a[0] + nx * v, 6.66, a[1] + nz * v), new T.Vector3(b[0] + nx * v, 6.66, b[1] + nz * v), .12, '#7c6f66'); }
+  const M = new T.Mesh(mergeGeometries(G.map(g => { g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; })), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
+}
 export function createPart(scene, noise) {
-  river(scene, noise); ways(scene); houses(scene); things(scene);
+  river(scene, noise); ways(scene); houses(scene); things(scene); railBridge(scene);
 }
