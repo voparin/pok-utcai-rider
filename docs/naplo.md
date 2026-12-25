@@ -343,3 +343,11 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 
 - Fák: 4025 → 4263 (+238). A szomszéd miatt kihagyott mért fa 307 → 69 (ezek mért fa mellett: kettős mérés). A határ (`FATE`) is 69 lett.
 - Nem ellenőrzött: a megmaradt fák melletti 238 mért bokor lehet a fa saját alsó lombja; a „túl sok” alacsony zöld nem nőtt (17,8 → 17,9). A szabály szerint odébb tolt 536 és hely híján kihagyott 116 fa marad.
+
+## 53. Törzskeresés nagy felbontású panorámán, felismerő modellel (2026-12-25)
+
+- A felhasználó engedélyével letöltve: torch és transformers (külön környezet a scratchpadben, `mlenv`), és az OWLv2 nyílt szótáras felismerő (`google/owlv2-base-patch16-ensemble`, ingyenes, regisztráció nélkül). Helyben fut (MPS).
+- `tools/trunkfind.py`: minden fához a legközelebbi 3–12 m-es szabad fotók, a fa felé fordított 80°-os kivágás, „tree trunk” dobozok, a dobozok irányainak metszése negyedméteres rácson; legalább 3 fotónak kell egyetértenie. A vizsgafotók csak mérnek.
+- Eredmény két 20-as próbán (odébb tolt fák és megtartott mért fák): mindkettőben 1 fa lett meghatározva. A megtartott fák felénél (11/20) nincs eredeti panoráma a közelben (a 14 ezerből kb. 10,7 ezer van meg nagy felbontásban), a többinél a felismerő a fotók kb. harmadán-felén találja meg a törzset, így ritkán jön ki 3 egyező nézet. Fánként kb. 12 s.
+- A megtalált fa (1910) 3,5 m-re van a mért helytől, és a kivágás közepén valóban törzs áll, de egy esetből nem lehet általánosítani. A módszer így nem éri meg a gépidőt; a játék nem változott.
+- Ami még javíthatna: több fotó fánként (gépidő ×2), a hiányzó eredeti panorámák letöltése, vagy szegmentáló modell a dobozok helyett.
