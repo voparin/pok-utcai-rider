@@ -27,10 +27,15 @@ const band = (z0, z1, step, L, R) => { const l = [], r = []; for (let z = z0; z 
 const rects = (p, h) => p.slice(1).map((b, i) => { const a = p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, q = (e, t, s) => [r1(e[0] + ux * t - uz * s), r1(e[1] + uz * t + ux * s)];
   return [q(a, -h, -h), q(b, h, -h), q(b, h, h), q(a, -h, h)]; });
 // streets that lead from the estate to the bank (map lines): the path under the railway, Nanasi koz, Nanasi ut north of the estate and Rozgonyi Piroska utca
-const LINKS = [[5, [[444, 398.5], [500, 404], [544, 409], [573.1, 411]]], [5, [[456.8, 319.4], [520.1, 314.8], [545.1, 310], [567.9, 301.7], [609.1, 307.8], [620.9, 309.6], [644.7, 312.4]]], [6, [[487, -410], [503, -500], [511, -545], [519, -587]]], [5.5, [[519, -586.8], [600, -572], [680, -558], [741, -547], [752, -545]]]];
-const allow = [band(-620, 395, 15, z => promX(z) - 9, z => Math.min(shoreX(z) - 8, promX(z) + 27)), ...rects(prom, 7), ...LINKS.flatMap(([h, p]) => rects(p, h))];
+const LINKS = [[5, [[444, 398.5], [500, 404], [544, 405], [562, 406], [573.1, 411]] /* the path on the north bank of the stream, as the photos lay it */], [5, [[456.8, 319.4], [520.1, 314.8], [545.1, 310], [567.9, 301.7], [609.1, 307.8], [620.9, 309.6], [644.7, 312.4]]], [6, [[487, -410], [503, -500], [511, -545], [519, -587]]], [5.5, [[519, -586.8], [600, -572], [680, -558], [741, -547], [752, -545]]]];
+// (narrower at the south end: the stream channel begins just past the walk)
+const allow = [band(-620, 395, 15, z => promX(z) - 9, z => Math.min(shoreX(z) - 8, promX(z) + 27)), ...rects(prom.filter(q => q[1] < 390), 7), ...rects(prom.filter((q, i) => q[1] >= 385), 4), ...LINKS.flatMap(([h, p]) => rects(p, p[0][0] === 444 ? 4 : h))];
+// nothing may reach into the stream channel (from 10.5 m of its middle it is deeper than 2 cm): neither the edge of the walk nor the footbridge, which is scenery
+for (const q of allow) for (const v of q) if (v[0] > 520 && v[0] < 600 && v[1] > 400) v[1] = Math.min(v[1], r1(409.7 + 14.8 * (v[0] - 458.5) / 125 - 10.8));
 // (cut into short pieces that overlap by a metre: stamping one long outline cost seconds at every start)
-const bare = []; for (let z = -800; z < 520; z += 20) bare.push(band(z - 1, z + 21, 22, v => shoreX(v) - 18, v => shoreX(v) + 60)); const clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
+const bare = []; for (let z = -800; z < 520; z += 20) bare.push(band(z - 1, z + 21, 22, v => shoreX(v) - 18, v => shoreX(v) + 60)); // the concrete lining of the stream channel (src/terrain.js STREAM): no grass through it
+{ const S = [[458.5, 409.7], [583.5, 424.5], [649.6, 444.5]], zc = lin(S.map(([x, z]) => [z, x])), l = [], r = []; for (let x = 524; x <= 626; x += 6) { l.push([x, r1(zc(x) - 6.6)]); r.push([x, r1(zc(x) + 6.6)]); } bare.push([...l, ...r.reverse()]); }
+const clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
 // the houses: map outlines (the closing point dropped, turning so that outside is to the right of each edge) with the readings of part-read.mjs
 const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); return { ...q, p }; });
 const solid = houses.filter(h => h.roof !== 'open').map(h => h.p);

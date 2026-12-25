@@ -3,7 +3,7 @@ import * as T from 'three';
 import { drawn } from './ground.js';
 import PART from './part.json';
 import THINGS from './part-things.json';
-import { height, standalone, WATER, PART_LEVEL, shoreDist } from './terrain.js';
+import { height, standalone, WATER, PART_LEVEL, shoreDist, STREAM, streamZ, BED, BED_HALF, BANK_SLOPE } from './terrain.js';
 import { canvas, tex } from './textures.js';
 import { rng, addObstacle, path, dirt } from './geo.js';
 import { BANKS } from './bank.js';
@@ -44,10 +44,32 @@ function ways(scene) {
     if (w.kerb) for (const E of [L, R]) { const g = []; for (let z = zs[0]; z < zs.at(-1); z += 1) { const a = E(z), b = E(Math.min(zs.at(-1), z + 1)), l = Math.min(1, zs.at(-1) - z), x = (a + b) / 2, q = new T.BoxGeometry(.14, .1, Math.hypot(b - a, l)).rotateY(Math.atan2(b - a, l)).translate(x, drawn(x, z + l / 2) - height(x, z + l / 2) + .05, z + l / 2); g.push(q); }
       const m = new T.Mesh(mergeGeometries(g), kerb); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); } }
 }
+// The stream under the footbridge (terrain.js cuts its channel): concrete lining, a trickle of water, the white-railed footbridge, its stairs (panoramas round 572,413).
+function stream(scene) {
+  // strips along the channel, from x0 to x1, at the given distances from its middle; on the ground as drawn
+  const along = (x0, x1, off, mat, lift, tile) => { const P = [], U = [], I = [], n = off.length; let rows = 0;
+    for (let x = x0; x <= x1 + .01; x += 1, rows++) for (const q of off) { const z = streamZ(x) + q; P.push(x, drawn(x, z) - height(x, z) + lift, z); U.push(x / tile, z / tile); }
+    for (let j = 1; j < rows; j++) for (let i = 1; i < n; i++) { const a = (j - 1) * n + i - 1, b = a + 1, c = a + n, d = c + 1; I.push(a, b, c, b, d, c); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I);
+    const m = new T.Mesh(g, mat); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); };
+  const [c, g] = canvas(256), r = rng(53); g.fillStyle = '#8a867c'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { g.fillStyle = ['#7b776e', '#99958a', '#6d685e', '#6f6a4e'][r() * 4 | 0]; g.fillRect(r() * 256, r() * 256, 2 + r() * 3, 2 + r() * 3); } g.fillStyle = '#5d594f'; for (let v = 0; v < 256; v += 64) { g.fillRect(v, 0, 2, 256); g.fillRect(0, v, 256, 2); }
+  const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8;
+  const off = []; for (let q = -6.5; q <= 6.51; q += .5) off.push(q); along(524, 626, off, over(t), .025, 4);
+  along(524, 626, [-.9, 0, .9], over(null, { color: '#4d5a57', roughness: .15, metalness: .4 }), .045, 2);
+  // the footbridge: deck level with the two banks, concrete side walls, white tube rails on posts
+  const A = [572.6, 410.6], B = [569.2, 435.4], L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uz = (B[1] - A[1]) / L, turn = Math.atan2(ux, uz), y0 = height(...A), y1 = height(...B);
+  const conc = [], white = [], on = (s, v) => [A[0] + ux * s - uz * v, A[1] + uz * s + ux * v], Y = s => y0 + (y1 - y0) * s / L,
+    bar = (list, s, v, len, w, h, y) => { const [x, z] = on(s, v); list.push(new T.BoxGeometry(w, h, len).rotateY(turn).translate(x, Y(s) + y, z)); };
+  bar(conc, L / 2, 0, L, 2.5, .25, -.1);
+  for (const v of [-1.4, 1.4]) { bar(conc, L / 2, v, L, .35, .9, -.15); for (const y of [.75, 1.3]) bar(white, L / 2, v, L, .07, .07, y); for (let s = .2; s <= L; s += 2) bar(white, s, v, .07, .07, 1.0, .8); }
+  // stairs down the two banks, east of the bridge: the south one at x 582, the north one at x 578
+  for (const [x, side] of [[582, 1], [578, -1]]) for (let q = 2.4; q < 10.4; q += .4) { const z = streamZ(x) + side * q, y = height(x, z); conc.push(new T.BoxGeometry(1.4, .3, .44).translate(x, y - .02, z)); }
+  for (const [list, mat] of [[conc, new T.MeshStandardMaterial({ color: '#98948a', roughness: .95 })], [white, new T.MeshStandardMaterial({ color: '#e6e6e2', roughness: .5 })]]) { const geo = mergeGeometries(list); const m = new T.Mesh(geo, mat); standalone(m); m.castShadow = m.receiveShadow = true; m.userData.cls = 'other'; scene.add(m); }
+}
 function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
   const sand = over(grain('#b5a283', ['#a08d6e', '#c4b394', '#8c7a60', '#cfc1a4'], 2600, 11));
-  const at = d => z => shoreX(z) - d; ribbon(scene, -800, 520, 1, [11.5, 9, 7, 5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3);
+  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) ribbon(scene, z0, z1, 1, [11.5, 9, 7, 5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3); // not across the stream's mouth
   // water: a level sheet with two drifting ripple fields; the far bank is out of reach of the map
   const u = { tm: wind, nz: { value: noise } };
   const water = new T.MeshStandardMaterial({ color: '#66747a', roughness: .14, metalness: .55, envMapIntensity: 1.1 }); water.defines = { NO_TERRAIN: '', NO_SNOW: '' };
@@ -216,5 +238,5 @@ function railBridge(scene) {
   const M = new T.Mesh(mergeGeometries(G.map(g => { g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; })), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
 }
 export function createPart(scene, noise) {
-  river(scene, noise); ways(scene); houses(scene); things(scene); railBridge(scene);
+  river(scene, noise); ways(scene); stream(scene); houses(scene); things(scene); railBridge(scene);
 }

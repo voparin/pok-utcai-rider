@@ -13,7 +13,7 @@ const ROUTES = {
   'bank, railway bridge - Rozgonyi Piroska utca': [...south].reverse(),
   'bank, Rozgonyi Piroska utca - north end': [...north].reverse(),
   'estate - Nanasi koz - the bank': [[457, 319], [520, 315], [545, 310], [568, 302], [609, 308], [621, 310], [646, 312]],
-  'estate - path under the railway - the bank': [[446, 398], [500, 404], [544, 409], [573, 411]],
+  'estate - path under the railway - the bank': [[446, 398], [500, 404], [544, 405], [562, 406], [573, 411]],
 };
 for (const [name, W] of Object.entries(ROUTES)) {
   const r = await p.evaluate(async W => {
@@ -51,6 +51,12 @@ const sunk = await p.evaluate(async () => { const { drawn } = await import('/src
       for (const w of [[1 / 3, 1 / 3, 1 / 3], [.5, .5, 0], [0, .5, .5], [.5, 0, .5]]) { const [x, z, y] = [0, 2, 3].map(k => v.reduce((a, q, m) => a + q[k] * w[m], 0)), d = drawn(x, z) - y; all++; if (d > 0) { n++; const k = v[0][1].toFixed(3); by[k] = Math.max(by[k] || 0, d); if (d > worst) { worst = d; at = [Math.round(x), Math.round(z)]; } } } } });
   return { n, all, worst, at, by }; });
 say(!sunk.n, `strips on the ground of the strip: ${sunk.n} of ${sunk.all} points under the ground, worst ${(sunk.worst * 100).toFixed(1)} cm ${sunk.at || ""} ${JSON.stringify(sunk.by)}`);
+// the stream channel: ride at it from the north bank, 24 places, straight and aslant; nobody may get down into it, and from where one stops one must be able to leave
+const stream = await p.evaluate(async () => { const { height, STREAM, streamZ } = await import('/src/terrain.js'), bike = __ride.bike; let deep = 0, stuck = 0, runs = 0;
+  for (let x = 540; x <= 586; x += 2) for (const yaw of [180, 150]) { bike.place(x, 405, Math.PI - yaw * Math.PI / 180); const inp = { go: 1, turn: 0, brake: false, sprint: true, movers: [] }; for (let k = 0; k < 300; k++) bike.update(1 / 30, inp, () => {});
+    runs++; const d = height(x, 405) - height(bike.x, bike.z); deep = Math.max(deep, d); }
+  return { runs, deep }; });
+say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got below the bank is ${stream.deep.toFixed(2)} m`);
 const gap = await p.evaluate(async () => {
   const { T } = __ride, H = await import('/src/terrain.js'), W = 200, pts = []; for (let z = -660; z <= 600; z += 9) for (let x = -600; x <= 830; x += 7) pts.push(x, z);
   const n = pts.length / 2, rows = Math.ceil(n / W), d = new Float32Array(W * rows * 4); for (let i = 0; i < n; i++) { d[i * 4] = pts[i * 2]; d[i * 4 + 1] = pts[i * 2 + 1]; }

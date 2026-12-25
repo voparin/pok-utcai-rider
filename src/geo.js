@@ -186,7 +186,7 @@ export function buildFields() {
   // the streets of the Romai part last, after a copy of what was there without them (isGrassOld)
   const i0 = Math.floor((555 - OX) / PX), i1 = Math.ceil((660 - OX) / PX), j0 = Math.floor((295 - OZ) / PX), j1 = Math.ceil((425 - OZ) / PX), rows = [];
   for (let j = j0; j < j1; j++) rows.push(A.slice((j * NX + i0) * 4, (j * NX + i1) * 4));
-  map.roads.filter(mapBank).forEach(stamp);
+  map.roads.filter(mapBank).forEach(stamp); map.roads = map.roads.filter(r => !mapBank(r)); // from here on the walk of PART.roads stands for it
   for (let j = 0; j < N; j++) kept.set(A.subarray((j * NX + W0) * 4, (j * NX + W1) * 4), j * (W1 - W0) * 4);
   rows.forEach((q, k) => A.set(q, ((j0 + k) * NX + i0) * 4));
   lay(true);

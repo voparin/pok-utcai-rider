@@ -24,17 +24,22 @@ const SH = PART.shore; export const shoreX = z => { let x = SH[0][0]; for (let i
 const prof = d => { let y = PART_LEVEL + PROF[0][1]; for (let i = 1; i < PROF.length; i++) y += (PROF[i][1] - PROF[i - 1][1]) * cl((d - PROF[i - 1][0]) / (PROF[i][0] - PROF[i - 1][0]), 0, 1); return y; };
 export const shoreDist = (x, z) => shoreX(z) - x;
 const bank = (x, z, s) => { if (x <= 505) return s; const d = shoreX(z) - x, w = ss(505, 575, x) * (1 - ss(75, 130, d)); return s + (prof(d) - s) * w; };
+// The Aranyhegyi stream (docs/naplo.md 64): a lined channel about 22 m across and 3 m deep under the footbridge, then down to the Danube. Line: the map's stream; depth and width:
+// panoramas round 572,413 (+-0.5 m in depth, +-1 m in width). [x, z] of its middle:
+export const STREAM = [[458.5, 409.7], [583.5, 424.5], [649.6, 444.5]], BED = PART_LEVEL - 3.0, BED_HALF = 1.5, BANK_SLOPE = .33;
+export const streamZ = x => { let z = STREAM[0][1]; for (let i = 1; i < STREAM.length; i++) z += (STREAM[i][1] - STREAM[i - 1][1]) * cl((x - STREAM[i - 1][0]) / (STREAM[i][0] - STREAM[i - 1][0]), 0, 1); return z; };
+const channel = (x, z, h) => x <= 520 ? h : h - ss(520, 535, x) * Math.max(0, h - (BED + Math.max(0, Math.abs(z - streamZ(x)) - BED_HALF) * BANK_SLOPE)) * (Math.abs(z - streamZ(x)) < 24 ? 1 : 0);
 const a = new Float64Array(K), b = new Float64Array(M);
 export function height(x, z) {
   const u = Math.cos(Math.PI * cl((x - x0) / w, 0, 1)), v = Math.cos(Math.PI * cl((z - z0) / d, 0, 1)); a[0] = b[0] = 1; a[1] = u; b[1] = v;
   for (let i = 2; i < K; i++) a[i] = 2 * u * a[i - 1] - a[i - 2]; for (let i = 2; i < M; i++) b[i] = 2 * v * b[i - 1] - b[i - 2];
-  let s = 0; for (let j = 0; j < M; j++) { let r = 0; for (let i = 0; i < K; i++) r += c[j * K + i] * a[i]; s += r * b[j]; } return bank(x, z, s + raised(x, z) - low(x, z));
+  let s = 0; for (let j = 0; j < M; j++) { let r = 0; for (let i = 0; i < K; i++) r += c[j * K + i] * a[i]; s += r * b[j]; } return channel(x, z, bank(x, z, s + raised(x, z) - low(x, z)));
 }
 export const slope = (x, z, ang) => { const e = 1.5, dx = Math.sin(ang) * e, dz = Math.cos(ang) * e; return (height(x + dx, z + dz) - height(x - dx, z - dz)) / (2 * e); };
 const f = v => v.toFixed(5), row = j => { let s = f(c[j * K]); for (let i = 1; i < K; i++) s += `+(${f(c[j * K + i])})*a${i}`; return s; };
 const seq = (n, v, N) => { let s = ''; for (let i = 2; i < N; i++) s += `float ${n}${i}=2.*${v}*${n}${i - 1}-${i === 2 ? '1.' : n + (i - 2)};`; return s; };
 const g2 = v => v.toFixed(3), ramp = (v, T, k) => T.slice(1).map((q, i) => `+${g2(q[k] - T[i][k])}*clamp((${v}-(${g2(T[i][1 - k])}))/${g2(q[1 - k] - T[i][1 - k])},0.,1.)`).join('');
-const GLSL_BANK = `if(p.x>505.){float d=${g2(SH[0][0])}${ramp('p.y', SH, 0)}-p.x;float y=${g2(PART_LEVEL + PROF[0][1])}${ramp('d', PROF, 1)};s=mix(s,y,smoothstep(505.,575.,p.x)*(1.-smoothstep(75.,130.,d)));}`;
+const GLSL_BANK = `if(p.x>505.){float d=${g2(SH[0][0])}${ramp('p.y', SH, 0)}-p.x;float y=${g2(PART_LEVEL + PROF[0][1])}${ramp('d', PROF, 1)};s=mix(s,y,smoothstep(505.,575.,p.x)*(1.-smoothstep(75.,130.,d)));}if(p.x>520.){float q=abs(p.y-(${g2(STREAM[0][1])}${ramp('p.x', STREAM.map(([x, z]) => [z, x]), 0)}));if(q<24.)s-=smoothstep(520.,535.,p.x)*max(0.,s-(${g2(BED)}+max(0.,q-${g2(BED_HALF)})*${g2(BANK_SLOPE)}));}`;
 export const GLSL_H = `float terrainH(vec2 p){float a1=cos(3.14159265*clamp((p.x-(${f(x0)}))/${f(w)},0.,1.)),b1=cos(3.14159265*clamp((p.y-(${f(z0)}))/${f(d)},0.,1.));${seq('a', 'a1', K)}${seq('b', 'b1', M)}float s=${Array.from({ length: M }, (_, j) => j ? `(${row(j)})*b${j}` : `(${row(j)})`).join('+')};vec2 q;float e;${HILLS.map(q => `q=p-vec2(${f(q.x)},${f(q.z)});e=pow(dot(vec2(dot(q,vec2(${f(q.ax)},${f(q.az)})),dot(q,vec2(${f(q.bx)},${f(q.bz)}))),vec2(dot(q,vec2(${f(q.ax)},${f(q.az)})),dot(q,vec2(${f(q.bx)},${f(q.bz)}))))+1e-9,${f(q.p)});if(e<6.)s+=${f(q.h)}*(exp(-e)-.0024788);`).join('')}${MOUNDS.map(q => `s+=${f(q.h)}${q.e.map(([X, Z, nx, nz, w]) => `*smoothstep(0.,${f(w)},dot(p-vec2(${f(X)},${f(Z)}),vec2(${f(nx)},${f(nz)})))`).join('')};`).join('')}if(p.x>-72.&&p.x<204.&&p.y>170.&&p.y<335.){float k=p.y-${f(LOW.z)}-${f(LOW.k)}*p.x,m=(p.x-94.)/7.,n=(p.x-56.)/5.,g=exp(-m*m)+.7*exp(-n*n);s-=${f(LOW.h)}*smoothstep(-72.,-18.,p.x)*(1.-smoothstep(180.,204.,p.x))*smoothstep(.7-6.*g,5.8+8.*g,k)*(1.-smoothstep(110.,150.,p.x)*smoothstep(240.,285.,p.y))*(1.-smoothstep(290.,335.,p.y));}${GLSL_BANK}return s;}`;
 const C = T.ShaderChunk, need = (s, x) => { if (!s.includes(x)) throw new Error('shader chunk changed: ' + x); };
 need(C.project_vertex, 'mvPosition = modelViewMatrix * mvPosition;'); need(C.worldpos_vertex, 'worldPosition = modelMatrix * worldPosition;');
