@@ -165,6 +165,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Tuja- és borostyánsövény a kerítések mögött: 144, -359; 141, -358; 393, -380
 - [ ] Kék csúszdás mászóvár a pálcás kerítés mögött: kb. 87, -250; sárga-kék tábla a léckerítésen: 47, -261
 - [ ] Fehér murvás beálló két autóval a deszkakerítés előtt: kb. -125, -404
+- [ ] Platán Könyvtár bejárata, kb. 37, -236 (a könyvtár honlapjának képei, platankonyvtar.hu): sátortetős világos előtető az üvegajtó előtt, két zászló és tábla balra, piros léckerítés jobbra, burkolt tér fa asztalokkal, székekkel, két paddal; hátul kert kőszegélyes ágyásokkal és zöld nyugágyakkal (a kert pontos helye ismeretlen). A játékkal még nincs összevetve
 
 ### Boltok, amelyeknek a táblája nem olvasható le a fotókról (ezért nincs táblájuk)
 - [ ] Zöldséges -56, -5; Gyermekrendelő és fogászat -434, -412; Alexandrosz Gyros -305, 34; Platán Könyvtár 37, -236; Óbuda Kozmetika -260, 73; Horgászbolt -107, -174; Papír-írószer -217, -109; petdoki 439, 118; Mini Mani -378, -222; Shimano -499, -186; Ökokuckó -71, -74; Fruzsi kocsma 472, 59; Pokker autósbolt -382, -312; A. Magdi divat -464, -50
