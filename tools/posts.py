@@ -3,7 +3,7 @@ Writes tools/posts.json: lamps [x, z, height, heading of the arm or null], poles
 import sys, os, glob, zlib, pickle, json, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, place as A
 from scipy import ndimage as nd
-z = np.load(A.R + 'photos/placed.npz'); V = {i: v for i, v in zip(z['ids'], z['v'])}; S = 2; W, H = 1080 * S, 860 * S; T, B, C = [], [], []; n = 0
+z = np.load(A.R + os.environ.get('PLACED', 'photos/placed.npz')); V = {i: v for i, v in zip(z['ids'], z['v'])}; S = 2; W, H = 1080 * S, 860 * S; T, B, C = [], [], []; n = 0
 for f in glob.glob(A.R + 'photos/poles/*.pkl'):
     for q in pickle.loads(zlib.decompress(open(f, 'rb').read())):
         v = V.get(q[0])
@@ -42,4 +42,4 @@ for x, zz, k in spots(T, 3, 1.5, 3):
         lamps.append([round(x, 1), round(zz, 1), round(max(3.4, min(8.4, top)), 1), head])
     elif top > 5.5 and len({l[3] for l in L}) >= 6 and sum(l[9] for l in L) / len(L) > .5: poles.append([round(x, 1), round(zz, 1), round(min(10, top), 1)])
 out = {'lamps': lamps, 'poles': poles, 'bollards': [[round(a, 1), round(b, 1)] for a, b, k in spots(B, .6, 4, 8)], 'blocks': [[round(a, 1), round(b, 1)] for a, b, k in spots(C, .7, 2.5, 5)] if C else []}
-json.dump(out, open(A.R + 'tools/posts.json', 'w'), separators=(',', ':')); print(n, 'photos', {k: len(v) for k, v in out.items()}, 'with arm', sum(l[3] is not None for l in lamps), 'heights', np.histogram([l[2] for l in lamps], bins=[3, 4, 5, 6, 7, 8, 9, 10.1])[0]); s = [q for q in out['bollards'] + out['blocks'] if 20 < q[0] < 85 and 70 < q[1] < 140]; print('Sulyok ter', s)
+json.dump(out, open(os.environ.get('OUT', A.R + 'tools/posts.json'), 'w'), separators=(',', ':')); print(n, 'photos', {k: len(v) for k, v in out.items()}, 'with arm', sum(l[3] is not None for l in lamps), 'heights', np.histogram([l[2] for l in lamps], bins=[3, 4, 5, 6, 7, 8, 9, 10.1])[0]); s = [q for q in out['bollards'] + out['blocks'] if 20 < q[0] < 85 and 70 < q[1] < 140]; print('Sulyok ter', s)

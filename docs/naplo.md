@@ -311,3 +311,19 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
   - 74 fát a kézi tisztások (`CLEAR`) vettek ki: ezek fotó alapján készültek.
   A számok mostantól csak csökkenhetnek (`FATE` határ). A kihagyott 238 „bokor mellett” fa gyanús: a pontfelhő a fa alsó lombját is bokornak láthatta. Ez a 4. fázis dolga.
 - Nem készült el: a `compare.py` tárgyfajtánkénti mérése. A maszkokban nincs tárgyosztály, ehhez a 3. fázis saját felismerése kell. Átkerül a 3. fázisba.
+
+## 51. Terv, 1. fázis: közös illesztés (2026-12-25), nem hozott javulást
+
+- `tools/bundle.py`: a panorámák szakaszainak eltolása és elforgatása, együtt a lámpák, oszlopok és pollerek helyével (52 522 oszloplátás, ebből 16–18 ezer köthető ismert oszlophoz, 994 oszlop, 6264 szakasz). Előzetes: a falillesztés helye (2 m, 1,5°). A fotók 10 %-a vizsgafotó, nem illeszt, csak mér.
+- Eredmény a vizsgafotókon:
+
+  | változat | oszlop a sugártól keresztben (medián / 80 %) | faltő a térkép falától (medián / 80 %) |
+  |---|---|---|
+  | mostani hely (`place.py`) | 0,43 / 0,92 m | 0,762 / 1,766 m |
+  | csak oszlopok | 0,26 / 0,75 m | 0,847 / 1,917 m |
+  | oszlopok + falak (1×) | 0,30 / 0,84 m | 0,770 / 1,697 m |
+  | oszlopok + falak (3×) | 0,33 / 0,93 m | 0,794 / 1,731 m |
+
+- Az oszlopok szerinti javítás a falakon rontást okoz, a közös illesztés egyiken sem javít egyértelműen. A panorámák helye már most kb. 0,8 m-en belül van a falakhoz: a hátralévő hiba nem a fotók helyéből jön. A `placed.npz` marad, az eszköz megmarad (`WALL=`, `RANGE=`, `WRITE=1`).
+- `tools/posts.py` mostantól `PLACED=` és `OUT=` változót is elfogad (próbához).
+- Következmény a sorrendre: a legtöbbet a 4. és 5. fázis ígéri (szemmagasság alatti lomb 47,1 %, ebből 35,1 % hiányzik; 307 mért fa kimarad egy szomszéd növény miatt, 116 hely híján).
