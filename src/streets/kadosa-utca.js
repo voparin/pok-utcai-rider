@@ -42,7 +42,7 @@ export default () => ({
   ],
   clipped: [[1.8, ...north(352, 7), ...north(341.5, 7)], [1.7, ...north(335, 6.8), ...north(322.5, 6.8)],
     // the tall hedge behind the grey board fence
-    [2.3, ...north(292, 7.3), ...north(277, 7.3)], [2.3, ...north(277, 7.3), ...north(262, 7.3)], [2.3, ...north(250, 7.3), ...north(257, 7.3)]],
+    [2.3, ...north(289.8, 7.3), ...north(277, 7.3)], [2.3, ...north(277, 7.3), ...north(262, 7.3)], [2.3, ...north(250, 7.3), ...north(257, 7.3)]],
   hedges: [[1.6, ...run(186, 180, 9.2)], [1.6, ...run(172, 160, 9.2)]], // behind the verge trees, open at the big one
   build: ({ T, scene, put, box, tint, canvas, tex, addObstacle, height }) => {
     const rod = (a, b, h, y, t, c) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); put(tint(box(l, h, t, 0, y + h / 2, 0), c), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], b[0] - a[0])); };

@@ -359,3 +359,14 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 ## 55. A futópálya rajza és mezője ugyanaz a vonal (2026-12-25)
 
 - Jelzés: fa és kuka az út közepén. A Vízimalom sétány parkjában a futópályát a `track.js` íves (Catmull–Rom) vonalon rajzolta, a távolságmező, a fák lerakása és az ellenőrzések viszont a töréspontos vonalat használták, ezért a kanyarokban a kettő eltért. Most mind a `TRACK.line` íves vonalat használja. Utána: a pályán nincs fa (nézetek: scratchpad `track.jpg`), a fizikai hibák száma 0. A pálya közepén álló kuka (-225, -61,8) a `things.json`-ból jön, a fotó szerint a pálya szélén van: a többi gyalogúton álló tárggyal együtt egy agent javítja.
+
+## 56. Tárgyak a gyalogutakon (2026-12-25)
+
+- Jelzés: kuka, oszlop, fa a gyalogút közepén, barna csőkorlát keresztben egy járdán. Négy új szabály a `tests/physical.mjs`-ben minden térképi sétányra, földútra és a futópályára, a tereken és parkolókon kívül. Egész telepen előtte: tárgy 109, építmény 53, fatörzs 69, bokor 383; utána mind 0 (kivételekkel).
+- Törölve (a fotón nincs ott): 12 tábla, 4 kuka, 4 poller, 2 nyírt sövénydarab (303,-198 és 306,-209), 7 mért bokor (nincs hely: a fotós állt ott). Odébb került a fotó szerinti helyre: 11 kuka, 9 tábla, 4 lámpa, tűzcsap, szekrény, pad, poller, zöld szellőzőoszlop, 3 fekete oszlop, 2 virágláda. Néhány tárgy csak a térképi sétány széléig került (1 m alatt). Egy poller új (429.8,153.7). Két sövény rövidebb.
+- A 34. gyalogút (Arató Emil tér) a fotókon 2,6 m széles, nem 4 m: az utcafájlban javítva.
+- A bokrok most a földutakat is kerülik (`src/nature.js`), ahogy eddig a burkolt járdát; a 383 helyet nem egyenként néztem fotón.
+- A szabály az épületek saját elemeit (küszöb, lépcső, falszerelvény) nem számolja: ott a sétány az ajtóban végződik. Ez a kezdeti 53 találat egy része volt.
+- Kivételek: `tools/onpath-ok.json`, 166 bejegyzés (tárgy 61, építmény 35, fatörzs 70), ebből 36 `eldontetlen`. A fatörzsek többsége a sétány szélén áll, csak a törzs széle lóg be; a lapok 5–18 m-ről készültek, a törzs helyét deciméterre nem igazolják.
+- A barna csőkorlátot a képernyőkép helye nélkül nem sikerült azonosítani: a keresés nem talált a járdát keresztező barna csőkorlátot. A -19,157 körüli rozsdás korlát a fotón is az ágyás szélén áll.
+- Nem futott: `tools/compare.py` (a növényzet pontja ellenőrizetlen), `tools/release-check.sh`.

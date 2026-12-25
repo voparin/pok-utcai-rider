@@ -9,7 +9,8 @@ export default () => {
     // the car park: asphalt from the lane to the three posts at the school forecourt, the walk along the kerbed bed going south
     asphalt: [[-41, -187.5, -33, -188, -27, -187.5, -22.6, -186.6, -20.4, -182.6, -19, -182.2, -15.6, -181.4, -15.6, -177.2, -17.8, -177.1, -17.8, -168, -19.6, -168, -23, -168.5, -30, -170, -32.6, -173, -33.2, -180.3, -41, -180.3]],
     // walk 35 crosses the car park on the map: nothing but asphalt lies there, so only its last stretch stays a walk
-    roads: [[35, -38.5, -184.6, 0, -30.2, -182.9, 0, -26.8, -180.3, 0, -20.7, -172.9, 0, -17.6, -169.4, 4, 1.8, -147.6, 4]],
+    // way 34 is a 2.6 m concrete walk west of way 136 on the photos (-51,-156 and -14,-150), not the 4 m of its class: the posts and the bin beside it stand on the grass
+    roads: [[34, -75.8, -158.3, 2.6, 1.8, -147.6, 2.6, 1.8, -147.6, 4, 97.4, -135.2, 4, 104.2, -134.1, 4], [35, -38.5, -184.6, 0, -30.2, -182.9, 0, -26.8, -180.3, 0, -20.7, -172.9, 0, -17.6, -169.4, 4, 1.8, -147.6, 4]],
     area: [[-30.5, -188, -16, -188, -16, -168, -30.5, -168]],
     cars: [[-21, -176.3, 90, 1], [-21.3, -173.4, 90, 1], [-20.8, -170.6, 90, 1], [-28.9, -178.2, 40, 0], [-26.9, -184.4, 150, 1], [-24.3, -183.7, 150, 1]],
     walks: [[1.5, -37.6, -154.3, -37.6, -143], [1.5, -20.9, -137.3, -20.9, -150.6]], // the ways through the hedge into the nursery's yard and to its door
@@ -35,8 +36,8 @@ export default () => {
       const E = wall(9); leaf(E, 3, '#9a6a38', 1.2); leaf(E, 4.3, FR, 1); band(E, 2, 5, '#c98a45', .045, 2.45, 3.6); lay(E, 3.1, .5, box(1.8, .07, 1, 0, 2.55, 0), '#5b5e5c'); { const [x, z] = E.at(3, 0); door(x, z, E.nx, E.nz); }
       const W11 = wall(11); band(W11, 6.6, W11.L, BE); pane(W11, 3, .65, 1.95, 2.8); pane(W11, 5.75, .55, 1.95, 2.8); leaf(W11, 7.7, FR, .85);
       // posts with a ball head: three at the end of the car park, two by the nursery; two black ones at the east end of walk 34
-      for (const [x, z] of [[-15.6, -178], [-15.4, -180.4], [-50.3, -156], [-52.3, -156.3]]) { one('#173c2b', cyl(.045, .95), x, z); one('#173c2b', new T.SphereGeometry(.07, 8, 6).translate(0, 1, 0), x, z); addObstacle(x, z, .07, 'post'); }
-      for (const [x, z] of [[94.4, -135.6], [94.1, -133.5]]) { one('#1d1e20', cyl(.05, .9), x, z); addObstacle(x, z, .07, 'post'); }
+      for (const [x, z] of [[-15.6, -178], [-15.4, -180.4], [-50.4, -156.55], [-52.4, -156.85]]) { one('#173c2b', cyl(.045, .95), x, z); one('#173c2b', new T.SphereGeometry(.07, 8, 6).translate(0, 1, 0), x, z); addObstacle(x, z, .07, 'post'); }
+      for (const [x, z] of [[92.7, -132.8], [94.1, -133.5]]) { one('#1d1e20', cyl(.05, .9), x, z); addObstacle(x, z, .07, 'post'); }
       // the kerb stones of the raised bed between the car park and the forecourt
       for (const [ax, az, bx, bz] of [[-17.75, -177.1, -15.5, -176.7], [-17.75, -177.1, -17.75, -170]]) { const L = Math.hypot(bx - ax, bz - az), n = Math.round(L / .9), a = Math.atan2(-(bz - az), bx - ax);
         for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t; one(i % 2 ? '#77746d' : '#827f77', box(L / n - .03, .22, .16, 0, .11, 0), x, z, a); addObstacle(x, z, .12, 'wall'); } }

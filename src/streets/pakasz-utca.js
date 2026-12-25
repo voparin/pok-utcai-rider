@@ -53,7 +53,7 @@ export default () => {
       [1.5, 268.6, -161.6, 272.6, -156.6], [1.5, 272.6, -156.6, 277.2, -150.6], // 277–281, -150…-146 left out: the photo shows the open mouth of the road there (2026-12-25)
       [1.1, 288, -145, 294.8, -149.9], [1.1, 294.8, -149.9, 302.6, -156],
       [1.1, 299.6, -178.6, 303.6, -173.6], [1.1, 303.6, -173.6, 307.2, -168.4],
-      [1, ...B(-199.6, 10.2), ...B(-199.6, 13)], [1.2, ...B(-210.6, 11.5), ...B(-210.6, 14.5)], [1.7, ...A(-90, -4), ...A(-83.5, -4)], [1.4, ...A(-87.5, 4.2), ...A(-83, 4.8)]],
+      /* two short lengths at 303,-198 and 306,-209 taken out: the photos show parking places and no hedge */ [1.7, ...A(-90, -4), ...A(-83.5, -4)], [1.4, ...A(-87.5, 4.2), ...A(-83, 4.8)]],
     nolamps: [[283.1, -116.8], [275.4, -174.3], [291.4, -175.1], [290.3, -162.6], [296.2, -153.3]], // measured twice; one lamp each on the photos
     build({ T, scene, own, map, photo, height, addObstacle, canvas, tex, box, tint, put, gridStone, rng }) {
       const r = rng(2024), flat = o => new T.MeshStandardMaterial({ roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, ...o });
