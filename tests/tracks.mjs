@@ -9,7 +9,7 @@ let bad = 0; const check = (ok, what) => { if (!ok) bad++; console.log(`${ok ? '
 const drive = (m, x, z) => p.evaluate(async ([m, x, z]) => { const { bike, K, tracks } = __ride; __ride.setMode(m); __ride.go(x, z); await new Promise(r => setTimeout(r, 300)); const n0 = tracks.count; K.KeyW = true; K.KeyD = true; for (let i = 0; i < 120; i++) await new Promise(requestAnimationFrame); K.KeyW = K.KeyD = false; return { n: tracks.count - n0, surf: bike.surf, dist: bike.dist }; }, [m, x, z]);
 await p.evaluate(() => __ride.setSeason(1)); const summer = await drive('car', -200, -293); check(summer.n === 0, `summer, car: no tracks (${summer.n})`);
 await p.evaluate(() => __ride.setSeason(3));
-const want = { car: 4, moto: 2, bike: 2, scooter: 2, pram: 4 };
+const want = { car: 4, moto: 2, bike: 2, scooter: 2, sled: 2 };
 for (const m of Object.keys(want)) { const r = await drive(m, -200, -293); check(r.n >= want[m] * 3, `winter, ${m} on ${r.surf}: ${r.n} strips`); }
 const walk = await drive('walk', -200, -293); check(walk.n === 0, `winter, on foot: no wheel tracks (${walk.n})`);
 // on grass: find a lawn spot near the start

@@ -29,7 +29,8 @@ const rects = (p, h) => p.slice(1).map((b, i) => { const a = p[i], L = Math.hypo
 // streets that lead from the estate to the bank (map lines): the path under the railway, Nanasi koz, Nanasi ut north of the estate and Rozgonyi Piroska utca
 const LINKS = [[5, [[444, 398.5], [500, 404], [544, 409], [573.1, 411]]], [5, [[456.8, 319.4], [520.1, 314.8], [545.1, 310], [567.9, 301.7], [609.1, 307.8], [620.9, 309.6], [644.7, 312.4]]], [6, [[487, -410], [503, -500], [511, -545], [519, -587]]], [5.5, [[519, -586.8], [600, -572], [680, -558], [741, -547], [752, -545]]]];
 const allow = [band(-620, 395, 15, z => promX(z) - 9, z => Math.min(shoreX(z) - 8, promX(z) + 27)), ...rects(prom, 7), ...LINKS.flatMap(([h, p]) => rects(p, h))];
-const bare = [band(-800, 520, 20, z => shoreX(z) - 18, z => shoreX(z) + 60)], clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
+// (cut into short pieces that overlap by a metre: stamping one long outline cost seconds at every start)
+const bare = []; for (let z = -800; z < 520; z += 20) bare.push(band(z - 1, z + 21, 22, v => shoreX(v) - 18, v => shoreX(v) + 60)); const clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
 // the houses: map outlines (the closing point dropped, turning so that outside is to the right of each edge) with the readings of part-read.mjs
 const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); return { ...q, p }; });
 const solid = houses.filter(h => h.roof !== 'open').map(h => h.p);

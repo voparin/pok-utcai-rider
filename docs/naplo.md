@@ -389,6 +389,18 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Új teszt: `tests/tracks.mjs`. Rendben van: nyáron nincs nyom, télen mind az öt kerekes mód hagy nyomot úton is és gyepen is, tavaszra a nyomok eltűnnek. A startup, crash, outside és seasons teszt is rendben.
 - Kapu: 0 fizikai hiba, pontszámok változatlanok.
 
+## 59. Domb a két tornapark mellett (2026-12-25)
+
+- **Jelzés:** a két kinti tornapark melletti domb hiányzott. Új pár a „hianyzo domb” szabályban; javítás előtt 1 hiba (6,-97), utána 0.
+- **Hol van:** a két pálya között, a nyugati gyalogút (x kb. -4) és a fűágyásos sétány (x kb. 15) közötti gyepen, kb. z -86-tól -115-ig. Teteje **1,52 m**, a (6,-98) pontban; 0,3 m fölött 301 m². Délen rövidebb, észak felé hosszan, laposan fut ki.
+- **Mérés** (`tools/gymmound.py`): 14 fotón (5 séta) szemmel végigrajzoltam a gyep gerincét, ahol a mögötte lévő dolgok elé vág; a kameradőlés a `tools/plumb.py` szerint. A pontfelhő itt nem használható: a környék fotóinak nagy részéhez nincs letöltött felhő.
+- **Kihagyott fotókon:** egy fotót kihagyva a sík 2,31°, az illesztett 1,19° hibát ad (14-ből 12 jobb); egy egész sétát kihagyva 2,34° → 1,29° (5-ből 5 jobb). Minden fotón: 2,31° → 0,85°.
+- **A talp:** a négy él a sík burkolatokhoz van kötve (nyugati gyalogút széle, a sétány és a piros pálya sarka, a csomóponti gyalogút, a fekete pálya). Az élek helyét tehát nem a fotók döntötték el, hanem ez a korlát; a fotókból a magasság és a lejtők hossza jön. Utakon, pályákon, parkolón a domb magassága 0.
+- **Bizonytalan:** a kameramagasság 1,8 m-es feltevés (1,6 m-rel a tető 1,38, 2,0 m-rel 1,71 m). A keresztirányú alak a négy él szorzata, a valódi felszín ennél egyenetlenebb lehet. A legnagyobb maradék hiba: 1,8° (12,6,-83,9) és 1,6° (16,7,-107,5).
+- **Összevetés:** 8 helyről a játék képe a fotó mellett: a gerinc vonala és magassága egyezik.
+- **Hiányzik még:** a dombon álló karózott fiatal fák (`hianyzik.md`). A meglévő oszlopok az új talajon állnak.
+- **Ellenőrzés:** `physical.mjs` 0 hiba (egész telep), `startup.mjs` rendben, `doors.mjs` 317 ajtó, 0 elzárt, 88 burkolt út nélkül (a domb ezt nem érinti). **Nem futott:** `photo.mjs`, `surface.mjs`, `compare.py`, `release-check.sh`.
+
 ## 60. Körbejárás külső nézetben (2026-12-25)
 
 - Külső nézetben (C) a húzás teljes körben forgatja a kamerát a jármű körül, föl-le is. A görgő és a kétujjas csippentés közelít és távolít, a vessző és a pont billentyű forgat (az E a csengőé).
@@ -397,3 +409,33 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - A kamera falba és parkoló autóba nem megy bele, hanem fölé emelkedik. Fákra és bokrokra ez nem figyel.
 - Új teszt: `tests/orbit.mjs`. A kétujjas csippentést nem próbáltam telefonon, és teszt sincs rá.
 - Kapu: 0 fizikai hiba, pontszámok változatlanok.
+
+## 62. Szánkó a babakocsi helyett (2026-12-25)
+
+- **Kérés:** babakocsi helyett szánkóval közlekedés. A babakocsi mód kikerült; a szánkó (ródli: két hajlított fatalp vassal, léces ülés, húzókötél) a helyén van (második gomb, 2-es billentyű). A tárolt „babakocsi” beállítás nem rontja el az indulást: biciklivel indul. A módgomboknak a játékban nincs ikonja, ezért a szánkónak sincs.
+- **Tél:** ha más évszakban választják, a játék télre vált, és kiírja. Szánkón B-vel lehet évszakot váltani: hó nélkül a szánkó csikorog, és alig mozdul.
+- **Mozgás:** a lejtőn a valódi talaj dőlése viszi; havon messzire csúszik, taposott úton kevésbé, a latyakos úttesten sokkal kevésbé. W: lábbal lökés (Shift: erősebben), S: fék sarokkal (álló helyzetben lassan hátratol), A/D: lábbal kormányzás, állva helyben fordul.
+- **Mért sebességek** (`tests/sled.mjs`, a legjobb irányban, billentyű nélkül):
+
+| Hol | Sebesség | Megjegyzés |
+|---|---|---|
+| Nagy domb (-150,-85; 3,3 m) | 6,5 m/s (23 km/h) | 23 m-t csúszik |
+| Kis domb (6,-98; 1,5 m) | 4,7 m/s (17 km/h) | 14 m-t csúszik |
+| Sík, W | 1,8 m/s | |
+| Sík, W + Shift | 2,8 m/s | |
+| Sík, 5 m/s-ról elengedve | | 30 m-t csúszik |
+| Fék 5 m/s-ról | | 1,2 s |
+| Dombra fel, W | leglassabban 0,7-0,8 m/s | 16 m legfeljebb 15 s; minden szabad irányból feljut |
+| Hó nélkül, W | 0,36 m/s | a dombon nem indul el magától |
+
+  A felső korlát 9 m/s; a két dombon nem éri el.
+- **Nyom:** két keskeny sáv a két talp alatt, fékezéskor mellettük a két sarok nyoma.
+- **Zúzós mód (G):** a szánkó nem sérül; a négy jármű változatlan.
+- **Talált hiba, a talajháló:** a rajzolt talaj rácspontjai a két dombnál 10 m-re vannak egymástól, ezért a kirajzolt felszín a számítottól legfeljebb 0,8 m-rel feljebb, illetve 1,0 m-rel (nagy domb), 0,6 m-rel (kis domb) lejjebb van. Emiatt a talpak a hó alatt voltak, és a dombon egyik jármű keréknyoma sem látszott. A szánkó és a nyomok most a rajzolt háromszögekre kerülnek (`drawn()`, `src/ground.js`). **Nyitott:** a gyalogos, a többi jármű és a dombon álló tárgyak továbbra is a számított magasságon vannak, tehát ott süllyedhetnek vagy lebeghetnek. A javítás a talajháló sűrítése a dombok körül.
+- **Ellenőrzés, rendben:** sled, startup (a tárolt szánkóval és babakocsival is, leghosszabb képkocka 17 ms), modes, steer, crash, outside, orbit, tracks, seasons, mirrors, toy, spawn (szánkó), physical (kilépési kód 0).
+- **Nem ellenőrizve:** telefonon (érintőgombok, képarány); a hangok (suhogás, csikorgás, csengettyű) füllel; a taposott út és a latyakos úttest csúszása külön mérve; `photo.mjs`, `surface.mjs`, `compare.py`, `release-check.sh`.
+
+## 63. A dombok kirajzolt talaja (2026-12-25)
+
+- A szánkó mutatta meg: a talajháló a lemért talpvonalú dombokon (`mounds`) 10 m-es rácson állt, ezért a kirajzolt felszín akár 1 m-rel eltért a `height()` értékétől, amin minden tárgy és jármű áll. Ami ott állt, besüllyedt vagy lebegett, és a domb teteje le volt vágva.
+- Új szabály a `tests/physical.mjs`-ben: „rajzolt talaj elter”, 1,7 m-es ráccsal az egész telepen, 15 cm fölött hiba. Első futás: 763 pont. A háló a dombok körül 2 m-es lett: 0 pont, a legnagyobb eltérés 0,13 m (6, -91).
