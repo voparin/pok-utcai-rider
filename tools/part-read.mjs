@@ -18,7 +18,7 @@ export const HOUSES = [
     sign: [[1, 3, 2.74, 4.4, .36, ['LEANDER TERASZ'], '#17191c', '#f4f4f0'], [1, 3.4, 3.7, 4.6, 1.1, ['LEANDER  TERASZ', 'Ahol a part és az ízek találkoznak'], '#b9d3e6', '#1d3a5c']] },
   { id: 340892441, h: 2.7, roof: 'hip', top: 4.4, wall: '#9b8266', rc: '#8a4b37',            // Party Sörkert's counter (744,-485; 745,-493): tan stone, shutters, a cream banner on posts
     d: [[1, 0, 10, 0, 1.1, '#8d735a'], ...shutters(1, [[2.6, 4.6], [5.2, 7.2], [7.8, 9.4]], 1.15, 2.35)].map(q => q[5] === SH ? [...q.slice(0, 5), '#a79276'] : q),
-    sign: [[1, 5.1, 2.5, 10.2, .6, ['ITAL KIADÁS        PARTYSÖRKERT'], '#e6e0d0', '#a8323a']] },
+    sign: [[1, 5.1, 2.5, 10.2, .6, ['ÉTEL KIADÁS     ITAL KIADÁS     PARTYSÖRKERT'], '#e6e0d0', '#a8323a']] },
   { id: 354700531, h: 2.6, roof: 'canvas', top: 3.3, wall: '#4a3324', rc: '#d6cca9', sign: [[2, 4, 2.45, 3, .45, ['PARTY SÖRKERT'], '#d6cca9', '#3a332a']] },  // covered tables behind (745,-493)
   { id: 354700548, h: 2.45, roof: 'canvas', top: 3.25, wall: '#1d4a33', rc: '#ded5b4', rail: '#1d4a33', sign: [[0, 6.5, 2.2, 3.4, .5, ['PARTY SÖRKERT'], '#ded5b4', '#2a2620']] }, // cream tents, green railing (744,-476; 743,-467)
   { id: 331333844, h: 5.35, roof: 'flat', wall: '#cfccc3', rc: '#8b877d',                     // Lido squash hall (743,-448): pale render, an ochre zigzag; the north end rises to 7.6 m
@@ -51,12 +51,20 @@ export const HOUSES = [
   { id: 333248213, h: 12, roof: 'flat', wall: '#54433a', rc: '#47423e', d: [13, 4].flatMap(e => [3, 6, 9].map(y => [e, 0, 30, y - .1, y + .12, '#cfcabe'])).concat([13].flatMap(e => [3, 6, 9].flatMap(y => Array.from({ length: 7 }, (_, i) => [e, 1 + i * 4, 3 + i * 4, y + .3, y + 2.3, '#2f3840'])))) }, // brown four-storey block with timber slats (673,145)
   { id: 333248212, h: 12.4, roof: 'flat', wall: '#cdbd8f', rc: '#8a867c', d: [0, 1, 2].flatMap(e => [3, 6, 9].map(y => [e, .6, 9, y + .15, y + 2.4, '#55606a'])), balcony: [[1, 3], [1, 6], [1, 9], [2, 3], [2, 6], [2, 9]] }, // yellow block with glass balconies (665,200)
   { id: 333248229, h: 2.5, roof: 'hip', top: 3.6, wall: '#4a3428', rc: '#4e3a2e' },           // brown pavilion (657,223)
+  // added when all the photos had arrived (298 panoramas)
+  ...[576903942, 576903941].map(id => ({ id, h: 15, roof: 'flat', wall: '#d6d5d0', rc: '#6a6a68', // Romai Terrasse, the white apartment blocks behind the north kiosks (748,-529): five floors, glass balconies
+    d: Array.from({ length: 16 }, (_, e) => [1, 4, 7, 10, 13].flatMap(y => [[e, .9, 2.9, y - .2, y + 1.9, '#414c55'], [e, 4.3, 6.3, y - .2, y + 1.9, '#414c55'], [e, 7.7, 9.7, y - .2, y + 1.9, '#414c55'], [e, 0, 40, y - .35, y - .2, '#a9a7a0']])).flat() })),
+  { id: 1051016886, h: 3, roof: 'gable', top: 5, wall: '#2e211a', rc: '#4a342c', d: [0, 1, 2, 3].flatMap(e => [[e, 6, 7.3, 1.4, 2.4, '#d9d8d2'], [e, 7.6, 8.9, 1.4, 2.4, '#d9d8d2'], [e, 9.4, 11, 1.4, 2.4, '#d9d8d2']]) }, // dark timber house by the water (727,-179)
 ];
 // The ways along the bank as measured on the photos laid flat (tools/partview.py top, one sheet per 100 m): [z, left edge x, right edge x]. Good to about 0.5 m.
 export const WAYS = [
-  { kind: 'gravel', s: [[-630, 764.8, 768.8], [-600, 764.4, 767.6], [-590, 761, 764.5], [-570, 760, 764], [-556, 754, 763], [-545, 749, 757], [-530, 746, 751], [-515, 744.3, 749], [-500, 742.7, 747], [-480, 741.3, 746], [-450, 740, 744.8], [-420, 743.5, 747], [-400, 744.8, 748], [-375, 743.2, 746.6], [-350, 741.8, 745.4], [-325, 738.5, 742.5], [-300, 735.8, 739.8], [-290, 729.6, 734.2], [-270, 728, 733], [-250, 725.6, 730.8], [-230, 723, 729], [-210, 721, 728], [-195, 712, 718], [-183, 708, 712]] },
+  { kind: 'gravel', s: [[-630, 764.8, 768.8], [-600, 764.4, 767.6], [-590, 761, 764.5], [-570, 760, 764], [-556, 757.5, 763], [-545, 749, 757], [-530, 746, 751], [-515, 744.3, 749], [-500, 742.7, 747], [-480, 741.3, 746], [-450, 740, 744.8], [-420, 743.5, 747], [-400, 744.8, 748], [-375, 743.2, 746.6], [-350, 741.8, 745.4], [-325, 738.5, 742.5], [-300, 735.8, 739.8], [-290, 729.6, 734.2], [-270, 728, 733], [-250, 725.6, 730.8], [-230, 723, 729], [-210, 721, 728], [-195, 712, 718], [-183, 708, 712]] },
   { kind: 'paved', s: [[-183, 708, 711.4], [-150, 707.3, 710.2], [-105, 706.8, 709.8], [-90, 704, 707.3]] },
   { kind: 'slab', s: [[-90, 704, 707.3], [-68, 697, 706], [-50, 694, 706], [-35, 692.5, 702], [-20, 694.5, 699]] },
   { kind: 'gravel', s: [[-20, 695, 698.6], [0, 691, 695.4], [25, 688.2, 692.5], [50, 686, 690], [75, 683.5, 687.5], [100, 679, 683], [125, 677.5, 681.5], [150, 670.8, 675], [175, 666.8, 671], [200, 663.8, 668.6], [225, 658.5, 662.6], [250, 653.5, 657.8], [280, 650, 653.5], [300, 649.5, 652.5]] },
   { kind: 'paved', s: [[312, 647.2, 648.8], [330, 645.6, 647], [350, 644.2, 645.8], [370, 639.5, 641.2], [378, 637.6, 639.2]] },
 ];
+// slipways of the map (leisure=slipway): [OpenStreetMap way, width as the photos show it, rails]
+export const SLIPS = [[569431020, 3.5, 0], [947051611, 11, 0], [1050991156, 3, 1], [1426575362, 3, 1]];
+// fences of the map that no panorama mark covers, drawn as wire on posts (their make was not read)
+export const FENCES = [340892420, 340892427, 569431015, 569431016, 569431017, 569442706, 1028919354, 1028919355];

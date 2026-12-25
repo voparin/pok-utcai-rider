@@ -91,7 +91,7 @@ export function createNature(scene) {
   // The Romai part (docs/naplo.md 61): nothing placed by rule stays there; what stands is what was marked on the panoramas. Height and crown follow the trunk's width: not measured.
   const inPart = t => PART.clear.some(p => polySD(p, t.x, t.z) < 0);
   for (const k in T_) T_[k] = T_[k].filter(t => !inPart(t));
-  const plant = (k, x, z, s) => { for (let i = 0; i < 8 && path(x, z) < .5; i++) { const gx = path(x + .3, z) - path(x - .3, z), gz = path(x, z + .3) - path(x, z - .3), l = Math.hypot(gx, gz) || 1; x += gx / l * .25; z += gz / l * .25; } if (bld(x, z) > .3) put(k, x, z, s); };
+  const plant = (k, x, z, s) => { const wk = (x, z) => Math.min(path(x, z), road(x, z)), need = SPEC[k].h ? SPEC[k].trunk * s + .3 : SPEC[k].rx * s + .1; for (let i = 0; i < 14 && wk(x, z) < need; i++) { const gx = wk(x + .3, z) - wk(x - .3, z), gz = wk(x, z + .3) - wk(x, z - .3), l = Math.hypot(gx, gz) || 1; x += gx / l * .25; z += gz / l * .25; } if (wk(x, z) >= need - .15 && bld(x, z) > .5) put(k, x, z, s); };
   cur = 1;
   for (const q of PT.things) { const w = Math.min(1.1, q.w || .4);
     if (q.k === 't') plant('broad', q.x, q.z, Math.max(.75, Math.min(1.55, .75 + .7 * w))); else if (q.k === 'p') plant('birch', q.x, q.z, 1.45); else if (q.k === 'v') plant('willow', q.x, q.z, 1); else if (q.k === 'c') plant('thuja', q.x, q.z, 1.1); else if (q.k === 'bs') plant('bush', q.x, q.z, 1.5); }

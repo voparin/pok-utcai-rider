@@ -1,0 +1,64 @@
+// The Romai part (docs/naplo.md 61): one rides from the estate to the bank and along it, from the railway bridge to Rozgonyi Piroska utca, without getting stuck; nobody gets into the
+// river; the heights of src/terrain.js agree between JavaScript and the shader; the frame time on the bank is reported. PORT=52xx node tests/part.mjs
+import './env.mjs';
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto(`http://localhost:${process.env.PORT || 5199}/#debug`); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 90000 }); await p.click('#start'); await p.waitForFunction(() => __ride.state() === 'ride', null, { timeout: 30000 });
+let bad = 0; const say = (ok, s) => { console.log((ok ? 'ok    ' : 'FAIL  ') + s); if (!ok) bad++; };
+const P = await p.evaluate(async () => (await import('/src/part.json')).default.prom);
+const along = P.filter(q => q[1] >= -630), north = along.filter(q => q[1] <= -540), south = along.filter(q => q[1] >= -560);
+const ROUTES = {
+  'estate (Nanasi ut) - Rozgonyi Piroska utca - the bank': [[490, -430], [503, -500], [511, -545], [519, -586], [600, -572], [680, -558], [741, -547], [752, -545]],
+  'bank, Rozgonyi Piroska utca - railway bridge': south,
+  'bank, railway bridge - Rozgonyi Piroska utca': [...south].reverse(),
+  'bank, Rozgonyi Piroska utca - north end': [...north].reverse(),
+  'estate - Nanasi koz - the bank': [[457, 319], [520, 315], [545, 310], [568, 302], [609, 308], [621, 310], [646, 312]],
+  'estate - path under the railway - the bank': [[446, 398], [500, 404], [544, 409], [573, 411]],
+};
+for (const [name, W] of Object.entries(ROUTES)) {
+  const r = await p.evaluate(async W => {
+    const { bike } = __ride, { obstacles } = await import('/src/geo.js'); __ride.setMode('bike'); bike.dmg && Object.assign(bike, { dmg: null });
+    const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), Q = [W[0]]; for (let i = 1; i < W.length; i++) { const L = d(W[i - 1], W[i]), n = Math.ceil(L / 4); for (let k = 1; k <= n; k++) Q.push([W[i - 1][0] + (W[i][0] - W[i - 1][0]) * k / n, W[i - 1][1] + (W[i][1] - W[i - 1][1]) * k / n]); }
+    bike.place(Q[0][0], Q[0][1], Math.atan2(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]));
+    let j = 1, best = 1e9, since = 0, t = 0, detours = 0, side = 0; const stuck = [];
+    while (j < Q.length && t < 900) {
+      const g = Q[j]; if (d([bike.x, bike.z], g) < 2.5) { j++; best = 1e9; since = 0; side = 0; continue; }
+      // a rider steers round what stands ahead: look 3.5 m on and lean the heading away
+      let a = Math.atan2(g[0] - bike.x, g[1] - bike.z) + side; bike.a = a; if (bike.v > 4) bike.v = 4;
+      bike.update(1 / 30, { go: 1, turn: 0, brake: false, sprint: false, movers: [] }); t += 1 / 30; since += 1 / 30;
+      const e = d([bike.x, bike.z], g); if (e < best - .2) { best = e; since = 0; }
+      if (since > 1.2 && !side) { side = .9; detours++; since = 0; } else if (since > 1.2 && side > 0) { side = -.9; since = 0; } else if (since > 1.2) { stuck.push([Math.round(bike.x), Math.round(bike.z)]); bike.place(g[0], g[1], a); j++; best = 1e9; since = 0; side = 0; }
+      if (side && since === 0 && e < best + .01) side *= .5;
+    }
+    return { m: Math.round(Q.slice(1).reduce((s, q, i) => s + d(Q[i], q), 0)), s: Math.round(t), stuck, detours, done: j >= Q.length, end: [Math.round(bike.x), Math.round(bike.z)] };
+  }, W);
+  say(r.done && !r.stuck.length, `${name}: ${r.m} m in ${r.s} s of riding, ${r.detours} times round something, stuck ${r.stuck.length}${r.stuck.length ? ' at ' + JSON.stringify(r.stuck) : ''}`);
+}
+// into the river: straight east from the bank, on foot and by bike, every 40 m
+const river = await p.evaluate(async () => {
+  const { bike } = __ride, { shoreDist } = await import('/src/terrain.js'), PART = (await import('/src/part.json')).default; let min = 1e9, n = 0; const wet = [];
+  for (const mode of ['walk', 'bike', 'moto', 'car']) { __ride.setMode(mode);
+    for (let z = -620; z <= 390; z += 40) { const P = PART.prom; let x = P[0][0]; for (let i = 1; i < P.length; i++) if (P[i - 1][1] <= z && P[i][1] >= z) x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (z - P[i - 1][1]) / (P[i][1] - P[i - 1][1] || 1);
+      bike.place(x, z, Math.PI / 2); for (let i = 0; i < 360; i++) { bike.a = Math.PI / 2; bike.update(1 / 30, { go: 1, turn: 0, brake: false, sprint: true, movers: [] }); const s = shoreDist(bike.x, bike.z); if (s < min) min = s; if (s < 1) wet.push([mode, Math.round(bike.x), z]); } n++; } }
+  __ride.setMode('bike'); return { min: +min.toFixed(1), n, wet: wet.slice(0, 5) };
+});
+say(!river.wet.length, `${river.n} runs straight at the river: the nearest anyone came to the water line is ${river.min} m${river.wet.length ? ' ' + JSON.stringify(river.wet) : ''}`);
+// the same ground in both languages
+const gap = await p.evaluate(async () => {
+  const { T } = __ride, H = await import('/src/terrain.js'), W = 200, pts = []; for (let z = -660; z <= 600; z += 9) for (let x = -600; x <= 830; x += 7) pts.push(x, z);
+  const n = pts.length / 2, rows = Math.ceil(n / W), d = new Float32Array(W * rows * 4); for (let i = 0; i < n; i++) { d[i * 4] = pts[i * 2]; d[i * 4 + 1] = pts[i * 2 + 1]; }
+  const tx = new T.DataTexture(d, W, rows, T.RGBAFormat, T.FloatType); tx.needsUpdate = true;
+  const R = new T.WebGLRenderer(), rt = new T.WebGLRenderTarget(W, rows, { type: T.FloatType }), scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  scene.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ defines: { NO_TERRAIN: '' }, uniforms: { tx: { value: tx } }, vertexShader: 'void main(){gl_Position=vec4(position,1.);}', fragmentShader: 'precision highp float; uniform sampler2D tx;\n' + H.GLSL_H + '\nvoid main(){vec2 q=texelFetch(tx,ivec2(gl_FragCoord.xy),0).xy; gl_FragColor=vec4(terrainH(q),0.,0.,1.);}' })));
+  const out = new Float32Array(W * rows * 4); R.setRenderTarget(rt); R.render(scene, cam); R.readRenderTargetPixels(rt, 0, 0, W, rows, out);
+  let old = 0, strip = 0; for (let i = 0; i < n; i++) { const e = Math.abs(out[i * 4] - H.height(pts[i * 2], pts[i * 2 + 1])); if (pts[i * 2] > 505) strip = Math.max(strip, e); else old = Math.max(old, e); } R.dispose(); return { n, old: +old.toFixed(3), strip: +strip.toFixed(3) };
+});
+say(gap.strip < .03 && gap.old < .03, `heights, JavaScript against the shader, ${gap.n} points: at most ${gap.old} m in the estate, ${gap.strip} m on the strip`);
+const frames = [];
+for (const [x, z, yaw] of [[-200, -293, 90], [100, 0, 0], [752, -520, 180], [744, -400, 180], [727, -255, 190], [700, -40, 195], [660, 230, 195], [745, -430, 0]]) {
+  await p.evaluate(([x, z, yaw]) => __ride.bike.place(x, z, Math.PI - yaw * Math.PI / 180), [x, z, yaw]); await p.waitForTimeout(2500);
+  const i = await p.evaluate(() => __ride.info()); frames.push(`${x},${z}: ${i.ms} ms, ${i.calls} calls, ${(i.triangles / 1e6).toFixed(2)} M tri, pr ${i.pr}`);
+}
+console.log('frames (estate first two):\n  ' + frames.join('\n  '));
+say(!errs.length, 'page errors: ' + errs.length + ' ' + errs.slice(0, 3).join(' | '));
+await b.close(); console.log(bad ? `FAIL: ${bad}` : 'OK: the Romai part can be ridden'); process.exit(bad ? 1 : 0);

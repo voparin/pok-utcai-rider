@@ -15,7 +15,7 @@ def shoreX(z):
     P = PART['shore']; i = 1
     while i < len(P) - 1 and z > P[i][1]: i += 1
     a, b = P[i - 1], P[i]; return a[0] + (b[0] - a[0]) * max(0, min(1, (z - a[1]) / ((b[1] - a[1]) or 1)))
-PROF = [[-12, -4.6], [2, -2.55], [17, -1.9], [27, 0]]
+PROF = [[-12, -4.6], [2, -2.55], [13, -1.9], [20, 0]]
 def drop(x, z):
     d = shoreX(z) - x
     if d >= PROF[-1][0]: return 0

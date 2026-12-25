@@ -19,7 +19,7 @@ export function low(x, z) { if (x < -72 || x > 204 || z < 170 || z > 335) return
 // The Romai part (docs/naplo.md 61): promenade level, bank and river bed as a profile over the distance d west of the mapped shore line. Zero west of x 505 (the old estate).
 // Heights (y of the model): the promenade is level at L (the public elevation data is level along it); the water stands 2.4 m below it, read off the water's edge in the photos (+-0.7 m).
 export const PART_LEVEL = -1.8, WATER = PART_LEVEL - 2.4;
-const PROF = [[-12, -4.6], [2, -2.55], [17, -1.9], [27, 0]];   // [metres west of the shore line, height relative to the promenade]
+const PROF = [[-12, -4.6], [2, -2.55], [13, -1.9], [20, 0]];   // [metres west of the shore line, height relative to the promenade]
 const SH = PART.shore, shoreX = z => { let x = SH[0][0]; for (let i = 1; i < SH.length; i++) x += (SH[i][0] - SH[i - 1][0]) * cl((z - SH[i - 1][1]) / (SH[i][1] - SH[i - 1][1]), 0, 1); return x; };
 const prof = d => { let y = PART_LEVEL + PROF[0][1]; for (let i = 1; i < PROF.length; i++) y += (PROF[i][1] - PROF[i - 1][1]) * cl((d - PROF[i - 1][0]) / (PROF[i][0] - PROF[i - 1][0]), 0, 1); return y; };
 export const shoreDist = (x, z) => shoreX(z) - x;

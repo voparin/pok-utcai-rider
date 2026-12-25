@@ -4,7 +4,7 @@ import PART from './part.json';
 import THINGS from './part-things.json';
 import { height, standalone, WATER, PART_LEVEL, shoreDist } from './terrain.js';
 import { canvas, tex } from './textures.js';
-import { rng, addObstacle } from './geo.js';
+import { rng, addObstacle, path, dirt } from './geo.js';
 import { BANKS } from './bank.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { wind } from './nature.js';
@@ -103,16 +103,18 @@ function houses(scene) {
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
   boards(scene, signs);
 }
+const walk = (x, z) => Math.min(path(x, z), dirt(x, z));
+const offWalk = (x, z, need) => { for (let i = 0; i < 12 && walk(x, z) < need; i++) { const gx = walk(x + .3, z) - walk(x - .3, z), gz = walk(x, z + .3) - walk(x, z - .3), l = Math.hypot(gx, gz) || 1; x += gx / l * .25; z += gz / l * .25; } return [x, z]; };
 // ---- what was marked on the panoramas (tools/part-marks.txt -> src/part-things.json): benches, bins, poles, boards, fences and the rest
 function paint(g, colour) { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const c = new T.Color(colour), a = []; for (let i = 0; i < g.attributes.position.count; i++) a.push(c.r, c.g, c.b); g.setAttribute('color', new T.Float32BufferAttribute(a, 3)); return g; }
 function things(scene) {
   const G = [], signs = [];
   // the lettered boards: [bottom, width, height, lines, ground, letters]
   const BOARDS = { Smotor: [2.6, 3, 1.55, ['KIRÁLY MOTORCSÓNAK', 'YACHT SZERVIZ', '◀  ◀  ◀'], '#2c3f86', '#f4f4f8'], Sesem: [.7, 2.4, 1.5, ['CSÓNAKHÁZ', 'Mulató', 'RENDEZVÉNYHÁZ'], '#eceae4', '#2d4a72'], Skalacs: [2.0, 1.8, .4, ['Kürtőskalács'], '#e8e4da', '#2a2420'],
-    Spadel: [.75, 2, .55, ['Padel Garden'], '#1f5238', '#eef2ee'], Smuzli: [2.55, 4.6, .5, ['MÜZLI GRILL TERASZ'], '#b3221f', '#f7f2ec'], Smuzli2: null };
+    Spadel: [.75, 2, .55, ['Padel Garden'], '#1f5238', '#eef2ee'], Smuzli: [2.55, 4.6, .5, ['MŰHELY GRILL TERASZ'], '#b3221f', '#f7f2ec'], Smuzli2: null };
   for (const q of THINGS.things) {
     if (/^(t|p|v|c|bs)$/.test(q.k)) continue; // the plants are set by nature.js
-    const { x, z } = q, y = height(x, z), a = -q.face * Math.PI / 180 + Math.PI, M = new T.Matrix4().makeRotationY(a).setPosition(x, y, z); // local +z looks back at the camera
+    const [x, z] = offWalk(q.x, q.z, { b: 1.1, pl: 1.35, k: 1.4, st: 2.4, h: 1.7, dm: 2, sw: 1.6, bt: 2.3, pb: .8, mh: 1, r: 1.3, i: .7 }[q.k] || .45), y = height(x, z), a = -q.face * Math.PI / 180 + Math.PI, M = new T.Matrix4().makeRotationY(a).setPosition(x, y, z); // local +z looks back at the camera
     const add = (g, colour) => G.push(paint(g, colour).applyMatrix4(M)), box = (w, h, d, X, Y, Z, colour, tilt = 0) => add(new T.BoxGeometry(w, h, d).rotateZ(tilt).translate(X, Y, Z), colour), cyl = (r0, r1, h, X, Y, Z, colour, n = 8) => add(new T.CylinderGeometry(r1, r0, h, n).translate(X, Y + h / 2, Z), colour);
     let solid = 0;
     if (q.k[0] === 'S') { const b = BOARDS[q.k]; if (q.k.startsWith('Smuzli')) { cyl(.06, .06, 3.1, 0, 0, 0, '#e4e4e0'); addObstacle(x, z, .1, 'wall'); } if (!b) continue; const [y0, w, h, lines, bg, fg] = b, o = q.k === 'Smuzli' ? 1 : 0;
@@ -127,6 +129,7 @@ function things(scene) {
       case 'l': cyl(.06, .045, 2.7, 0, 0, 0, '#1f2b23'); cyl(.11, .19, .34, 0, 2.7, 0, '#d9d5c4', 4); cyl(.24, .02, .18, 0, 3.04, 0, '#1f2b23', 4); solid = .12; break;
       case 'i': for (const X of [-.5, .5]) cyl(.035, .035, 1.9, X, 0, 0, '#d5d6d2'); box(1.1, .85, .05, 0, 1.5, 0, '#dcdcd6'); solid = .5;
         if (q.d < 5 && q.w === undefined && Math.abs(x - 767) > 30) signs.push({ at: [[-.5, 1.1], [.5, 1.1], [.5, 1.9], [-.5, 1.9]].map(([X, Y]) => new T.Vector3(X, Y, .04).applyMatrix4(M).toArray()), w: 1, h: .8, lines: [''], bg: '#c9d4d2', fg: '#333' }); break;
+      case 'st': for (let i = 0; i < 3; i++) box(4 - i * .7, .18, 3 - i * .7, 0, .09 + i * .18, 0, i % 2 ? '#b4b1a9' : '#a29f97'); solid = 1.6; break;
       case 'x': cyl(.07, .07, .8, 0, 0, 0, '#8d2f28'); solid = .1; break;
       case 'k': for (const X of [-.9, .9]) for (const Z of [-.7, .7]) box(.12, 2.1, .12, X, 1.05, Z, '#6e3a26'); for (const s of [-1, 1]) add(new T.BoxGeometry(1.35, .07, 1.9).rotateZ(-s * .48).translate(s * .58, 2.38, 0), '#8c3232'); box(1.4, .07, .7, 0, .75, 0, '#7a432c'); for (const Z of [-.55, .55]) box(1.4, .06, .25, 0, .45, Z, '#7a432c'); solid = 1; break;
       case 'pl': add(new T.CylinderGeometry(1.1, 1.15, .42, 14, 1, true).translate(0, .21, 0), '#a39a86'); add(new T.RingGeometry(.8, 1.12, 14).rotateX(-Math.PI / 2).translate(0, .42, 0), '#b5ac97'); solid = 1.1; break;
@@ -148,18 +151,28 @@ function things(scene) {
   }
   // jetties on the lines of the map: a timber deck just over the water on floats
   for (const l of PART.piers) for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i]; G.push(beam(a, b, WATER + .25, .2, 2, '#7a6a55'), beam(a, b, WATER - .1, .35, 1.6, '#4b5256')); }
+  // slipways: concrete down the bank into the water, two rails where the boat carriages run
+  for (const sl of PART.slips) for (let i = 1; i < sl.p.length; i++) { const a = sl.p[i - 1], b = sl.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L, n = Math.ceil(L);
+    const Q = (k, v, lift) => { const x = a[0] + (b[0] - a[0]) * k / n + nx * v, z = a[1] + (b[1] - a[1]) * k / n + nz * v; return [x, Math.max(height(x, z), WATER - .25) + lift, z]; };
+    for (let k = 0; k < n; k++) { for (let m = 0, M = Math.ceil(sl.w); m < M; m++) { const u = -sl.w / 2 + sl.w * m / M, v = u + sl.w / M; G.push(shape([Q(k, u, .06), Q(k + 1, u, .06), Q(k + 1, v, .06), Q(k, v, .06)], '#a9a69e')); }
+      if (sl.rails) for (const v of [-.6, .6]) G.push(shape([Q(k, v - .05, .13), Q(k + 1, v - .05, .13), Q(k + 1, v + .05, .13), Q(k, v + .05, .13)], '#5a504a')); } }
   // fences and walls along the marked lines: [height, post spacing, post size, post colour, rails [y, h], rail colour, bars spacing]
   const F = { S: [.95, 1.3, .55, '#8f877a', [[0, .5]], '#9a9284'], F: [1.7, 2.8, .45, '#9c9180', [[0, .5], [1.45, .05], [.6, .05]], '#1d211f', .14], P: [1.1, 1.8, .1, '#5a3a26', [[.3, .08], [.8, .08]], '#5a3a26', .13], R: [1.05, 1.6, .07, '#20201f', [[.98, .05], [.12, .04]], '#20201f', .13], X: [1.0, 1.4, .13, '#5a3524', [[.85, .1], [.2, .1], [.5, .08]], '#5a3524'],
     O: [1.2, 1.6, .2, '#d8875c', [[.95, .13], [.25, .13]], '#d8875c'], W: [1.75, 3, .3, '#c57f5f', [[0, 1.7]], '#c98566'], G: [1.6, 3, .12, '#27553f', [[1.5, .08], [0, .55]], '#27553f', .15], K: [2.6, 3, .12, '#2a2420', [[0, 2.6]], '#332a24'], B: [1.4, 2.6, .07, '#4c4a46', [[1.3, .015], [.9, .015], [.5, .015], [.15, .015]], '#6b6a66'], M: [1.8, 2.2, .07, '#e2e3df', [[1.72, .04], [1, .02], [.15, .04]], '#e2e3df', .2], H: [0, 0] };
-  for (const l of THINGS.lines) {
+  // (the map's fences only where no marked line runs beside them)
+  const seen = (x, z) => THINGS.lines.some(l => l.p.some(q => Math.hypot(q[0] - x, q[1] - z) < 6));
+  const mapped = PART.fences.flatMap(p => p.slice(1).flatMap((b, i) => { const a = p[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8), at = k => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]; return Array.from({ length: n }, (_, k) => ({ k: 'B', p: [at(k), at(k + 1)] })).filter(l => !l.p.some(q => seen(...q))); }));
+  for (const l of [...THINGS.lines, ...mapped]) {
     const [h, step, t, pc, rails, rc, bars] = F[l.k]; if (!h) continue;
     for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1], b = l.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .2 || L > 14) continue; const at = s => [a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L], g = s => height(...at(s));
+      // cut where the line would cross a walk (a gate or an opening): the marks do not tell which
+      if (l.k !== 'G') { let cut = false; for (let s = 0; s <= L; s += .4) if (walk(...at(s)) < .15) cut = true; if (cut) { if (L > 1.2) { const m = at(L / 2); l.p.splice(i, 0, m); i--; } continue; } }
       for (let s = 0; s <= L; s += Math.min(step, L)) { const [x, z] = at(s); G.push(post(x, g(s) - .05, g(s) + h, z, t, pc)); if (step > L) break; }
       for (let s = 0; s < L - .05; s += 1.5) { const e = Math.min(L, s + 1.5), y = Math.min(g(s), g(e)); for (const [ry, rh] of rails) G.push(beam(at(s), at(e), y + ry, rh, rh > .3 ? .22 : .045, rc)); }
       if (bars) for (let s = bars; s < L; s += bars) { const [x, z] = at(s); G.push(post(x, g(s) + .12, g(s) + h - .06, z, .022, rc)); }
       for (let s = 0; s <= L; s += .45) addObstacle(...at(s), .18, 'wall'); }
   }
-  const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'post'; standalone(M); scene.add(M);
+  const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'other'; standalone(M); scene.add(M);
   if (signs.length) boards(scene, signs);
 }
 // every board that was read, lettered on one sheet
