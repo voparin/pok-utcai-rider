@@ -327,3 +327,19 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Az oszlopok szerinti javítás a falakon rontást okoz, a közös illesztés egyiken sem javít egyértelműen. A panorámák helye már most kb. 0,8 m-en belül van a falakhoz: a hátralévő hiba nem a fotók helyéből jön. A `placed.npz` marad, az eszköz megmarad (`WALL=`, `RANGE=`, `WRITE=1`).
 - `tools/posts.py` mostantól `PLACED=` és `OUT=` változót is elfogad (próbához).
 - Következmény a sorrendre: a legtöbbet a 4. és 5. fázis ígéri (szemmagasság alatti lomb 47,1 %, ebből 35,1 % hiányzik; 307 mért fa kimarad egy szomszéd növény miatt, 116 hely híján).
+
+## 52. Terv, 4. fázis: a mért fák nem tűnnek el egy bokor miatt (2026-12-25)
+
+- Törzskeresés: a felismert fotókból (`contacts.npz`, 1°-os maszk) és a pontfelhőkből (`tools/trunks.py`, új) sem jön törzsjel: a megtartott mért fáknál a törzsoszlop 3,1 %-ban, véletlen helyen 3,9 %-ban jelenik meg. A téli törzsmérés ezekből az adatokból nem megy; nagy felbontású fotón felismerő modell kellene (helyben nincs). Ezért a döntést a fotós összevetés hozta.
+- Próba: a `nature.js` 2,6–3,2 m-en belül eldobott minden mért fát, ha ott már bármilyen növény állt. Ha mind megmarad (`?keepnear`), minden pontszám javul. Végleges szabály: csak egy másik mért fa veszi el a helyét (ugyanaz a fa két felhőből), mért bokor vagy kézi növény nem.
+
+  | | előtte | minden megmarad | végleges |
+  |---|---|---|---|
+  | szemmagasság alatti zöld | 47,1 | 47,3 | 47,3 |
+  | növényzet | 73,0 | 74,4 | 74,3 |
+  | épület | 53,9 | 54,3 | 54,3 |
+  | égbolt | 49,5 | 50,4 | 50,4 |
+  | talaj | 81,4 | 81,4 | 81,4 |
+
+- Fák: 4025 → 4263 (+238). A szomszéd miatt kihagyott mért fa 307 → 69 (ezek mért fa mellett: kettős mérés). A határ (`FATE`) is 69 lett.
+- Nem ellenőrzött: a megmaradt fák melletti 238 mért bokor lehet a fa saját alsó lombja; a „túl sok” alacsony zöld nem nőtt (17,8 → 17,9). A szabály szerint odébb tolt 536 és hely híján kihagyott 116 fa marad.
