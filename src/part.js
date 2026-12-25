@@ -66,6 +66,25 @@ function stream(scene) {
   for (const [x, side] of [[582, 1], [578, -1]]) for (let q = 2.4; q < 10.4; q += .4) { const z = streamZ(x) + side * q, y = height(x, z); conc.push(new T.BoxGeometry(1.4, .3, .44).translate(x, y - .02, z)); }
   for (const [list, mat] of [[conc, new T.MeshStandardMaterial({ color: '#98948a', roughness: .95 })], [white, new T.MeshStandardMaterial({ color: '#e6e6e2', roughness: .5 })]]) { const geo = mergeGeometries(list); const m = new T.Mesh(geo, mat); standalone(m); m.castShadow = m.receiveShadow = true; m.userData.cls = 'other'; scene.add(m); }
 }
+// Hekkmester's open terrace at the walk (photos 754,-546; 758,-554; top view): raised paving with curved steps, two red menu columns under the big board, the menu stand,
+// the Coca-Cola cooler and the white ice-cream kiosk opposite. Feet read on the 754,-546 panorama: about +-0.7 m.
+function hekk(scene) {
+  const board = (w, h, lines, bg, fg) => { const [c, g] = canvas(512, Math.round(512 * h / w)); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const [t, y, size, col] of lines) { g.font = `700 ${size}px Barlow Condensed, sans-serif`; g.fillStyle = col || fg; g.fillText(t, 256, y * c.height, 490); } const m = new T.MeshStandardMaterial({ map: tex(c), roughness: .8 }); return new T.Mesh(new T.PlaneGeometry(w, h), m); };
+  const add = (m, x, y, z, turn = 0) => { m.position.set(x, y, z); m.rotation.y = turn; standalone(m); m.castShadow = true; m.userData.cls = 'other'; scene.add(m); return m; };
+  const mat = c => new T.MeshStandardMaterial({ color: c, roughness: .9 }), y0 = height(755, -555), red = '#b8261f';
+  const F = [[750, -561.5], [757.4, -561.5], [758, -558.2], [757, -555.4], [755, -553.5], [750, -553.5]], slab = (grow, top, c) => { const s = new T.Shape(F.map(([x, z]) => new T.Vector2(x > 750 ? x + grow : x, -(z > -561 && z < -553 ? z : z > -554 ? z + grow : z)))); add(new T.Mesh(new T.ExtrudeGeometry(s, { depth: top, bevelEnabled: false }).rotateX(-Math.PI / 2), mat(c)), 0, y0 - .02, 0); };
+  slab(0, .46, '#8c6a5c'); slab(.35, .3, '#b4b0a8'); slab(.7, .15, '#b4b0a8');
+  for (const [x, z] of F) addObstacle(x, z, .5, 'wall'); for (let t = 0; t <= 1; t += .1) addObstacle(750 + 7.4 * t, -553.8, .4, 'wall');
+  const turn = Math.atan2(.5, 2.2);
+  for (const [x, z] of [[754.2, -553.9], [756.4, -554.4]]) { add(new T.Mesh(new T.BoxGeometry(.14, 3.1, .14), mat('#d8d8d4')), x, y0 + 1.55, z); add(board(.24, 2.2, [['H', .1, 300, '#fff'], ['E', .26, 300, '#fff'], ['K', .42, 300, '#fff'], ['K', .58, 300, '#fff']], red), x, y0 + 1.5, z + .09, turn); addObstacle(x, z, .2, 'post'); }
+  add(board(2.9, 1.05, [['HEKK', .2, 62, red], ['MESTER', .47, 62, red], ['AHOL A VENDÉGLÁTÁS TÖBB, MINT EGY HEKK', .84, 30, '#222']], '#f4f2ec'), 755.3, y0 + 3.15, -554.05, turn);
+  add(board(1, .6, [['HEKK', .3, 190], ['MESTER', .7, 190]], '#f4f2ec', red), 755.3, y0 + 4.15, -554.07, turn);
+  add(board(.55, 1.9, [['HEKK', .09, 150, red], ['ÉTLAP', .2, 90]], '#f2f0ea', '#333'), 757, y0 + 1.3, -556.6, .9);
+  add(new T.Mesh(new T.BoxGeometry(.72, 1.95, .66), mat('#c3211b')), 764.1, height(764.1, -551.9) + .98, -551.9, .5); add(board(.66, .34, [['Coca-Cola', .5, 130]], '#c3211b', '#fff'), 763.94, height(764.1, -551.9) + 1.65, -552.2, .5 + Math.PI);
+  add(new T.Mesh(new T.BoxGeometry(1.7, 2.1, 1.3), mat('#e8e8e4')), 762.4, height(762.4, -548.4) + 1.05, -548.4, .35);
+  for (const [x, z, r] of [[764.1, -551.9, .45], [762.4, -548.4, .9]]) addObstacle(x, z, r, 'wall');
+}
 function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
   const sand = over(grain('#b5a283', ['#a08d6e', '#c4b394', '#8c7a60', '#cfc1a4'], 2600, 11));
@@ -238,5 +257,5 @@ function railBridge(scene) {
   const M = new T.Mesh(mergeGeometries(G.map(g => { g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; })), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
 }
 export function createPart(scene, noise) {
-  river(scene, noise); ways(scene); stream(scene); houses(scene); things(scene); railBridge(scene);
+  river(scene, noise); ways(scene); stream(scene); hekk(scene); houses(scene); things(scene); railBridge(scene);
 }

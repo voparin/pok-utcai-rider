@@ -37,7 +37,7 @@ const bare = []; for (let z = -800; z < 520; z += 20) bare.push(band(z - 1, z + 
 { const S = [[458.5, 409.7], [583.5, 424.5], [649.6, 444.5]], zc = lin(S.map(([x, z]) => [z, x])), l = [], r = []; for (let x = 524; x <= 626; x += 6) { l.push([x, r1(zc(x) - 6.6)]); r.push([x, r1(zc(x) + 6.6)]); } bare.push([...l, ...r.reverse()]); }
 const clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
 // the houses: map outlines (the closing point dropped, turning so that outside is to the right of each edge) with the readings of part-read.mjs
-const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); return { ...q, p }; });
+const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); if (q.move) p = p.map((v, i) => q.move[i] || v); return { ...q, p }; });
 const solid = houses.filter(h => h.roof !== 'open').map(h => h.p);
 for (const q of [mapProm.filter(q => q[1] < seen[0][1] + 5), mapProm.filter(q => q[1] > seen.at(-1)[1] - 8)]) if (q.length > 1) roads.push({ k: 'cycleway', w: 2.4, n: '', surf: '', p: q.flat() });
 // A map path that runs along the measured promenade is the same path, 2-3 m off: drawn twice it showed as a strip of asphalt beside the gravel. Cut out those stretches; crossings stay.

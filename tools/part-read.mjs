@@ -5,10 +5,11 @@
 const SH = '#dedcd4', WHITE = '#dad8d1', DOOR = '#4b2f22';
 const shutters = (e, list, y0 = 1.05, y1 = 2.75) => list.flatMap(([a, b]) => [[e, a - .06, b + .06, y0 - .08, y1 + .1, '#c9c6bc'], [e, a, b, y0, y1, SH]]);
 export const HOUSES = [
-  { id: 340892429, h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
-    d: [[8, 0, 4, 2.55, 3.05, '#b03028'], [10, 0, 8.7, 2.7, 3.15, '#b03028'], [11, 0, 9.1, 2.8, 3.1, WHITE], ...shutters(10, [[1, 3.4], [4, 6.4]], 1.1, 2.4)],
+  { id: 340892429, move: { 5: [756.8, -561.5], 6: [754, -561.5], 7: [752, -561.5], 8: [750, -561.5], 9: [750, -553.5] }, /* the open terrace at the south-east corner (top view, photo 754,-546): the map outline covers it */ h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
+    d: [[8, 0, 4, 2.55, 3.05, '#b03028'], [10, 0, 8.7, 2.7, 3.15, '#b03028'], [11, 0, 9.1, 2.8, 3.1, WHITE], ...shutters(10, [[1, 3.4], [4, 6.4]], 1.1, 2.4), ...shutters(8, [[.8, 3.2], [4, 7]], 1.3, 2.4)],
     sign: [[10, 4.2, 2.72, 3.6, .4, ['HEKKMESTER'], '#b03028', '#f6f2ea'], [8, 2, 2.6, 3.2, .4, ['HEKKMESTER'], '#b03028', '#f6f2ea'], [11, 4.4, 2.75, 3.2, .55, ['Római Gelato'], '#ecebe6', '#2f3b36']] },
-  { id: 340892437, h: 2.8, roof: 'open', wall: '#4d2c1f', rc: '#3c3b30' },                  // dark timber terrace on the river side (photo 764,-589)
+  { id: 340892437, h: 2.8, roof: 'open', wall: '#6a4426', rc: '#8a7a5c' }, // YU grill: timber, reed roof (photo 762,-563)
+                  // dark timber terrace on the river side (photo 764,-589)
   { id: 340892433, h: 2.55, roof: 'flat', wall: '#1d2220', rc: '#6a4a30' },                  // shed hung with black netting (747,-520)
   { id: 333385417, h: 3.05, roof: 'hip', top: 4.9, wall: '#1f6676', rc: '#8a4b37',           // teal gluten-free kiosk (746,-502; 747,-520)
     d: [[2, 0, 8.5, 0, .9, '#24505e'], [2, .4, 7.8, 2.55, 2.95, '#d99a2c'], ...shutters(2, [[1.2, 3], [3.6, 5.4]], 1.05, 2.5)], sign: [[2, 4, 3.55, 3.2, .85, ['Party Sörkert free'], '#2b7f90', '#f4f2ea'], [2, 3, .3, 4, .45, ['GLUTÉN és LAKTÓZMENTESEN'], '#24505e', '#eef0ee']] },
