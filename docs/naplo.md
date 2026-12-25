@@ -285,3 +285,10 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Felhasználói jelzés (képpel): motorral indulva egy szürke, bordás forma takarja a képet; gyalog, babakocsival, biciklivel és rollerrel egy kék, fényes felület. Ok: a betöltéskori bemelegítés mind a 9 járművet láthatóra építette, és az első módváltásig egymásra rajzolva maradtak; a Római téri kezdőpont tető alatt volt. Javítva (`src/bike.js`, `src/main.js`, `src/game.js`).
 - Új teszt: `tests/spawn.mjs` (9 mód, kezdőpont és 11 ugráspont). Előtte 108-ból 108 indulás takart, utána 0. Kiadási ellenőrzés: fizikai hiba 0, a pontszámok változatlanok (greenery low 47,1, növényzet 73,0, épület 53,9, égbolt 49,5, talaj 81,4). Startup, visszapillantó, játékdobás, évszak: OK.
 - A `spawn.mjs` más tesztekkel párhuzamosan futtatva túllépi a 30 mp-es határt (TimeoutError); egyedül futtatva átment.
+
+## 48. A járókelők kidolgozása (2026-12-25)
+
+- Kérés: a sétáló emberek legyenek jobban kidolgozva. Új `src/people.js`: egy közös test (törzs vállal és csípővel, nyak, arc, fül, kéz, cipő), külön comb, lábszár, boka, felkar, alkar; térd és könyök hajlik, az álló láb tartja a csípőt (nem lebeg, nem süllyed), az árnyék is lép. Frizurák (rövid, hosszú, copf, konty, kopasz, sapka), szoknya vagy nadrág, hátizsák, válltáska, szatyor. Gyerek, felnőtt, idős (görnyedt, 0,68-szoros tempó). Évszak: nyáron rövid ujjú és rövidnadrág, télen kabát, sapka, sál; őszi-tavaszi dzseki (`uSeason`, `src/season.js`; váltáskor nincs új shader).
+- Kitalált, névtelen alakok; valódi személy nincs köztük. Az útvonalak kockája és a létszám (84, mobilon 36) változatlan; aki a jármű közelében megáll, most áll, nem menetel helyben.
+- Rajzolási hívás az emberekre 12-ről 2-re (árnyékkal együtt); háromszög 381 ezerről kb. 420 ezerre.
+- Nincs gépi szabály a kinézetre: szemmel ellenőrizve (sorfal elölről, oldalról, hátulról, járás közben, nyáron és télen; játékbeli nézet nyáron és ősszel, telefonméretben is).

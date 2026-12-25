@@ -3,6 +3,7 @@ import * as T from 'three';
 import { photo } from './photos.js';
 import './terrain.js';   // its vertex patch writes vLift, the height above the ground
 export const snow = new Float32Array(2);   // [amount, unused]; a typed array is handed to every material by reference, so one write reaches them all
+export const uSeason = { value: 1 };   // 0 spring … 3 winter: what the walkers wear (people.js)
 export const uLitter = { value: null };    // where leaves fall: the crowns of the broadleaved trees and the shrubs (nature.js)
 for (const k of ['standard', 'physical']) T.ShaderLib[k].uniforms.uSnow = { value: snow };
 // Snow lies on whatever looks up: roofs, car tops, the upper side of boughs and shrubs. Surfaces within 20 cm of the ground (paint, patches, kerbs) are trodden to the same grey slush as the road under them.
@@ -26,5 +27,5 @@ export function createClimbers(scene) {
   scene.traverse(o => { const m = o.material; if (!m || m.map !== photo.leaf_ivy || all.has(m)) return; const u = { uTint: { value: new T.Color() }, uGrey: { value: 0 }, uThin: { value: 0 } }; all.set(m, { u, color: m.color.clone(), emissive: m.emissive.clone() });
     m.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uTint; uniform float uGrey,uThin;').replace('#include <map_fragment>', '#include <map_fragment>\nif(fract(sin(dot(floor(vMapUv*9.),vec2(12.9898,78.233)))*43758.5453)<uThin) discard; diffuseColor.rgb=mix(diffuseColor.rgb,uTint*dot(sampledDiffuseColor.rgb,vec3(.3,.6,.1))*7.,uGrey);'); };
     m.customProgramCacheKey = () => 'climber'; });
-  return i => { for (const [m, { u, color, emissive }] of all) { const own = i === 1, h = m.userData.hedge; u.uGrey.value = own ? 0 : h && i > 1 ? .8 : 1; u.uThin.value = (h ? [.2, 0, 0, .3] : [.35, 0, .1, .72])[i]; if (!own) u.uTint.value.setRGB(...[[.24, .42, .06], [0, 0, 0], h ? [.34, .26, .03] : [.42, .05, .02], [.13, .085, .05]][i]); m.color.copy(color); m.emissive.copy(emissive); if (i > 1) m.emissive.setRGB(0, 0, 0); } };
+  return i => { uSeason.value = i; for (const [m, { u, color, emissive }] of all) { const own = i === 1, h = m.userData.hedge; u.uGrey.value = own ? 0 : h && i > 1 ? .8 : 1; u.uThin.value = (h ? [.2, 0, 0, .3] : [.35, 0, .1, .72])[i]; if (!own) u.uTint.value.setRGB(...[[.24, .42, .06], [0, 0, 0], h ? [.34, .26, .03] : [.42, .05, .02], [.13, .085, .05]][i]); m.color.copy(color); m.emissive.copy(emissive); if (i > 1) m.emissive.setRGB(0, 0, 0); } };
 }
