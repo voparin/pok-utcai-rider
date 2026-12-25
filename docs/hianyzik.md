@@ -2,7 +2,8 @@
 Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült, és a fotóval összevetve jó.
 
 - [ ] A két fitneszpálya részletei: feliratok az oszlopokon, térkőminta a sétányon (a festett padok megépültek)
-- [ ] Zöld domb a piros pályától nyugatra: kb. 8, -92
+- [ ] Karózott fiatal fák a két tornapark melletti dombon, a nyugati oldalon, a gyalogút mellett: kb. 2,-101; 2,-106; 2,-110; 3,-113 (egy-egy fotóról, kb. 2 m pontos)
+- [ ] A piros pálya a fotókon (18,-80 és 19,-85 környéke) délebbre is egybefüggő, a játékban a 15,-88 → -3,-81 gyalogút átvágja; a pálya körvonala és az út helye pontosítandó
 - [ ] Fűcsík a járdaszegély mellett a Lőpormalom utcában
 - [ ] Kék oszlopos kerítés vagy sportpálya a piros pályától keletre: kb. 27, -93 (pontosítandó)
 - [ ] Fedett pihenő a piros pálya mellett: kb. 30, -97 (pontosítandó)

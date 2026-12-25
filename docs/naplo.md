@@ -388,3 +388,15 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - A nyomok megmaradnak, de egyszerre legfeljebb 8000 sáv van (telefonon 3000), a legrégebbi tűnik el elsőnek. Évszakváltáskor a nyomok törlődnek.
 - Új teszt: `tests/tracks.mjs`. Rendben van: nyáron nincs nyom, télen mind az öt kerekes mód hagy nyomot úton is és gyepen is, tavaszra a nyomok eltűnnek. A startup, crash, outside és seasons teszt is rendben.
 - Kapu: 0 fizikai hiba, pontszámok változatlanok.
+
+## 59. Domb a két tornapark mellett (2026-12-25)
+
+- **Jelzés:** a két kinti tornapark melletti domb hiányzott. Új pár a „hianyzo domb” szabályban; javítás előtt 1 hiba (6,-97), utána 0.
+- **Hol van:** a két pálya között, a nyugati gyalogút (x kb. -4) és a fűágyásos sétány (x kb. 15) közötti gyepen, kb. z -86-tól -115-ig. Teteje **1,52 m**, a (6,-98) pontban; 0,3 m fölött 301 m². Délen rövidebb, észak felé hosszan, laposan fut ki.
+- **Mérés** (`tools/gymmound.py`): 14 fotón (5 séta) szemmel végigrajzoltam a gyep gerincét, ahol a mögötte lévő dolgok elé vág; a kameradőlés a `tools/plumb.py` szerint. A pontfelhő itt nem használható: a környék fotóinak nagy részéhez nincs letöltött felhő.
+- **Kihagyott fotókon:** egy fotót kihagyva a sík 2,31°, az illesztett 1,19° hibát ad (14-ből 12 jobb); egy egész sétát kihagyva 2,34° → 1,29° (5-ből 5 jobb). Minden fotón: 2,31° → 0,85°.
+- **A talp:** a négy él a sík burkolatokhoz van kötve (nyugati gyalogút széle, a sétány és a piros pálya sarka, a csomóponti gyalogút, a fekete pálya). Az élek helyét tehát nem a fotók döntötték el, hanem ez a korlát; a fotókból a magasság és a lejtők hossza jön. Utakon, pályákon, parkolón a domb magassága 0.
+- **Bizonytalan:** a kameramagasság 1,8 m-es feltevés (1,6 m-rel a tető 1,38, 2,0 m-rel 1,71 m). A keresztirányú alak a négy él szorzata, a valódi felszín ennél egyenetlenebb lehet. A legnagyobb maradék hiba: 1,8° (12,6,-83,9) és 1,6° (16,7,-107,5).
+- **Összevetés:** 8 helyről a játék képe a fotó mellett: a gerinc vonala és magassága egyezik.
+- **Hiányzik még:** a dombon álló karózott fiatal fák (`hianyzik.md`). A meglévő oszlopok az új talajon állnak.
+- **Ellenőrzés:** `physical.mjs` 0 hiba (egész telep), `startup.mjs` rendben, `doors.mjs` 317 ajtó, 0 elzárt, 88 burkolt út nélkül (a domb ezt nem érinti). **Nem futott:** `photo.mjs`, `surface.mjs`, `compare.py`, `release-check.sh`.

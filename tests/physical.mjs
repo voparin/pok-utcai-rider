@@ -53,7 +53,7 @@ const R = await p.evaluate(async ([cams, okText]) => {
       if (low) add('lomb alacsonyan az uttest folott', x, z); }
     // measured trees that a rule moved or left out (src/nature.js treeFate): a rule does not decide where a tree stands (docs/terv-adatok.md). Counted, may only go down.
     for (const [why, x, z, , d] of (await import('/src/nature.js')).treeFate) if (IN(x, z)) { const k = why === 'moved' ? (d > 2 ? 'treeMoved2' : 'treeMoved') : why === 'near plant' ? 'treeNearPlant' : why === 'no room' ? 'treeNoRoom' : 'treeClear'; n[k] = (n[k] || 0) + 1; }
-    for (const [x, z, x1, z1, h] of [[-133, -97, -165, -120, 2.4], [-382, 125, -384, 160, 2], [22, 192, 22, 206, 1.5], [96, 188, 93, 224, 1.5]]) if (height(x, z) - height(x1, z1) < h) add('hianyzo domb', x, z); }
+    for (const [x, z, x1, z1, h] of [[-133, -97, -165, -120, 2.4], [-382, 125, -384, 160, 2], [22, 192, 22, 206, 1.5], [96, 188, 93, 224, 1.5], [6, -97, -6, -97, 1.2]]) if (height(x, z) - height(x1, z1) < h) add('hianyzo domb', x, z); }
   { // narrow walks, dirt paths and the running track (every mapped line that is no carriageway and no flight of steps), outside squares and parking: nothing stands in them
     // unless a photo shows it there (tools/onpath-ok.json). Objects by their centre (.3 m inside the edge), trunks by their radius, and everything drawn between .25 and 1.3 m
     // (rails, fences, poles, anything without an obstacle of its own, but not the buildings themselves) sampled every 20 cm.
