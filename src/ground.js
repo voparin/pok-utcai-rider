@@ -1,3 +1,4 @@
+import { height } from './terrain.js';
 // One plane; the shader decides asphalt, paving, dirt or grass from the distance fields.
 import { trackMap, trackArea } from './track.js';
 import * as T from 'three';
@@ -26,6 +27,14 @@ vec3 leafC(float h){ return h<.35?vec3(.55,.33,.03):h<.65?vec3(.45,.16,.015):h<.
 vec4 leaves(vec2 p, float dens, float far){ float best=0.; vec3 c=vec3(0.);
  for(int k=0;k<2;k++){ vec2 q=(k==0?p:vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8)+3.7)/.11, i=floor(q); float h=fract(sin(dot(i,vec2(12.9898,78.233)))*43758.5453), g=fract(h*57.31); if(g>dens) continue; vec2 f=fract(q)-.5-(vec2(fract(h*13.7),fract(h*91.3))-.5)*.3; float a=h*6.283; f=mat2(cos(a),-sin(a),sin(a),cos(a))*f; float m=1.-smoothstep(.85,1.1,length(f*vec2(2.2,3.4))); if(m>best){ best=m; c=leafC(fract(h*7.77))*(.75+.5*g); } }
  return mix(vec4(c,best),vec4(.38,.19,.025,dens*.55),far); }`;
+// The height of the ground as it is drawn: the flat triangle of the mesh under (x, z). Between the vertices, metres apart, it can lie
+// well above or below height(), which buries or floats anything that has to sit exactly on the snow (the sled).
+let gridX, gridZ;
+const cell = (L, v) => { let a = 0, b = L.length - 1; while (b - a > 1) { const m = a + b >> 1; if (L[m] > v) b = m; else a = m; } return a; };
+export function drawn(x, z) {
+  const i = cell(gridX, x), j = cell(gridZ, z), x0 = gridX[i], x1 = gridX[i + 1], z0 = gridZ[j], z1 = gridZ[j + 1], u = (x - x0) / (x1 - x0), v = (z - z0) / (z1 - z0), a = height(x0, z0), c = height(x1, z1);
+  if (v >= u) { const b = height(x0, z1); return a + (b - a) * v + (c - b) * u; } const b = height(x1, z0); return a + (b - a) * u + (c - b) * v;
+}
 export function createGround(scene, noise) {
   uFields.fA.value = field(A); uFields.fB.value = field(B);
   const mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }); mat.defines = { ...mat.defines, NO_SNOW: '' };   // its own snow, by surface
@@ -79,6 +88,7 @@ gB=mix(.42,1.,smoothstep(-.1,2.6,a.w)); col*=gB; diffuseColor.rgb=col;`)
   };
   const line = (a, b) => { const o = [a - 1900]; for (let v = a; v <= b; v += 10) o.push(v); o.push(b + 1900); return o; }, fine = (L, k) => [...new Set([...L, ...HILLS.flatMap(q => { const o = [], n = Math.ceil(q.r / 2.5); for (let i = -n; i <= n; i++) o.push(Math.round((q[k] + i * 2.5) * 10) / 10); return o; }), ...(k === 'x' ? Array.from({ length: 111 }, (_, i) => -72 + i * 2.5) : Array.from({ length: 53 }, (_, i) => 180 + i))])].sort((a, b) => a - b), X = fine(line(-700, 700), 'x'), Z = fine(line(-560, 560), 'z'), P = [], Nn = [], I = [];
   Z.forEach((z, j) => X.forEach((x, i) => { P.push(x, 0, z); Nn.push(0, 1, 0); if (i && j) { const e = j * X.length + i, u = e - X.length; I.push(u - 1, e - 1, e, u - 1, e, u); } }));
+  gridX = X; gridZ = Z;
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(Nn, 3)); g.setIndex(I); const m = new T.Mesh(g, mat); m.receiveShadow = true; scene.add(m);
   kerbsAndPaint(scene);
 }

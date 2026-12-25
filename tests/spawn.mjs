@@ -3,8 +3,8 @@
 // PORT=5245 node tests/spawn.mjs     (needs the dev server; SHOTS=name saves tests/out/<name>-<mode>.jpg)
 import './env.mjs';
 import { chromium } from 'playwright-core';
-// largest share of the view our own model may take within 1 m: the car's cabin is the widest thing, the others have bars, hands and a basket or a cot
-const OWN = { walk: .12, pram: .3, bike: .3, scooter: .3, moto: .3, car: .65, dog: .12, cat: .12, gecko: .15 };
+// largest share of the view our own model may take within 1 m: the car's cabin is the widest thing, the others have bars, hands and a basket or a sled
+const OWN = { walk: .12, sled: .3, bike: .3, scooter: .3, moto: .3, car: .65, dog: .12, cat: .12, gecko: .15 };
 const MODES = (process.env.MODES || Object.keys(OWN).join()).split(','), url = `http://localhost:${process.env.PORT || 5199}/#debug`;
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 let total = 0, checks = 0; const errs = [], kinds = {};

@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text().slice(0, 300)));
 await p.goto(`http://localhost:${process.env.PORT || 5199}/#debug`); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 90000 }); await p.click('#start'); await p.waitForFunction(() => __ride.state() === 'ride', null, { timeout: 20000 });
 let bad = 0, mirrors = 0;
-for (const mode of ['walk', 'pram', 'bike', 'scooter', 'moto', 'car', 'dog', 'cat', 'gecko']) {
+for (const mode of ['walk', 'sled', 'bike', 'scooter', 'moto', 'car', 'dog', 'cat', 'gecko']) {
   await p.evaluate(m => { __ride.setMode(m); __ride.go(-200, -293); }, mode); await p.waitForTimeout(400);
   const R = await p.evaluate(async () => {
     const { T, bike, scene, renderer, mirrors: M } = __ride, rearView = M.target, { height } = await import('/src/terrain.js');

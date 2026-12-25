@@ -1,6 +1,6 @@
 // Crash mode (hidden, key G): what we drive into bends the vehicle where it was hit, in proportion to the speed, and it stays bent.
 // Panels are cut finer only where they are hit and pushed in; wheels buckle, mirrors come off, glass cracks, pieces fall and lie about.
-// Nothing here touches a vehicle while the mode is off; on foot (walk, pets, pram) nothing ever happens. Ride frame: -z forward, metres.
+// Nothing here touches a vehicle while the mode is off; on foot (walk, pets) and on the sled nothing ever happens. Ride frame: -z forward, metres.
 import * as T from 'three';
 import { height, standalone } from './terrain.js';
 import { bld } from './geo.js';

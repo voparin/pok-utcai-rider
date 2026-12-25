@@ -409,3 +409,28 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - A kamera falba és parkoló autóba nem megy bele, hanem fölé emelkedik. Fákra és bokrokra ez nem figyel.
 - Új teszt: `tests/orbit.mjs`. A kétujjas csippentést nem próbáltam telefonon, és teszt sincs rá.
 - Kapu: 0 fizikai hiba, pontszámok változatlanok.
+
+## 62. Szánkó a babakocsi helyett (2026-12-25)
+
+- **Kérés:** babakocsi helyett szánkóval közlekedés. A babakocsi mód kikerült; a szánkó (ródli: két hajlított fatalp vassal, léces ülés, húzókötél) a helyén van (második gomb, 2-es billentyű). A tárolt „babakocsi” beállítás nem rontja el az indulást: biciklivel indul. A módgomboknak a játékban nincs ikonja, ezért a szánkónak sincs.
+- **Tél:** ha más évszakban választják, a játék télre vált, és kiírja. Szánkón B-vel lehet évszakot váltani: hó nélkül a szánkó csikorog, és alig mozdul.
+- **Mozgás:** a lejtőn a valódi talaj dőlése viszi; havon messzire csúszik, taposott úton kevésbé, a latyakos úttesten sokkal kevésbé. W: lábbal lökés (Shift: erősebben), S: fék sarokkal (álló helyzetben lassan hátratol), A/D: lábbal kormányzás, állva helyben fordul.
+- **Mért sebességek** (`tests/sled.mjs`, a legjobb irányban, billentyű nélkül):
+
+| Hol | Sebesség | Megjegyzés |
+|---|---|---|
+| Nagy domb (-150,-85; 3,3 m) | 6,5 m/s (23 km/h) | 23 m-t csúszik |
+| Kis domb (6,-98; 1,5 m) | 4,7 m/s (17 km/h) | 14 m-t csúszik |
+| Sík, W | 1,8 m/s | |
+| Sík, W + Shift | 2,8 m/s | |
+| Sík, 5 m/s-ról elengedve | | 30 m-t csúszik |
+| Fék 5 m/s-ról | | 1,2 s |
+| Dombra fel, W | leglassabban 0,7-0,8 m/s | 16 m legfeljebb 15 s; minden szabad irányból feljut |
+| Hó nélkül, W | 0,36 m/s | a dombon nem indul el magától |
+
+  A felső korlát 9 m/s; a két dombon nem éri el.
+- **Nyom:** két keskeny sáv a két talp alatt, fékezéskor mellettük a két sarok nyoma.
+- **Zúzós mód (G):** a szánkó nem sérül; a négy jármű változatlan.
+- **Talált hiba, a talajháló:** a rajzolt talaj rácspontjai a két dombnál 10 m-re vannak egymástól, ezért a kirajzolt felszín a számítottól legfeljebb 0,8 m-rel feljebb, illetve 1,0 m-rel (nagy domb), 0,6 m-rel (kis domb) lejjebb van. Emiatt a talpak a hó alatt voltak, és a dombon egyik jármű keréknyoma sem látszott. A szánkó és a nyomok most a rajzolt háromszögekre kerülnek (`drawn()`, `src/ground.js`). **Nyitott:** a gyalogos, a többi jármű és a dombon álló tárgyak továbbra is a számított magasságon vannak, tehát ott süllyedhetnek vagy lebeghetnek. A javítás a talajháló sűrítése a dombok körül.
+- **Ellenőrzés, rendben:** sled, startup (a tárolt szánkóval és babakocsival is, leghosszabb képkocka 17 ms), modes, steer, crash, outside, orbit, tracks, seasons, mirrors, toy, spawn (szánkó), physical (kilépési kód 0).
+- **Nem ellenőrizve:** telefonon (érintőgombok, képarány); a hangok (suhogás, csikorgás, csengettyű) füllel; a taposott út és a latyakos úttest csúszása külön mérve; `photo.mjs`, `surface.mjs`, `compare.py`, `release-check.sh`.

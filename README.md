@@ -2,7 +2,7 @@
 
 Play: https://voparin.github.io/pok-utcai-rider/ (updated on every push to `main`)
 
-Explore the Pók utcai lakótelep (Budapest III.) in the browser, in first person: on foot, with a pram, or by bike, scooter, motorbike or car. Pick on the start screen or in the pause menu, or press 1–6.
+Explore the Pók utcai lakótelep (Budapest III.) in the browser, in first person: on foot, by sled, or by bike, scooter, motorbike or car. Pick on the start screen or in the pause menu, or press 1–9.
 
 Each mode's speed, handling and size are in `src/modes.js`; what you see of yourself is in `src/rides.js` (the bike is in `src/bike.js`).
 

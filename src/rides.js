@@ -1,4 +1,4 @@
-// The six ways to get around as seen by their rider: every vehicle, with the body from body.js on it.
+// The ways to get around as seen by their rider: every vehicle, with the body from body.js on it.
 // Origin = position on the ground, -z is forward, metres.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -58,7 +58,7 @@ export function buildRide(id, gauge) {
   const g = new T.Group(), bars = new T.Group(), bag = bagG(), E = MODES[id]; g.add(bars); const K = kit(g), B = kit(bars), eye = [E.eye, E.back];
   const dial = (w, h, x, y, z, rx, p = bars) => { const q = new T.Mesh(new T.PlaneGeometry(w, h), faceM(gauge, { toneMapped: false })); q.position.set(x, y, z); q.rotation.x = rx; p.add(q); }, lens = std('#ffffff', .1, 0, { emissive: '#fff0cc', emissiveIntensity: 0 }), lights = [];
   let pose = () => { }, bell = null, me;
-  // Walking legs, for the walk and the pram: each foot rolls along the ground while the body passes over it
+  // Walking legs, for the walk: each foot rolls along the ground while the body passes over it
   const gait = (b, z0, R, L) => { const sp = Math.abs(b.v), k = Math.min(1, sp / .9), A = E.step * (1 + sp * .16) / 2 * k; for (const [l, s] of [[R, 1], [L, -1]]) { let q = ((b.ph + (s < 0 ? PI : 0)) / PI) % 2; if (q < 0) q += 2; const st = q < 1, u = st ? q : q - 1, e = u * u * (3 - 2 * u), lift = st ? 0 : Math.sin(u * PI) * (.07 + sp * .025) * k, tip = st ? Math.max(0, u - .62) / .38 * .55 * k : (1 - e) * .75 * k - Math.max(0, u - .6) * .75 * k; l.foot.position.set(.085 * s, lift + Math.max(0, tip) * .12, z0 + (st ? -A + 2 * A * u : A - 2 * A * e) + s * .02 * (1 - k)); l.foot.rotation.x = -tip; } };
 
   if (id === 'walk' || E.pet) {
@@ -70,25 +70,49 @@ export function buildRide(id, gauge) {
       carry.grip.position.set(.235 + Math.sin(b.ph) * .008 * k, 1.27 + Math.cos(b.ph * 2) * .01 * k, -.5 + Math.sin(b.ph) * .02 * k); bag.position.copy(carry.grip.position); bag.position.y -= .178; bag.rotation.z = Math.sin(b.ph) * .07 * k; bag.rotation.x = Math.cos(b.ph * 2) * .05 * k; me.move(); };
   }
 
-  if (id === 'pram') {
-    const navy = cloth('#3a4a66', 'denim'), trim = std('#1c2333', .9), cream = cloth('#efe7d6'), blush = cloth('#d9a79a'), y = .84, zc = -.8;
-    B.add(alu, tube([V(-.27, .82, -.34), V(-.265, .97, -.19), V(-.235, 1.015, -.135), V(-.17, 1.02, -.12), V(.17, 1.02, -.12), V(.235, 1.015, -.135), V(.265, .97, -.19), V(.27, .82, -.34)], .0125, 60), ...two.flatMap(s => [rod(V(.27 * s, .82, -.34), V(.262 * s, .2, -1.14), .0125), rod(V(.262 * s, .7, -.5), V(.27 * s, .2, -.34), .0125), tube([V(.25 * s, .74, -.42), V(.255 * s, .72, -.7), V(.25 * s, .74, -1.05)], .008)]), rod(V(-.27, .2, -.34), V(.27, .2, -.34), .011), rod(V(-.262, .2, -1.14), V(.262, .2, -1.14), .011));
-    B.add(plastic, ...two.flatMap(s => [soft(.034, .06, .05, .27 * s, .81, -.345), soft(.03, .05, .05, .264 * s, .62, -.6), soft(.03, .05, .06, .27 * s, .22, -.34)]), soft(.3, .018, .05, 0, .135, -.26)).add(std('#5a3a28', .6), axle(.0168, .36, 0, 1.02, -.12, 20), ...Array.from({ length: 13 }, (_, i) => box(.004, .0015, .003, -.15 + i * .025, 1.0367, -.12)));
-    const cot = sheet((u, v) => { const a = u * PI * 2, k = v < .12 ? v / .12 * .82 : .82 + .18 * Math.sin((v - .12) / .88 * PI / 2), c = Math.cos(a), s = Math.sin(a), e = .6; return [Math.sign(c) * Math.abs(c) ** e * .205 * k, y - .2 + .2 * Math.max(0, v - .1) / .9 + .003 * Math.sin(a * 22) * (v > .9 ? 1 : 0), zc + Math.sign(s) * Math.abs(s) ** e * .39 * k]; }, 72, 14); for (const q of [cot]) { q.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3).fill(1), 3)); q.attributes.uv.array.forEach((v, i, a) => { a[i] = v * (i % 2 ? 8 : 40); }); const m = new T.Mesh(q, navy); m.castShadow = m.receiveShadow = true; bars.add(m); }
-    const white = q => { q.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3).fill(1), 3)); return q; }, put = (q, m, rep = [1, 1]) => { white(q); const u = q.attributes.uv.array; for (let i = 0; i < u.length; i += 2) { u[i] *= rep[0]; u[i + 1] *= rep[1]; } const M = new T.Mesh(q, m); M.castShadow = M.receiveShadow = true; bars.add(M); return M; };
-    const rim = []; for (let i = 0; i <= 60; i++) { const a = i / 60 * PI * 2, c = Math.cos(a), s = Math.sin(a); rim.push(V(Math.sign(c) * Math.abs(c) ** .6 * .207, y + .002, zc + Math.sign(s) * Math.abs(s) ** .6 * .392)); } B.add(trim, tube(rim, .0075, 90, 8));
-    // hood: cloth stretched over five hoops, sagging between them
-    { const hood = cloth('#3a4a66', 'denim'); put(sheet((u, v) => { const a = u * PI, sag = Math.sin(((v * 5) % 1) * PI) * .011 * Math.sin(a), t = -.12 + v * 1.62, r = Math.sin(a) ** .85 * (.3 - sag); return [-Math.cos(a) * (.214 - sag * .3), y + .004 + r * Math.cos(t), zc - .03 - r * Math.sin(t) * 1.2]; }, 32, 45), hood, [30, 26]); B.add(trim, tube(Array.from({ length: 17 }, (_, i) => { const a = i / 16 * PI, r = Math.sin(a) ** .85 * .303; return V(-Math.cos(a) * .216, y + .004 + r * Math.cos(-.12), zc - .03 - r * Math.sin(-.12) * 1.2); }), .006, 50, 7)); }
-    // mattress, quilt tucked over a small body, and the sleeping child
-    put(sheet((u, v) => [(u - .5) * .37 * (1 - .4 * Math.abs(2 * v - 1) ** 5), y - .045 + .008 * Math.sin(u * PI), zc - .345 + v * .69], 8, 24), cream, [18, 36]);
-    put(sheet((u, v) => { const x = (u - .5) * 2, z = zc - .13 + v * .455, b = Math.exp(-((x / .42) ** 2)) * (.075 - .03 * v) * Math.min(1, v * 9 + .35), q = .0035 * (Math.sin(u * 38) * Math.sin(v * 44) + 1); return [x * .182 * (1 - .38 * Math.max(0, v - .4) ** 3 / .216), y - .034 + b + q + .004 * Math.sin(v * 13 + x * 3), z]; }, 40, 46), blush, [22, 28]); put(sheet((u, v) => { const x = (u - .5) * 2, b = Math.exp(-((x / .42) ** 2)) * .073, a = v * PI; return [x * .182, y - .026 + b + Math.sin(a) * .013, zc - .15 + v * .075]; }, 40, 10), cream, [22, 5]);
-    { const H0 = V(0, y + .012, zc - .225), hd = new T.SphereGeometry(.064, 40, 30), p = hd.attributes.position, tone = []; for (let i = 0; i < p.count; i++) { const q = V(p.getX(i), p.getY(i), p.getZ(i)).divideScalar(.064), ck = Math.exp(-(((Math.abs(q.x) - .42) / .26) ** 2) - (((q.z - .42) / .32) ** 2)) * Math.max(0, q.y), ns = Math.exp(-((q.x / .11) ** 2) - (((q.z - .2) / .13) ** 2)) * Math.max(0, q.y), ey = Math.exp(-(((Math.abs(q.x) - .36) / .2) ** 2) - (((q.z + .02) / .13) ** 2)) * Math.max(0, q.y), ch = Math.exp(-((q.x / .3) ** 2) - (((q.z - .8) / .2) ** 2)); const w = Math.min(1, ck * 1.1 + ns * .35); tone.push(1, 1 - w * .3, 1 - w * .34); q.multiplyScalar(.064 * (1 + ck * .1 + ns * .17 - ey * .07 + ch * .06)); p.setXYZ(i, q.x * .95, q.y * .95, q.z * 1.08); } hd.computeVertexNormals(); hd.setAttribute('color', new T.Float32BufferAttribute(tone, 3));
-      const b = new T.Group(); b.position.copy(H0); b.rotation.set(.42, .12, .1); bars.add(b); const k = kit(b); { const m = new T.Mesh(hd, std('#e6b59b', .55, 0, { vertexColors: true })); m.castShadow = m.receiveShadow = true; b.add(m); } k.add(std('#e6b59b', .55), ...two.map(s => ball(.011, .06 * s, -.002, .008, .5, 1, 1.3))).add(std('#8d5a48', .8), ...two.map(s => tube([V(.014 * s, .0568, -.001), V(.0225 * s, .0548, .0035), V(.031 * s, .0508, .001)], .0009, 10, 5))).add(std('#c9705f', .5), ball(.0085, 0, .0535, .034, 1.15, .4, .42), ball(.008, 0, .0532, .0375, .9, .4, .4)); k.done();
-      const cap = new T.SphereGeometry(.0705, 30, 14, 0, PI * 2, 0, 1.38), m = new T.Mesh(cap.rotateX(-1.62).translate(0, .0, -.006), cloth('#f3efe6')); white(cap); cap.attributes.uv.array.forEach((v, i, a) => { a[i] = v * (i % 2 ? 6 : 22); }); m.castShadow = true; b.add(m); }
-    { const k = new T.Mesh(sheet((u, v) => { const a = u * PI * 2, c = Math.cos(a), s = Math.sin(a), h = .3 + v * .17 - Math.sin(PI * v) * .0; return [Math.sign(c) * Math.abs(c) ** .5 * (.19 + v * .02), h - (v < .02 ? .0 : 0) + .008 * Math.sin(a * 3) * v, -.72 + Math.sign(s) * Math.abs(s) ** .5 * (.24 + v * .03)]; }, 40, 6), navy); white(k.geometry); bars.add(k); B.add(trim, soft(.38, .012, .48, 0, .3, -.72)); }
-    const wheels = [[.31, .155, -.34, .155], [-.31, .155, -.34, .155], [.3, .12, -1.14, .12], [-.3, .12, -1.14, .12]].map(([x, wy, z, R]) => { const w = new T.Group(); w.position.set(x, wy, z); bars.add(w); kit(w).add(rubber, wheelParts(R, .019)).add(alu, new T.TorusGeometry(R - .036, .006, 8, 40).rotateY(PI / 2)).add(plastic, axle(.026, .045), ...Array.from({ length: 5 }, (_, i) => soft(.014, R - .04, .022, 0, (R - .04) / 2, 0, .005, 1).rotateX(i * PI * .4))).add(chrome, axle(.012, .05)).done(); return [w, R]; });
-    bag.position.set(0, .43, -.7); g.add(bag); me = person(g, { ...casual, eye, shoulder: [.19, 1.36, .4], hip: [.085, .92, .43] }); const R = me.leg(1), L = me.leg(-1); for (const s of two) me.arm(s, bars, { pose: 'rim', at: V(.115 * s, 1.02, -.12), along: V(s, 0, .1), up: V(-.12 * s, 1, -.15) });
-    bag.position.set(0, .95, -.5); bag.scale.setScalar(.8); pose = (b, t) => { gait(b, .42, R, L); bars.position.y = Math.sin(t * 31) * b.rough * .002; for (const [w, r] of wheels) w.rotation.x = -b.dist / r; me.move(); };
+  if (id === 'sled') {
+    // The classic wooden toboggan: two bent runners on metal shoes, posts and cross bars, a slatted seat, a pull cord
+    const beech = std('#a8743f', .58), slat = std('#c08f55', .5), iron = std('#8c9296', .34, .85), cord = std('#a92a22', .9), red = cloth('#9d2f27'), W = .18;
+    // bottom of a runner, rear to the tip of the curl: [z, y]
+    const run = new T.CatmullRomCurve3([[.48, .018], [.2, .007], [-.2, .007], [-.42, .016], [-.55, .065], [-.625, .155], [-.6, .24], [-.54, .265], [-.49, .245]].map(([z, y]) => V(0, y, z)), false, 'centripetal');
+    // a bent bar of rectangular section along the runner: from o0 to o1 away from the ground side of the curve, w wide
+    const bar = (x, w, o0, o1) => { const P = (v, o, dx) => { const p = run.getPoint(v), t = run.getTangent(v); return [x + dx, p.y - t.z * o, p.z + t.y * o]; }, C = [[-w / 2, o0], [w / 2, o0], [w / 2, o1], [-w / 2, o1]]; return [...C.map((c, i) => { const d = C[(i + 1) % 4]; return sheet((u, v) => P(v, c[1] + (d[1] - c[1]) * u, c[0] + (d[0] - c[0]) * u), 1, 44, true); }), ...[0, 1].map(v => sheet((u, q) => P(v, o0 + (o1 - o0) * q, (u - .5) * w), 1, 1, !!v))]; };
+    for (const s of two) { K.add(beech, bar(W * s, .032, .005, .042)).add(iron, bar(W * s, .022, -.006, .005));
+      for (const z of [.3, -.02, -.34]) K.add(beech, rod(V(W * s, .04, z), V(.162 * s, .232, z), .017, .015, 8));
+      K.add(beech, soft(.034, .034, .82, .153 * s, .247, .035, .012)); }
+    for (const z of [.3, -.02, -.34]) K.add(beech, soft(.37, .03, .042, 0, .232, z, .01));
+    for (let i = 0; i < 5; i++) K.add(slat, soft(.048, .016, .82 - Math.abs(i - 2) * .006, (i - 2) * .058, .262, .035, .006));
+    K.add(beech, rod(V(-W - .02, .235, -.565), V(W + .02, .235, -.565), .016, .016, 10));
+    for (const s of two) K.add(cord, tube([V(.14 * s, .235, -.565), V(.165 * s, .33, -.46), V(.158 * s, .47, -.26), V(.15 * s, .522, -.13), V(.115 * s, .525, -.105)], .0065, 36, 6)).add(beech, about(new T.CylinderGeometry(.0155, .0155, .1, 16).rotateZ(PI / 2), V(1, 0, 0), V(.105 * s, .525, -.105)));
+    K.add(cord, tube([V(-.06, .525, -.105), V(0, .505, -.11), V(.06, .525, -.105)], .0065, 20, 6));
+    bag.position.set(0, .37, -.25); bag.scale.setScalar(.8); g.add(bag);
+    // the rider sits on it; the upper body leans about the hips (into a turn, back on the brakes, forward into a kick)
+    const P = new T.Group(); g.add(P); me = person(P, { ...casual, top: red, eye, headY: 1.01, headZ: .27, shoulder: [.18, .79, .25], hip: [.092, .375, .28] });
+    // sitting folds the clothes open at the seat, and looking down one would see into the collar: close both
+    { const fill = (r, y, z, m) => { const q = new T.SphereGeometry(1, lod(20), lod(14)).scale(...r).translate(0, y, z); q.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3).fill(1), 3)); const u = q.attributes.uv.array; for (let i = 0; i < u.length; i++) u[i] *= 14; const o = new T.Mesh(q, m); o.userData.flesh = true; o.castShadow = o.receiveShadow = true; P.add(o); }; fill([.168, .085, .132], .352, .286, denim); fill([.07, .032, .058], .828, .28, red); }
+    // a knitted cap, drawn like the head only from outside
+    { const h = P.getObjectByName('head'), c = new T.Mesh(new T.SphereGeometry(.096, lod(24), 10, 0, PI * 2, 0, 1.45).scale(.88, 1.05, 1.08).translate(0, 1.045, .27), h.material); c.name = 'head'; c.userData = { flesh: true, hidden: h.userData.hidden, shown: std('#e6e1d5', .95, 0, { defines: { NO_TERRAIN: '' } }) }; P.add(c); } const R = me.leg(1), L = me.leg(-1), grips = [];
+    for (const s of two) { const at = V(.108 * s, .525, -.105); grips.push([me.arm(s, P, { at, along: V(s, 0, 0), up: V(-.1 * s, .9, .45), pole: [.75 * s, -1, .5] }).grip, at, null]); }
+    for (const q of grips) q[2] = q[0].quaternion.clone();
+    for (const l of [R, L]) l.pole.set(.35 * Math.sign(l.root.x), 1, -.35);
+    const hips = V(0, .36, .28), inv = new T.Quaternion(), eu = new T.Euler(), to = V(0, 0, 0), mix = (a, c, k) => a + (c - a) * k;
+    // a point of the sled frame as the leaning body sees it
+    const local = v => v.sub(P.position).applyQuaternion(inv);
+    pose = b => {
+      const k = b.kick, h = b.heel, turn = b.turn;
+      P.rotation.set(.17 * h - .07 * k * (1 + .5 * Math.sin(b.ph * 2)), 0, -turn * .2); P.position.copy(hips).sub(to.copy(hips).applyEuler(P.rotation)); inv.copy(P.quaternion).invert();
+      for (const [l, s] of [[R, 1], [L, -1]]) {
+        // feet rest on the fronts of the runners
+        let x = .205 * s, y = .062, z = -.47, tip = .12;
+        if (k > .01) { let q = ((b.ph + (s < 0 ? PI : 0)) / PI) % 2; if (q < 0) q += 2; const push = q < 1, u = push ? q : q - 1; // a push along the snow, then the foot swings forward again
+          x = mix(x, .31 * s, k); y = mix(y, push ? 0 : Math.sin(u * PI) * .17, k); z = mix(z, push ? -.55 + .55 * u : -.55 * u * u * (3 - 2 * u), k); tip = mix(tip, push ? -.35 * Math.max(0, u - .55) / .45 : -.35 * (1 - u), k); }
+        if (h > .01) { x = mix(x, .3 * s, h); y = mix(y, .022, h); z = mix(z, -.5, h); tip = mix(tip, .5, h); } // both heels dug in
+        const drag = Math.max(0, turn * s) * (1 - h); if (drag > .01) { x = mix(x, .36 * s, drag); y = mix(y, 0, drag); z = mix(z, -.3, drag); tip = mix(tip, .22, drag); } // the foot on the inside of the turn drags
+        local(l.foot.position.set(x, y, z)); l.foot.quaternion.setFromEuler(eu.set(tip, -.1 * s - drag * s * .2, 0, 'YXZ')).premultiply(inv);
+      }
+      for (const [o, at, q] of grips) { local(o.position.copy(at)); o.quaternion.copy(q).premultiply(inv); } // the hands stay on the cord
+      me.move();
+    };
   }
 
   if (id === 'bike') {
