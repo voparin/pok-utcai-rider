@@ -434,3 +434,8 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - **Talált hiba, a talajháló:** a rajzolt talaj rácspontjai a két dombnál 10 m-re vannak egymástól, ezért a kirajzolt felszín a számítottól legfeljebb 0,8 m-rel feljebb, illetve 1,0 m-rel (nagy domb), 0,6 m-rel (kis domb) lejjebb van. Emiatt a talpak a hó alatt voltak, és a dombon egyik jármű keréknyoma sem látszott. A szánkó és a nyomok most a rajzolt háromszögekre kerülnek (`drawn()`, `src/ground.js`). **Nyitott:** a gyalogos, a többi jármű és a dombon álló tárgyak továbbra is a számított magasságon vannak, tehát ott süllyedhetnek vagy lebeghetnek. A javítás a talajháló sűrítése a dombok körül.
 - **Ellenőrzés, rendben:** sled, startup (a tárolt szánkóval és babakocsival is, leghosszabb képkocka 17 ms), modes, steer, crash, outside, orbit, tracks, seasons, mirrors, toy, spawn (szánkó), physical (kilépési kód 0).
 - **Nem ellenőrizve:** telefonon (érintőgombok, képarány); a hangok (suhogás, csikorgás, csengettyű) füllel; a taposott út és a latyakos úttest csúszása külön mérve; `photo.mjs`, `surface.mjs`, `compare.py`, `release-check.sh`.
+
+## 63. A dombok kirajzolt talaja (2026-12-25)
+
+- A szánkó mutatta meg: a talajháló a lemért talpvonalú dombokon (`mounds`) 10 m-es rácson állt, ezért a kirajzolt felszín akár 1 m-rel eltért a `height()` értékétől, amin minden tárgy és jármű áll. Ami ott állt, besüllyedt vagy lebegett, és a domb teteje le volt vágva.
+- Új szabály a `tests/physical.mjs`-ben: „rajzolt talaj elter”, 1,7 m-es ráccsal az egész telepen, 15 cm fölött hiba. Első futás: 763 pont. A háló a dombok körül 2 m-es lett: 0 pont, a legnagyobb eltérés 0,13 m (6, -91).
