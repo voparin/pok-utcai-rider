@@ -250,3 +250,7 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Parkolón álló fák valódi törzse máshol (fotón látszik, egy irányból; nincs átrakva): (-172,5) csörgőfa a kukák mellett; (-338,149) karózott fiatal fa a gyepen; (-426,-151) lombos fák a beállók mögött
 - [ ] Fiatal díszcserje a lépcső előtt (51,-30): a 19 m-es fa törölve, a cserjét a lerakó kihagyja (parkolónak rajzolt burkolaton áll)
 - [ ] Két tuja (153,182; 155,183) a fotón 1-2 m-rel hátrébb áll, mint a játékban, de ott a térkép gyalogútja fut: a gyalogút vonala ellenőrizendő
+- [ ] „KADOSA UTCA” névtábla a járda mellett (-140.6,-287.5): a játékban ott eddig téves behajtani tilos tábla állt
+- [ ] Útlezárva tábla a -491,-258 közelében (a helye a fotóról nem mérhető)
+- [ ] Lakó-pihenő övezet táblája az út túloldalán, -296,191 közelében (a játékbeli az úttesten volt; nem mérhető)
+- [ ] A futópálya padjai a fotón fekete-fa hasábpadok; a játékban -229,-50 körül kék támlás padok látszanak

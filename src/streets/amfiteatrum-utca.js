@@ -45,7 +45,7 @@ export default ({ on }) => {
     lowclear: [[-249.2, -120.5, 2.6], [-332, -202, 1.6]], // open ground round the two boards
     clipped: [[1.25, -310.5, -196.2, -305.2, -192.7], [1.25, -304.6, -192.5, -302.6, -192], [1.25, -302.2, -192, -298.9, -195.8], [1.25, -298.6, -196.2, -293, -201.8], // hedge before the north court of 65
       [1.2, -228, -158.6, -223, -158.4], [1.25, -208.4, -159.2, -203.6, -158.8], // hedges at the two ends of the picket fence before 67
-      [1.15, -320.6, -196.8, -315.5, -197.8], [1.15, -315.3, -197.8, -310.7, -196.4]], // the hedge of the corner of the lane to the north
+      [1.15, -317.4, -197.4, -315.5, -197.8], [1.15, -315.3, -197.8, -310.7, -196.4]], // the hedge of the corner of the lane to the north
     build: ({ T, own, height, put, box, tint, canvas, tex, addObstacle }) => {
       // the tall picket fence before the ground floor flats of 67: dark brown at the west end, red brown to the east
       for (const [x0, x1, c] of [[-221, -216.3, '#4a2c22'], [-216.3, -209, '#8f3d24']]) {
