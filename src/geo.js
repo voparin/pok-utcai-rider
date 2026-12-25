@@ -199,7 +199,7 @@ export function isGrassOld(x, z, m = 0) {
   if (i < W0 || i >= W1 - 1 || j < 0 || j >= N - 1) return isGrass(x, z, m);
   const u = (x - OX) / PX - .5 - i, v = (z - OZ) / PX - .5 - j, w = (W1 - W0) * 4;
   for (let c = 0; c < 3; c++) { const k = (j * (W1 - W0) + i - W0) * 4 + c; if ((((kept[k] * (1 - u) + kept[k + 4] * u) * (1 - v) + (kept[k + w] * (1 - u) + kept[k + w + 4] * u) * v) / 255 * 2 - 1) * RANGE <= m) return false; }
-  return parking(x, z) > m && pitch(x, z) > m && play(x, z) > m;
+  return parking(x, z) > m && pitch(x, z) > m && (play(x, z) > m || (PART.bare || []).some(p => polySD(p, x, z) < 1)); // (B also holds the part's bare ground: it is not of then)
 }
 // Signed distance (m, clamped to ±4) to a surface; negative means inside.
 export function sd(buf, ch, x, z) {
