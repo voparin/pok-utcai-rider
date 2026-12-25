@@ -35,7 +35,16 @@ const bare = []; for (let z = -800; z < 520; z += 20) bare.push(band(z - 1, z + 
 const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); return { ...q, p }; });
 const solid = houses.filter(h => h.roof !== 'open').map(h => h.p);
 for (const q of [mapProm.filter(q => q[1] < seen[0][1] + 5), mapProm.filter(q => q[1] > seen.at(-1)[1] - 8)]) if (q.length > 1) roads.push({ k: 'cycleway', w: 2.4, n: '', surf: '', p: q.flat() });
-for (const w of WAYS) roads.push({ k: 'footway', w: r1(w.s.reduce((a, q) => a + q[2] - q[1], 0) / w.s.length), n: '', surf: '', p: w.s.flatMap(([z, a, b]) => [r1((a + b) / 2), z]) });
+// A map path that runs along the measured promenade is the same path, 2-3 m off: drawn twice it showed as a strip of asphalt beside the gravel. Cut out those stretches; crossings stay.
+{ const mid = lin(seen), z0 = seen[0][1], z1 = seen.at(-1)[1], out = [];
+  for (const r of roads) { if (!['footway', 'path', 'cycleway'].includes(r.k)) { out.push(r); continue; } const p = []; for (let i = 0; i < r.p.length; i += 2) p.push([r.p[i], r.p[i + 1]]); let run = [], cut = false; const runs = [];
+    const end = () => { if (run.length > 1) runs.push(run); run = []; };
+    for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L), along = Math.abs(b[1] - a[1]) > .85 * L;
+      for (let k = i === 1 ? 0 : 1; k <= n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, z = a[1] + (b[1] - a[1]) * k / n; if (along && z > z0 && z < z1 && Math.abs(x - mid(z)) < 6) { cut = true; end(); } else run.push([r1(x), r1(z)]); } }
+    end(); if (!cut) out.push(r); else for (const q of runs) { const s = rdp(q, .4); if (Math.hypot(s.at(-1)[0] - s[0][0], s.at(-1)[1] - s[0][1]) > 4) out.push({ ...r, p: s.flat() }); } }
+  roads.length = 0; roads.push(...out); }
+// the paved field under each measured way lies inside its ribbon piece by piece (one mean width showed asphalt beside the gravel wherever the way is narrower than the mean)
+for (const w of WAYS) for (let i = 1; i < w.s.length; i++) { const [a, b] = [w.s[i - 1], w.s[i]]; roads.push({ k: 'footway', w: r1(Math.min(a[2] - a[1], b[2] - b[1]) - .7), n: '', surf: '', p: [r1((a[1] + a[2]) / 2), a[0], r1((b[1] + b[2]) / 2), b[0]] }); }
 const piers = W.filter(w => w.tags?.man_made === 'pier').map(w => way(w));
 const byId = id => way(W.find(w => w.id === id)), slips = SLIPS.map(([id, w, rails]) => ({ w, rails, p: byId(id) })), fences = FENCES.map(byId);
 const out = { prom, shore, roads, allow, bare, clear, houses, solid, ways: WAYS, piers, slips, fences };

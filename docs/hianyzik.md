@@ -255,3 +255,16 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Útlezárva tábla a -491,-258 közelében (a helye a fotóról nem mérhető)
 - [ ] Lakó-pihenő övezet táblája az út túloldalán, -296,191 közelében (a játékbeli az úttesten volt; nem mérhető)
 - [ ] A futópálya padjai a fotón fekete-fa hasábpadok; a játékban -229,-50 körül kék támlás padok látszanak
+
+## Római part (61. szakasz): fotón látszik, nincs megépítve
+- [ ] Házak, amelyeket nem lehetett elolvasni (takarva vagy messze), ezért hiányoznak: (726,-620), (708,-578) lakóház, (696,-379), (669,-320), (666,-278) a Padel Garden kerítése mögött, (729,-201), (689,-79); a Molo étterem barna faháza és felirata (kb. 625,262)
+- [ ] Ragazzi di Roma betűs felirata és a felfújt Mikulás (kb. 720,-380); Lido „kajak” tábla (kb. 725,-457); Hekk Lángos álló táblák (762,-563), (764,-589)
+- [ ] Hekkmester: étlaptáblák, külső vaslépcső és piros csónakorr a déli falon (762,-563), csőkorlátos betonterasz a víz fölött és fagylaltos pult (768,-563)
+- [ ] Büfék berendezése: asztalok, padok (705,-90; 744,-500…-460), napernyők, virágládák, virágtartós narancs kerítés lámpái (712,-200), fényfüzérek, hűtők, hirdetőtáblák szövege (a megépített táblák többsége üres)
+- [ ] Csónakok és utánfutók a narancs fal mögötti telepen (685…695, -30…-80) és a parton; Orange Bike sárga furgonja
+- [ ] A part lejáró betonútjai, amelyek nincsenek a térképen: (752,-478), (737,-301), (709,-148); a strand betonlapjai, kikötőpontonok a térképi mólókon kívül (pl. 701,-46 előtt)
+- [ ] A déli vég: az Aranyhegyi-patak medre és a fehér korlátos gyaloghíd (572,413), a töltés tetején futó földút és a rámpa (z 300…400), a partút z 378-tól délre csak térképről
+- [ ] Drótkerítések a nyugati telkeken (680…690, 40…200) csak részben; vízművek aknafedelei és csövei (660,150)
+- [ ] A vasúti híd s = 315 m-nél távolabbi pillérei (nem volt irányozható), a túlsó part (csak sziluett), a híd déli oldalának részletei
+- [ ] Fák magassága és koronája egyenként (a törzs vastagságából becsült); a parti bozótos sűrűsége (csak a megjelölt bokrok állnak); avar a földön
+- [ ] A kapuk a térképen (741,-593), (762,-706) nincsenek külön modellezve

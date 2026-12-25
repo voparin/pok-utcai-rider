@@ -44,6 +44,13 @@ const river = await p.evaluate(async () => {
 });
 say(!river.wet.length, `${river.n} runs straight at the river: the nearest anyone came to the water line is ${river.min} m${river.wet.length ? ' ' + JSON.stringify(river.wet) : ''}`);
 // the same ground in both languages
+// flat strips laid on the ground (the ways, the beach) must not sink into it: between their vertices they are straight, the ground is not
+const sunk = await p.evaluate(async () => { const { drawn } = await import('/src/ground.js'), { height } = await import('/src/terrain.js'); let n = 0, all = 0, worst = 0, at = null; const by = {};
+  __ride.scene.traverse(o => { if (!o.isMesh || o.userData.cls !== 'ground' || !o.geometry.index) return; const P = o.geometry.attributes.position, I = o.geometry.index; if (I.count > 3e5) return;
+    for (let i = 0; i < I.count; i += 3) { const v = [0, 1, 2].map(k => { const j = I.getX(i + k), x = P.getX(j), z = P.getZ(j); return [x, Math.round((P.getY(j) - drawn(x, z) + height(x, z)) * 1e3) / 1e3, z, height(x, z) + P.getY(j)]; }); if (v.some(q => q[0] < 560 || q[1] > .1 || q[1] <= 0)) continue;
+      for (const w of [[1 / 3, 1 / 3, 1 / 3], [.5, .5, 0], [0, .5, .5], [.5, 0, .5]]) { const [x, z, y] = [0, 2, 3].map(k => v.reduce((a, q, m) => a + q[k] * w[m], 0)), d = drawn(x, z) - y; all++; if (d > 0) { n++; const k = v[0][1].toFixed(3); by[k] = Math.max(by[k] || 0, d); if (d > worst) { worst = d; at = [Math.round(x), Math.round(z)]; } } } } });
+  return { n, all, worst, at, by }; });
+say(!sunk.n, `strips on the ground of the strip: ${sunk.n} of ${sunk.all} points under the ground, worst ${(sunk.worst * 100).toFixed(1)} cm ${sunk.at || ""} ${JSON.stringify(sunk.by)}`);
 const gap = await p.evaluate(async () => {
   const { T } = __ride, H = await import('/src/terrain.js'), W = 200, pts = []; for (let z = -660; z <= 600; z += 9) for (let x = -600; x <= 830; x += 7) pts.push(x, z);
   const n = pts.length / 2, rows = Math.ceil(n / W), d = new Float32Array(W * rows * 4); for (let i = 0; i < n; i++) { d[i * 4] = pts[i * 2]; d[i * 4 + 1] = pts[i * 2 + 1]; }

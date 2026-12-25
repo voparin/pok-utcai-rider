@@ -1,5 +1,6 @@
 // The Romai part: the Danube bank from the railway bridge to Rozgonyi Piroska utca (docs/naplo.md 61). The land, the roads and what may be entered are in src/part.json (tools/build-part.mjs).
 import * as T from 'three';
+import { drawn } from './ground.js';
 import PART from './part.json';
 import THINGS from './part-things.json';
 import { height, standalone, WATER, PART_LEVEL, shoreDist } from './terrain.js';
@@ -12,9 +13,11 @@ import { wind } from './nature.js';
 const lin = P => z => { let i = 1; while (i < P.length - 1 && z > P[i][1]) i++; const a = P[i - 1], b = P[i]; return a[0] + (b[0] - a[0]) * Math.max(0, Math.min(1, (z - a[1]) / (b[1] - a[1] || 1))); };
 export const shoreX = lin(PART.shore);
 // a strip that lies on the ground (the shader lifts it): stations across [x(z), ...], a row every few metres
+// the bank bends along four lines beside the water (the profile of terrain.js): a strip needs a column on each, or it sinks into the crest
+const kinked = (xs, z) => [...xs, ...[20, 13, 2, -12].map(d => Math.max(xs[0], Math.min(xs[xs.length - 1], shoreX(z) - d)))].sort((a, b) => a - b);
 function ribbon(scene, z0, z1, step, cross, mat, y, tile) {
-  const P = [], U = [], I = [], n = cross.length; let rows = 0;
-  for (let z = z0; z <= z1 + .1; z += step, rows++) for (const f of cross) { const x = f(z); P.push(x, y, z); U.push(x / tile, z / tile); }
+  const P = [], U = [], I = [], n = cross.length + 4; let rows = 0;
+  for (let z = z0; z <= z1 + .1; z += step, rows++) for (const x of kinked(cross.map(f => f(z)), z)) { P.push(x, y + drawn(x, z) - height(x, z) /* on the ground as drawn, not on height(): the mesh is up to 15 cm off it */, z); U.push(x / tile, z / tile); }
   for (let j = 1; j < rows; j++) for (let i = 1; i < n; i++) { const a = (j - 1) * n + i - 1, b = a + 1, c = a + n, d = c + 1; I.push(a, c, b, b, c, d); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I);
   const m = new T.Mesh(g, mat); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); return m;
@@ -29,12 +32,12 @@ const over = (map, o = {}) => new T.MeshStandardMaterial({ map, roughness: 1, po
 // the ways as measured, each in its own surface
 function ways(scene) {
   const M = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), paved: over(grain('#9a9892', ['#86847e', '#aaa8a2', '#76746f'], 1800, 29, 1)), slab: over(grain('#b3afa5', ['#9f9b92', '#c2beb5', '#8d8980'], 1200, 37)) };
-  for (const w of PART.ways) { const zs = w.s.map(q => q[0]), L = lin(w.s.map(q => [q[1], q[0]])), R = lin(w.s.map(q => [q[2], q[0]])); ribbon(scene, zs[0], zs.at(-1), 1.5, [L, R], M[w.kind], .035, 2.5); }
+  for (const w of PART.ways) { const zs = w.s.map(q => q[0]), L = lin(w.s.map(q => [q[1], q[0]])), R = lin(w.s.map(q => [q[2], q[0]])); ribbon(scene, zs[0], zs.at(-1), 1, Array.from({ length: 9 }, (_, i) => z => L(z) + (R(z) - L(z)) * i / 8) /* the way lies over the crest of the bank: a flat strip from edge to edge sank into it */, M[w.kind], .035, 2.5); }
 }
 function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
   const sand = over(grain('#b5a283', ['#a08d6e', '#c4b394', '#8c7a60', '#cfc1a4'], 2600, 11));
-  const at = d => z => shoreX(z) - d; ribbon(scene, -800, 520, 4, [11.5, 9, 7, 5, 3, 1, -2, -8].map(at), sand, .02, 3);
+  const at = d => z => shoreX(z) - d; ribbon(scene, -800, 520, 1, [11.5, 9, 7, 5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3);
   // water: a level sheet with two drifting ripple fields; the far bank is out of reach of the map
   const u = { tm: wind, nz: { value: noise } };
   const water = new T.MeshStandardMaterial({ color: '#66747a', roughness: .14, metalness: .55, envMapIntensity: 1.1 }); water.defines = { NO_TERRAIN: '', NO_SNOW: '' };
