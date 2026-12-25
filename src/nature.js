@@ -8,7 +8,8 @@ import { photo } from './photos.js';
 import { tint, onSteps, boards } from './buildings.js';
 import { KNOWN, PLANTS, HEDGES, CLEAR, LOWCLEAR } from './plants.js';
 import TREES from './trees.json';
-export const wind = { value: 0 }, planted = [], handFit = new Set();   // handFit: planted rows whose crown a street file measured by hand   // planted: every tree and shrub as it stands, for tools/crowns.py
+export const wind = { value: 0 }, planted = [], handFit = new Set(), treeFate = []; // treeFate: [reason, x, z, i] for every measured tree that was moved or left out by a rule (tests/physical.mjs counts them)
+   // handFit: planted rows whose crown a street file measured by hand   // planted: every tree and shrub as it stands, for tools/crowns.py
 export const SPEC = { // unit trees are built at real size, then scaled a little per instance
   broad: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 2.05 }, birch: { h: 11, trunk: .13, y: 6.6, rx: 2.3, ry: 4.4, n: 140, s: 1.7 },
   poplar: { h: 21, trunk: .24, y: 11.6, rx: 1.75, ry: 9.6, n: 210, s: 1.9, lob: 24 }, pine: { h: 12, trunk: .18, y: 6.4, rx: 2.7, ry: 5.8, n: 140, s: 2, cone: 1, flat: 1, lob: 20 }, spruce: { h: 14, trunk: .2, y: 7.4, rx: 2.9, ry: 7.2, n: 190, s: 1.7, cone: 1, flat: 1, lob: 26 }, thuja: { h: 8, trunk: .12, y: 4.2, rx: 1.25, ry: 4.1, n: 130, s: 1.15, lob: 18 }, plum: { h: 6, trunk: .13, y: 4, rx: 2.4, ry: 2.2, n: 130, s: 1.45 }, golden: { h: 7, trunk: .15, y: 4.9, rx: 2.9, ry: 2.4, n: 140, s: 1.6 },
@@ -69,10 +70,10 @@ export function createNature(scene) {
   // Measured trees (tools/plant.py): place and size are real; the kind (5th value) was read off photos, without it the tree is an ordinary broadleaf.
   for (const [i, [x0, z0, h, , kind, fit0]] of TREES.entries()) { const know = h > 0 && KNOWN.find(q => Math.hypot(q[0] - x0, q[1] - z0) < .6), [x, z] = know?.[5] || [x0, z0], fit = know?.[3] || fit0;
     if (h < 0) { if (road(x, z) > -1.6 && path(x, z) > -.9 && parking(x, z) > -1.6 && dirt(x, z) > -.4 && play(x, z) > -.5 && bld(x, z) > .3 && !(mobile && r() < .4)) { const n = T_.bush.length; shrub(x, z, -h * .62 + r() * .15); if (T_.bush.length > n) T_.bush.at(-1).src = -2 - i; } continue; }
-    if (CLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) || (mobile && r() < .25)) continue;
+    if (CLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2])) { treeFate.push(['clear', x, z, i]); continue; } if (mobile && r() < .25) continue;
     // positions are good to a metre or two: a trunk that lands on a road, path or wall goes to the nearest free place within 3 m
-    let X = x, Z = z; if (!amid(x, z)) { let hit = false; for (let d = .25; d <= 3 && !hit; d += .25) for (let a = 0; a < 6.28 && !hit; a += .3) if (amid(x + Math.cos(a) * d, z + Math.sin(a) * d)) { X = x + Math.cos(a) * d; Z = z + Math.sin(a) * d; hit = true; } if (!hit) continue; }
-    if (near(X, Z, h > 8 ? 3.2 : 2.6)) continue;
+    let X = x, Z = z; if (!amid(x, z)) { let hit = false; for (let d = .25; d <= 3 && !hit; d += .25) for (let a = 0; a < 6.28 && !hit; a += .3) if (amid(x + Math.cos(a) * d, z + Math.sin(a) * d)) { X = x + Math.cos(a) * d; Z = z + Math.sin(a) * d; hit = true; } if (!hit) { treeFate.push(['no room', x, z, i]); continue; } treeFate.push(['moved', x, z, i, Math.hypot(X - x, Z - z)]); }
+    if (near(X, Z, h > 8 ? 3.2 : 2.6)) { treeFate.push(['near plant', X, Z, i]); continue; }
     const K = know?.[2] || KINDS[kind || 0], n = T_[K].length; put(K, X, Z, Math.min(1.7, Math.max(.42, h / SPEC[K].h)));
     if (T_[K].length > n) { const t = T_[K].at(-1); t.src = i; if (fit) t.fit = know?.[3] ? fit : pruned(X, Z, fit); if (know?.[3]) t.hand = 1; if (know?.[4]) t.dye = know[4]; }
   }

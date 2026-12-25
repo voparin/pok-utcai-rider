@@ -299,3 +299,15 @@ Hiányzik, nincs forrás: melyik fajtalan lomblevelű juhar (ősszel fánként v
 - Vezetés: a sérült jármű félrehúz, rázkódik (két keréken), a végsebesség legfeljebb 45 %-kal csökken. Módváltás, ugrás a térképről és a G kikapcsolása ép járművet ad.
 - Egyszerűsítés: emberrel való ütközés nem töri a járművet. Az autó kerekei a saját nézetből nem látszanak, csak a lemezzel együtt nyomódnak; a fényszóróknak nincs külön modellje. Törés közben nincs külön hang (a meglévő koppanás szól). A szélvédő csak törött állapotban látszik (épen nincs üveg a modellben).
 - Ellenőrzés: `tests/crash.mjs` OK; startup OK (leghosszabb képkocka 17 ms); visszapillantó 5/5; spawn 108/108; bejárat 317, elzárt 0, burkolt út nélkül 88 (nem változott, a világ nem módosult). Egy ütés feldolgozása fejnélküli Chrome-ban 11–33 ms, új shader nem fordul. Telefonon nincs mérve.
+
+## 50. Terv, 0. fázis: ellenőrzések (2026-12-25)
+
+- Tárgyak az úttesten: a játék saját úttérképe (amelybe az utcafájlok `asphalt` sokszögei is be vannak nyomva, `geo.js` 178. sor) szerint 0 oszlop, kuka, pad, fa az úttesten (eddig is mérte a `physical.mjs`). A tervben szereplő 81 lámpa / 37 kuka a nyers, eltolás előtti helyre vonatkozott: azokat a `street.js` `settle()` szabály tolja le az útról. Ez szabály, nem mérés: a 3. fázis váltja ki.
+- Parkolón (a térkép `parking` felülete >0,8 m-rel): 79 fa, 90 oszlop, 34 kuka. Ezek többsége valódi (a 2026-12-24-i tárgyellenőrzés szerint), szabály nincs rá.
+- Új számlálás (`src/nature.js` `treeFate`, `tests/physical.mjs`): a mért fák közül szabály döntött a telepen belül:
+  - 450 fát 2 m-en belül, 86 fát 2–3 m-rel tolt odébb, mert útra, járdára vagy falra esett;
+  - 116 fát kihagyott, mert 3 m-en belül sem talált neki helyet;
+  - 307 fát kihagyott, mert 2,6–3,2 m-en belül már állt növény: ebből 238 mellett mért bokor, 20 mellett mért fa, 35 mellett kézi bokor, 14 mellett kézi fa (lista: scratchpad `nearplant.json`);
+  - 74 fát a kézi tisztások (`CLEAR`) vettek ki: ezek fotó alapján készültek.
+  A számok mostantól csak csökkenhetnek (`FATE` határ). A kihagyott 238 „bokor mellett” fa gyanús: a pontfelhő a fa alsó lombját is bokornak láthatta. Ez a 4. fázis dolga.
+- Nem készült el: a `compare.py` tárgyfajtánkénti mérése. A maszkokban nincs tárgyosztály, ehhez a 3. fázis saját felismerése kell. Átkerül a 3. fázisba.
