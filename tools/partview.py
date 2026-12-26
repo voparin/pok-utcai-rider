@@ -5,7 +5,7 @@ detections as polygons in world directions.
   python tools/partview.py pano out.jpg id ...                       whole panoramas with compass marks"""
 import sys, os, json, math, base64
 import numpy as np, cv2
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = ROOT + '/photos/part/'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = ROOT + os.environ.get('PARTDIR', '/photos/part/')   # PARTDIR=/photos/cross/ for the streets between Nanasi ut and the bank (tools/fetch-cross.mjs)
 L = {m['id']: m for m in json.load(open(P + 'list.json'))}
 DET = {}
 if os.path.exists(P + 'detections.jsonl'):

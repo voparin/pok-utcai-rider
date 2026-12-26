@@ -339,4 +339,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] A sárga gallyas bokor a pálya szélén, az örökzöld sövény a -164-nél magasabb és szögletesebb, mint a játékban; a mellette álló sárga oszlop
 - [ ] Parti bozót -140 … -130: a vesszős bokrok ritkábbak a fotónál; uszadék rönk (kb. 718,-127)
 - [ ] Ősszel a gyep zöldebb a fotónál: a decemberi képeken barna avar borítja
-
+- [ ] A Nánási út keleti oldala és a partra vezető utcák (Rozgonyi Piroska, Monostori, Kadosa kelet, Aelia Sabina köz, Marcus Aurelius köz, Nánási köz): a házak térképi dobozok, tárgy, kerítés, fa alig van; fotó: photos/cross
