@@ -10,6 +10,7 @@ import { KNOWN, PLANTS, HEDGES, CLEAR, LOWCLEAR } from './plants.js';
 import TREES from './trees.json';
 import PART from './part.json';
 import PT from './part-things.json';
+import COL from './part-colours.json';   // autumn colour of the bank's plants as the November panoramas show it (tools/part-colours.py)
 export const wind = { value: 0 }, planted = [], handFit = new Set(), treeFate = []; // treeFate: [reason, x, z, i] for every measured tree that was moved or left out by a rule (tests/physical.mjs counts them)
    // handFit: planted rows whose crown a street file measured by hand   // planted: every tree and shrub as it stands, for tools/crowns.py
 export const SPEC = { // unit trees are built at real size, then scaled a little per instance
@@ -96,10 +97,11 @@ export function createNature(scene) {
   const plant = (k, x, z, s) => { const wk = (x, z) => Math.min(path(x, z), road(x, z)), need = SPEC[k].h ? SPEC[k].trunk * s + .3 : SPEC[k].rx * s + .1; for (let i = 0; i < 14 && wk(x, z) < need; i++) { const gx = wk(x + .3, z) - wk(x - .3, z), gz = wk(x, z + .3) - wk(x, z - .3), l = Math.hypot(gx, gz) || 1; x += gx / l * .25; z += gz / l * .25; } if (wk(x, z) >= need - .15 && bld(x, z) > .5) put(k, x, z, s); };
   cur = 1;
   // Trunk at breast height: .84 of the width marked at the foot (30 trunks read on crops at 1.3 m against their marks; median .41 m). t.dbh gives the drawn trunk that width.
+  const colour = (n, x, z) => { if (n) n.col = COL[`${x.toFixed(1)}:${z.toFixed(1)}`]; };
   for (const q of PT.things) { const w = Math.min(1.1, q.w || .4), k = { t: 'broad', p: 'birch', v: 'willow' }[q.k];
-    if (k) { const n = T_[k].length; plant(k, q.x, q.z, k === 'broad' ? Math.max(.75, Math.min(1.55, .75 + .7 * w)) : k === 'birch' ? 1.45 : 1); if (T_[k].length > n && q.w) T_[k].at(-1).dbh = .84 * Math.min(1.3, q.w); }
-    else if (q.k === 'c') plant('thuja', q.x, q.z, 1.1); else if (q.k === 'bs') plant('bush', q.x, q.z, 1.5); }
-  for (const l of PT.lines) if (l.k === 'H') for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1], b = l.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 14) for (let s = 0; s < L; s += .8) plant('bush', a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, 1.3); }
+    if (k) { const n = T_[k].length; plant(k, q.x, q.z, k === 'broad' ? Math.max(.75, Math.min(1.55, .75 + .7 * w)) : k === 'birch' ? 1.45 : 1); if (T_[k].length > n) colour(T_[k].at(-1), q.x, q.z); if (T_[k].length > n && q.w) T_[k].at(-1).dbh = .84 * Math.min(1.3, q.w); }
+    else if (q.k === 'c') plant('thuja', q.x, q.z, 1.1); else if (q.k === 'bs') { const n = T_.bush.length; plant('bush', q.x, q.z, 1.5); if (T_.bush.length > n) colour(T_.bush.at(-1), q.x, q.z); } }
+  for (const l of PT.lines) if (l.k === 'H') for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1], b = l.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 14) for (let s = 0; s < L; s += .8) { const n = T_.bush.length; plant('bush', a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, 1.3); if (T_.bush.length > n) colour(T_.bush.at(-1), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } }
   for (let x = 545; x <= 600; x += 1.1) plant('thuja', x, 398.4 + (x - 545) * .02, 1.25); // the tall thuja hedge north of the stream path (panoramas 573,427 and 557,405)
   cur = 0;
   const THIN = 'if(fract(sin(float(gl_VertexID/4)*12.9898+ph)*43758.5453)<uThin) transformed=vec3(0.);';   // drops whole sprigs: a sparser crown without another geometry
@@ -124,6 +126,8 @@ export function createNature(scene) {
   const SPRING = { broad: [.25, .43, .06], birch: [.33, .48, .08], poplar: [.3, .42, .07], willow: [.4, .5, .08], golden: [.48, .52, .07], plane: [.3, .42, .07], plum: [.95, .5, .62], bush: [.22, .37, .05] };
   const FALL = { birch: [[.72, .46, .03]], poplar: [[.62, .42, .03]], willow: [[.38, .37, .05]], golden: [[.68, .38, .02]], plane: [[.45, .2, .03]], plum: [[.24, .035, .05]],
     broad: [[.66, .19, .012], [.42, .045, .015], [.68, .4, .025], [.48, .24, .02], [.27, .25, .03]], bush: [[.2, .21, .035], [.24, .22, .035], [.45, .24, .02], [.34, .045, .02], [.55, .37, .03]] };
+  // the bank (east of the estate): yellow, ochre and brown as photographed; what was not read is plain yellow-brown, nothing red
+  const BANK = { y: [.68, .44, .035], o: [.55, .29, .025], b: [.3, .16, .03], l: [.4, .35, .05], g: [.24, .27, .04], u: [.5, .31, .035] };
   const season = i => { sea = i; last.set(1e9, 0); for (const s of sets) { const u = s.lm.userData.season, own = s.ever || i === 1; u.uGrey.value = own ? 0 : 1; u.uThin.value = s.ever ? 0 : s.bush ? [.42, 0, .1, .68][i] : [s.k === 'plum' ? .2 : .66, 0, .18, 0][i]; if (own) s.lm.color.setRGB(...LEAF[s.k].slice(1)); else s.lm.color.setRGB(1, 1, 1);
     if (!s.sp.h || s.ever) continue; const twigs = i === 0 || i === 3; s.nL.visible = s.fL.visible = i !== 3; s.g0 ??= [s.nT.geometry, s.fT.geometry]; if (twigs) s.g1 ??= [trunk(s.sp, rng(8), 60), trunk(s.sp, rng(8), 28)]; const g = twigs ? s.g1 : s.g0; s.nT.geometry = g[0]; s.fT.geometry = g[1]; } };
   { // where the leaves fall: under the broadleaved crowns as they stand, and a little round the shrubs (1 m a texel, the ground's own frame)
@@ -136,7 +140,7 @@ export function createNature(scene) {
       let a = 0, b = 0, by = 0; const far = t => Math.hypot(t.x - cam.x, t.z - cam.z); s.near ??= [...s.list]; const lim = s.bush ? (mobile ? 90 : 190) : 1e9;
       for (const t of s.near.sort((p, q) => far(p) - far(q))) { const d = far(t); if (d > lim) continue; const nr = d < (s.bush ? D * .6 : D) && a < s.nN; o.position.set(t.x, t.y, t.z); o.rotation.y = t.r; if (t.fit) o.scale.set(t.s, t.fit[1] / s.sp.h, t.s); else o.scale.set(t.s * s.wide, (t.h ? t.h * BUSHY : t.s * TALL) * (.92 + t.w * .2), t.s * s.wide); o.updateMatrix(); const i = nr ? a++ : b++, L = nr ? s.nL : s.fL, K = nr ? s.nT : s.fT, trunkAt = () => { if (!t.dbh) return K?.setMatrixAt(i, o.matrix); const x = o.scale.x, z = o.scale.z, f = Math.max(.45, Math.min(1.5, t.dbh / (2.1 * s.sp.trunk * x))); o.scale.x *= f; o.scale.z *= f; o.updateMatrix(); K.setMatrixAt(i, o.matrix); o.scale.x = x; o.scale.z = z; o.updateMatrix(); K.setColorAt(i, PALE); }; trunkAt(); if (!t.dbh) K?.setColorAt(i, PLAIN);
         if (t.fit) { const [R, H, B] = t.fit, v = (H - B) / 2 / s.sp.ry; o.scale.set(R / s.sp.rx, v, R / s.sp.rx); o.position.y = t.y + (H + B) / 2 - s.sp.y * v; o.updateMatrix(); }   // crown measured on the photos: radius, top, bottom
-        if (sea === 1 || s.ever) { c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); if (t.dye) { c.r *= t.dye[0]; c.g *= t.dye[1]; c.b *= t.dye[2]; } } else { const f = sea === 3 ? [.15, .095, .05] : sea === 0 ? SPRING[s.k] : FALL[s.k][(t.r * 7 | 0) % FALL[s.k].length], k = .8 + t.w * .4; c.setRGB(f[0] * k, f[1] * k, f[2] * k); } L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); if (!nr && d < 150) by = b; }
+        if (sea === 1 || s.ever) { c.setRGB(t.c * (.92 + t.w * .22), t.c, t.c * .9); if (t.dye) { c.r *= t.dye[0]; c.g *= t.dye[1]; c.b *= t.dye[2]; } } else { const f = sea === 3 ? [.15, .095, .05] : sea === 0 ? SPRING[s.k] : t.x > 510 ? BANK[t.col || 'u'] : FALL[s.k][(t.r * 7 | 0) % FALL[s.k].length], k = .8 + t.w * .4; c.setRGB(f[0] * k, f[1] * k, f[2] * k); } L.setMatrixAt(i, o.matrix); L.setColorAt(i, c); if (!nr && d < 150) by = b; }
       for (const m of [s.fL, s.fT]) if (m) m.userData.by = by; // nearest first, so the mirrors can stop early
       for (const [m, n] of [[s.nL, a], [s.nT, a], [s.fL, b], [s.fT, b]]) if (m) { m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     }
