@@ -35,9 +35,9 @@ export const HOUSES = [
     sign: [[1, 3, 2.74, 4.4, .36, ['LEANDER TERASZ'], '#17191c', '#f4f4f0'], [1, 3.4, 3.7, 4.6, 1.1, ['LEANDER  TERASZ', 'Ahol a part és az ízek találkoznak'], '#b9d3e6', '#1d3a5c']] },
   { id: 340892441, h: 2.7, roof: 'hip', top: 4.4, wall: '#9b8266', rc: '#8a4b37',            // Party Sörkert's counter (744,-485; 745,-493): tan stone, shutters, a cream banner on posts
     d: [[1, 0, 10, 0, 1.1, '#8d735a'], ...shutters(1, [[2.6, 4.6], [5.2, 7.2], [7.8, 9.4]], 1.15, 2.35)].map(q => q[5] === SH ? [...q.slice(0, 5), '#a79276'] : q),
-    sign: [[1, 5.1, 2.5, 10.2, .6, ['ÉTEL KIADÁS     ITAL KIADÁS     PARTYSÖRKERT'], '#e6e0d0', '#a8323a']] },
+    sign: [] }, // its lettering is on the canopy before it (terraces() of src/part.js)
   { id: 354700531, h: 2.6, roof: 'canvas', top: 3.3, wall: '#4a3324', rc: '#d6cca9', sign: [[2, 4, 2.45, 3, .45, ['PARTY SÖRKERT'], '#d6cca9', '#3a332a']] },  // covered tables behind (745,-493)
-  { id: 354700548, h: 2.45, roof: 'canvas', top: 3.25, wall: '#1d4a33', rc: '#ded5b4', rail: '#1d4a33', sign: [[0, 6.5, 2.2, 3.4, .5, ['PARTY SÖRKERT'], '#ded5b4', '#2a2620']] }, // cream tents, green railing (744,-476; 743,-467)
+  { id: 354700548, h: 2.45, roof: 'canvas', top: 3.25, wall: '#e4e2da', rc: '#ded5b4', sign: [[0, 6.5, 2.2, 3.4, .5, ['PARTY SÖRKERT'], '#ded5b4', '#2a2620'], [0, 1.9, 2.1, 3, .34, ['Ízletes Party ételek'], '#ded5b4', '#2a2620'], [3, 4, 2.1, 3.6, .34, ['Hekk evők paradicsoma'], '#ded5b4', '#2a2620']] }, /* white posts; green fences in terraces() */ // cream tents, green railing (744,-476; 743,-467)
   { id: 331333844, h: 5.35, roof: 'flat', wall: '#cfccc3', rc: '#8b877d',                     // Lido squash hall (743,-448): pale render, an ochre zigzag; the north end rises to 7.6 m
     d: [[5, 5.6, 17, 5.35, 7.6, '#cfccc3'], [5, 5.6, 17, 7.1, 7.6, '#b7924f'], [5, 0, 7, 4.85, 5.35, '#8e7a4e'], [5, .1, 1.6, 0, 2.9, '#23282a']],
     pf: [[5, [[5.6, 7.6], [6.8, 7.6], [9.4, 5.35], [8.2, 4.85], [7, 4.85], [8, 5.35]], '#b7924f'], [5, [[1.6, 4.85], [3, 4.85], [5.6, 0], [4.4, 0]], '#b7924f']] },
@@ -77,6 +77,10 @@ export const HOUSES = [
 // Edges good to about 0.5 m, the z where one surface takes over from the next to about 5 m. kind: gravel (pale crushed stone), earth (worn, compacted, leaves trodden in),
 // blocks (grey concrete pavers), asphalt. kerb: raised concrete kerbs on both sides. side: a second track or a widening, not part of the promenade line.
 export const WAYS = [
+  // the terraces' gravel and the concrete slabs before the squash hall (panoramas 747,-520 to 742,-438)
+  { kind: 'gravel', side: 1, s: [[-515, 746.8, 756], [-505, 745.2, 750], [-490, 744.6, 747.6], [-478, 743.4, 746.4], [-470, 743, 749]] },
+  { kind: 'gravel', side: 1, s: [[-520, 741.8, 744.4], [-505, 741.6, 743], [-494, 740.2, 742.6], [-482, 740, 741.5], [-470, 737, 741.2], [-456, 735, 740.3], [-446, 730, 740]] },
+  { kind: 'blocks', side: 1, s: [[-453, 726.5, 736], [-446, 726.5, 740], [-432, 728, 739.5]] },
   { kind: 'blocks', side: 1, s: [[-571, 757.6, 761], [-567, 756.8, 761], [-561.6, 756.9, 760.6], [-556, 758.2, 760.4]] }, // brick paving along the kiosk's east wall (photos 763,-566; 764,-571)
   { kind: 'gravel', side: 1, s: [[-563, 758, 764.4], [-556, 757, 764.4], [-550, 754, 762.5], [-544, 752, 760], [-538, 750, 756]] }, // the paved ground in front of the landing, the waffle kiosk and the Coca-Cola cooler (photos 756,-551; 761,-558)
   { kind: 'gravel', side: 1, s: [[-550.8, 741, 753], [-546, 739, 754], [-540, 742, 752], [-536, 744, 750]] }, // open gravel where the side street meets the walk, under the bicycle racks (photo 753,-542)

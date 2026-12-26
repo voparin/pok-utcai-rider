@@ -78,6 +78,66 @@ function stream(scene) {
 }
 // Hekkmester's open terrace at the walk (photos 754,-546; 758,-554; top view): raised paving with curved steps, two red menu columns under the big board, the menu stand,
 // the Coca-Cola cooler and the white ice-cream kiosk opposite. Feet read on the 754,-546 panorama: about +-0.7 m.
+// The terraces between Rozgonyi Piroska utca and the squash hall, z -515 to -425 (panoramas at 747,-520; 746,-505; 745,-489; 744,-475; 743,-457; 743,-447; 742,-438; 744,-429; ground points read at camera height 1.8)
+function terraces(scene) {
+  const G = [], at = (x, z, y = 0) => height(x, z) + y;
+  const sign = (w, h, lines, bg, fg, x, y, z, turn) => { const [c, g] = canvas(1024, Math.max(32, Math.round(1024 * h / w))); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const s = c.height / lines.length; lines.forEach((t, i) => { g.font = `700 ${s * .78}px Barlow Condensed, sans-serif`; g.fillText(t, 512, (i + .5) * s, 990); });
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex(c), roughness: .8 })); m.position.set(x, y, z); m.rotation.y = turn; m.userData.cls = 'other'; standalone(m); scene.add(m); };
+  const box = (w, h, d, x, y, z, c, turn = 0) => G.push(paint(new T.BoxGeometry(w, h, d).rotateY(turn), c).translate(x, at(x, z, y), z));
+  const cyl = (r0, r1, h, x, y, z, c, n = 10) => G.push(paint(new T.CylinderGeometry(r1, r0, h, n), c).translate(x, at(x, z, y + h / 2), z));
+  const rail = (a, b, h, c, step = 1.4, mids = [.5]) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / step));
+    for (const y of [h, ...mids.map(m => m * h)]) G.push(beam(a, b, at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, y - .03), .06, .05, c));
+    for (let i = 0; i <= n; i++) { const x = a[0] + (b[0] - a[0]) * i / n, z = a[1] + (b[1] - a[1]) * i / n; G.push(post(x, at(x, z), at(x, z, h), z, .06, c)); } };
+  const solid = (a, b, r = .2) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = 0; s <= L; s += .3) addObstacle(a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, r, 'wall'); };
+  // green picket fences in front of the cream tents
+  for (const [a, b] of [[[748, -496.4], [748.1, -490.1]], [[746.9, -484.8], [746, -482.5]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let s = 0; s <= L; s += .11) G.push(post(a[0] + (b[0] - a[0]) * s / L, at(a[0], a[1]), at(a[0], a[1], .95 + .08 * Math.sin(s / L * Math.PI)), a[1] + (b[1] - a[1]) * s / L, .06, '#1f5a38'));
+    G.push(beam(a, b, at(a[0], a[1], .55), .07, .04, '#1f5a38')); solid(a, b); }
+  // the river-side rail behind the tents
+  rail([754.5, -496], [754.3, -480], 1.05, '#3a2c22', 1.6, [.55]); solid([754.5, -496], [754.3, -480]);
+  // the white frame with two rails round the "Üdvözlünk" terrace, its blue top beam, picnic tables, the white bicycle hoops
+  for (const [a, b] of [[[749, -508.3], [749.2, -503.2]], [[749.2, -503.2], [749.6, -500.8]], [[749.6, -500.8], [750.5, -497.6]]]) { rail(a, b, 1.15, '#eceae2', 2.4, [.55]); G.push(beam(a, b, at(a[0], a[1], 2.45), .12, .1, '#3d9aa8')); for (const p of [a, b]) G.push(post(p[0], at(...p), at(p[0], p[1], 2.5), p[1], .09, '#eceae2')); solid(a, b); }
+  for (const [x, z] of [[752.6, -501.5], [753.6, -499]]) { box(1.6, .06, .7, x, .76, z, '#5a3a24', 1.5); for (const d of [-.62, .62]) box(1.6, .05, .25, x + d, .45, z, '#5a3a24', 1.5); for (const d of [-.6, .6]) box(.08, .76, .5, x, .38, z + d, '#5a3a24'); addObstacle(x, z, .8, 'wall'); }
+  const hoop = (x, z, turn, c) => G.push(paint(new T.TorusGeometry(.33, .022, 5, 14, Math.PI), c).rotateY(turn).translate(x, at(x, z, .02), z));
+  for (let i = 0; i < 6; i++) hoop(748.3 + i * .32, -510.6 + i * .28, -.85, '#e8e8e4');
+  for (let i = 0; i < 9; i++) hoop(750.9 + i * .02, -519.4 + i * .36, 0, '#2a2c2e');   // the black hoops along the playground fence
+  // closed cream parasols by the tents
+  for (const [x, z] of [[748.9, -502.3], [748.6, -499.6]]) { cyl(.04, .04, 2.6, x, 0, z, '#d8d8d2'); cyl(.2, .05, 1.3, x, 1.35, z, '#e2d8bc'); addObstacle(x, z, .15, 'wall'); }
+  // the clear dome on its floor, two blue chairs and a table inside, the two green barrel tables
+  { const [x, z] = [751.4, -513.5], m = new T.Mesh(new T.SphereGeometry(1.8, 20, 10, 0, Math.PI * 2, 0, Math.PI * .6).translate(x, at(x, z, .56), z), new T.MeshStandardMaterial({ color: '#dfe8ee', transparent: true, opacity: .34, roughness: .1, metalness: .1, side: T.DoubleSide, depthWrite: false })); m.userData.cls = 'other'; standalone(m); scene.add(m);
+    box(3, .05, 3, x, .02, z, '#5a3426'); G.push(paint(new T.TorusGeometry(1.75, .09, 5, 28).rotateX(Math.PI / 2), '#eceeee').translate(x, at(x, z, .1), z)); cyl(.35, .35, .04, x, .72, z, '#3a3c3e'); cyl(.03, .03, .72, x, 0, z, '#3a3c3e'); for (const d of [-.8, .8]) { box(.45, .05, .45, x + d, .45, z, '#3f8fc8'); box(.05, .5, .45, x + d * 1.3, .7, z, '#3f8fc8'); } addObstacle(x, z, 1.7, 'wall'); }
+  for (const [x, z] of [[750.8, -514.9], [749.6, -510.8]]) { cyl(.2, .2, 1.05, x, 0, z, '#1f4a34'); cyl(.42, .42, .06, x, 1.05, z, '#7aa394', 16); cyl(.34, .34, .06, x, .02, z, '#1f4a34', 16); addObstacle(x, z, .4, 'wall'); }
+  // the Party Cocktail counter: a green frame with cream panels; the green stair rail and the steps down to the beach beside it
+  for (const [a, b] of [[[746.6, -477.2], [747, -475.7]], [[747, -475.2], [747.1, -473.8]]]) { G.push(beam(a, b, at(a[0], a[1], .08), .92, .05, '#e6d9a8'), beam(a, b, at(a[0], a[1], 1.0), .06, .08, '#1f5a38')); solid(a, b); }
+  for (const [x, z] of [[746.6, -477.2], [747, -475.7], [747, -475.2], [747.1, -473.8], [749.4, -477], [749.6, -474]]) G.push(post(x, at(x, z), at(x, z, 2.35), z, .08, '#1f5a38'));
+  G.push(shape([[746.4, at(746.4, -477.6, 2.35), -477.6], [746.9, at(746.9, -473.4, 2.35), -473.4], [749.9, at(749.9, -473.6, 2.55), -473.6], [749.6, at(749.6, -477.5, 2.55), -477.5]], '#e8dfc4'), beam([746.4, -477.6], [746.9, -473.4], at(746.65, -475.5, 2.05), .38, .04, '#e8dfc4'));
+  sign(3.2, .34, ['PARTY SÖRKERT'], '#e8dfc4', '#2a2620', 746.52, at(746.65, -475.5, 2.24), -475.5, -Math.PI / 2 - .12);
+  for (const z of [-476.45, -474.5]) sign(1.3, .72, ['PARTY', 'COCKTAIL'], '#e6d9a8', '#7a3a24', 746.66 + (z + 476.45) * .12, at(746.8, z, .55), z, -Math.PI / 2 - .12);
+  sign(9.8, .5, ['ÉTEL KIADÁS     PARTYSÖRKERT     ITAL KIADÁS'], '#e8e2d2', '#a8323a', 741.73, at(741.7, -487.4, 2.32), -487.4, Math.PI / 2);
+  rail([749.4, -477], [749.6, -474], 1.05, '#1f5a38'); rail([748, -473.6], [752.6, -473], 1.0, '#1f5a38'); solid([747, -473.6], [752.6, -473]); solid([747, -477.4], [749.6, -477]);
+  // ÉTEL KIADÁS / ITAL KIADÁS: the striped roof on four brown posts before the kiosk, two white counter cabinets
+  G.push(shape([[739.6, at(739.6, -492.6, 2.72), -492.6], [741.7, at(741.7, -492.6, 2.42), -492.6], [741.7, at(741.7, -482.3, 2.42), -482.3], [739.6, at(739.6, -482.3, 2.72), -482.3]], '#d9d3c4'), beam([741.7, -492.6], [741.7, -482.3], at(741.7, -487, 2.18), .28, .04, '#e8e2d2'));
+  for (const [x, z] of [[741.4, -485.2], [741.4, -488.9], [741.6, -490.9], [741.7, -492.5]]) { G.push(post(x, at(x, z), at(x, z, 2.45), z, .1, '#4a241c')); addObstacle(x, z, .1, 'wall'); }
+  for (const z of [-484.3, -485.3]) { box(.5, .95, .75, 739.9, .48, z, '#1c1c1e'); box(.04, .75, .65, 740.17, .45, z, '#eceae4'); }
+  // the green wheeled container and the reed screens west of the walk, south of the tents
+  box(1.3, .95, 1.0, 730.9, .62, -471, '#2e6b3a', .2); box(1.36, .08, 1.06, 730.9, 1.14, -471, '#255a30', .2); for (const d of [-.5, .5]) cyl(.1, .1, .2, 730.9 + d, 0, -471, '#151515'); addObstacle(730.9, -471, .8, 'wall');
+  for (const [a, b] of [[[735.4, -475.6], [735.6, -473.4]], [[735.7, -473.2], [736.4, -471.4]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = 0; s < L; s += .07) G.push(post(a[0] + (b[0] - a[0]) * s / L, at(...a), at(a[0], a[1], 1.75 + .06 * ((s * 9.7) % 1)), a[1] + (b[1] - a[1]) * s / L, .055, (s * 5.3) % 1 < .5 ? '#a48a62' : '#8c744f')); solid(a, b); }
+  // the chained posts along the squash hall's river wall
+  for (let z = -453; z <= -440.5; z += 1.6) { cyl(.05, .05, .7, 726, 0, z, '#8a6a3a', 6); if (z < -442) for (let k = 0; k < 4; k++) G.push(beam([726, z + .4 * k], [726, z + .4 * (k + 1)], at(726, z, .6 - .13 * Math.sin((k + .5) / 4 * Math.PI)), .03, .03, '#2a2c2e')); addObstacle(726, z, .1, 'wall'); }
+  // the restaurant's river front: standing paddle boards, the food banner on its fence, a menu post
+  for (const [x, z] of [[735.3, -429.7], [733, -430.1], [730, -432.9]]) { G.push(paint(new T.SphereGeometry(1, 10, 8).scale(.32, 1.35, .07).rotateY(2.36), '#1f7f92').translate(x, at(x, z, 1.35), z)); addObstacle(x, z, .25, 'wall'); }
+  rail([734.8, -429.9], [730.2, -432.6], 1.0, '#4a2e22', .9, [.6]); solid([734.8, -429.9], [730.2, -432.6]);
+  G.push(beam([734.6, -430], [731, -432.1], at(732.8, -431, .25), .65, .03, '#d8cbb0'));
+  for (let i = 0; i < 4; i++) { const x = 734.1 - i * .82, z = -430.3 - i * .48; box(.45, .38, .02, x + .02, .58, z + .035, '#c8622c', .53); }
+  // capsule toy machines by the restaurant: red and yellow drums on posts
+  for (let i = 0; i < 6; i++) { const x = 727.3 - (i % 3) * .34, z = -431.9 + (i % 3) * .2, y = i < 3 ? .5 : 1.05; if (i < 3) cyl(.04, .04, .5, x, 0, z, '#c8c8c4', 6); cyl(.16, .16, .14, x, y, z, '#c8321e'); cyl(.14, .14, .22, x, y + .14, z, '#d8e0e4'); cyl(.17, .17, .12, x, y + .36, z, '#e8b820'); addObstacle(x, z, .2, 'wall'); }
+  // the white book-swap column (Római-parti KönyvMegálló)
+  box(.75, 1.75, .45, 747.8, .9, -425.8, '#eeece6', -.7); box(.62, 1.1, .02, 747.62, 1.0, -426.0, '#2d4a72', -.7); addObstacle(747.8, -425.8, .45, 'wall');
+  // the white notice on the leaning tree at the water and on the trunk by the walk
+  box(.3, .2, .03, 750.3, 1.15, -434.3, '#f4f4f0', -1.1);
+  const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
+}
 function hekk(scene) {
   const board = (w, h, lines, bg, fg) => { const [c, g] = canvas(512, Math.round(512 * h / w)); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.textAlign = 'center'; g.textBaseline = 'middle';
     for (const [t, y, size, col] of lines) { g.font = `700 ${size}px Barlow Condensed, sans-serif`; g.fillStyle = col || fg; g.fillText(t, 256, y * c.height, 490); } const m = new T.MeshStandardMaterial({ map: tex(c), roughness: .8 }); return new T.Mesh(new T.PlaneGeometry(w, h), m); };
@@ -266,7 +326,7 @@ function things(scene) {
       case 'h': { const P = []; for (let i = 0; i <= 48; i++) { const t = i / 48 * Math.PI * 2; P.push(new T.Vector3(1.55 * Math.sin(t) ** 3, 1.35 + (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * .09, 0)); } add(new T.TubeGeometry(new T.CatmullRomCurve3(P, true), 90, .14, 6, true), '#4d2b22'); solid = .4; break; }
       case 'g': { cyl(.3, .34, .08, 0, 0, 0, '#999892'); cyl(.03, .03, .5, 0, .08, 0, '#c8c8c4'); cyl(.03, .3, .95, 0, .5, 0, '#d98a4a', 12); // about 2.5 m (measured on two photos from 8.8 m)
         for (let i = 0; i < 9; i++) cyl(.33 - i * .033, .25 - i * .029, .125, 0, 1.45 + i * .118, 0, i % 2 ? '#2e2624' : '#f1efe8', 12); solid = .35; break; }
-      case 'dm': { const g = new T.EdgesGeometry(new T.IcosahedronGeometry(1.8, 1)).attributes.position, v = i => new T.Vector3().fromBufferAttribute(g, i); for (let i = 0; i < g.count; i += 2) { const p = v(i), r = v(i + 1); if (p.y < -.3 || r.y < -.3) continue; const d = r.clone().sub(p); add(new T.CylinderGeometry(.018, .018, d.length(), 4).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize())).translate((p.x + r.x) / 2, (p.y + r.y) / 2 + .55, (p.z + r.z) / 2), '#e9ecec'); } solid = 1.7; break; }
+      case 'dm': { M.setPosition(751.4, height(751.4, -513.5), -513.5); const g = new T.EdgesGeometry(new T.IcosahedronGeometry(1.8, 1)).attributes.position, v = i => new T.Vector3().fromBufferAttribute(g, i); for (let i = 0; i < g.count; i += 2) { const p = v(i), r = v(i + 1); if (p.y < -.3 || r.y < -.3) continue; const d = r.clone().sub(p); add(new T.CylinderGeometry(.018, .018, d.length(), 4).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize())).translate((p.x + r.x) / 2, (p.y + r.y) / 2 + .55, (p.z + r.z) / 2), '#e9ecec'); } solid = 1.7; break; }
       case 'sw': for (const X of [-1.3, 1.3]) for (const s of [-1, 1]) add(new T.BoxGeometry(.1, 2.6, .1).rotateX(s * .3).translate(X, 1.22, s * .38), '#a83a2c'); box(2.9, .12, .12, 0, 2.45, 0, '#a83a2c'); for (const X of [-.5, .5]) box(.45, .05, .2, X, .55, 0, '#333'); solid = 1.3; break;
       case 'r': for (let i = -2; i < 3; i++) { for (const Z of [-.35, .35]) cyl(.03, .03, .7, i * .5, 0, Z, '#9a9ea0', 5); box(.05, .05, .75, i * .5, .7, 0, '#9a9ea0'); } solid = .8; break;
       case 'lg': add(new T.CylinderGeometry(.2, .24, 2.2, 8).rotateZ(Math.PI / 2).translate(0, .2, 0), '#6d5c48'); solid = .6; break;
@@ -334,5 +394,5 @@ function railBridge(scene) {
   const M = new T.Mesh(mergeGeometries(G.map(g => { g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; })), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
 }
 export function createPart(scene, noise) {
-  river(scene, noise); ways(scene); stream(scene); hekk(scene); houses(scene); things(scene); railBridge(scene);
+  river(scene, noise); ways(scene); stream(scene); hekk(scene); terraces(scene); houses(scene); things(scene); railBridge(scene);
 }

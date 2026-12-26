@@ -38,6 +38,7 @@ const bare = []; for (let z = -800; z < 520; z += 20) bare.push(band(z - 1, z + 
 // grass grows only where the photos show grass: not on the measured ways, the paved and sanded places, or the trodden ground round the kiosks
 for (const w of WAYS) bare.push([...w.s.map(q => [r1(q[1] - .35), q[0]]), ...w.s.map(q => [r1(q[2] + .35), q[0]]).reverse()]);
 bare.push([[764, -563], [781, -559.5], [781, -551.5], [764, -551]], [[746.8, -562], [759, -562], [759, -553], [746.8, -553]], [[754.3, -537], [761.5, -535], [760, -530], [759, -515], [749.8, -515], [750.6, -521], [752.6, -530]], [[739, -581], [764.5, -581], [764.5, -550], [739, -550]]);
+bare.push([[746.5, -516], [756, -515], [757, -478], [752, -470], [746, -470]], [[730, -523], [747, -523], [745, -470], [741, -446], [725, -446], [725, -426], [741, -426], [741, -446], [730, -468]]);   // the gravel of the terraces and before the kiosks
 const clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
 // the houses: map outlines (the closing point dropped, turning so that outside is to the right of each edge) with the readings of part-read.mjs
 const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); if (q.move) p = p.map((v, i) => q.move[i] || v); return { ...q, p }; });
