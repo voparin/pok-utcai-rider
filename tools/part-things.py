@@ -126,6 +126,9 @@ def seen(k, x, z, face, src, **more):
     e = point(k, x, z, face, [[full(p), a] for p, a in src]); e.update(more, fixed=1); out.append(e)
 for x, z, lean, w, src in [(741.9, -412.2, 0, .36, [('16347742', 236.9)]), (743.6, -408.4, 10, .42, [('15045362', 260)]), (743.2, -405.4, 0, .38, [('26592971', 266)])]:
     seen('pl', x, z, 0, src); seen('td', x, z, 0, src, w=w, h=14, r=3, lean=lean)
+# the willow before the boathouse, the landmark of the place: one dark trunk leaning south under a wide hanging crown (crossed from 743.5,-358, 742,-348 and 745,-367); it replaces two sightings of it
+out = [e for e in out if not (e['k'] == 'v' and 725 < e['x'] < 736 and -367 < e['z'] < -356)]
+seen('vh', 732.6, -360.8, 0, [('18351605', 288.75), ('29240487', 318.75), ('31412811', 253.75)], w=.55, h=10.5, r=6.5, ls=15)
 seen('pl', 744.0, -401.8, 0, [('15045362', 210)])
 seen('t', 741.6, -395.8, 0, [('15297395', 265.6), ('17826828', 303)], w=1.0, h=18, r=5)
 seen('t', 742.5, -399.8, 0, [('24382828', 258), ('26592971', 214.4)], w=.55, h=17, r=4.5)
