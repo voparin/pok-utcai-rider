@@ -284,10 +284,20 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Házak a térképen, amelyeket a sétányról nem lehetett azonosítani: OSM 333248221, 1028919356, 1288615631, 354700430, 354700438, 354700478, 354700503, 325474737, 331333842, 1051016887, 333248230, 333248250; piros molinós barna ház (kb. 705…726, -620); a megépített tíz ház ablakai
 
 ### z -530 … -430 (2026-12-26)
-- [ ] Ételautomata a nyugati sátor előtt, mellette zöld és fekete kuka (kb. 739,-478; 2026 októberi panoráma 744,-472, 340°) — egy helyről látva, nem mértük
-- [ ] Beton lejáró a partra a koktélos pult déli oldalán, zöld csőkorlátos lépcsővel és betonlapokkal (kb. 746…760, -468…-458); a homokon heverő beton tuskó (kb. 757,-455)
+- [ ] Az ételautomata melletti zöld és fekete kuka (kb. 739,-478; 2026 októberi panoráma 744,-472, 340°) — egy helyről látva, nem mértük
+- [ ] A partra vivő lépcső zöld csőkorlátja a sólya mellett (kb. 747…750, -473…-468)
 - [ ] Teraszok: egymásra rakott padok és asztalok (kb. 750,-495), a sátrak hullámos fekete díszcsíkja és villanykörte-füzérei, a nyugati sátor hátsó fafala és Hekk tábláit; fehér ponyva a kapu mellett (kb. 729,-458)
 - [ ] ÉTEL KIADÁS / ITAL KIADÁS pultok étlapjai és szövege; a Leander Terasz étlaptáblái, hullámos domborműve, narancs napellenzője, Coca-Cola feliratai; a „GLUTÉN- és LAKTÓZMENTES” bódé mintás fala
 - [ ] A fa lámpaoszlop (nem külön modell); a hirdetőtáblák szövege és a fatörzsre tűzött papírok (pl. 748,-462)
 - [ ] Egy helyről látott, ezért törölt: láda/lg (751,-456), törzsek (746,-430), (750,-445), (753,-468)
 - [ ] A Lido udvarának zöld-fehér lombfala: kék csukott napernyők, hamburgeres molinó, fehér zászlórudak (kb. 735…745, -425…-405) csak részben; a kék-fehér vendéglő a kert végében
+
+### Törzsek és part, z -640 … -430 (2026-12-26)
+- [ ] Nyárfaliget a sétány nyugati oldalán (kb. 740…765, -620…-545): sok törzsnek nincs második iránya
+- [ ] Vastag törzs a 763,-598-ból 250° irányban és a fehér nyárak egy része; távoli fák és házak a sétánytól nyugatra (60 m-en belül)
+- [ ] A parti bozót nagy része még tömör gömb (3 folt kész ritka vesszőkkel); a korlát előtti bozót (755…766, -548…-538)
+- [ ] A villás, több ágú törzsek alakja (a játékban egyenes törzs), a lefejezett koronák formája
+- [ ] Rugós játékok a homokozóban (kb. 753,-525), kerékpártartó keretek a kerítés előtt (kb. 747,-520)
+- [ ] Törzs a 742,6,-553,3 helyen: négy helyről keresztezve megvan, de a térkép egy gyalogútja 0,9 m-rel átfedi; kihagytuk, amíg nem dől el, melyik téves
+- [ ] A part alakja a koktélos pulttól délre: a fotón a sétányról a homok, a sólya és a csónak (kb. 759,7,-455,8) látszik, a játékban a part pereme eltakarja
+- [ ] A csonk a 768…775,-611 körül a játékban vékony oszlopnak látszik, a fotón vastag, ágcsonkos törzs

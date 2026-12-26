@@ -1,9 +1,176 @@
-[{"what": "house 340892429 (Hekkmester, LANGOS and GIPSY KITCHEN kiosks, arched doors, outside stair, roof terrace with red chairs, pergola)", "z": [-580, -553], "photos": ["23128019", "10126528", "19211864", "11682480", "14460728"]},
- {"what": "house 340892437 (YU grill: closed timber kiosk, open deck with rail, reed roof)", "z": [-572, -562], "photos": ["23128019", "10126528", "16662669"]},
- {"what": "concrete landing over the water with railings (not in the map)", "z": [-563, -552], "photos": ["10126528", "19211864", "23128019", "11404996"]},
- {"what": "playground picket fence, colours", "z": [-536, -530], "photos": ["16678922", "11404996"]},
- {"what": "black rail along the bank", "z": [-546, -540], "photos": ["19211864", "11404996"]},
- {"what": "green gate fence at the west end of the lawn", "z": [-609, -585], "photos": ["14460728", "45700390"]},
- {"what": "map fences 1 and 6 (wire) west of the gardens", "z": [-634, -555], "photos": [], "note": "from the map only; their make was not read"},
- {"what": "paving: slabs to the gate, brick strip by the kiosk wall, gravel before the landing and under the racks", "z": [-600, -536], "photos": ["14460728", "23128019", "19211864", "11404996"]},
- {"what": "railed way down to the water beside the landing (position good to about 1 m)", "z": [-563, -562], "photos": ["23128019", "10126528"]}]
+[
+{
+"what": "green picket fences",
+"x": 748,
+"z": -493,
+"seen_in": [
+"18113854",
+"14562808"
+]
+},
+{
+"what": "river rail",
+"x": 754.4,
+"z": -488,
+"seen_in": [
+"18113854",
+"14562808",
+"14323408"
+]
+},
+{
+"what": "Udvozlunk frame and bicycle hoops",
+"x": 749.5,
+"z": -503,
+"seen_in": [
+"10821982",
+"29661902",
+"18113854"
+]
+},
+{
+"what": "closed parasols",
+"x": 751,
+"z": -500,
+"seen_in": [
+"29661902",
+"18113854"
+]
+},
+{
+"what": "clear dome and two barrel tables",
+"x": 751.4,
+"z": -513.5,
+"seen_in": [
+"15102933",
+"10821982"
+]
+},
+{
+"what": "Party Cocktail counter",
+"x": 749,
+"z": -475,
+"seen_in": [
+"14323408",
+"23275474",
+"14562808"
+]
+},
+{
+"what": "ITAL KIADAS canopy",
+"x": 741.7,
+"z": -489,
+"seen_in": [
+"18113854",
+"14562808"
+]
+},
+{
+"what": "Party Sorkert kiosk canopy",
+"x": 741,
+"z": -478,
+"seen_in": [
+"14323408",
+"14562808"
+]
+},
+{
+"what": "wheeled container",
+"x": 730.9,
+"z": -471,
+"seen_in": [
+"23275474",
+"11553092"
+]
+},
+{
+"what": "reed screens",
+"x": 734,
+"z": -470,
+"seen_in": [
+"23275474",
+"14323408"
+]
+},
+{
+"what": "chained posts at the Lido wall",
+"x": 726,
+"z": -446,
+"seen_in": [
+"46210349",
+"10415549"
+]
+},
+{
+"what": "paddle boards and banner fence",
+"x": 737,
+"z": -430,
+"seen_in": [
+"10415549",
+"46210349"
+]
+},
+{
+"what": "book column",
+"x": 747.8,
+"z": -425.8,
+"seen_in": [
+"16249394",
+"10415549"
+]
+},
+{
+"what": "white tree notice",
+"x": 750.3,
+"z": -434.3,
+"seen_in": [
+"10415549",
+"46210349"
+]
+},
+{
+"what": "concrete steps",
+"x": 748,
+"z": -471,
+"seen_in": [
+"23275474",
+"14323408"
+]
+},
+{
+"what": "slipway",
+"x": 753,
+"z": -460,
+"seen_in": [
+"11553092",
+"23275474"
+]
+},
+{
+"what": "upturned boat",
+"x": 759.7,
+"z": -455.8,
+"seen_in": [
+"11553092",
+"10415549",
+"23275474",
+"14323408"
+]
+},
+{
+"what": "vending machine",
+"x": 737.9,
+"z": -477,
+"seen_in": [
+"16323074",
+"99798086",
+"11511131"
+]
+},
+{
+"what": "capsule toy machines",
+"x": 727,
+"z": -432,
+"seen_in": []
+}
+]

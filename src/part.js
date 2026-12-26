@@ -130,6 +130,14 @@ function terraces(scene) {
   rail([734.8, -429.9], [730.2, -432.6], 1.0, '#4a2e22', .9, [.6]); solid([734.8, -429.9], [730.2, -432.6]);
   G.push(beam([734.6, -430], [731, -432.1], at(732.8, -431, .25), .65, .03, '#d8cbb0'));
   for (let i = 0; i < 4; i++) { const x = 734.1 - i * .82, z = -430.3 - i * .48; box(.45, .38, .02, x + .02, .58, z + .035, '#c8622c', .53); }
+  // the concrete steps down the bank beside the cocktail counter and the slipway to the water (panoramas of 8 December from 743,-467, 743,-457 and 744,-476; feet read on the ground, ±1 m)
+  for (let i = 0; i < 5; i++) { const x = 747 + i * .6; box(.62, .14, 2, x, -.04, -471, '#b9b6ae'); }
+  for (const [a, b] of [[[749.3, -462.5], [751.5, -461.2]], [[751.5, -461.2], [753.6, -459.7]], [[753.6, -459.7], [756.6, -457.7]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), turn = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    for (let s = 0; s < L; s += .5) box(.56, .1, 1, a[0] + (b[0] - a[0]) * s / L, -.03, a[1] + (b[1] - a[1]) * s / L, '#aeaba3', turn); }
+  // the upturned boat on the sand
+  G.push(paint(new T.SphereGeometry(1, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(.62, .45, 1.8).rotateY(-.58), '#4a5054').translate(759.7, at(759.7, -455.8, .14), -455.8)); solid([759.2, -454.8], [760.3, -456.8], .5);
+  // the vending machine at the west tent (October panoramas from 744,-472, 746,-476 and 742,-472)
+  box(.6, 1.75, 1.45, 737.9, .9, -477, '#e9ecee'); box(.04, 1.1, .5, 738.22, 1.05, -477, '#2f86c8'); for (const d of [-.48, .48]) box(.03, .7, .38, 738.21, 1.2, -477 + d, '#5a6a78'); solid([737.9, -477.6], [737.9, -476.4], .4);
   // capsule toy machines by the restaurant: red and yellow drums on posts
   for (let i = 0; i < 6; i++) { const x = 727.3 - (i % 3) * .34, z = -431.9 + (i % 3) * .2, y = i < 3 ? .5 : 1.05; if (i < 3) cyl(.04, .04, .5, x, 0, z, '#c8c8c4', 6); cyl(.16, .16, .14, x, y, z, '#c8321e'); cyl(.14, .14, .22, x, y + .14, z, '#d8e0e4'); cyl(.17, .17, .12, x, y + .36, z, '#e8b820'); addObstacle(x, z, .2, 'wall'); }
   // the white book-swap column (Római-parti KönyvMegálló)
@@ -290,6 +298,9 @@ function things(scene) {
       const e = q.k === 'Smuzli' ? THINGS.things.find(t => t.k === 'Smuzli2') : null, turn = e ? Math.atan2(e.x - x, e.z - z) - Math.PI / 2 : a, mid = e ? [(x + e.x) / 2, (z + e.z) / 2] : [x, z], N = new T.Matrix4().makeRotationY(turn).setPosition(mid[0], height(...mid), mid[1]);
       signs.push({ at: [[-w / 2, y0], [w / 2, y0], [w / 2, y0 + h], [-w / 2, y0 + h]].map(([X, Y]) => new T.Vector3(X, Y, .04).applyMatrix4(N).toArray()), w, h, lines, bg, fg }); continue; }
     switch (q.k) {
+      case 'sc': { const n = Math.round(q.r * q.r * 9); for (let i = 0; i < n; i++) { const u = i * 2.39996, v = q.r * Math.sqrt((i + .5) / n), X = Math.cos(u) * v, Z = Math.sin(u) * v, H = q.h * (.55 + .45 * ((i * 7) % 11) / 10) * (1 - .35 * v / q.r), lx = .25 * Math.cos(u * 1.7), lz = .25 * Math.sin(u * 2.3);
+          for (const [a, b, l] of [[0, 1, H], [.45, 1.9, H * .5], [.65, -1.6, H * .4]]) add(new T.CylinderGeometry(.006, a ? .012 : .025, l, 3).translate(0, l / 2, 0).rotateZ(a ? (b > 0 ? -.7 : .7) : -lx).rotateX(lz * (a ? b : 1)).translate(X + lx * H * a, H * a * .9, Z + lz * H * a), '#8a7d6a'); } solid = 0; break; }
+      case 'st': { const r = Math.min(.6, (q.w || .5) * .42), h = q.h || 3.5; cyl(r * .8, r * 1.1, h, 0, 0, 0, '#6e6254', 9); cyl(r * .5, r * .8, .15, 0, h, 0, '#8a7c66', 9); solid = r; break; }
       case 'cf': box(.72, 1.95, .66, 0, .98, 0, '#c3211b'); box(.55, .8, .02, 0, .65, .34, '#3a2224'); say(M, .66, .34, 1.45, ['Coca-Cola'], '#c3211b', '#ffffff', .345); solid = .45; break;
       case 'wk': box(1.7, 2.1, 1.3, 0, 1.05, 0, '#e8e8e4'); box(1.85, .14, 1.45, 0, 2.17, 0, '#d2d2cc'); say(M, 1.4, .75, .35, ['BELGA', 'GOFRI'], '#2a62b8', '#f6d23a', .66); solid = .9; break;
       case 'pi': box(.55, 1.2, .55, 0, .6, 0, '#a7a294'); box(.42, 1.15, .32, 0, 1.78, 0, '#8b8e8c'); box(.44, .18, .34, 0, 1.29, 0, '#1c1e1c'); say(M, .5, .9, .15, ['HEKK', 'MESTER'], '#f2f0ea', '#b8261f', .29); solid = .35; break;
@@ -327,7 +338,7 @@ function things(scene) {
       case 'g': { cyl(.3, .34, .08, 0, 0, 0, '#999892'); cyl(.03, .03, .5, 0, .08, 0, '#c8c8c4'); cyl(.03, .3, .95, 0, .5, 0, '#d98a4a', 12); // about 2.5 m (measured on two photos from 8.8 m)
         for (let i = 0; i < 9; i++) cyl(.33 - i * .033, .25 - i * .029, .125, 0, 1.45 + i * .118, 0, i % 2 ? '#2e2624' : '#f1efe8', 12); solid = .35; break; }
       case 'dm': { M.setPosition(751.4, height(751.4, -513.5), -513.5); const g = new T.EdgesGeometry(new T.IcosahedronGeometry(1.8, 1)).attributes.position, v = i => new T.Vector3().fromBufferAttribute(g, i); for (let i = 0; i < g.count; i += 2) { const p = v(i), r = v(i + 1); if (p.y < -.3 || r.y < -.3) continue; const d = r.clone().sub(p); add(new T.CylinderGeometry(.018, .018, d.length(), 4).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize())).translate((p.x + r.x) / 2, (p.y + r.y) / 2 + .55, (p.z + r.z) / 2), '#e9ecec'); } solid = 1.7; break; }
-      case 'sw': for (const X of [-1.3, 1.3]) for (const s of [-1, 1]) add(new T.BoxGeometry(.1, 2.6, .1).rotateX(s * .3).translate(X, 1.22, s * .38), '#a83a2c'); box(2.9, .12, .12, 0, 2.45, 0, '#a83a2c'); for (const X of [-.5, .5]) box(.45, .05, .2, X, .55, 0, '#333'); solid = 1.3; break;
+      case 'sw': if (q.wood) for (const X of [-1.34, 1.34]) add(new T.CylinderGeometry(.24, .24, .05, 14).rotateZ(Math.PI / 2).translate(X, 2.45, 0), '#c2392b'); for (const X of [-1.3, 1.3]) for (const s of [-1, 1]) add(new T.BoxGeometry(.1, 2.6, .1).rotateX(s * .3).translate(X, 1.22, s * .38), q.wood ? '#5a3426' : '#a83a2c'); box(2.9, .12, .12, 0, 2.45, 0, q.wood ? '#6f7a80' : '#a83a2c'); for (const X of [-.5, .5]) box(.45, .05, .2, X, .55, 0, '#333'); solid = 1.3; break;
       case 'r': for (let i = -2; i < 3; i++) { for (const Z of [-.35, .35]) cyl(.03, .03, .7, i * .5, 0, Z, '#9a9ea0', 5); box(.05, .05, .75, i * .5, .7, 0, '#9a9ea0'); } solid = .8; break;
       case 'lg': add(new T.CylinderGeometry(.2, .24, 2.2, 8).rotateZ(Math.PI / 2).translate(0, .2, 0), '#6d5c48'); solid = .6; break;
       case 'bx': cyl(.06, .06, .5, 0, 0, 0, '#2a4f9c'); box(.4, .85, .28, 0, .92, 0, '#2a4f9c'); box(.48, .08, .34, 0, 1.38, 0, '#23427f'); solid = .25; break;

@@ -85,10 +85,40 @@ for e in sorted(pts, key=lambda e: e['d']):
     out.append(e)
 out += fixed
 lines += json.load(open(ROOT + '/tools/part-fences.json'))
-# pale white-poplar trunks leaning towards the walk (photos from 764,-589 towards north and from 765,-598): place, lean towards the east in degrees
-for x, z, lean in ((761.2, -599.2, 22), (758.3, -601.4, 17), (752.8, -601.3, 12), (757.3, -596.2, 14)):
+# trunks crossed from at least two places (tools/part-trunks.py) replace every older trunk mark in their stretch; height and crown from tools/part-tops.txt
+TRUNKS = (-640, -430)
+out = [e for e in out if not (e['k'] in 'tpvc' and TRUNKS[0] <= e['z'] < TRUNKS[1])]
+TOPS = [r.split() for r in open(ROOT + '/tools/part-tops.txt') if r[0] != '#']
+for t in json.load(open(ROOT + '/tools/part-trunks.json')):
+    if not TRUNKS[0] <= t['z'] < TRUNKS[1]: continue
+    obs = t['obs']; top = next((r for r in TOPS if math.hypot(float(r[0]) - t['x'], float(r[1]) - t['z']) < .7), None)
+    cut = 'stump' in t['form'] or bool(top and 'stump' in top)
+    e = point('st' if cut else 't', t['x'], t['z'], 0, obs); e['w'] = t['w']
+    if top: e.update(h=float(top[3]), r=float(top[4]))
+    if 'birch' in t['form']: e['white'] = 1
+    if 'lean' in t['form']: e['lean'] = 12          # towards the river or the walk, both east: the angle is an estimate from the pictures
+    out.append(e)
+# clumps of bare scrub on the bank, each read as a from-to span from two places: (two bearings to its middle, radius m, height m)
+for obs, r, h in (((('16115093', 131), ('19211864', 158)), 2.8, 4.0), ((('15102933', 62), ('15396052', 95)), 1.6, 4.2), ((('10415549', 113), ('46210349', 62)), 1.8, 2.4)):
+    o = [[full(p), a] for p, a in obs]; x, z = cross(o); e = point('sc', x, z, 0, o); e.update(r=r, h=h)
+    out = [q for q in out if not (q['k'] == 'bs' and math.hypot(q['x'] - x, q['z'] - z) < 3)] + [e]
+# one pole, one board and one lamp stood 0.7-1.2 m beside their object on the overlays: (kind, old place, two bearings)
+for k, (X, Z), obs in (('u', (757.1, -539.5), (('16115093', 152), ('11445877', 81.6))), ('nb', (755.1, -537.5), (('16115093', 162.2), ('11445877', 92))), ('l', (748.1, -484.9), (('16570336', 153.8), ('16899331', 46.6)))):
+    o = [[full(p), a] for p, a in obs]; x, z = cross(o)
     for e in out:
-        if e['k'] == 't' and math.hypot(e['x'] - x, e['z'] - z) < .6: e.update(white=1, lean=lean)
+        if e['k'] == k and math.hypot(e['x'] - X, e['z'] - Z) < .8: e.update(x=round(x, 1), z=round(z, 1), d=round(math.hypot(x - L[o[0][0]]['x'], z - L[o[0][0]]['z']), 1), **{'from': o[0][0], 'az': o[0][1], 'also': o[1:]})
+# the swings' bar runs north-south (seen face on at az 90 from the walk); the nearer pair is brown wood with red end discs
+for e in out:
+    if e['k'] == 'sw' and math.hypot(e['x'] - 754.7, e['z'] + 524) < 8: e['face'] = 90; e['wood'] = 1 if e['z'] > -525 else 0
+# (742.6,-553.3) crosses cleanly (four places) but lies 0.9 m inside a footway of the map: left out until one of the two is checked; (755.1,-484) is 3 cm inside the wall margin: 0.1 m east
+out = [e for e in out if not (e['k'] == 't' and math.hypot(e['x'] - 742.6, e['z'] + 553.3) < .3)]
+for e in out:
+    if e['k'] == 't' and math.hypot(e['x'] - 755.05, e['z'] + 484) < .3: e['x'] = 755.2
+# white poplars among them, as the panoramas of 4 December show the bark
+for e in out:
+    if e['k'] == 't' and any(math.hypot(e['x'] - x, e['z'] - z) < .5 for x, z in ((761.7, -598.4), (758.4, -595.7), (758.7, -589.1))): e['white'] = 1
+# the thin tree that carries the heart sign (ts, 768.2,-594.3), crossed from the two panoramas that show it
+e = point('t', 768.2, -594.4, 0, [[full('29345915'), 143.7], [full('14460728'), 33.1]]); e['w'] = .2; out.append(e)
 # the two benches and the board at 748,-448 as the panorama from 743,-447.5 shows them: backs to the walk, the board edge-on
 for e in out:
     if e['k'] == 'b' and -451 < e['z'] < -445: e['face'] = 100

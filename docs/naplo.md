@@ -531,3 +531,9 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 
 - A szánkó mutatta meg: a talajháló a lemért talpvonalú dombokon (`mounds`) 10 m-es rácson állt, ezért a kirajzolt felszín akár 1 m-rel eltért a `height()` értékétől, amin minden tárgy és jármű áll. Ami ott állt, besüllyedt vagy lebegett, és a domb teteje le volt vágva.
 - Új szabály a `tests/physical.mjs`-ben: „rajzolt talaj elter”, 1,7 m-es ráccsal az egész telepen, 15 cm fölött hiba. Első futás: 763 pont. A háló a dombok körül 2 m-es lett: 0 pont, a legnagyobb eltérés 0,13 m (6, -91).
+
+### 61. folytatás: fatörzsek a panorámákról, z -640 … -430 (2026-12-26)
+- A régi fajelek helyett: törzsirányok a 8. és 4. decemberi panorámákról (`tools/part-trunks.txt`), keresztezve (`tools/part-trunks.py`); egy fa legalább két, egymástól távoli helyről. 44 törzs (35 legalább 3 helyről, 9 kettőről) és a szíves táblát hordó vékony fa. Két véletlen keresztezést kivettünk (749,7,-476,8; 750,2,-465,3).
+- Magasság és koronaszélesség a fotón mért szögből (`tools/part-tops.txt`), egy képkivágásból, kb. ±15%; a képből kilógó nyárfáké becslés. A dőlés 12° és keleti iránya becslés, nem mérés. A villás törzs két külön törzs.
+- Javítva: két hinta iránya 90°-kal és a közelebbi színe (barna, szürke rúd, piros korongok); egy oszlop, egy tábla, egy lámpa 0,7–1,2 m-rel. Megépítve: betonlépcső és sólya a partra, felfordított csónak, ételautomata; három ritka bozótfolt. A kódba írt szerkezetek forrásai: `tools/part-records.json`.
+- Ellenőrzés: rárajzolt képek (`tools/part-over.py`) és játék/fotó párok. Nem teljes: a sétány nyugati oldalán z -620 … -545 között a nyárfaliget törzseinek nagy része hiányzik; 25 m-en belül nincs igazolva, hogy minden 10 cm-nél vastagabb törzs megvan. A sárga jelek közül 35-öt néztünk két-két fotón.
