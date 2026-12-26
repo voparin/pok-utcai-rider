@@ -123,9 +123,16 @@ e = point('t', 768.2, -594.4, 0, [[full('29345915'), 143.7], [full('14460728'), 
 # the two planes behind the thujas, the two dark cypresses and three flagpoles of the yard (each flagpole crossed from three places).
 out = [e for e in out if not (e['k'] == 'pl' and 735 < e['x'] < 746 and -420 < e['z'] < -395)]
 def seen(k, x, z, face, src, **more):
-    e = point(k, x, z, face, [[full(p), a] for p, a in src]); e.update(more, fixed=1); out.append(e)
+    e = point(k, x, z, face, [[full(p), a] for p, a in src]); e.update(more, fixed=1)
+    if k == 't': e['x'], e['z'] = round(x, 2), round(z, 2)  # stems of one foot are centimetres apart
+    out.append(e)
 for x, z, lean, w, src in [(741.9, -412.2, 0, .36, [('16347742', 236.9)]), (743.6, -408.4, 10, .42, [('15045362', 260)]), (743.2, -405.4, 0, .38, [('26592971', 266)])]:
     seen('pl', x, z, 0, src); seen('td', x, z, 0, src, w=w, h=14, r=3, lean=lean)
+# The bank trees of z -415..-328, several of them many stems from one foot (tools/part-stems.json: each stem with its width, lean and height, read on one panorama with the
+# distance from the depression of the foot, +-2 m). The sightings they replace were single thin poles, some ten metres too far out.
+out = [e for e in out if not (e['k'] in ('t', 'st') and (753 < e['x'] < 762 and -415 < e['z'] < -403 or 746 < e['x'] < 757.5 and -371.5 < e['z'] < -353))]
+for t in json.load(open(ROOT + '/tools/part-stems.json')):
+    seen('t', t['x'], t['z'], 0, [(t['pano'], t['az'])], w=t['w'], ls=t['ls'], h=t['h'], r=t['r'])
 # the willow before the boathouse, the landmark of the place: one dark trunk leaning south under a wide hanging crown (crossed from 743.5,-358, 742,-348 and 745,-367); it replaces two sightings of it
 out = [e for e in out if not (e['k'] == 'v' and 725 < e['x'] < 736 and -367 < e['z'] < -356)]
 seen('vh', 732.6, -360.8, 0, [('18351605', 288.75), ('29240487', 318.75), ('31412811', 253.75)], w=.55, h=10.5, r=6.5, ls=15)

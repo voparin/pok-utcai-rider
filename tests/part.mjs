@@ -65,7 +65,7 @@ const stream = await p.evaluate(async () => { const { height, STREAM, streamZ } 
 say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got below the bank is ${stream.deep.toFixed(2)} m`);
 // every thing on the bank has its evidence record (tools/part-evidence.py) and none stands in the water. Houses, piers, fences and lines have no records yet.
 // a tree of the walk stands where bearings from two places cross: none on a single sighting, none left over from the old marks
-{ const fs = await import('node:fs'), J = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url))), S = J('tools/part-trunks.json').concat([{ x: 768.2, z: -594.4 }]);
+{ const fs = await import('node:fs'), J = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url))), S = J('tools/part-trunks.json').concat([{ x: 768.2, z: -594.4 }], J('tools/part-stems.json') /* stems read on one panorama with the distance from the foot's depression */, []);
   const T = J('src/part-things.json').things.filter(t => ['t', 'st'].includes(t.k) && t.z >= -640 && t.z < -330), lone = T.filter(t => !S.some(s => Math.hypot(s.x - t.x, s.z - t.z) < .5));
   say(!lone.length, `${T.length} trees of the walk (z -640..-330): ${lone.length} not at a crossed trunk`); }
 { const fs = await import('node:fs'), root = new URL('..', import.meta.url), J = f => JSON.parse(fs.readFileSync(new URL(f, root))), R = J('tools/part-evidence.json'), T = J('src/part-things.json').things, S = J('src/part.json').shore;
