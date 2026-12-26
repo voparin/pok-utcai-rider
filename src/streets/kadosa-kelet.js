@@ -184,6 +184,10 @@ export default () => ({
     // the brown slat fence behind the pavement below the apartment house (seen on the panorama at 561,-210)
     for (let x = 550; x < 578; x += 2.5) { const a = P(x, 10.4), b = P(x + 2.45, 10.4); for (let y = .15; y < 1.75; y += .2) rod(a, b, y, y + .15, .04, '#4f3826'); post(...a, 0, 1.85, .1, '#3b2b1e'); addObstacle(...P(x + 1.2, 10.4), 1.2, 'fence'); }
 
+    // the courtyard's bins behind the north bays: two big green containers and the small yellow and green ones beside them
+    for (const x of [551.8, 553.4]) { block(x, -218.4, .12, 1.35, 1.05, 1.05, '#4c8f4a'); block(x, -218.4, 1.17, 1.4, .14, 1.1, '#5a9d56'); addObstacle(x, -218.4, .7, 'bin'); }
+    for (const [x, c] of [[548.9, '#e0b41e'], [549.6, '#2c6b45'], [550.3, '#2c6b45']]) { block(x, -218.4, .05, .56, .95, .62, c); block(x, -218.4, 1, .6, .08, .7, c); addObstacle(x, -218.4, .34, 'bin'); }
+
     // ================= signs
     const pole = (x, z, h = 2.6) => { post(x, z, 0, h, .07, '#9a9d9e'); addObstacle(x, z, .08, 'post'); };
     const disabled = (g, W, H) => { g.fillStyle = '#1d4e9e'; g.fillRect(0, 0, W, H); g.strokeStyle = '#fff'; g.fillStyle = '#fff'; g.font = `700 ${H * .5}px Arial`; g.fillText('P', W * .12, H * .5); g.lineWidth = W * .06; g.beginPath(); g.arc(W * .62, H * .72, W * .17, .7, 5.4); g.stroke(); g.beginPath(); g.arc(W * .66, H * .36, W * .06, 0, 7); g.fill(); g.beginPath(); g.moveTo(W * .65, H * .45); g.lineTo(W * .65, H * .65); g.lineTo(W * .82, H * .65); g.lineTo(W * .9, H * .82); g.stroke(); };

@@ -112,11 +112,15 @@ export default () => ({
     for (const [x, z, c, w] of [[483.9, -316, '#1f4f9e', 1.2], [484, -312.6, '#232527', .7], [483.6, -286, '#4c8f4a', 1.3]]) { block(x, z, .15, w, 1.05, w, c); block(x, z, 1.2, w * .85, .2, w * .85, c); addObstacle(x, z, w / 2, 'bin'); }
     block(483.6, -286.3, 1.4, .8, .35, .6, '#a9814f', .4);
 
+    // by the cash machine the lit screen high on its two posts and the framed poster below it (panorama beside 481,-230)
+    for (const z of [-232.3, -230.9]) post(480.1, z, 0, 4.8, .09, '#3a3d40'); board(480, -231.6, 4.1, 1.8, 1.2, 270, words('#8a3f8c', '#f2d8f2', ['Omega', '———'], .5), 90);
+    for (const z of [-229.3, -228.3]) post(481, z, 0, 2.2, .07, '#2b2e30'); board(480.93, -228.8, 1.6, 1.15, 1.15, 270, words('#2f7f8c', '#fff', ['AMFI', 'FESZT'], .55), 110); addObstacle(481, -228.8, .5, 'post'); addObstacle(480.1, -231.6, .5, 'post');
+
     // ================= overhead: the wooden poles with their wires and the strings of lime-green lamp shades
     const wire = (a, b, sag, lamps) => { const n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.2)); let q = null; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t];
           if (q) face([q, p, [p[0], p[1] + .025, p[2]], [q[0], q[1] + .025, q[2]]], '#2a2b2c');
           if (lamps && i && i < n) put(tint(new T.CylinderGeometry(.11, .24, .24, 8).toNonIndexed(), '#a9d63a'), p[0], p[2], 0, p[1] - .2); q = p; } };
-    for (const [x, z, h] of [[476.9, -231.2, 8], [478.6, -259.5, 7.5], [480.4, -300.5, 7.5]]) { put(tint(new T.CylinderGeometry(.11, .15, h, 8).translate(0, h / 2, 0).toNonIndexed(), '#8a7458'), x, z, 0, height(x, z)); addObstacle(x, z, .17, 'post'); }
+    for (const [x, z, h] of [[476.9, -209.2, 8], [476.9, -231.2, 8], [478.6, -259.5, 7.5], [480.4, -300.5, 7.5]]) { put(tint(new T.CylinderGeometry(.11, .15, h, 8).translate(0, h / 2, 0).toNonIndexed(), '#8a7458'), x, z, 0, height(x, z)); addObstacle(x, z, .17, 'post'); }
     { const x = 479.3, z = -285.6, a = [x, height(x, z) + 7, z - 1.6], b = [x, height(x, z), z + .6]; face([a, b, [b[0] + .2, b[1], b[2]], [a[0] + .2, a[1], a[2]]], '#7c6648'); addObstacle(x, z + .6, .15, 'post'); } // the strut leaning on the pole
     const Y = (x, z, y) => [x, height(x, z) + y, z];
     wire(Y(476.9, -231.2, 5), Y(481.2, -257.5, 4.7), .5, 1); wire(Y(481.2, -257.5, 4.7), Y(478.6, -282, 4.9), .5, 1); wire(Y(476.9, -231.2, 4.9), Y(486.6, -252.5, 4.4), .5, 1);
