@@ -16,4 +16,4 @@ await p.evaluate(async () => {
       let s = ''; for (let k = 0; k < im.length; k += 8192) s += String.fromCharCode(...im.subarray(k, k + 8192)); out.push([i, btoa(s)]); }
     renderer.setRenderTarget(null); renderer.setClearColor(cc, ca); scene.background = bg; renderer.shadowMap.enabled = sh; for (const [q, m] of swap) q.material = m; for (const q of hide) q.visible = true; return out; };
 });
-const out = [], t0 = Date.now(); for (let i = 0; i < use.length; i += 60) out.push(...await p.evaluate(l => __shot(l), use.slice(i, i + 60))); fs.writeFileSync(file, JSON.stringify(out)); console.log(out.length, 'places', ((Date.now() - t0) / 1000).toFixed(1), 's'); await b.close();
+const out = [], t0 = Date.now(); for (let i = 0; i < use.length; i += 10) out.push(...await p.evaluate(l => __shot(l), use.slice(i, i + 10))); /* in tens: 60 at once held the page over 10 s, the dev server's connection dropped and the page reloaded itself */ fs.writeFileSync(file, JSON.stringify(out)); console.log(out.length, 'places', ((Date.now() - t0) / 1000).toFixed(1), 's'); await b.close();
