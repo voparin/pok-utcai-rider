@@ -119,6 +119,18 @@ for e in out:
     if e['k'] == 't' and 745 < e['x'] < 764 and -600 < e['z'] < -582 and e['w'] < 1.0 and not (e['x'] < 752 and e['z'] > -590): e['white'] = 1; e['lean'] = 12   # the leaning pale grove
 # the thin tree that carries the heart sign (ts, 768.2,-594.3), crossed from the two panoramas that show it
 e = point('t', 768.2, -594.4, 0, [[full('29345915'), 143.7], [full('14460728'), 33.1]]); e['w'] = .2; out.append(e)
+# The Lido garden (panoramas of 4 and 8 December; positions good to about 1.5 m): every round stone planter with the tree that stands in it - one is empty on the pictures -,
+# the two planes behind the thujas, the two dark cypresses and three flagpoles of the yard (each flagpole crossed from three places).
+out = [e for e in out if not (e['k'] == 'pl' and 735 < e['x'] < 746 and -420 < e['z'] < -395)]
+def seen(k, x, z, face, src, **more):
+    e = point(k, x, z, face, [[full(p), a] for p, a in src]); e.update(more, fixed=1); out.append(e)
+for x, z, lean, w, src in [(741.9, -412.2, 0, .36, [('16347742', 236.9)]), (743.6, -408.4, 10, .42, [('15045362', 260)]), (743.2, -405.4, 0, .38, [('26592971', 266)])]:
+    seen('pl', x, z, 0, src); seen('td', x, z, 0, src, w=w, h=14, r=3, lean=lean)
+seen('pl', 744.0, -401.8, 0, [('15045362', 210)])
+seen('t', 741.6, -395.8, 0, [('15297395', 265.6), ('17826828', 303)], w=1.0, h=18, r=5)
+seen('t', 742.5, -399.8, 0, [('24382828', 258), ('26592971', 214.4)], w=.55, h=17, r=4.5)
+for x, z, src in [(733.2, -422.8, [('16249394', 265), ('46210349', 212)]), (733.7, -426.0, [('16249394', 281), ('46210349', 216)])]: seen('c', x, z, 0, src)
+for x, z, src in [(727.7, -417.8, [('16249394', 247.8), ('16347742', 278.8), ('11784232', 221.9)]), (732.7, -422.4, [('16249394', 258.4), ('16347742', 300.6), ('11784232', 221.9)]), (734.6, -425.1, [('16249394', 273.4), ('16347742', 312.2), ('11784232', 225)])]: seen('fp', x, z, 0, src)
 # the thin scrub at the foot of the trunks seen from 745,-367 (31412811), one clump
 e = point('sc', 750.2, -368.6, 0, [[full('31412811'), 74], [full('15545505'), 140]]); e.update(r=1.4, h=1.7); out.append(e)
 # the two benches and the board at 748,-448 as the panorama from 743,-447.5 shows them: backs to the walk, the board edge-on

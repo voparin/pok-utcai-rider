@@ -44,11 +44,19 @@ function pavers() {
   for (let j = 0; j < 16; j++) for (let i = 0; i < 9; i++) { const v = 148 + r() * 22 | 0; g.fillStyle = `rgb(${v},${v - 2},${v - 7})`; g.fillRect(i * w - (j % 2) * w / 2 + 1, j * h + 1, w - 2, h - 2); }
   const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
 }
+// the Lido garden: gravel behind the brick kerb, paving slabs along the house (746,-406, 746,-396, 747,-417)
+const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks']];
 // the ways as measured, each in its own surface
 function ways(scene) {
   const M0 = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), earth: over(grain('#76695a', ['#655849', '#857766', '#554a3e', '#94866f', '#8a6238', '#7a4f2e'], 2600, 31, 3)), blocks: over(pavers()), asphalt: over(grain('#6e6e6c', ['#5f5f5e', '#80807d', '#4f4f4f'], 1800, 41, 1)) };
   const M = Object.fromEntries(Object.entries(M0).map(([k, m]) => [k, leafy(m, k === 'earth' ? .45 : .2)]));
   const kerb = new T.MeshStandardMaterial({ color: '#8f8c84', roughness: .95 });
+  // flat pieces of ground read off the panoramas: [x0, x1, z0, z1, surface]
+  for (const [x0, x1, z0, z1, k] of PATCHES) { const nx = Math.ceil(x1 - x0), nz = Math.ceil(z1 - z0), P = [], U = [], I = [];
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz; P.push(x, .028 + drawn(x, z) - height(x, z), z); U.push(x / 2.5, z / 2.5); }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1; I.push(a, c, b, b, c, c + 1); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I);
+    const m = new T.Mesh(g, M[k]); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); }
   for (const w of PART.ways) { const zs = w.s.map(q => q[0]), L = lin(w.s.map(q => [q[1], q[0]])), R = lin(w.s.map(q => [q[2], q[0]]));
     ribbon(scene, zs[0], zs.at(-1), 1, Array.from({ length: 9 }, (_, i) => z => L(z) + (R(z) - L(z)) * i / 8) /* the way lies over the crest of the bank: a flat strip from edge to edge sank into it */, M[w.kind], w.side ? .03 : .035, w.kind === 'blocks' ? 1.6 : 2.5);
     if (w.kerb) for (const E of [L, R]) { const g = []; for (let z = zs[0]; z < zs.at(-1); z += 1) { const a = E(z), b = E(Math.min(zs.at(-1), z + 1)), l = Math.min(1, zs.at(-1) - z), x = (a + b) / 2, q = new T.BoxGeometry(.14, .1, Math.hypot(b - a, l)).rotateY(Math.atan2(b - a, l)).translate(x, drawn(x, z + l / 2) - height(x, z + l / 2) + .05, z + l / 2); g.push(q); }
@@ -140,12 +148,42 @@ function terraces(scene) {
   box(.6, 1.75, 1.45, 737.9, .9, -477, '#e9ecee'); box(.04, 1.1, .5, 738.22, 1.05, -477, '#2f86c8'); for (const d of [-.48, .48]) box(.03, .7, .38, 738.21, 1.2, -477 + d, '#5a6a78'); solid([737.9, -477.6], [737.9, -476.4], .4);
   // the Lido garden seen from the walk (panoramas of 8 December from 746,-406, 746,-396 and 744,-424; distances from the elevation of each foot, camera 1.6 m, +-0.5 m):
   // the low brick kerb with rope posts, the clipped thuja hedge, the black menu board in its trough, the teal posts round the paved yard, the dark-roofed pavilion
-  { const run = (a, b, c, h = .28) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); G.push(beam(a, b, at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, h / 2), .22, h, c)); solid(a, b, .15); return L; };
+  { const tube = (a, b, r, c) => { const A = new T.Vector3(...a), d = new T.Vector3(...b).sub(A), L = d.length(); return paint(new T.CylinderGeometry(r, r, L, 5, 1, true).translate(0, L / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(A.x, A.y, A.z), c); };
+    // a clipped block of foliage: a rough body and many small sprigs over it
+    const clipped = (x, z, w, h, len) => { const g = new T.BoxGeometry(w * .86, h * .93, len * .93, 8, 8, 20), q = g.attributes.position, dice = rng(Math.round(x * 31 - z * 7)); for (let i = 0; i < q.count; i++) { const k = Math.sin(q.getX(i) * 23.1 + q.getY(i) * 17.3 + q.getZ(i) * 29.7) * .045; q.setXYZ(i, q.getX(i) * (1 + k * 2), q.getY(i) + k, q.getZ(i) + k); }
+      G.push(paint(g, '#1b2e1c').translate(x, at(x, z, h / 2), z));
+      for (let i = 0; i < 1500; i++) { const f = dice(), u = dice() - .5, v = dice() - .5, s = .07 + dice() * .06; const P = f < .28 ? [u * w, h / 2 - .02, v * len] : f < .9 ? [(f < .59 ? -.5 : .5) * w * .92, u * h, v * len] : [u * w, v * h, (f < .95 ? -.5 : .5) * len * .96];
+        const t = new T.ConeGeometry(s * .7, s * 1.6, 3).rotateX(dice() * 3 - 1.5).rotateZ(dice() * 3 - 1.5); G.push(paint(t, ['#24401f', '#2f4a28', '#182a18', '#3b5530'][i % 4]).translate(x + P[0], at(x, z, h / 2) + P[1], z + P[2])); } };
+    const run = (a, b, c, h = .28) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); G.push(beam(a, b, at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, h / 2), .22, h, c)); solid(a, b, .15); return L; };
     const ropes = (a, b, c, y = 0) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 2)); for (let i = 0; i <= n; i++) { const x = a[0] + (b[0] - a[0]) * i / n, z = a[1] + (b[1] - a[1]) * i / n; cyl(.055, .05, .95, x, y, z, c, 6);
       if (i < n) { const x1 = a[0] + (b[0] - a[0]) * (i + .5) / n, z1 = a[1] + (b[1] - a[1]) * (i + .5) / n, x2 = a[0] + (b[0] - a[0]) * (i + 1) / n, z2 = a[1] + (b[1] - a[1]) * (i + 1) / n; G.push(beam([x, z], [x1, z1], at(x1, z1, y + .68), .035, .035, '#cfc8b8'), beam([x1, z1], [x2, z2], at(x1, z1, y + .68), .035, .035, '#cfc8b8')); } } };
-    run([740.9, -414], [740.9, -397.5], '#a89a82'); ropes([740.9, -414], [740.9, -405], '#e4e2da', .28); ropes([740.9, -405], [740.9, -397.5], '#1f7f8a', .28);
-    for (const [z0, z1] of [[-396.2, -393], [-401, -398.4]]) for (let z = z0; z <= z1; z += .35) { cyl(.46, .38, 1.55 + .12 * Math.sin(z * 9), 741.4 + .06 * Math.sin(z * 7), 0, z, '#1d3521', 7); }
-    solid([741.4, -401], [741.4, -393], .4);
+    // the brick kerb, course by course, and on it white posts with ball lamps by turns with turquoise ones, the rope sagging between (panoramas 746,-406 and 746,-392)
+    const brick = ['#a89c86', '#958a77', '#b4a892', '#9d8f7a'];
+    for (let c = 0; c < 5; c++) for (let z = -414 + (c % 2) * .13, k = c; z < -397.5; z += .27, k++) box(.24, .082, .25, 741.15, .045 + c * .09, z, brick[k % 4]);
+    solid([741.15, -414], [741.15, -397.5], .15);
+    for (let i = 0; i <= 11; i++) { const z = -414 + i * 1.5, white = i % 2 === 0, x = 741.15; cyl(.055, .05, .8, x, .45, z, white ? '#e4e2da' : '#1f7f8a', 6);
+      G.push(paint(new T.SphereGeometry(white ? .11 : .07, 8, 6), white ? '#eef0ea' : '#1f7f8a').translate(x, at(x, z, 1.33), z));
+      if (i < 11) for (let j = 0; j < 4; j++) { const y = k => 1.12 - .22 * (1 - (2 * k / 4 - 1) ** 2); G.push(tube([x, at(x, z + j * .375, y(j)), z + j * .375], [x, at(x, z + (j + 1) * .375, y(j + 1)), z + (j + 1) * .375], .028, '#cfc8b8')); } }
+    // the stepped kerb of rough stones in front of the clipped thujas
+    for (let z = -400.4, k = 0; z < -391.6; z += .62, k++) { const x = 744.25 + .22 * Math.sin(z * .7); box(.3, .17 + .03 * (k % 2), .58, x, .08, z, ['#a7a39a', '#96928a', '#b2ada2'][k % 3], .05 * Math.sin(z * 3)); }
+    // two clipped thuja blocks (746,-396 and 747,-401)
+    for (const [z0, z1] of [[-395.2, -392.4], [-399.8, -396.8]]) { clipped(743.3, (z0 + z1) / 2, .95, 1.3, z1 - z0); solid([743.3, z0 + .2], [743.3, z1 - .2], .45); }
+    // dark wooden benches, the bench table, the white frame over a table and a furled parasol, on the gravel
+    const bench = (x, z, turn, w = 1.6) => { const c = '#3b2a1f', ca = Math.cos(turn), sa = Math.sin(turn), P = (u, v, y, bw, bh, bd) => box(bw, bh, bd, x + u * ca + v * sa, y, z - u * sa + v * ca, c, turn);
+      for (const v of [-.12, .06]) P(0, v, .46, w, .045, .16); for (const y of [.68, .86]) P(0, -.27, y, w, .12, .045); for (const u of [-w / 2 + .12, w / 2 - .12]) { P(u, -.25, .45, .09, .9, .09); P(u, .1, .23, .09, .46, .09); P(u, -.07, .2, .07, .07, .4); } addObstacle(x, z, .45, 'wall'); };
+    bench(740.2, -403.4, Math.PI / 2); bench(736.6, -395.4, Math.PI / 2); bench(736.6, -397.3, Math.PI / 2);
+    for (const [x, z] of [[739.7, -408.2], [740, -410.6]]) { box(1.7, .06, .75, x, .72, z, '#453126', Math.PI / 2); for (const dz of [-.65, .65]) box(.09, .7, .09, x, .36, z + dz, '#2e2019'); bench(x - .75, z, Math.PI / 2); bench(x + .75, z, -Math.PI / 2); }
+    for (const dx of [-1.05, 1.05]) for (const dz of [-1.05, 1.05]) cyl(.045, .045, 2.35, 740 + dx, 0, -410.6 + dz, '#e8e8e2', 6);
+    for (const d of [-1.05, 1.05]) { box(2.2, .09, .09, 740, 2.37, -410.6 + d, '#e8e8e2'); box(.09, .09, 2.2, 740 + d, 2.37, -410.6, '#e8e8e2'); } for (let k = -.7; k <= .7; k += .35) box(2.2, .04, .05, 740, 2.42, -410.6 + k, '#e8e8e2');
+    cyl(.035, .035, 2.9, 740.1, 0, -405.6, '#c9c9c2', 6); cyl(.3, .06, 1.6, 740.1, 1.25, -405.6, '#8d8f88', 9); solid([740.1, -405.7], [740.1, -405.5], .12);
+    // the bicycle rack along the yard's edge and the rope posts behind it
+    for (let x = 735.4; x <= 740.8; x += .45) { for (const dz of [0, .12]) G.push(tube([x, at(x, -418.9, 0), -418.9 + dz], [x + .16, at(x, -418.9, .42), -418.9 + dz], .018, '#c4c8ca')); G.push(tube([x + .16, at(x, -418.9, .42), -418.9], [x + .16, at(x, -418.9, .42), -418.78], .018, '#c4c8ca')); }
+    ropes([729.8, -419.6], [740.9, -419.6], '#1f7f8a'); solid([729.8, -419.6], [740.9, -419.6], .12);
+    // two tall boats stood on end where the yard is entered (crossed from 742,-433 and 742,-438)
+    for (const [x, z] of [[736.3, -430.9], [735.4, -432.6]]) { const gy = height(x, z), side = [[-.42, 0], [-.5, 1.4], [-.4, 3], [-.2, 4], [0, 4.5], [.2, 4], [.4, 3], [.5, 1.4], [.42, 0]];
+      for (const [d, c] of [[.12, '#2f8f8c'], [-.12, '#256f6d']]) G.push(shape(side.map(([w, y]) => [x + d, gy + y, z + w]), c));
+      for (let i = 1; i < side.length; i++) { const [a, b] = [side[i - 1], side[i]]; G.push(shape([[x - .12, gy + a[1], z + a[0]], [x + .12, gy + a[1], z + a[0]], [x + .12, gy + b[1], z + b[0]], [x - .12, gy + b[1], z + b[0]]], '#2f8f8c')); }
+      addObstacle(x, z, .45, 'wall'); }
     box(1.1, .55, .45, 740.8, .28, -422.7, '#17181a', 1.2); box(.8, 1.55, .07, 740.8, 1.35, -422.7, '#121a2a', 1.2); box(.6, .2, .08, 740.8, 1.92, -422.7, '#e8e8e4', 1.2); for (let j = 0; j < 7; j++) box(.56, .045, .08, 740.8, 1.65 - j * .15, -422.7, j % 3 ? '#8fa0b4' : '#4f8fc0', 1.2); solid([740.8, -423.2], [740.8, -422.2], .3);
     ropes([731, -431], [729.8, -418], '#1f7f8a'); solid([731, -431], [729.8, -418], .15);
     for (const dx of [-1.3, 1.3]) for (const dz of [-1.3, 1.3]) cyl(.06, .06, 2.5, 737.4 + dx, 0, -385 + dz, '#1f6f74', 6); G.push(paint(new T.ConeGeometry(2.3, .9, 4).rotateY(Math.PI / 4), '#2c3034').translate(737.4, at(737.4, -385, 2.95), -385)); }
@@ -417,7 +455,7 @@ function things(scene) {
       case 'st': for (let i = 0; i < 3; i++) box(4 - i * .7, .18, 3 - i * .7, 0, .09 + i * .18, 0, i % 2 ? '#b4b1a9' : '#a29f97'); solid = 1.6; break;
       case 'x': cyl(.07, .07, .8, 0, 0, 0, '#8d2f28'); solid = .1; break;
       case 'k': for (const X of [-.9, .9]) for (const Z of [-.7, .7]) box(.12, 2.1, .12, X, 1.05, Z, '#6e3a26'); for (const s of [-1, 1]) add(new T.BoxGeometry(1.35, .07, 1.9).rotateZ(-s * .48).translate(s * .58, 2.38, 0), '#8c3232'); box(1.4, .07, .7, 0, .75, 0, '#7a432c'); for (const Z of [-.55, .55]) box(1.4, .06, .25, 0, .45, Z, '#7a432c'); solid = 1; break;
-      case 'pl': add(new T.CylinderGeometry(1.1, 1.15, .42, 14, 1, true).translate(0, .21, 0), '#8d8a82'); add(new T.RingGeometry(.8, 1.12, 14).rotateX(-Math.PI / 2).translate(0, .42, 0), '#a5a29a'); add(new T.CircleGeometry(.82, 14).rotateX(-Math.PI / 2).translate(0, .34, 0), '#4a3b2a'); solid = 1.1; break;
+      case 'pl': for (let c = 0; c < 2; c++) for (let i = 0; i < 13; i++) { const t = (i + c * .5) / 13 * Math.PI * 2, rr = .84 + .03 * Math.sin(i * 5 + c); add(new T.BoxGeometry(.24, .2, .4 + .03 * Math.sin(i * 3)).rotateY(-t).translate(Math.cos(t) * rr, .1 + c * .2, Math.sin(t) * rr), ['#8e8a82', '#7b776f', '#9a968c', '#827e75'][(i + c * 2) % 4]); } add(new T.CircleGeometry(.76, 14).rotateX(-Math.PI / 2).translate(0, .33, 0), '#4a3b2a'); solid = 1; break;
       case 'pk': box(.95, .5, .5, 0, .25, 0, '#7b4527'); solid = .45; break;
       case 'fp': cyl(.05, .035, 7, 0, 0, 0, '#dfe0dc', 6); solid = .1; break;
       case 'h': { const P = []; for (let i = 0; i <= 48; i++) { const t = i / 48 * Math.PI * 2; P.push(new T.Vector3(1.55 * Math.sin(t) ** 3, 1.35 + (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * .09, 0)); } add(new T.TubeGeometry(new T.CatmullRomCurve3(P, true), 90, .14, 6, true), '#4d2b22'); solid = .4; break; }
