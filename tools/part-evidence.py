@@ -84,7 +84,7 @@ def evidence():
         while c and c[2] > .8 and len(obs) > 2:       # drop the bearing that fits worst: a neighbour was taken for the thing
             worst = max(obs[1:], key=lambda o: abs(math.sin(math.radians(turn(o[1], aim(o[0], c[0], c[1])[0])))) * aim(o[0], c[0], c[1])[1]); obs.remove(worst); c = cross(obs, e['x'], e['z'])
         x, z = e['x'], e['z']
-        if (e.get('fixed') or e['k'] in ('t', 'st') and -640 <= z < -330) and len(obs) > 1:   # a trunk of tools/part-trunks.py is placed already: a neighbour's detection must not move it
+        if e.get('fixed') or e['k'] in ('t', 'st') and -640 <= z < -330 and len(obs) > 1:   # a trunk of tools/part-trunks.py is placed already: a neighbour's detection must not move it
             out.append({'key': key(e), 'k': e['k'], 'x': x, 'z': z, 'how': 'crossed', 'photos': [[i, round(a, 1)] for i, a in [(e['from'], e['az'])] + [tuple(q) for q in e.get('also', [])]], 'res': None, 'date': max(V.L[i]['date'] for i, a in obs), 'thing': e}); continue
         good = c and c[2] <= .8 and math.hypot(c[0] - x, c[1] - z) < 1.5 + .15 * e['d']
         if good: x, z, how = c[0], c[1], 'crossed'

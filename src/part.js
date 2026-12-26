@@ -169,7 +169,7 @@ function terraces(scene) {
       if (i < 11) for (let j = 0; j < 4; j++) { const y = k => 1.12 - .22 * (1 - (2 * k / 4 - 1) ** 2); G.push(tube([x, at(x, z + j * .375, y(j)), z + j * .375], [x, at(x, z + (j + 1) * .375, y(j + 1)), z + (j + 1) * .375], .028, '#cfc8b8')); } }
     // the narrow way of concrete slabs from the walk to the porch, a square slab where it starts (747,-417)
     for (let i = 0; i < 9; i++) { const t = (i + .5) / 9, x = 745.2 - 6 * t, z = -417.6 + 5 * t; box(.86, .05, 1.0, x, .03, z, i % 2 ? '#aaa9a4' : '#b3b2ad', Math.atan2(-6, 5)); }
-    box(1.3, .05, 1.3, 745.7, .032, -418.1, '#bcbbb5', Math.atan2(-6, 5));
+    box(1.3, .05, 1.3, 743.7, .032, -417.4, '#bcbbb5', Math.atan2(-6.2, 4.6));
     // the stepped kerb of rough stones in front of the clipped thujas
     for (let z = -400.4, k = 0; z < -391.6; z += .62, k++) { const x = 744.25 + .22 * Math.sin(z * .7); box(.3, .17 + .03 * (k % 2), .58, x, .08, z, ['#a7a39a', '#96928a', '#b2ada2'][k % 3], .05 * Math.sin(z * 3)); }
     // two clipped thuja blocks (746,-396 and 747,-401)
@@ -190,7 +190,7 @@ function terraces(scene) {
       for (const [d, c] of [[.12, '#2f8f8c'], [-.12, '#256f6d']]) G.push(shape(side.map(([w, y]) => [x + d, gy + y, z + w]), c));
       for (let i = 1; i < side.length; i++) { const [a, b] = [side[i - 1], side[i]]; G.push(shape([[x - .12, gy + a[1], z + a[0]], [x + .12, gy + a[1], z + a[0]], [x + .12, gy + b[1], z + b[0]], [x - .12, gy + b[1], z + b[0]]], '#2f8f8c')); }
       addObstacle(x, z, .45, 'wall'); }
-    box(1.1, .55, .45, 740.8, .28, -422.7, '#17181a', 1.2); box(.8, 1.55, .07, 740.8, 1.35, -422.7, '#121a2a', 1.2); box(.6, .2, .08, 740.8, 1.92, -422.7, '#e8e8e4', 1.2); for (let j = 0; j < 7; j++) box(.56, .045, .08, 740.8, 1.65 - j * .15, -422.7, j % 3 ? '#8fa0b4' : '#4f8fc0', 1.2); solid([740.8, -423.2], [740.8, -422.2], .3);
+    box(1.1, .55, .45, 739.3, .28, -427.1, '#17181a', 1.2); box(.8, 1.55, .07, 739.3, 1.35, -427.1, '#121a2a', 1.2); box(.6, .2, .08, 739.3, 1.92, -427.1, '#e8e8e4', 1.2); for (let j = 0; j < 7; j++) box(.56, .045, .08, 739.3, 1.65 - j * .15, -427.1, j % 3 ? '#8fa0b4' : '#4f8fc0', 1.2); solid([739.3, -427.6], [739.3, -426.6], .3);
     ropes([731, -431], [729.8, -418], '#1f7f8a'); solid([731, -431], [729.8, -418], .15);
     for (const dx of [-1.3, 1.3]) for (const dz of [-1.3, 1.3]) { cyl(.06, .06, 2.5, 739.4 + dx, 0, -386.6 + dz, '#1f6f74', 6); addObstacle(739.4 + dx, -386.6 + dz, .1, 'wall'); }
     G.push(paint(new T.ConeGeometry(2.3, .9, 4).rotateY(Math.PI / 4), '#2c3034').translate(739.4, at(739.4, -386.6, 2.95), -386.6));
@@ -208,7 +208,7 @@ function terraces(scene) {
   // capsule toy machines by the restaurant: red and yellow drums on posts
   for (let i = 0; i < 6; i++) { const x = 727.3 - (i % 3) * .34, z = -431.9 + (i % 3) * .2, y = i < 3 ? .5 : 1.05; if (i < 3) cyl(.04, .04, .5, x, 0, z, '#c8c8c4', 6); cyl(.16, .16, .14, x, y, z, '#c8321e'); cyl(.14, .14, .22, x, y + .14, z, '#d8e0e4'); cyl(.17, .17, .12, x, y + .36, z, '#e8b820'); addObstacle(x, z, .2, 'wall'); }
   // the white book-swap column (Római-parti KönyvMegálló)
-  box(.75, 1.75, .45, 747.8, .9, -425.8, '#eeece6', -.7); box(.62, 1.1, .02, 747.62, 1.0, -426.0, '#2d4a72', -.7); addObstacle(747.8, -425.8, .45, 'wall');
+  box(.75, 1.75, .45, 750.1, .9, -419.6, '#eeece6', -.7); box(.62, 1.1, .02, 749.92, 1.0, -419.8, '#2d4a72', -.7); addObstacle(750.1, -419.6, .45, 'wall');
   // the white notice on the leaning tree at the water and on the trunk by the walk
   box(.3, .2, .03, 750.3, 1.15, -434.3, '#f4f4f0', -1.1);
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);

@@ -126,7 +126,8 @@ def seen(k, x, z, face, src, **more):
     e = point(k, x, z, face, [[full(p), a] for p, a in src]); e.update(more, fixed=1)
     if k == 't': e['x'], e['z'] = round(x, 2), round(z, 2)  # stems of one foot are centimetres apart
     out.append(e)
-for x, z, lean, w, src in [(741.9, -412.2, 0, .36, [('16347742', 236.9)]), (743.6, -408.4, 10, .42, [('15045362', 260)]), (743.2, -405.4, 0, .38, [('26592971', 266)])]:
+# (ring centres from their ground points on 16347742, 15045362 and 26592971, the camera's tilt taken off with the far waterline)
+for x, z, lean, w, src in [(741.3, -412.4, 0, .36, [('16347742', 238)]), (743.6, -408.3, 10, .42, [('15045362', 253), ('26592971', 312)]), (743.6, -405.8, 0, .38, [('26592971', 265)]), (744.1, -410.4, 10, .4, [('15045362', 300)])]:
     seen('pl', x, z, 0, src); seen('td', x, z, 0, src, w=w, h=14, r=3, lean=lean)
 # The bank trees of z -415..-328, several of them many stems from one foot (tools/part-stems.json: each stem with its width, lean and height, read on one panorama with the
 # distance from the depression of the foot, +-2 m). The sightings they replace were single thin poles, some ten metres too far out.
@@ -137,9 +138,7 @@ for t in json.load(open(ROOT + '/tools/part-stems.json')):
 out = [e for e in out if not (e['k'] == 'v' and 725 < e['x'] < 736 and -367 < e['z'] < -356)]
 seen('vh', 732.6, -360.8, 0, [('18351605', 288.75), ('29240487', 318.75), ('31412811', 253.75)], w=.55, h=10.5, r=6.5, ls=15)
 seen('pl', 744.0, -401.8, 0, [('15045362', 210)])
-seen('t', 741.6, -395.8, 0, [('15297395', 265.6), ('17826828', 303)], w=1.0, h=18, r=5)
-seen('t', 742.5, -399.8, 0, [('24382828', 258), ('26592971', 214.4)], w=.55, h=17, r=4.5)
-for x, z, src in [(733.2, -422.8, [('16249394', 265), ('46210349', 212)]), (733.7, -426.0, [('16249394', 281), ('46210349', 216)])]: seen('c', x, z, 0, src)
+for x, z, src in [(736.6, -423.1, [('16249394', 263), ('16347742', 323)]), (736.6, -425.4, [('16249394', 281), ('16347742', 330)])]: seen('c', x, z, 0, src)
 for x, z, src in [(727.7, -417.8, [('16249394', 247.8), ('16347742', 278.8), ('11784232', 221.9)]), (732.7, -422.4, [('16249394', 258.4), ('16347742', 300.6), ('11784232', 221.9)]), (734.6, -425.1, [('16249394', 273.4), ('16347742', 312.2), ('11784232', 225)])]: seen('fp', x, z, 0, src)
 # the thin scrub at the foot of the trunks seen from 745,-367 (31412811), one clump
 e = point('sc', 750.2, -368.6, 0, [[full('31412811'), 74], [full('15545505'), 140]]); e.update(r=1.4, h=1.7); out.append(e)
@@ -157,6 +156,10 @@ for k, X, Z, o in json.load(open(ROOT + '/tools/part-fixed.json')):
         e = min(near, key=lambda e: math.hypot(e['x'] - X, e['z'] - Z))
         e.update(x=round(float(x), 1), z=round(float(z), 1), fixed=1, d=round(math.hypot(x - L[o[0][0]]['x'], z - L[o[0][0]]['z']), 1), **{'from': o[0][0], 'az': o[0][1], 'also': o[1:]})
     else: print('fixed: not found', k, X, Z)
+# the count of z -430..-330, each line on two pictures: a bush where a tall tree stood by the old marks;
+# the board and the book column, which src/part.js draws itself, and the second entries of a bench, a pallet seat and the forked tree with the notice
+e = point('sc', 747.3, -373.1, 0, [[full('18921815'), 14]]); e.update(r=1.2, h=2.5)
+out = [e for e in out if not any(e['k'] == k and math.hypot(e['x'] - x, e['z'] - z) < r for k, x, z, r in [('i', 739.9, -427.4, 1.2), ('i', 751.0, -419.0, 1.6), ('b', 731.7, -400.2, .5), ('pb', 731.4, -361.5, .5), ('t', 747.3, -373.1, .5), ('t', 763.6, -426.0, .4)])] + [e]
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
 import collections
 c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')
