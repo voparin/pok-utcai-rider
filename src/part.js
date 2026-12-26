@@ -255,6 +255,10 @@ function terraces(scene) {
   // the white kiosk with the red foot at the end of the terrace (727.7,-232 looking west)
   { box(3.4, 2.5, 3.2, 722.6, 1.25, -229.4, '#e8e6de'); box(3.45, .55, 3.25, 722.6, .28, -229.4, '#b2302a'); box(3.7, .14, 3.5, 722.6, 2.57, -229.4, '#d8d6ce'); box(.8, 1.05, .05, 722.6, 1.5, -231.02, '#6a3426'); box(.62, .86, .05, 722.6, 1.5, -231.04, '#9ab0b8'); box(.04, .86, .05, 722.6, 1.5, -231.06, '#6a3426'); box(.75, 1.15, .05, 723.75, 1.55, -231.02, '#c02c22'); for (let k = 0; k < 5; k++) box(.5, .04, .05, 723.75, 1.9 - k * .18, -231.04, '#f0e8e0'); for (let z = -230.6; z <= -228; z += .6) addObstacle(722.8, z, 1.6, 'wall');
     for (const z of [-229.3, -231.1, -232.4]) { box(.5, .45, 1.0, 725.3, .22, z, '#9a988f'); for (let k = 0; k < 9; k++) G.push(paint(new T.IcosahedronGeometry(.17, 0), ['#4a5a2c', '#6b6a30', '#3c4a26'][k % 3]).translate(725.3 + (k % 3 - 1) * .12, at(725.3, z, .62 + (k % 4) * .17), z + (k % 5 - 2) * .17)); addObstacle(725.3, z, .45, 'wall'); } }
+  // the Orange Garden's low dark front with its two lettered boards (725.2,-249.5 looking 229..255)
+  { const t = 1.995, nx = .91, nz = -.41; box(3.7, 2.3, .3, 715.55, 1.15, -243.6, '#1d1714', t); box(4.1, .1, 1.2, 715.75, 2.36, -243.7, '#3a3632', t);
+    sign(3.5, .65, ['ORANGE GARDEN'], '#1f3a22', '#e8682a', 715.75 + nx * .17, at(715.75, -243.6, .55), -243.6 + nz * .17, t); sign(1.9, .36, ['ORANGE BAR'], '#e8d8a8', '#2a1c14', 715.95 + nx * .2, at(715.75, -243.6, 2.1), -242.9 + nz * .2, t);
+    solid([716.5, -241.9], [715, -245.2], .25); }
   // the Orange Garden's game board and closed parasols, and the yellow house with its balcony behind
   { box(.06, 1.25, 3.3, 714.6, 1.0, -249.3, '#1e3a3a'); sign(3.1, 1.05, ['GAME ZONE', 'CSOCSÓ · BASKETBALL', 'FLIPPER'], '#1e3a3a', '#f0d048', 714.64, at(714.6, -249.3, 1.0), -249.3, Math.PI / 2); solid([714.6, -251], [714.6, -247.6], .2);
     for (const [x, z] of [[716.3, -247.8], [717, -246.6]]) { cyl(.05, .05, 3.4, x, 0, z, '#8d8f88', 6); cyl(.34, .1, 2.1, x, 1.35, z, '#c9c3b0', 9); addObstacle(x, z, .2, 'wall'); }
