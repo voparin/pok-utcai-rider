@@ -437,6 +437,24 @@ function csonakhaz(G, signs) {
   for (let z = -330; z > -334; z -= 1.35) { east(721.62, z, z - 1.15, .7, 1.75, '#4c5a62'); east(721.64, z - .55, z - .6, .7, 1.75, '#e9ebe8'); }
   for (let z = -316.5; z >= -334; z -= .5) addObstacle(z > -329.5 ? X : 721.4, z, .4, 'wall');
 }
+// behind the yards, within 60 m of the way (on pictures of 17 November, 4 and 8 December): the restaurant's lettered steel frame (crossed from 744.6,-376 and 743.4,-367)
+// and its two floors with the red band behind it, the crowd barrier, a white booth, and the blue fence that goes on from the boathouse
+function behind(G, signs) {
+  const y0 = height(729, -372), Q = (P, c) => G.push(shape(P.map(([x, y, z]) => [x, y0 + y, z]), c)), east = (x, za, zb, a, b, c) => Q([[x, a, za], [x, a, zb], [x, b, zb], [x, b, za]], c);
+  const DK = '#2b2e30', X = 730.4, A = -369.6, B = -374.8;
+  for (const z of [A, B]) { G.push(post(X, y0, y0 + 4.7, z, .14, DK)); addObstacle(X, z, .15, 'wall'); }
+  for (const y of [3.75, 4.62]) G.push(beam([X, A], [X, B], y0 + y, .09, .09, DK));
+  signs.push({ at: [[X + .06, y0 + 3.86, A - .1], [X + .06, y0 + 3.86, B + .1], [X + .06, y0 + 4.6, B + .1], [X + .06, y0 + 4.6, A - .1]], w: 5, h: .74, lines: ['RAGAZZI di ROMAI'], bg: '#3a3d40', fg: '#e8e6e0' });
+  for (let z = -368; z >= -377; z -= 2.25) for (const x of [722.2, 727]) { G.push(post(x, y0, y0 + 5.9, z, .16, DK)); addObstacle(x, z, .18, 'wall'); }
+  for (const y of [2.9, 5.85]) { for (const x of [722.2, 727]) G.push(beam([x, -368], [x, -377], y0 + y, .18, .12, DK)); Q([[722.2, y + .12, -368], [727, y + .12, -368], [727, y + .12, -377], [722.2, y + .12, -377]], '#44474a'); }
+  east(727.08, -368, -377, 3.05, 3.95, '#a5332b'); east(727.09, -368, -377, 3.95, 4.05, '#d8d4cc'); for (let z = -368; z >= -377; z -= .55) G.push(post(727.05, y0 + 4.05, y0 + 4.6, z, .03, DK));
+  G.push(beam([727.05, -368], [727.05, -377], y0 + 4.6, .05, .05, DK)); east(722.2, -368, -377, 0, 2.9, '#3a3e42');
+  for (let z = -366.5; z > -378.4; z -= .14) G.push(post(731.6, y0, y0 + 1.05, z, .025, '#b9bec2')); for (const y of [.12, 1.05]) G.push(beam([731.6, -366.5], [731.6, -378.4], y0 + y, .045, .045, '#b9bec2'));
+  for (let z = -366.5; z >= -378.4; z -= .4) addObstacle(731.6, z, .25, 'wall');
+  { const x0 = 728.3, x1 = 730.9, za = -379.2, zb = -383; east(x1, za, zb, 0, 2.4, '#e4e6e3'); for (const z of [za, zb]) Q([[x0, 0, z], [x1, 0, z], [x1, 2.4, z], [x0, 2.4, z]], '#dcdedb'); Q([[x0, 2.4, za], [x1, 2.4, za], [x1, 2.4, zb], [x0, 2.4, zb]], '#c4c7c5');
+    for (let z = za - .3; z > zb + 1; z -= 1.3) east(x1 + .02, z, z - 1, .9, 1.9, '#59676e'); for (let z = za; z >= zb; z -= .5) addObstacle(x1 - .4, z, .5, 'wall'); }
+  for (let z = -362.1; z > -368.4; z -= 1.05) { east(719.4, z, z - 1.0, 0, 2.0, '#2f62a0'); addObstacle(719.4, z - .5, .55, 'wall'); }
+}
 function houses(scene) {
   const G = [], signs = [];
   for (const H of PART.houses) {
@@ -470,6 +488,7 @@ function houses(scene) {
       const slab = [at(e, .2, y - .12, 0), at(e, L, y - .12, 0), at(e, L, y - .12, 1.1), at(e, .2, y - .12, 1.1)]; G.push(shape(slab, '#c9c6bd'), shape([at(e, .2, y - .12, 1.1), at(e, L, y - .12, 1.1), at(e, L, y + .05, 1.1), at(e, .2, y + .05, 1.1)], '#c9c6bd'), shape([at(e, .2, y + .12, 1.08), at(e, L, y + .12, 1.08), at(e, L, y + .95, 1.08), at(e, .2, y + .95, 1.08)], '#8ea6ae'), shape([at(e, .2, y + .97, 1.1), at(e, L, y + .97, 1.1), at(e, L, y + 1.04, 1.1), at(e, .2, y + 1.04, 1.1)], '#55585a')); }
     for (const [i, s, y, w, h, lines, bg, fg] of H.sign || []) { const e = edge(i), off = H.roof === 'hip' && y >= H.h ? .42 : H.roof === 'canvas' ? .45 : .14; signs.push({ at: [at(e, s - w / 2, y, off), at(e, s + w / 2, y, off), at(e, s + w / 2, y + h, off), at(e, s - w / 2, y + h, off)], w, h, lines, bg, fg }); }
   }
+  behind(G, signs);
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
   boards(scene, signs);
 }
