@@ -70,7 +70,7 @@ export default () => ({
     ['willow', 628, -192.6, .9, [3.6, 9, 2]], ['broad', 692.5, -186.5, .9, [4.5, 11, 1.5]], ['broad', 698, -190, .7, [3.5, 8, 1]],
   ],
   hedges: [[1.3, ...row(486, 548, 9.9)], [.7, ...row(549, 578, 9.7)]],
-  lamps: [[543.5, -205.6, 9, 180], [573, -202.6, 9, 180], [591.4, -203.2, 9, 180], [636, -195.8, 9, 180], [665.5, -193.6, 9, 180], [695.5, -190.8, 9, 180]],
+  lamps: [[482.6, -216, 9, 180], [543.5, -205.6, 9, 180], [573, -202.6, 9, 180], [591.4, -203.2, 9, 180], [636, -195.8, 9, 180], [665.5, -193.6, 9, 180], [695.5, -190.8, 9, 180]],
 
   build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo }) => {
     const rot = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]), len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -223,10 +223,13 @@ export default () => ({
     { const A = P(578, -5.5), B = P(579.4, -12.5); for (const y of [.25, 1.05]) rod(A, B, y, y + .05, .05, '#b9bcbe'); for (let t = 0; t <= 1; t += .04) post(...lerp(A, B, t), .25, 1.05, .025, '#b9bcbe'); for (let t = 0; t <= 1; t += .1) addObstacle(...lerp(A, B, t), .2, 'fence'); }
     for (const x of [562.3, 565.9]) post(x, zr(x) - 8.7, 0, 5.6, .12, '#8a8c8e'); board(564.1, zr(564) - 8.6, 4.7, 3.6, 1.5, 180, words('#eeeae4', '#b3332c', ['▼ ▼ ▼ ▼ ▼', '—————'], .5), 80);
 
+    // the green litter bin on its post at the east end
+    put(tint(new T.CylinderGeometry(.23, .18, .65, 10).translate(0, .72, 0).toNonIndexed(), '#8fc226'), 699.4, -194, 0, height(699.4, -194)); post(699.4, -194, 0, .45, .07, '#5a5c58'); addObstacle(699.4, -194, .25, 'bin');
+
     // ================= signs
     const pole = (x, z, h = 2.6) => { post(x, z, 0, h, .07, '#9a9d9e'); addObstacle(x, z, .08, 'post'); };
     const disabled = (g, W, H) => { g.fillStyle = '#1d4e9e'; g.fillRect(0, 0, W, H); g.strokeStyle = '#fff'; g.fillStyle = '#fff'; g.font = `700 ${H * .5}px Arial`; g.fillText('P', W * .12, H * .5); g.lineWidth = W * .06; g.beginPath(); g.arc(W * .62, H * .72, W * .17, .7, 5.4); g.stroke(); g.beginPath(); g.arc(W * .66, H * .36, W * .06, 0, 7); g.fill(); g.beginPath(); g.moveTo(W * .65, H * .45); g.lineTo(W * .65, H * .65); g.lineTo(W * .82, H * .65); g.lineTo(W * .9, H * .82); g.stroke(); };
-    for (const [x, v, deg] of [[485, -8.1, 180], [584.5, -7.6, 180]]) { const [X, Z] = P(x, v); pole(X, Z); board(X, Z + .05, 2.35, .6, .6, deg, disabled); }
+    for (const [x, v, deg] of [[485, -8.1, 180], [589, -8.9, 180]]) { const [X, Z] = P(x, v); pole(X, Z); board(X, Z + .05, 2.35, .6, .6, deg, disabled); }
     { const roundSign = (g, W, H) => { g.fillStyle = '#c4271f'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 1, 0, 7); g.fill(); g.fillStyle = '#fff'; };
       const noEntry = (g, W, H) => { roundSign(g, W, H); g.fillRect(W * .2, H * .42, W * .6, H * .16); }, closed = (g, W, H) => { roundSign(g, W, H); g.beginPath(); g.arc(W / 2, H / 2, W * .37, 0, 7); g.fill(); };
       { const [X, Z] = P(551.6, -8.4); pole(X, Z, 2.3); board(X, Z + .05, 2.2, .6, .6, 180, noEntry); }

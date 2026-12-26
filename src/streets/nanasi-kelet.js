@@ -154,11 +154,14 @@ export default () => ({
     // the white tube hoops on the grass strip between the road and the pavement north of -130 (gridview, way 517)
     for (let z = -134; z >= -144; z -= 2.5) { for (const d of [-.45, .45]) post(475.3, z + d, 0, .72, .055, '#d9dcda'); rod([475.3, z - .48], [475.3, z + .48], .68, .735, .055, '#d9dcda'); addObstacle(475.3, z, .35, 'post'); }
 
+    // the strawberry by the road that advertises the fruit stall
+    { const x = 479, z = -289.4, g = height(x, z); put(tint(new T.ConeGeometry(.3, .6, 10).rotateX(Math.PI).translate(0, .55, 0).toNonIndexed(), '#c4332a'), x, z, 0, g); put(tint(new T.ConeGeometry(.2, .14, 8).translate(0, .92, 0).toNonIndexed(), '#3f7a2c'), x, z, 0, g); post(x, z, 0, .3, .06, '#4a4a48'); addObstacle(x, z, .3, 'post'); }
+
     // ================= overhead: the wooden poles with their wires and the strings of lime-green lamp shades
     const wire = (a, b, sag, lamps) => { const n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.2)); let q = null; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t];
           if (q) face([q, p, [p[0], p[1] + .025, p[2]], [q[0], q[1] + .025, q[2]]], '#2a2b2c');
           if (lamps && i && i < n) put(tint(new T.CylinderGeometry(.11, .24, .24, 8).toNonIndexed(), '#a9d63a'), p[0], p[2], 0, p[1] - .2); q = p; } };
-    for (const [x, z, h] of [[476.9, -209.2, 8], [476.9, -231.2, 8], [478.6, -259.5, 7.5], [480.4, -300.5, 7.5]]) { put(tint(new T.CylinderGeometry(.11, .15, h, 8).translate(0, h / 2, 0).toNonIndexed(), '#8a7458'), x, z, 0, height(x, z)); addObstacle(x, z, .17, 'post'); }
+    for (const [x, z, h] of [[475.9, -171, 8], [476.9, -209.2, 8], [476.9, -231.2, 8], [478.6, -259.5, 7.5], [480.4, -300.5, 7.5]]) { put(tint(new T.CylinderGeometry(.11, .15, h, 8).translate(0, h / 2, 0).toNonIndexed(), '#8a7458'), x, z, 0, height(x, z)); addObstacle(x, z, .17, 'post'); }
     { const x = 479.3, z = -285.6, a = [x, height(x, z) + 7, z - 1.6], b = [x, height(x, z), z + .6]; face([a, b, [b[0] + .2, b[1], b[2]], [a[0] + .2, a[1], a[2]]], '#7c6648'); addObstacle(x, z + .6, .15, 'post'); } // the strut leaning on the pole
     const Y = (x, z, y) => [x, height(x, z) + y, z];
     wire(Y(476.9, -231.2, 5), Y(481.2, -257.5, 4.7), .5, 1); wire(Y(481.2, -257.5, 4.7), Y(478.6, -282, 4.9), .5, 1); wire(Y(476.9, -231.2, 4.9), Y(486.6, -252.5, 4.4), .5, 1);

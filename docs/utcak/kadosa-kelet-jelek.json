@@ -5,8 +5,9 @@
 "x": 479.06,
 "z": -224.24,
 "helyek": 20,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "elsőbbségadás tábla oszlopa",
+"nezve": "kivágáson"
 },
 {
 "id": 1,
@@ -14,8 +15,9 @@
 "x": 482.28,
 "z": -215.29,
 "helyek": 20,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "P tábla, mellette magas lámpaoszlop (482.6,-216)",
+"nezve": "kivágáson"
 },
 {
 "id": 2,
@@ -78,7 +80,8 @@
 "z": -313.21,
 "helyek": 14,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "oszlop a középső sávban",
+"nezve": "kivágáson"
 },
 {
 "id": 9,
@@ -132,7 +135,8 @@
 "z": -228.96,
 "helyek": 11,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldal / középső sáv",
+"nezve": "kivágáson"
 },
 {
 "id": 15,
@@ -140,8 +144,9 @@
 "x": 479.81,
 "z": -209.13,
 "helyek": 11,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "a két oszlop a saroktelek előtt",
+"nezve": "kivágáson"
 },
 {
 "id": 16,
@@ -149,8 +154,9 @@
 "x": 477.2,
 "z": -222.21,
 "helyek": 11,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "elsőbbségadás tábla és utcanévtábla",
+"nezve": "kivágáson"
 },
 {
 "id": 17,
@@ -212,8 +218,9 @@
 "x": 482.33,
 "z": -227.07,
 "helyek": 9,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "mozgáskorlátozott tábla / hirdetőoszlopok",
+"nezve": "kivágáson"
 },
 {
 "id": 24,
@@ -230,8 +237,9 @@
 "x": 699.81,
 "z": -197.84,
 "helyek": 9,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "nem oszlop: fasor",
+"nezve": "kivágáson"
 },
 {
 "id": 26,
@@ -248,8 +256,9 @@
 "x": 695.39,
 "z": -195.43,
 "helyek": 9,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "lámpaoszlop és korlátozó tábla",
+"nezve": "kivágáson"
 },
 {
 "id": 28,
@@ -284,8 +293,9 @@
 "x": 482.9,
 "z": -216.83,
 "helyek": 8,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "saroki lámpaoszlop (482.6,-216) és P tábla",
+"nezve": "kivágáson"
 },
 {
 "id": 32,
@@ -294,7 +304,8 @@
 "z": -211.44,
 "helyek": 8,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldali lámpaoszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 33,
@@ -303,7 +314,8 @@
 "z": -211.7,
 "helyek": 8,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldali lámpaoszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 34,
@@ -330,7 +342,8 @@
 "z": -228.0,
 "helyek": 7,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "betonoszlop a középső sávban",
+"nezve": "kivágáson"
 },
 {
 "id": 37,
@@ -339,7 +352,8 @@
 "z": -225.7,
 "helyek": 9,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "betonoszlop a középső sávban",
+"nezve": "kivágáson"
 },
 {
 "id": 38,
@@ -347,8 +361,9 @@
 "x": 479.34,
 "z": -306.18,
 "helyek": 7,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "hirdetőtáblák a sáv torkolatánál",
+"nezve": "kivágáson"
 },
 {
 "id": 39,
@@ -356,8 +371,9 @@
 "x": 479.09,
 "z": -240.73,
 "helyek": 7,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "faoszlop a kávézónál",
+"nezve": "kivágáson"
 },
 {
 "id": 40,
@@ -374,8 +390,9 @@
 "x": 635.26,
 "z": -198.19,
 "helyek": 7,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "lámpaoszlop a sárga háznál",
+"nezve": "kivágáson"
 },
 {
 "id": 42,
@@ -383,8 +400,9 @@
 "x": 695.62,
 "z": -193.54,
 "helyek": 7,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "lámpaoszlop a sárga háznál",
+"nezve": "kivágáson"
 },
 {
 "id": 43,
@@ -393,7 +411,8 @@
 "z": -224.35,
 "helyek": 6,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "ezen a helyen külön oszlop nem látszik (nyugati oldal felől)",
+"nezve": "kivágáson"
 },
 {
 "id": 44,
@@ -411,7 +430,8 @@
 "z": -214.1,
 "helyek": 6,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldali lámpa",
+"nezve": "kivágáson"
 },
 {
 "id": 46,
@@ -419,8 +439,9 @@
 "x": 589.04,
 "z": -217.94,
 "helyek": 6,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "mozgáskorlátozott tábla (589,-218)",
+"nezve": "kivágáson"
 },
 {
 "id": 47,
@@ -438,7 +459,8 @@
 "z": -199.58,
 "helyek": 6,
 "eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"ok": "sötét lombban nem látszik oszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 49,
@@ -447,7 +469,8 @@
 "z": -284.77,
 "helyek": 5,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "betonoszlop a középső sávban",
+"nezve": "kivágáson"
 },
 {
 "id": 50,
@@ -482,8 +505,9 @@
 "x": 483.28,
 "z": -238.2,
 "helyek": 5,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "a helyen nincs oszlop (a kávézó)",
+"nezve": "kivágáson"
 },
 {
 "id": 54,
@@ -500,8 +524,9 @@
 "x": 479.12,
 "z": -225.51,
 "helyek": 5,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "elsőbbségadás tábla oszlopa",
+"nezve": "kivágáson"
 },
 {
 "id": 56,
@@ -509,8 +534,9 @@
 "x": 543.29,
 "z": -218.75,
 "helyek": 5,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "fiatal fa törzse, nem oszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 57,
@@ -518,8 +544,9 @@
 "x": 693.13,
 "z": -194.14,
 "helyek": 5,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "lámpaoszlop a toronynál",
+"nezve": "kivágáson"
 },
 {
 "id": 58,
@@ -546,7 +573,8 @@
 "z": -295.5,
 "helyek": 4,
 "eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"ok": "nyugati oldal",
+"nezve": "kivágáson"
 },
 {
 "id": 61,
@@ -554,8 +582,9 @@
 "x": 480.96,
 "z": -234.78,
 "helyek": 4,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "a helyen nincs oszlop (kávézó, lombok)",
+"nezve": "kivágáson"
 },
 {
 "id": 62,
@@ -563,8 +592,9 @@
 "x": 481.96,
 "z": -229.37,
 "helyek": 4,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "bankautomata, kijelző, plakát tartói",
+"nezve": "kivágáson"
 },
 {
 "id": 63,
@@ -582,7 +612,8 @@
 "z": -222.88,
 "helyek": 4,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldali betonoszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 65,
@@ -590,8 +621,9 @@
 "x": 478.28,
 "z": -294.23,
 "helyek": 4,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "középső sáv",
+"nezve": "kivágáson"
 },
 {
 "id": 66,
@@ -609,7 +641,8 @@
 "z": -329.56,
 "helyek": 4,
 "eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"ok": "vékony oszlop és álló reklámtábla a cukrászda oromfala előtt, kb. (483,-327)",
+"nezve": "kivágáson"
 },
 {
 "id": 68,
@@ -617,8 +650,9 @@
 "x": 475.04,
 "z": -241.24,
 "helyek": 4,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "faoszlop a kávézónál",
+"nezve": "kivágáson"
 },
 {
 "id": 69,
@@ -626,8 +660,9 @@
 "x": 480.28,
 "z": -222.58,
 "helyek": 4,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "tábla oszlopa",
+"nezve": "kivágáson"
 },
 {
 "id": 70,
@@ -635,8 +670,9 @@
 "x": 483.29,
 "z": -174.4,
 "helyek": 4,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "faoszlop a sövényben (475.9,-171)",
+"nezve": "kivágáson"
 },
 {
 "id": 71,
@@ -644,8 +680,9 @@
 "x": 696.34,
 "z": -198.47,
 "helyek": 4,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "hiányzik",
+"ok": "oszlop kerek táblával a bozótban, az x,z pontot nem sikerült igazolni",
+"nezve": "kivágáson"
 },
 {
 "id": 72,
@@ -662,8 +699,9 @@
 "x": 480.85,
 "z": -290.01,
 "helyek": 3,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "nyugati oldali oszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 74,
@@ -680,8 +718,9 @@
 "x": 489.39,
 "z": -307.16,
 "helyek": 3,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "hirdetőtáblák",
+"nezve": "kivágáson"
 },
 {
 "id": 76,
@@ -689,8 +728,9 @@
 "x": 484.03,
 "z": -249.94,
 "helyek": 3,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "a sarok berendezése",
+"nezve": "kivágáson"
 },
 {
 "id": 77,
@@ -699,7 +739,8 @@
 "z": -256.56,
 "helyek": 3,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "középső sáv",
+"nezve": "kivágáson"
 },
 {
 "id": 78,
@@ -708,7 +749,8 @@
 "z": -194.28,
 "helyek": 3,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "lomb, nincs oszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 79,
@@ -716,8 +758,9 @@
 "x": 482.18,
 "z": -209.65,
 "helyek": 3,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "a két oszlop a saroktelek előtt",
+"nezve": "kivágáson"
 },
 {
 "id": 80,
@@ -725,8 +768,9 @@
 "x": 483.38,
 "z": -212.39,
 "helyek": 3,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "lámpaoszlop (482.6,-216) és P tábla",
+"nezve": "kivágáson"
 },
 {
 "id": 81,
@@ -734,8 +778,9 @@
 "x": 477.27,
 "z": -294.06,
 "helyek": 3,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "nyugati oldali lámpa",
+"nezve": "kivágáson"
 },
 {
 "id": 82,
@@ -743,8 +788,9 @@
 "x": 480.2,
 "z": -217.24,
 "helyek": 3,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "lámpaoszlop (482.6,-216) és P tábla",
+"nezve": "kivágáson"
 },
 {
 "id": 83,
@@ -761,8 +807,9 @@
 "x": 664.59,
 "z": -197.04,
 "helyek": 3,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "lámpaoszlop a sárga háznál",
+"nezve": "kivágáson"
 },
 {
 "id": 85,
@@ -771,7 +818,8 @@
 "z": -203.56,
 "helyek": 3,
 "eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"ok": "nincs oszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 86,
@@ -780,7 +828,8 @@
 "z": -201.76,
 "helyek": 3,
 "eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"ok": "nincs oszlop",
+"nezve": "kivágáson"
 },
 {
 "id": 87,
@@ -789,7 +838,8 @@
 "z": -222.73,
 "helyek": 8,
 "eredmeny": "hiányzik",
-"ok": "aknafedél nincs a játékban"
+"ok": "négyszögletes víznyelő rács az úton (475.6,-222.7)",
+"nezve": "kivágáson"
 },
 {
 "id": 88,
@@ -797,8 +847,9 @@
 "x": 470.25,
 "z": -216.41,
 "helyek": 6,
-"eredmeny": "hiányzik",
-"ok": "aknafedél nincs a játékban"
+"eredmeny": "épült",
+"ok": "aknafedél (things-hand.json)",
+"nezve": "kivágáson"
 },
 {
 "id": 89,
@@ -815,8 +866,9 @@
 "x": 471.74,
 "z": -229.1,
 "helyek": 5,
-"eredmeny": "hiányzik",
-"ok": "aknafedél nincs a játékban"
+"eredmeny": "épült",
+"ok": "aknafedél (things-hand.json)",
+"nezve": "kivágáson"
 },
 {
 "id": 91,
@@ -833,8 +885,9 @@
 "x": 555.35,
 "z": -207.66,
 "helyek": 4,
-"eredmeny": "hiányzik",
-"ok": "aknafedél nincs a játékban"
+"eredmeny": "elvetve",
+"ok": "a jelölt helyen nincs fedél",
+"nezve": "kivágáson"
 },
 {
 "id": 93,
@@ -860,8 +913,9 @@
 "x": 484.08,
 "z": -215.28,
 "helyek": 3,
-"eredmeny": "hiányzik",
-"ok": "aknafedél nincs a játékban"
+"eredmeny": "elvetve",
+"ok": "a jelölt helyen nincs fedél",
+"nezve": "kivágáson"
 },
 {
 "id": 96,
@@ -870,7 +924,8 @@
 "z": -179.7,
 "helyek": 3,
 "eredmeny": "hiányzik",
-"ok": "aknafedél nincs a játékban"
+"ok": "négyszögletes betonfedél a járdában (472.5,-179.7)",
+"nezve": "kivágáson"
 },
 {
 "id": 97,
@@ -923,8 +978,9 @@
 "x": 474.84,
 "z": -226.09,
 "helyek": 9,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "bankautomata és kijelző",
+"nezve": "kivágáson"
 },
 {
 "id": 103,
@@ -933,7 +989,8 @@
 "z": -321.6,
 "helyek": 8,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldali üzlet felirata",
+"nezve": "kivágáson"
 },
 {
 "id": 104,
@@ -950,8 +1007,9 @@
 "x": 482.07,
 "z": -327.93,
 "helyek": 7,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "nincs tábla",
+"nezve": "kivágáson"
 },
 {
 "id": 106,
@@ -959,8 +1017,9 @@
 "x": 482.94,
 "z": -307.85,
 "helyek": 6,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "hirdetőtáblák",
+"nezve": "kivágáson"
 },
 {
 "id": 107,
@@ -969,7 +1028,8 @@
 "z": -309.9,
 "helyek": 6,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "középső sáv oszlopa",
+"nezve": "kivágáson"
 },
 {
 "id": 108,
@@ -1032,7 +1092,8 @@
 "z": -234.1,
 "helyek": 4,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldal",
+"nezve": "kivágáson"
 },
 {
 "id": 115,
@@ -1040,8 +1101,9 @@
 "x": 478.72,
 "z": -288.24,
 "helyek": 4,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "a gyümölcsárus táblái",
+"nezve": "kivágáson"
 },
 {
 "id": 116,
@@ -1049,8 +1111,9 @@
 "x": 485.69,
 "z": -320.87,
 "helyek": 4,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "Cziniel palánk",
+"nezve": "kivágáson"
 },
 {
 "id": 117,
@@ -1058,8 +1121,9 @@
 "x": 486.94,
 "z": -308.52,
 "helyek": 4,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "hirdetőtáblák a torkolatnál",
+"nezve": "kivágáson"
 },
 {
 "id": 118,
@@ -1068,7 +1132,8 @@
 "z": -322.82,
 "helyek": 4,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldali üzlet felirata",
+"nezve": "kivágáson"
 },
 {
 "id": 119,
@@ -1095,7 +1160,8 @@
 "z": -231.77,
 "helyek": 3,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldal",
+"nezve": "kivágáson"
 },
 {
 "id": 122,
@@ -1104,7 +1170,8 @@
 "z": -231.5,
 "helyek": 5,
 "eredmeny": "elvetve",
-"ok": "az úttesten vagy azon túl (nyugati oldal / középső sáv), nem ennek a munkának a területe"
+"ok": "nyugati oldal",
+"nezve": "kivágáson"
 },
 {
 "id": 123,
@@ -1112,8 +1179,9 @@
 "x": 482.57,
 "z": -230.8,
 "helyek": 3,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "bankautomata",
+"nezve": "kivágáson"
 },
 {
 "id": 124,
@@ -1130,8 +1198,9 @@
 "x": 476.56,
 "z": -236.54,
 "helyek": 7,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "zöld szemetes a táblaoszlopon",
+"nezve": "kivágáson"
 },
 {
 "id": 126,
@@ -1139,8 +1208,9 @@
 "x": 471.3,
 "z": -176.66,
 "helyek": 5,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "ürítésre kitett kukák (átmeneti)",
+"nezve": "kivágáson"
 },
 {
 "id": 127,
@@ -1148,8 +1218,9 @@
 "x": 699.38,
 "z": -193.98,
 "helyek": 5,
-"eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"eredmeny": "épült",
+"ok": "zöld szemetes (699.4,-194)",
+"nezve": "kivágáson"
 },
 {
 "id": 128,
@@ -1157,8 +1228,9 @@
 "x": 480.35,
 "z": -290.41,
 "helyek": 4,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "eper alakú reklám a gyümölcsárus mellett",
+"nezve": "kivágáson"
 },
 {
 "id": 129,
@@ -1185,7 +1257,8 @@
 "z": -204.75,
 "helyek": 4,
 "eredmeny": "elvetve",
-"ok": "a lehetséges helyek kevesebb mint 40%-áról látszik: bizonytalan észlelés, nem ellenőriztem külön"
+"ok": "nem kuka: parkoló autó",
+"nezve": "kivágáson"
 },
 {
 "id": 132,
@@ -1193,8 +1266,9 @@
 "x": 471.09,
 "z": -173.27,
 "helyek": 3,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "elvetve",
+"ok": "kitett kék kukák kartonnal (átmeneti)",
+"nezve": "kivágáson"
 },
 {
 "id": 133,
@@ -1202,7 +1276,8 @@
 "x": 692.51,
 "z": -203.52,
 "helyek": 3,
-"eredmeny": "hiányzik",
-"ok": "fényképen nem ellenőriztem egyenként"
+"eredmeny": "épült",
+"ok": "a két bérelt vécé",
+"nezve": "kivágáson"
 }
 ]
