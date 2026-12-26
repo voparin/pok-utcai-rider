@@ -134,6 +134,10 @@ for x, z, lean, w, src in [(741.3, -412.4, 0, .36, [('16347742', 238)]), (743.6,
 out = [e for e in out if not (e['k'] in ('t', 'st') and (753 < e['x'] < 762 and -415 < e['z'] < -403 or 746 < e['x'] < 757.5 and -371.5 < e['z'] < -353))]
 for t in json.load(open(ROOT + '/tools/part-stems.json')):
     seen('t', t['x'], t['z'], 0, [(t['pano'], t['az'])], w=t['w'], ls=t['ls'], h=t['h'], r=t['r'])
+# bent and forked trunks, drawn through their points (tools/part-shapes.txt -> src/part-shapes.json); they replace the straight poles read at the same feet
+SHAPES = json.load(open(ROOT + '/src/part-shapes.json'))
+out = [e for e in out if not (e['k'] in ('t', 'st') and any(math.hypot(e['x'] - t['x'], e['z'] - t['z']) < 1.3 for t in SHAPES))]
+for t in SHAPES: seen('t', t['x'], t['z'], 0, [(t['pano'], t['az'])], w=t['w'], h=t['h'], r=t['r'], sh=t['n'])
 # the willow before the boathouse, the landmark of the place: one dark trunk leaning south under a wide hanging crown (crossed from 743.5,-358, 742,-348 and 745,-367); it replaces two sightings of it
 out = [e for e in out if not (e['k'] == 'v' and 725 < e['x'] < 736 and -367 < e['z'] < -356)]
 seen('vh', 732.6, -360.8, 0, [('18351605', 288.75), ('29240487', 318.75), ('31412811', 253.75)], w=.55, h=10.5, r=6.5, ls=15)

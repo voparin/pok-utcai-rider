@@ -58,6 +58,12 @@ const blades = await p.evaluate(async () => { const G = await import('/src/geo.j
   return { n, all, at }; });
 say(!blades.n, `grass blades on the strip's paving: ${blades.n} of ${blades.all} points ${blades.at || ''}`);
 // the stream channel: ride at it from the north bank, 24 places, straight and aslant; nobody may get down into it, and from where one stops one must be able to leave
+// the walk is level: at its middle and 1.5 m to either side the ground stands at the promenade's level (the slipway, z -485 .. -425, falls from the walk's edge on purpose)
+const level = await p.evaluate(async () => { const { height, PART_LEVEL } = await import('/src/terrain.js'), P = (await (await fetch('/src/part.json?import')).text(), (await import('/src/part.json?import')).default).prom; let n = 0, bad = 0, worst = 0, at = '';
+  for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (b[1] < a[1]) continue; for (let t = 0; t < L; t += 2) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (z < -420 || z > -240) continue;   // the range where src/terrain.js levels it (SQ)
+    for (const d of [-1.5, 0, 1.5]) { const e = Math.abs(height(x + d, z) - PART_LEVEL); n++; if (e > .15) bad++; if (e > worst) { worst = e; at = `${Math.round(x)},${Math.round(z)}`; } } } }
+  return { n, bad, worst: +worst.toFixed(2), at }; });
+say(!level.bad, `the walk is level: ${level.bad} of ${level.n} points more than 15 cm off, worst ${level.worst} m at ${level.at}`);
 const stream = await p.evaluate(async () => { const { height, STREAM, streamZ } = await import('/src/terrain.js'), bike = __ride.bike; let deep = 0, stuck = 0, runs = 0;
   for (let x = 540; x <= 586; x += 2) for (const yaw of [180, 150]) { bike.place(x, 405, Math.PI - yaw * Math.PI / 180); const inp = { go: 1, turn: 0, brake: false, sprint: true, movers: [] }; for (let k = 0; k < 300; k++) bike.update(1 / 30, inp, () => {});
     runs++; const d = height(x, 405) - height(bike.x, bike.z); deep = Math.max(deep, d); }
@@ -65,7 +71,7 @@ const stream = await p.evaluate(async () => { const { height, STREAM, streamZ } 
 say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got below the bank is ${stream.deep.toFixed(2)} m`);
 // every thing on the bank has its evidence record (tools/part-evidence.py) and none stands in the water. Houses, piers, fences and lines have no records yet.
 // a tree of the walk stands where bearings from two places cross: none on a single sighting, none left over from the old marks
-{ const fs = await import('node:fs'), J = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url))), S = J('tools/part-trunks.json').concat([{ x: 768.2, z: -594.4 }], J('tools/part-stems.json') /* stems read on one panorama with the distance from the foot's depression */, []);
+{ const fs = await import('node:fs'), J = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url))), S = J('tools/part-trunks.json').concat([{ x: 768.2, z: -594.4 }], J('tools/part-stems.json') /* stems read on one panorama with the distance from the foot's depression */, J('src/part-shapes.json') /* bent and forked trunks */);
   const T = J('src/part-things.json').things.filter(t => ['t', 'st'].includes(t.k) && t.z >= -640 && t.z < -330), lone = T.filter(t => !S.some(s => Math.hypot(s.x - t.x, s.z - t.z) < .5));
   say(!lone.length, `${T.length} trees of the walk (z -640..-330): ${lone.length} not at a crossed trunk`); }
 { const fs = await import('node:fs'), root = new URL('..', import.meta.url), J = f => JSON.parse(fs.readFileSync(new URL(f, root))), R = J('tools/part-evidence.json'), T = J('src/part-things.json').things, S = J('src/part.json').shore;
