@@ -51,6 +51,12 @@ const sunk = await p.evaluate(async () => { const { drawn } = await import('/src
       for (const w of [[1 / 3, 1 / 3, 1 / 3], [.5, .5, 0], [0, .5, .5], [.5, 0, .5]]) { const [x, z, y] = [0, 2, 3].map(k => v.reduce((a, q, m) => a + q[k] * w[m], 0)), d = drawn(x, z) - y; all++; if (d > 0) { n++; const k = v[0][1].toFixed(3); by[k] = Math.max(by[k] || 0, d); if (d > worst) { worst = d; at = [Math.round(x), Math.round(z)]; } } } } });
   return { n, all, worst, at, by }; });
 say(!sunk.n, `strips on the ground of the strip: ${sunk.n} of ${sunk.all} points under the ground, worst ${(sunk.worst * 100).toFixed(1)} cm ${sunk.at || ""} ${JSON.stringify(sunk.by)}`);
+// no grass blade on a way or a paved place of the strip (the blades' own test of src/ground.js, in JavaScript)
+const blades = await p.evaluate(async () => { const G = await import('/src/geo.js'), PART = (await import('/src/part.json')).default; let n = 0, all = 0, at = null;
+  const blade = (x, z) => Math.min(G.road(x, z), G.path(x, z), G.dirt(x, z), G.parking(x, z), G.pitch(x, z), G.play(x, z)) >= .12 && G.bld(x, z) > .05;
+  for (const w of PART.ways) for (let i = 1; i < w.s.length; i++) { const [a, c] = [w.s[i - 1], w.s[i]]; for (let z = a[0]; z < c[0]; z += .5) { const t = (z - a[0]) / (c[0] - a[0]), l = a[1] + (c[1] - a[1]) * t, r = a[2] + (c[2] - a[2]) * t; for (let x = l + .1; x < r - .1; x += .4) { all++; if (blade(x, z)) { n++; at ??= [Math.round(x), Math.round(z)]; } } } }
+  return { n, all, at }; });
+say(!blades.n, `grass blades on the strip's paving: ${blades.n} of ${blades.all} points ${blades.at || ''}`);
 // the stream channel: ride at it from the north bank, 24 places, straight and aslant; nobody may get down into it, and from where one stops one must be able to leave
 const stream = await p.evaluate(async () => { const { height, STREAM, streamZ } = await import('/src/terrain.js'), bike = __ride.bike; let deep = 0, stuck = 0, runs = 0;
   for (let x = 540; x <= 586; x += 2) for (const yaw of [180, 150]) { bike.place(x, 405, Math.PI - yaw * Math.PI / 180); const inp = { go: 1, turn: 0, brake: false, sprint: true, movers: [] }; for (let k = 0; k < 300; k++) bike.update(1 / 30, inp, () => {});

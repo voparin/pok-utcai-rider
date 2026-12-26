@@ -35,6 +35,9 @@ for (const q of allow) for (const v of q) if (v[0] > 520 && v[0] < 600 && v[1] >
 // (cut into short pieces that overlap by a metre: stamping one long outline cost seconds at every start)
 const bare = []; for (let z = -800; z < 520; z += 20) bare.push(band(z - 1, z + 21, 22, v => shoreX(v) - 18, v => shoreX(v) + 60)); // the concrete lining of the stream channel (src/terrain.js STREAM): no grass through it
 { const S = [[458.5, 409.7], [583.5, 424.5], [649.6, 444.5]], zc = lin(S.map(([x, z]) => [z, x])), l = [], r = []; for (let x = 524; x <= 626; x += 6) { l.push([x, r1(zc(x) - 6.6)]); r.push([x, r1(zc(x) + 6.6)]); } bare.push([...l, ...r.reverse()]); }
+// grass grows only where the photos show grass: not on the measured ways, the paved and sanded places, or the trodden ground round the kiosks
+for (const w of WAYS) bare.push([...w.s.map(q => [r1(q[1] - .35), q[0]]), ...w.s.map(q => [r1(q[2] + .35), q[0]]).reverse()]);
+bare.push([[764, -563], [781, -559.5], [781, -551.5], [764, -551]], [[746.8, -562], [759, -562], [759, -553], [746.8, -553]], [[752.4, -537], [761.5, -535], [761.5, -529.5], [752.4, -529.5]], [[739, -581], [764.5, -581], [764.5, -550], [739, -550]]);
 const clear = [band(-640, 460, 20, z => promX(z) - 22, z => shoreX(z) + 40)];
 // the houses: map outlines (the closing point dropped, turning so that outside is to the right of each edge) with the readings of part-read.mjs
 const houses = HOUSES.map(q => { const e = W.find(w => w.id === q.id); if (!e) throw new Error('no way ' + q.id); let p = way(e).slice(0, -1); if (q.move) p = p.map((v, i) => q.move[i] || v); return { ...q, p }; });
