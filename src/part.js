@@ -371,7 +371,7 @@ function lane(scene) {
     Q(R, [X - .3, 2.15, P1 + .4], [E + .3, 2.15, P1 + .4], [E - 1, 3.2, (P0 + P1) / 2], [X + 1, 3.2, (P0 + P1) / 2]); Q(R, [X - .3, 2.15, P0 + .4], [E + .3, 2.15, P0 + .4], [E - 1, 3.2, (P0 + P1) / 2], [X + 1, 3.2, (P0 + P1) / 2]); Q(R, [X - .3, 2.15, P0 + .4], [X - .3, 2.15, P1 + .4], [X + 1, 3.2, (P0 + P1) / 2]); Q(R, [E + .3, 2.15, P0 + .4], [E + .3, 2.15, P1 + .4], [E - 1, 3.2, (P0 + P1) / 2]);
     sign(1.5, .34, ['JANCSI'], '#1f4a34', '#eef2e8', X - .28, y0 + 2.5, -175.9, -Math.PI / 2); block([X + .2, za], [X + .2, zb], .3); block([E - .2, za], [E - .2, zb], .3); }
   // the yellow and red chevron, the white arrow board of the kiosk, the tall notice board on the lawn
-  cyl(.03, .03, .7, 711.4, 0, -185.2, '#8d9094'); box(.05, .62, .48, 711.4, .95, -185.2, '#d8e020'); for (const s of [-1, 1]) G.push(paint(new T.BoxGeometry(.02, .36, .12).rotateX(s * .7), '#c02c20').translate(711.37, at(711.4, -185.2, .95 + s * .12), -185.2));
+  cyl(.03, .03, .7, 711.4, 0, -185.2, '#8d9094'); box(.05, .62, .48, 711.4, .95, -185.2, '#d8e020'); for (const s of [-1, 1]) G.push(paint(new T.BoxGeometry(.02, .36, .12).rotateX(-s * .7), '#c02c20').translate(711.37, at(711.4, -185.2, .95 + s * .12), -185.2));
   
   for (const x of [706.15, 707.05]) cyl(.05, .05, 2.35, x, 0, -185.8, '#3a2a20'); box(.95, 1.25, .08, 706.6, 1.6, -185.8, '#4a3428'); box(.8, 1.05, .1, 706.6, 1.6, -185.8, '#cfc8b4'); block([706.15, -185.8], [707.05, -185.8], .2);
   // the white wall below the turquoise villa with its row of clipped shrubs, the shrub beds round the flagpole, closed parasols before the blocks
