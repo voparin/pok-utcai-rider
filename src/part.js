@@ -132,8 +132,9 @@ function hekk(scene) {
 }
 function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
-  const sand = over(grain('#b5a283', ['#a08d6e', '#c4b394', '#8c7a60', '#cfc1a4'], 2600, 11));
-  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) ribbon(scene, z0, z1, 1, [11.5, 9, 7, 5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3);
+  // the bank as photographed (762,-618; 765,-598): trodden earth with leaves and tufts on the upper slope, warm sand below
+  const sand = leafy(over(grain('#b89a70', ['#a2845c', '#c8ae84', '#8d7350', '#d6c098'], 2600, 11)), .3), soil = leafy(over(grain('#6d5a3e', ['#5a4a32', '#80694a', '#4a3c28', '#6b6b34', '#77702f', '#94764c'], 3600, 17, 3)), 1);
+  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) { ribbon(scene, z0, z1, 1, [11.5, 9, 7, 5].map(at), soil, .02, 3); ribbon(scene, z0, z1, 1, [5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3); } // not across the stream's mouth
   // water: a level sheet with two drifting ripple fields; the far bank is out of reach of the map
   const u = { tm: wind, nz: { value: noise } };
   const water = new T.MeshStandardMaterial({ color: '#66747a', roughness: .14, metalness: .55, envMapIntensity: 1.1 }); water.defines = { NO_TERRAIN: '', NO_SNOW: '' };
