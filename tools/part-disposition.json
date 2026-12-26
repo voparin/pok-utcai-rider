@@ -1259,6 +1259,181 @@
 "z": -135.92,
 "result": "rejected",
 "note": "stem of a shrub or tree of the thicket"
+},
+{
+"id": "pole-180",
+"x": 712.89,
+"z": -117.38,
+"result": "built",
+"note": "1.5 m from the thing built"
+},
+{
+"id": "pole-181",
+"x": 711.84,
+"z": -115.77,
+"result": "built",
+"note": "0.4 m from the thing built"
+},
+{
+"id": "pole-182",
+"x": 705.07,
+"z": -108.11,
+"result": "rejected",
+"note": "the lawn and the blocks behind a thicket; the upright on the crop is a shrub stem"
+},
+{
+"id": "pole-183",
+"x": 698.46,
+"z": -99.23,
+"result": "built",
+"note": "0.0 m from the thing built"
+},
+{
+"id": "pole-184",
+"x": 708.68,
+"z": -87.98,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "bench-185",
+"x": 700.33,
+"z": -85.36,
+"result": "built",
+"note": "1.2 m from the thing built"
+},
+{
+"id": "pole-186",
+"x": 709.89,
+"z": -85.03,
+"result": "rejected",
+"note": "bare stems of the thicket; the pole of the bank stands 3 m away (built)"
+},
+{
+"id": "pole-187",
+"x": 694.02,
+"z": -70.54,
+"result": "rejected",
+"note": "the pole at the yard wall (built at 691.9,-68.1) seen again, ranged 3 m short"
+},
+{
+"id": "pole-188",
+"x": 691.83,
+"z": -67.77,
+"result": "built",
+"note": "0.3 m from the thing built"
+},
+{
+"id": "pole-189",
+"x": 691.44,
+"z": -66.7,
+"result": "built",
+"note": "1.5 m from the thing built"
+},
+{
+"id": "box-190",
+"x": 706.06,
+"z": -63.91,
+"result": "built",
+"note": "0.8 m from the thing built"
+},
+{
+"id": "bin-191",
+"x": 705.59,
+"z": -63.62,
+"result": "built",
+"note": "0.3 m from the thing built"
+},
+{
+"id": "pole-192",
+"x": 705.64,
+"z": -63.03,
+"result": "built",
+"note": "0.2 m from the thing built"
+},
+{
+"id": "pole-193",
+"x": 708.11,
+"z": -62.98,
+"result": "rejected",
+"note": "the pole at the slipway seen again, ranged 2 m long"
+},
+{
+"id": "hydrant-194",
+"x": 708.36,
+"z": -62.7,
+"result": "built",
+"note": "0.0 m from the thing built"
+},
+{
+"id": "pole-195",
+"x": 706.1,
+"z": -60.78,
+"result": "rejected",
+"note": "the same slipway pole, ranged 2 m long"
+},
+{
+"id": "pole-196",
+"x": 707.72,
+"z": -60.23,
+"result": "rejected",
+"note": "the same slipway pole, a third time"
+},
+{
+"id": "pole-197",
+"x": 702.84,
+"z": -60.11,
+"result": "rejected",
+"note": "gravel of the walk at the spot; the ray runs on to the slipway pole"
+},
+{
+"id": "pole-198",
+"x": 703.93,
+"z": -59.68,
+"result": "rejected",
+"note": "gravel of the walk at the spot; no pole on the crop"
+},
+{
+"id": "bin-199",
+"x": 691.08,
+"z": -51.7,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "pole-200",
+"x": 700.44,
+"z": -41.62,
+"result": "rejected",
+"note": "the camera mast (built 2.6 m on) seen from the side"
+},
+{
+"id": "pole-201",
+"x": 702.24,
+"z": -39.82,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "sign-202",
+"x": 702.41,
+"z": -39.7,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "sign-203",
+"x": 702.87,
+"z": -36.82,
+"result": "built",
+"note": "0.5 m from the thing built"
+},
+{
+"id": "pole-204",
+"x": 702.24,
+"z": -36.7,
+"result": "built",
+"note": "0.2 m from the thing built"
 }
 ],
 "lines": [
@@ -1876,6 +2051,481 @@
 "x": 694.8,
 "z": -134.3,
 "result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "t",
+"x": 725.9,
+"z": -123.9,
+"result": "removed: crop 11-04: a yellow shrub and a willow further out, no trunk at the foot"
+},
+{
+"kind": "t",
+"x": 721.5,
+"z": -107.1,
+"result": "removed: its panorama (11-13) shows a garden that is not at this place; the trunks there are now the measured p104 and p113"
+},
+{
+"kind": "t",
+"x": 715.5,
+"z": -79.1,
+"result": "removed: crop 12-08: bare shrubs and the river, no trunk"
+},
+{
+"kind": "t",
+"x": 700.5,
+"z": -79.8,
+"result": "removed: crop 11-17: open lawn and bench set before the white house, no tree"
+},
+{
+"kind": "t",
+"x": 713.9,
+"z": -32.5,
+"result": "removed: crop 12-08: the trunks seen there are the measured p34 group"
+},
+{
+"kind": "t",
+"x": 710.9,
+"z": -30.5,
+"result": "removed: crop 11-13: same trunk as p34c"
+},
+{
+"kind": "bs",
+"x": 729.5,
+"z": -115.5,
+"result": "removed: its panorama (11-13) shows a garden that is not at this place; the bank there is willow (p113)"
+},
+{
+"kind": "bs",
+"x": 723.9,
+"z": -111.7,
+"result": "removed: its panorama (11-13) shows a garden that is not at this place"
+},
+{
+"kind": "bs",
+"x": 712.1,
+"z": -107.1,
+"result": "removed: thicket seen, replaced by measured shrubs (part-shapes.txt, views 708,-103 and 709,-114)"
+},
+{
+"kind": "bs",
+"x": 718.5,
+"z": -100.1,
+"result": "removed: crop 11-13 shows a leafy bank and a slip that do not match 12-08; measured shrubs stand there"
+},
+{
+"kind": "bs",
+"x": 719.4,
+"z": -93.6,
+"result": "removed: thicket seen, replaced by measured shrubs (view 705.6,-86.6)"
+},
+{
+"kind": "bs",
+"x": 717.9,
+"z": -86.5,
+"result": "removed: thicket seen, replaced by measured shrubs (view 705.6,-86.6)"
+},
+{
+"kind": "bs",
+"x": 714.3,
+"z": -84.7,
+"result": "removed: thicket seen, replaced by measured shrubs (view 704.5,-82)"
+},
+{
+"kind": "bs",
+"x": 722.4,
+"z": -78.2,
+"result": "removed: crop 12-08: low thicket at the water, covered by the measured shrubs of view 704.5,-82"
+},
+{
+"kind": "n",
+"x": 706.9,
+"z": -68.0,
+"result": "removed: crop 10-13: bare gravel and grass, no notice"
+},
+{
+"kind": "p",
+"x": 697.2,
+"z": -72.6,
+"result": "removed: not a birch: a dark pollarded trunk, built from its measured shape p72"
+},
+{
+"kind": "n",
+"x": 691.0,
+"z": -51.7,
+"result": "removed: no bin on either picture of the line count"
+}
+],
+"lines2": [
+{
+"n": 0,
+"what": "white bar house",
+"x": 695.6,
+"z": -90.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 1,
+"what": "house north side door",
+"x": 692.0,
+"z": -95.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 2,
+"what": "beer bench at house",
+"x": 697.6,
+"z": -85.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 3,
+"what": "beer set A",
+"x": 700.9,
+"z": -84.3,
+"result": "confirmed on both pictures"
+},
+{
+"n": 4,
+"what": "beer set B",
+"x": 700.3,
+"z": -88.3,
+"result": "confirmed on both pictures"
+},
+{
+"n": 5,
+"what": "beer set C",
+"x": 699.4,
+"z": -93.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 6,
+"what": "beer set D",
+"x": 699.6,
+"z": -98.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 7,
+"what": "low shrubs on walk edge",
+"x": 703.1,
+"z": -88.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 8,
+"what": "tall bush",
+"x": 703.1,
+"z": -86.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 9,
+"what": "pole thicket N",
+"x": 712.2,
+"z": -116.0,
+"result": "confirmed on both pictures; a lamp on the pole, added"
+},
+{
+"n": 10,
+"what": "pole thicket S",
+"x": 708.6,
+"z": -88.0,
+"result": "confirmed on both pictures; a lamp on the pole, added"
+},
+{
+"n": 11,
+"what": "pole in beer garden",
+"x": 698.5,
+"z": -99.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 12,
+"what": "pole slipway",
+"x": 705.8,
+"z": -63.1,
+"result": "confirmed on both pictures"
+},
+{
+"n": 13,
+"what": "pole signpost",
+"x": 702.4,
+"z": -36.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 14,
+"what": "yellow notice",
+"x": 705.7,
+"z": -63.1,
+"result": "confirmed on both pictures"
+},
+{
+"n": 15,
+"what": "green bin slipway",
+"x": 705.3,
+"z": -63.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 16,
+"what": "red hydrant",
+"x": 708.4,
+"z": -62.7,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 17,
+"what": "camera mast",
+"x": 702.3,
+"z": -39.8,
+"result": "confirmed on both pictures"
+},
+{
+"n": 18,
+"what": "concrete cabinet",
+"x": 702.3,
+"z": -36.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 19,
+"what": "EVINRUDE banner S",
+"x": 695.4,
+"z": -81.3,
+"result": "confirmed on both pictures"
+},
+{
+"n": 20,
+"what": "KIRALY banner",
+"x": 693.7,
+"z": -73.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 21,
+"what": "maroon board",
+"x": 692.2,
+"z": -70.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 22,
+"what": "white board javitas",
+"x": 691.0,
+"z": -65.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 23,
+"what": "white board bolt",
+"x": 690.4,
+"z": -62.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 24,
+"what": "white container office",
+"x": 688.0,
+"z": -76.4,
+"result": "confirmed on both pictures"
+},
+{
+"n": 25,
+"what": "cruiser S",
+"x": 683.8,
+"z": -49.5,
+"result": "confirmed on both pictures"
+},
+{
+"n": 26,
+"what": "cruiser N",
+"x": 685.6,
+"z": -57.6,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 27,
+"what": "yard gate",
+"x": 689.3,
+"z": -55.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 28,
+"what": "salmon wall",
+"x": 689.4,
+"z": -63.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 29,
+"what": "dark conifer",
+"x": 687.0,
+"z": -44.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 30,
+"what": "paving path on lawn",
+"x": 702.0,
+"z": -111.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 31,
+"what": "sand court",
+"x": 694.0,
+"z": -124.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 32,
+"what": "pebble ground",
+"x": 700.0,
+"z": -90.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 33,
+"what": "concrete at gate",
+"x": 694.0,
+"z": -55.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 34,
+"what": "thing bs (one photo)",
+"x": 703.8,
+"z": -123.8,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 35,
+"what": "thing bs (one photo)",
+"x": 706.3,
+"z": -117.7,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 36,
+"what": "thing lg (one photo)",
+"x": 711.3,
+"z": -101.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 37,
+"what": "thing bs (one photo)",
+"x": 711.6,
+"z": -85.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 38,
+"what": "thing u (crossed)",
+"x": 691.9,
+"z": -68.1,
+"result": "confirmed on both pictures"
+},
+{
+"n": 39,
+"what": "thing n (crossed)",
+"x": 691.0,
+"z": -51.7,
+"result": "on neither picture: removed"
+},
+{
+"n": 40,
+"what": "thing bs (none)",
+"x": 717.4,
+"z": -65.9,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 41,
+"what": "thing t (crossed)",
+"x": 716.22,
+"z": -126.85,
+"result": "confirmed on both pictures"
+},
+{
+"n": 42,
+"what": "thing t (crossed)",
+"x": 712.93,
+"z": -40.61,
+"result": "confirmed on both pictures"
+},
+{
+"n": 43,
+"what": "thing t (crossed)",
+"x": 712.37,
+"z": -38.47,
+"result": "confirmed on both pictures"
+},
+{
+"n": 44,
+"what": "thing t (crossed)",
+"x": 709.02,
+"z": -32.84,
+"result": "confirmed on both pictures"
+},
+{
+"n": 45,
+"what": "thing t (crossed)",
+"x": 718.95,
+"z": -113.8,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 46,
+"what": "thing t (crossed)",
+"x": 719.56,
+"z": -102.99,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 47,
+"what": "thing t (crossed)",
+"x": 706.29,
+"z": -114.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 48,
+"what": "thing t (crossed)",
+"x": 698.06,
+"z": -72.65,
+"result": "confirmed on both pictures"
+},
+{
+"n": 49,
+"what": "thing t (crossed)",
+"x": 717.84,
+"z": -103.83,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 50,
+"what": "thing t (crossed)",
+"x": 717.21,
+"z": -104.38,
+"result": "confirmed on one picture; the other shows leaves, a nearer thing or nothing clear"
+},
+{
+"n": 51,
+"what": "thing c (crossed)",
+"x": 687.0,
+"z": -41.3,
+"result": "confirmed on both pictures"
+},
+{
+"n": 52,
+"what": "thing c (crossed)",
+"x": 687.0,
+"z": -46.7,
+"result": "confirmed on both pictures"
 }
 ]
 }
