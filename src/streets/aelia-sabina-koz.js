@@ -90,11 +90,9 @@ export default () => ({
       const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(V, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(V.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I); const m = new T.Mesh(G, mat); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); };
     const ground = (r, g, b, k = 1) => new T.MeshStandardMaterial({ map: photo.pebble, color: new T.Color(r, g, b), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 * k, polygonOffsetUnits: -4 * k });
 
-    // ================= the verges: trodden earth with fallen leaves, the leaves along the walls
+    // ================= the verges: trodden earth (the fallen leaves are the season's own, src/season.js)
     const EARTH = ground(.62, .52, .4);
     sheet(466, 553, zn, north, EARTH); sheet(571, 685, zn, north, EARTH); sheet(465.5, 685, south, zs, EARTH);
-    for (const [f, d, a, b, n] of [[zn, .7, 466, 553, 1100], [zn, .7, 571, 685, 1500], [zs, -.6, 466, 685, 2600]]) { const G = []; for (let i = 0; i < n; i++) { const x = a + hash(i + d * 100 + a) * (b - a), z = f(x) + d * (.3 + 1.6 * hash(i + 7 + a) * hash(i + 13)), s = .07 + .08 * hash(i + 3), t = hash(i + 5) * 6.3, g = height(x, z), y = g + .016 + hash(i) * .008;
-        face([[x + Math.cos(t) * s, y, z + Math.sin(t) * s], [x - Math.sin(t) * s * .6, y, z + Math.cos(t) * s * .6], [x - Math.cos(t) * s, y, z - Math.sin(t) * s], [x + Math.sin(t) * s * .6, y, z - Math.cos(t) * s * .6]], ['#9a7a44', '#86632f', '#a8904e', '#6e5530'][i % 4]); } }
     // the row of granite setts between the lane and the north verge (x 466-553)
     for (let x = 466, i = 0; x < 553; x += .24, i++) { if ([[486.6, 491.8], [507.6, 511.8], [525.4, 529.2], [478.8, 481.4]].some(([a, b]) => x > a && x < b)) continue; block(x, north(x) - .07, -.04, .19, .1 + hash(i) * .03, .13, ['#8d8a82', '#7d7b75', '#99948a'][i % 3], rot([x, north(x)], [x + 1, north(x + 1)])); }
 
