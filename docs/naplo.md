@@ -579,3 +579,17 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - **Tájolás**: az irányjelző nyíl tükörképben állt, javítva. A 710,-174-es (11-17-i) panoráma tájolása kb. 90°-kal el van fordulva; az ottani páros képek nem hasonlíthatók.
 - **Tesztek** az utolsó forrásmódosítás után: part, physical (0 hiba), startup (100 ms fölött 0 képkocka), doors (317 ajtó, 0 elzárt), steer, outside, tracks, orbit rendben. Az őszi és téli páros lapok a nyíl javítása előtt készültek, a folyó felőli őszi lap (-227 … -179) utána újra.
 
+
+### 61. folytatás: a sörkert, a jachtszerviz udvara és a sólya, z -130 … -30 (2026-12-26)
+- **Maradékok**: a boróka, a cserjeágy, a gallyrakás és a ládák növényei lombot kaptak pöttyfelhő helyett. A villa (708,-186): a tető szürke, a veranda fölötti kis faragott oromzat a fotón türkiz, mindkettő így.
+- **Épületek**: a fehér büféház sötét cseréptetővel, kereszttetős oromzattal, két fekete keretes redőnnyel (a térkép 340892431 alaprajzán; a homlokzat két panorámáról, ±0,5 m); emeletes fehér irodakonténer a fal mögött.
+- **Udvar**: a lazac színű fal 1,36 m (1,75 helyett), a zöld kapu a falban a betonbehajtó fölött (eddig 2 m-rel mögötte állt, a fal elzárta), transzparensek és táblák feliratokkal, két fehér hajó állványon, két sötét tuja.
+- **Egyebek**: öt sörpad-garnitúra a fehér kavicson (a zöld parkpadok helyén), a sétány menti alacsony bokrok, faoszlopok vezetékkel (kettőn lámpa), sárga tiltótábla, kuka, fehér oszlopka, piros tűzcsap, kamerás árboc napelemmel, táblás oszlop („MAK SZERVIZ”, „Csillag Öböl 300 méter”, házirend), betonlapos ösvény a gyepen, homokpálya, avar.
+- **Fák**: 10 törzs alakja és 17 bokor panorámákról (`tools/part-shapes.txt`), ±2 m.
+- **Járhatóság**: a sétány keresztben vízszintes z -420 … -30 között (eddig -130-ig).
+- **Jelöltek** (z -130 … -30): 25; 16 beépített dologhoz esik, 9 elvetve, mind saját indokkal (`tools/part-disposition.json`).
+- **„none” tárgyak**: 16; 15 törölve, 1 megtartva (bokor, 717,-66); ezen felül törölve egy téves nyírfa (valójában visszanyesett sötét törzs, alakkal beépítve), a kapu melletti kuka és a megkettőzött oszlopok.
+- **Sorszámlálás** (`lines2`): 53 sor két panorámáról: 43 mindkét képen rendben, 9 csak egyiken, 1 törölve (kuka). Lámpa a két bozótbeli oszlopon: innen derült ki, beépítve.
+- **Utolsó javítások**: a konténer a térkép 340892450 épületének alaprajzára került (a térképi nyeregtetős doboz helyett); a falnál a betonoszlop helyett faoszlop; a kaputól északra támasztott lámpás faoszlop és transzparens; a betonrámpa szélesebb; a tuják alja kitöltve.
+- **Tesztek** az utolsó forrásmódosítás után: part, physical (0 hiba), bank (minden utca nyitva, 48/48 hely a vízig), startup (100 ms fölött 0), doors (317 ajtó, 0 elzárt), steer, outside, tracks, orbit rendben. Az őszi és téli páros lapok (9 hely, mindkét irány) a végső forrásból készültek, mind megnézve.
+- **Gyenge**: a fal mögötti konténer és hajók helye egy-egy képről, ±3 m; a transzparensek rajza csak felirat; a feliratok egy része olvashatatlan, a tartalmuk rövidítve; a ház a fotón krémszínűbb; a gyep ősszel zöldebb a fotónál; a sólya lejtése a sétányról alig látszik (a part éle takarja); a parti bozót szabályos vesszőcsokrokból áll, ritkább a fotónál; a kapu a legfrissebb képek szerint zárva (10-27-én nyitva volt).

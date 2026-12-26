@@ -30,7 +30,7 @@ export const shoreDist = (x, z) => shoreX(z) - x;
 // The walk is level across. Where it runs less than 20 m from the water the bank's slope is squeezed into what is left east of it (2.2 m from its middle); without this the
 // walk lay on a 15 degree slope at z -340 .. -230 (the game looked down its own path at the trunks of -329).
 const WK = PART.prom.reduce((a, p) => (a.length && p[1] <= a[a.length - 1][1] || a.push(p), a), []), walkX = z => { let x = WK[0][0]; for (let i = 1; i < WK.length; i++) x += (WK[i][0] - WK[i - 1][0]) * cl((z - WK[i - 1][1]) / (WK[i][1] - WK[i - 1][1]), 0, 1); return x; };
-const SQ = [-440, -420, -134, -116];   // only here so far: north of -600 and south of 75 the walk still tilts (docs/hianyzik.md), where the mesh cannot follow the new crest
+const SQ = [-440, -420, -30, -12];   // only here so far: north of -600 and south of 75 the walk still tilts (docs/hianyzik.md), where the mesh cannot follow the new crest
 const TER = [-268, -262, -214, -178], TER_X = 735.9;   // the beer garden's terrace is level out to its fence (728.8,-254 looking east)
 const squeeze = (d, z) => { const on = ss(SQ[0], SQ[1], z) * (1 - ss(SQ[2], SQ[3], z)), Ws = 20 + (Math.max(8, shoreX(z) - walkX(z) - 3) - 20) * on, W = Ws + (Math.max(8, shoreX(z) - TER_X) - Ws) * ss(TER[0], TER[1], z) * (1 - ss(TER[2], TER[3], z)); if (d <= 0 || W >= 20) return d; const k = 20 / W, t = cl((d - W + 1.5) / 3, 0, 1); return Math.min(d, W + 1.5) * k - 1.5 * k * t * t; };   // the crest is rounded over 3 m: the mesh cannot follow a kink that runs across its columns
 const bank = (x, z, s) => { if (x <= 505) return s; const d = shoreX(z) - x, w = ss(505, 575, x) * (1 - ss(75, 130, d)); return s + (prof(squeeze(d, z), z) - s) * w; };

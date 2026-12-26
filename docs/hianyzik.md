@@ -340,3 +340,15 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Parti bozót -140 … -130: a vesszős bokrok ritkábbak a fotónál; uszadék rönk (kb. 718,-127)
 - [ ] Ősszel a gyep zöldebb a fotónál: a decemberi képeken barna avar borítja
 - [ ] A Nánási út keleti oldala és a partra vezető utcák (Rozgonyi Piroska, Monostori, Kadosa kelet, Aelia Sabina köz, Marcus Aurelius köz, Nánási köz): a házak térképi dobozok, tárgy, kerítés, fa alig van; fotó: photos/cross
+
+### z -130 … -30 (2026-12-26)
+- [ ] Jachtszerviz udvara (x 665…690, z -84…-30): a hajók többsége állványon, az A-keretes hajódaru (kb. 681,-62), a hullámlemez tetős műhely és a sötét épület a konténer mögött, parkoló autók, a fal mögötti jegenyék
+- [ ] Transzparensek és táblák képei (hajórajz, logók, kisbetűs szöveg), a falon a festések és a málló vakolat
+- [ ] Zöld kuka a kapu mellett (11-17-i panoráma, kb. 692,-57); a helye nem mérhető, nincs beépítve
+- [ ] Sörkert: hősugárzók (magas gombák), a kis piros tábla az ösvény végén (kb. 697,-97), a további garnitúrák a ház északi oldalán, a száraz gazos ágyás (z -102…-96)
+- [ ] A ház mögötti borostyános jegenye és a sűrű fenyősor (kb. 678…690, -100…-85); az ösvény kavicson át a lépcső felé
+- [ ] Borostyános törzscsonk (kb. 700,-103); uszadék és kidőlt törzsek a parti bozótban
+- [ ] A gyep hátsó kerítése betonoszlopokkal és a piros napernyő (z -130…-118)
+- [ ] A sólya sínei és törésvonalai, a stég korlátja és a kikötött tárgyak
+- [ ] A sólya lejtése a víz felé (700…728, -62…-46): a fotón a sétányról végig látszik a betonrámpa a stégig, a játékban a part éle takarja
+- [ ] A kaputól északra lévő transzparens rajza (688, -38): csak a felirat van meg, az is hozzávetőleges

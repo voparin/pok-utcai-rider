@@ -60,7 +60,7 @@ say(!blades.n, `grass blades on the strip's paving: ${blades.n} of ${blades.all}
 // the stream channel: ride at it from the north bank, 24 places, straight and aslant; nobody may get down into it, and from where one stops one must be able to leave
 // the walk is level: at its middle and 1.5 m to either side the ground stands at the promenade's level (the slipway, z -485 .. -425, falls from the walk's edge on purpose)
 const level = await p.evaluate(async () => { const { height, PART_LEVEL } = await import('/src/terrain.js'), P = (await (await fetch('/src/part.json?import')).text(), (await import('/src/part.json?import')).default).prom; let n = 0, bad = 0, worst = 0, at = '';
-  for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (b[1] < a[1]) continue; for (let t = 0; t < L; t += 2) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (z < -420 || z > -130) continue;   // the range where src/terrain.js levels it (SQ)
+  for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (b[1] < a[1]) continue; for (let t = 0; t < L; t += 2) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (z < -420 || z > -30) continue;   // the range where src/terrain.js levels it (SQ)
     for (const d of [-1.5, 0, 1.5]) { const e = Math.abs(height(x + d, z) - PART_LEVEL); n++; if (e > .15) bad++; if (e > worst) { worst = e; at = `${Math.round(x)},${Math.round(z)}`; } } } }
   return { n, bad, worst: +worst.toFixed(2), at }; });
 say(!level.bad, `the walk is level: ${level.bad} of ${level.n} points more than 15 cm off, worst ${level.worst} m at ${level.at}`);

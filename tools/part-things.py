@@ -189,12 +189,24 @@ out = [e for e in out if not any(e['k'] == k and math.hypot(e['x'] - x, e['z'] -
 # z -230 .. -130 (docs/naplo.md 61): each old mark of one photo from far away looked at on a crop of its own; lamps, the terrace rail and the flagpoles as the near panoramas show them
 def near_(e, k, x, z, r=1.0): return e['k'] == k and math.hypot(e['x'] - x, e['z'] - z) < r
 NOT_THERE = [('um', 704.9, -211.3), ('t', 732.0, -208.9), ('fp', 733.5, -191.8), ('l', 708.9, -195.3), ('u', 714.0, -190.2), ('u', 716.4, -148.6), ('bs', 699.7, -152.0), ('fp', 694.7, -163.7), ('fp', 697.3, -163.4), ('fp', 699.9, -163.3),
-             ('fp', 702.1, -163.2), ('t', 714.0, -161.1), ('fp', 697.2, -150.8), ('fp', 699.2, -149.9), ('n', 726.2, -148.8), ('t', 694.5, -143.1), ('bs', 694.8, -134.3)]
+             ('fp', 702.1, -163.2), ('t', 714.0, -161.1), ('fp', 697.2, -150.8), ('fp', 699.2, -149.9), ('n', 726.2, -148.8), ('t', 694.5, -143.1), ('bs', 694.8, -134.3),
+             # z -130..-30: no crop shows them (tools/part-disposition.json 'removed'); the thickets between -115 and -75 are now drawn from the measured shrubs
+             ('t', 725.9, -123.9), ('t', 721.5, -107.1), ('t', 715.5, -79.1), ('t', 700.5, -79.8), ('t', 713.9, -32.5), ('t', 710.9, -30.5), ('bs', 729.5, -115.5), ('bs', 723.9, -111.7), ('bs', 712.1, -107.1),
+             ('bs', 718.5, -100.1), ('bs', 719.4, -93.6), ('bs', 717.9, -86.5), ('bs', 714.3, -84.7), ('bs', 722.4, -78.2), ('n', 706.9, -68.0), ('p', 697.2, -72.6),
+             # replaced by what stands there (src/part.js lane()): the green park benches are beer sets; the pole, bin and hydrant at the slipway measured again
+             ('b', 700.8, -93.0), ('b', 700.2, -96.1), ('b', 701.0, -87.8), ('u', 717.3, -112.8), ('u', 707.5, -60.2), ('n', 707.0, -61.6), ('x', 712.3, -59.4), ('u', 691.9, -68.1), ('n', 691.0, -51.7), ('bs', 703.5, -89.5), ('bs', 703.3, -85.5), ('u', 703.6, -38.6)]
 out = [e for e in out if not any(near_(e, *g) for g in NOT_THERE) and not (e['k'] == 'l' and -232 < e['z'] < -200 and e['x'] > 725)]
 lines = [l for l in lines if not (l['k'] == 'R' and all(-232 < q[1] < -205 and q[0] > 725 for q in l['p']))]
 for x, z in [(730.6, -228.0), (732.5, -226.9), (733.6, -224.9), (734.4, -223.0), (734.4, -219.3), (730.4, -210.7)]: seen('l', x, z, 270, [('24257267', round(math.degrees(math.atan2(x - 727.6, -227.1 - z)) % 360, 1))])
 for x, z, pid, cx, cz in [(725.3, -208.9, '14761418', 724.8, -212.1), (732.5, -233.4, '24257267', 727.6, -227.1)]: seen('u', x, z, 0, [(pid, round(math.degrees(math.atan2(x - cx, cz - z)) % 360, 1))])
 seen('k', 732.8, -229.6, 270, [('24257267', 62.0)]); seen('tc', 679.6, -136.4, 0, [('11680181', 262.0), ('16689051', 249.0)], h=12)
+for x, z, az in [(687.0, -41.3, 240.0), (687.0, -46.7, 262.0)]: seen('c', x, z, 0, [('18413801', az)])   # the two dark conifers behind the yard's wall (699.5,-48.5 az 252)
+# the yard's gate stands in the wall itself, over the driveway (699.9,-54.8 az 270: opening from az 252 to 288, 10 m off); the wall was marked straight across it
+lines = [l for l in lines if not (l['k'] == 'G' and -62 < l['p'][0][1] < -50 and 685 < l['p'][0][0] < 690)]
+for l in [l for l in lines if l['k'] == 'W' and l.get('from') == '14482440']:
+    lines.remove(l); lines += [{'k': 'W', 'p': [[688.6, -49.6], [688.9, -51.6]]}, {'k': 'G', 'p': [[688.9, -51.6], [689.6, -58.8]]}, {'k': 'W', 'p': [[689.6, -58.8]] + l['p'][2:]}]
+for l in lines:   # the yacht yard's wall is lower than the one south of the stream: top at 1.35 m (702.8,-72.4 az 268)
+    if l['k'] == 'W' and all(-90 < q[1] < -20 for q in l['p']): l['k'] = 'Y'
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
 import collections
 c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')

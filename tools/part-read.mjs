@@ -54,7 +54,7 @@ export const HOUSES = [
   ...[340892435, 340892430].map(id => ({ id, h: 2.85, roof: 'flat', wall: WHITE, rc: '#4b4642', d: [0, 1, 2, 3].flatMap(e => [[e, 0, 9.2, 0, .45, '#a8342c'], [e, 1.2, 2.3, 0, 2.2, '#a8342c'], [e, 5.6, 6.7, 0, 2.2, '#a8342c']]) })), // white kiosks, red doors and plinth (723,-240)
   { id: 333248209, h: 2.7, roof: 'gable', top: 4.3, wall: '#3a261d', rc: '#3b332f' },          // dark timber huts by the water (712,-230; 707,-198)
   { id: 333248206, h: 2.6, roof: 'gable', top: 4.1, wall: '#3a261d', rc: '#46342c' },
-  { id: 265940290, h: 6.2, roof: 'gable', top: 8.8, wall: '#d6d4cc', rc: '#6d6a66', gable: '#3d8a80', // BIBIC I boathouse (709,-186): white with teal timber balconies
+  { id: 265940290, h: 6.2, roof: 'gable', top: 8.8, wall: '#d6d4cc', rc: '#6d6a66', gable: '#7d7a75', // BIBIC I boathouse (709,-186): white with teal timber balconies
     d: [[3, 0, 19, 2.9, 3.25, '#3d8a80'], [3, 0, 19, 4.0, 4.12, '#3d8a80'], ...Array.from({ length: 6 }, (_, i) => [3, 1 + i * 3, 2.6 + i * 3, 3.25, 5.4, '#2d3a3e']), ...Array.from({ length: 7 }, (_, i) => [3, .15 + i * 3, .35 + i * 3, 3.25, 6.2, '#3d8a80']), ...Array.from({ length: 5 }, (_, i) => [3, 1 + i * 3.7, 2.4 + i * 3.7, .6, 2.2, '#4a4f52'])] },
   ...[[265940289, 15.6], [265940288, 16.6]].map(([id]) => ({ id, h: 12.2, roof: 'flat', wall: '#dedcd6', rc: '#6a6a68', // the white blocks behind (709,-148): dark brick ground floor, three floors with glass balconies
     d: [6, 7, 8].flatMap(e => [[e, 0, 30, 0, 3, '#4b362c'], ...[3, 6, 9].flatMap(y => [[e, .6, 3.6, y + .2, y + 2.4, '#3d4750'], [e, 4.6, 6, y + .2, y + 2.4, '#3d4750'], [e, 0, 30, y - .12, y + .08, '#b9b6ae']])]), balcony: [[6, 3], [6, 6], [6, 9], [7, 3], [7, 6], [7, 9]] })),
