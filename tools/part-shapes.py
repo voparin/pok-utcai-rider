@@ -56,6 +56,6 @@ for kind, (cx, cz, az, off, pano), (u, v, w, vt) in shrubs:
         if 1.6 + d * tf <= ground(X, Z): break
         d += .05
     h = d * (el(ray(u, vt, az)[1]) - tf)
-    sh_out.append({'k': kind, 'x': round(X, 2), 'z': round(Z, 2), 'w': round(min(4, w * d / math.hypot(F, u - 500, 375 - v)), 2), 'h': round(max(.5, min(4.5, h)), 2), 'pano': pano})
+    sh_out.append({'k': kind, 'x': round(X, 2), 'z': round(Z, 2), 'w': round(min(4, w * d / math.hypot(F, u - 500, 375 - v)), 2), 'h': round(max(.5, min(7 if kind == 'bare' else 4.5, h)), 2), 'pano': pano})
 json.dump(sh_out, open(ROOT + '/src/part-shrubs.json', 'w'), separators=(',', ':'))
 for q in sh_out: print(q['k'], q['x'], q['z'], 'w', q['w'], 'h', q['h'])

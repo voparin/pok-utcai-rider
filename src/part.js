@@ -48,7 +48,7 @@ function pavers() {
 const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks'], [726, 740.9, -431.5, -419.8, 'blocks'],
   [741.3, 745, -431, -391, 'earth'],                                                   // leaf-covered bare ground under the planes (744,-424; 746,-406)
   [739, 744, -391, -371, 'gravel'], [733, 744, -371, -345, 'earth'],                   // gravel beside the way, trodden earth under the willow (746,-383; 743,-357); the grass between stays
-  [720, 733, -345, -312, 'earth'], [733, 741.4, -345, -312, 'gravel'],                                                    // the worn yard before the Csonakhaz and the boathouse (742,-339; 742,-348 az 260)
+  [720, 733, -345, -322, 'earth'], [722.6, 737, -302, -282, 'earth'], [722.4, 733, -275, -258, 'earth'], [731, 735.6, -261.5, -236, 'gravel'], [715, 730, -256, -228, 'gravel'], [724, 732, -325, -303, 'gravel'], [733, 741.4, -345, -312, 'gravel'],                                                    // the worn yard before the Csonakhaz and the boathouse (742,-339; 742,-348 az 260)
   [722, 734, -376, -368, 'court'], [727, 735, -381.5, -377, 'asphalt']];                // the sand court and the grey decking before the restaurant (743,-367 az 270; 745,-376)
 // the ways as measured, each in its own surface
 function ways(scene) {
@@ -62,7 +62,7 @@ function ways(scene) {
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I);
     const m = new T.Mesh(g, M[k]); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); }
   for (const w of PART.ways) { const zs = w.s.map(q => q[0]), L = lin(w.s.map(q => [q[1], q[0]])), R = lin(w.s.map(q => [q[2], q[0]]));
-    ribbon(scene, zs[0], zs.at(-1), 1, Array.from({ length: 9 }, (_, i) => z => L(z) + (R(z) - L(z)) * i / 8) /* the way lies over the crest of the bank: a flat strip from edge to edge sank into it */, M[w.kind], w.side ? .037 : .043, w.kind === 'blocks' ? 1.6 : 2.5);
+    ribbon(scene, zs[0], zs.at(-1), 1, Array.from({ length: 9 }, (_, i) => z => L(z) + (R(z) - L(z)) * i / 8) /* the way lies over the crest of the bank: a flat strip from edge to edge sank into it */, M[w.kind], w.side ? .048 : .056, w.kind === 'blocks' ? 1.6 : 2.5);
     if (w.kerb) for (const E of [L, R]) { const g = []; for (let z = zs[0]; z < zs.at(-1); z += 1) { const a = E(z), b = E(Math.min(zs.at(-1), z + 1)), l = Math.min(1, zs.at(-1) - z), x = (a + b) / 2, q = new T.BoxGeometry(.14, .1, Math.hypot(b - a, l)).rotateY(Math.atan2(b - a, l)).translate(x, drawn(x, z + l / 2) - height(x, z + l / 2) + .05, z + l / 2); g.push(q); }
       const m = new T.Mesh(mergeGeometries(g), kerb); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); } }
 }
@@ -219,6 +219,46 @@ function terraces(scene) {
   box(.75, 1.75, .45, 750.1, .9, -419.6, '#eeece6', -.7); box(.62, 1.1, .02, 749.92, 1.0, -419.8, '#2d4a72', -.7); addObstacle(750.1, -419.6, .45, 'wall');
   // the white notice on the leaning tree at the water and on the trunk by the walk
   box(.3, .2, .03, 750.3, 1.15, -434.3, '#f4f4f0', -1.1);
+  // ---- z -330 .. -230 (docs/naplo.md 61): read on the panoramas of 8 and 4 December every 8 m, both sides
+  // the boathouse restaurant behind its wall: open wooden terrace below, the storey hung with cream canvas above, the gable with its lettering behind (738.6,-310.2 and 737.4,-300.9 looking west)
+  { const y0 = height(722, -311), Q = (P, c) => G.push(shape(P.map(([x, y, z]) => [x, y0 + y, z]), c)), east = (x, za, zb, a, b, c) => Q([[x, a, za], [x, a, zb], [x, b, zb], [x, b, za]], c), X = 721.6;
+    east(720.3, -304.8, -317, 0, 2.6, '#1c1512');
+    for (let z = -305.2; z > -316; z -= 2.1) box(.16, 2.6, .16, 722.4, 1.3, z, '#5a2c22');
+    box(2.3, .16, 11.4, 721.4, 2.62, -310.8, '#4a2a20'); for (let z = -305.2; z > -316.4; z -= .5) box(.06, .5, .06, 722.45, 2.95, z, '#3a241c'); box(.1, .08, 11.4, 722.45, 3.2, -310.8, '#3a241c');
+    for (const [za, zb, top] of [[-305.6, -308.9, 4.45], [-309, -311.7, 4.65], [-311.8, -315.4, 4.55]]) { east(X, za, zb, 2.75, top, '#d8cfb2'); east(X + .02, za, za - .12, 2.75, top, '#b9af92'); east(X + .02, (za + zb) / 2 - .02, (za + zb) / 2 - .1, 2.75, top - .15, '#c4baa0'); }
+    east(X + .03, -310, -310.8, 3.55, 4.15, '#171310');
+    Q([[720.4, 4.5, -305.2], [720.4, 4.5, -316], [720.4, 5.55, -310.6]], '#2e2723'); Q([[X + .3, 4.45, -305.2], [X + .3, 4.45, -316], [720.4, 4.75, -316], [720.4, 4.75, -305.2]], '#4b4844');
+    sign(3.8, .45, ['CSÓNAKHÁZ'], '#2e2723', '#e8e4d8', 720.47, y0 + 5.08, -310.6, Math.PI / 2);
+    east(721.7, -316.6, -321.5, 0, 2.3, '#5a2620'); Q([[722, 2.45, -316.4], [722, 2.45, -321.8], [719.5, 3.1, -321.8], [719.5, 3.1, -316.4]], '#3a302a');
+    for (let z = -304.8; z >= -321.5; z -= .5) addObstacle(722.3, z, .35, 'wall'); }
+  // the rough stone wall in front of it, its humps, the ramp through the middle; two closed white parasols
+  { const seg = (za, zb) => { const L = Math.abs(zb - za), n = Math.round(L / .42); for (let i = 0; i < n; i++) { const z = za + (zb - za) * (i + .5) / n, hump = i % 4 === 0; box(.55, .55, L / n * 1.05, 732.3, .27, z, ['#77746a', '#85827a', '#6b675e'][i % 3]); if (hump) { cyl(.34, .2, .55, 732.3, .5, z, '#7d7a70', 6); cyl(.2, .08, .2, 732.3, 1.02, z, '#8e8b82', 6); } } solid([732.3, za], [732.3, zb], .35); };
+    seg(-302.8, -307.8); seg(-311, -316.6); for (const z of [-308, -310.8]) { cyl(.34, .26, 1.15, 732.3, 0, z, '#7d7a70', 7); addObstacle(732.3, z, .35, 'wall'); }
+    for (const [x, z] of [[729.8, -305.3], [729.4, -315]]) { cyl(.04, .04, 3.1, x, 0, z, '#8d8f88', 6); cyl(.28, .08, 1.7, x, 1.3, z, '#e4e2da', 9); addObstacle(x, z, .15, 'wall'); }
+    box(.08, 1.15, 2.1, 732.7, .95, -304.5, '#f0efea'); for (const z of [-303.6, -305.4]) box(.06, 1.5, .06, 732.7, .75, z, '#3a3c3e'); sign(1.9, .5, ['CSÓNAKHÁZ RENDEZVÉNYHÁZ'], '#f0efea', '#2d4a72', 732.76, at(732.7, -304.5, 1.15), -304.5, Math.PI / 2);
+    for (let k = 0; k < 14; k++) { const x = 731.6 + (k % 4) * .34, z = -317.2 - (k % 5) * .36, r = .2 + (k % 3) * .07; G.push(paint(new T.DodecahedronGeometry(r), ['#8a877e', '#76736a', '#98958c'][k % 3]).translate(x, at(x, z, r * .7), z)); } addObstacle(732, -318, .8, 'wall'); }
+  // the club's iron fence between stone pillars, two gates in it
+  { const A = [722.6, -297.5], B = [718.8, -259], L = Math.hypot(B[0] - A[0], B[1] - A[1]), P = t => [A[0] + (B[0] - A[0]) * t / L, A[1] + (B[1] - A[1]) * t / L];
+    for (let t = 0; t <= L; t += 4.3) { const [x, z] = P(t); box(.45, 1.55, .45, x, .77, z, '#8d897d'); box(.55, .12, .55, x, 1.6, z, '#a29e92'); }
+    for (let t = .1; t < L; t += .16) { const [x, z] = P(t); box(.025, 1.05, .025, x, .85, z, '#1b2a22'); }
+    G.push(beam(A, B, at(720.7, -278, .4), .05, .05, '#1b2a22'), beam(A, B, at(720.7, -278, 1.3), .05, .05, '#1b2a22'), beam(A, B, at(720.7, -278, 0), .32, .24, '#8d897d')); solid(A, B, .2); }
+  // the signs hung on the padel club's iron fence, and the club's own
+  for (const [z, w, c, t] of [[-286.3, .75, '#e8e8e6', ['RÓMAI']], [-288.2, 1.1, '#dfe8ee', ['RÓMAI PADDLE']], [-291.6, .75, '#e8e8e6', ['RÓMAI']], [-271.2, .75, '#e8e8e6', ['RÓMAI']], [-268.4, 1.2, '#dfe8ee', ['RÓMAI PADDLE']]]) { const x = 722.6 - (z + 297.5) * .0987 + .05; box(.04, .8, w, x, .95, z, c); sign(w * .9, w > 1 ? .22 : .3, t, c, '#1d3f7a', x + .03, at(x, z, .95), z, Math.PI / 2); }
+  // the kiosk in two parts by the water side (744,-282 and 730,-273 looking east): dark boarding, flat dark roof with an overhang, posters, the Kürtőskalács sign
+  { box(2.3, 2.45, 2.7, 734.9, 1.22, -279.9, '#2a221c'); box(2.1, 2.25, 2.9, 735.1, 1.12, -277, '#77706a'); box(2.8, .12, 3.0, 734.7, 2.52, -280, '#3a2a22'); box(2.5, .1, 3.0, 734.9, 2.3, -277, '#4a423c');
+    box(.05, .95, 2.2, 733.72, .75, -280, '#27488a'); box(.05, .7, .5, 734.0, 1.55, -277.6, '#e8e0d8'); box(.05, .35, .42, 734.0, .9, -277.2, '#d8a0c0'); sign(1.9, .24, ['Kürtőskalács'], '#e8e4da', '#2a2420', 733.66, at(733.7, -280, 2.05), -280, -Math.PI / 2);
+    for (let z = -281.2; z <= -275.6; z += .5) addObstacle(734.6, z, 1.1, 'wall'); }
+  // the white kiosk with the red foot at the end of the terrace (727.7,-232 looking west)
+  { box(3.4, 2.5, 3.2, 722.6, 1.25, -229.4, '#e8e6de'); box(3.45, .55, 3.25, 722.6, .28, -229.4, '#b2302a'); box(3.7, .14, 3.5, 722.6, 2.57, -229.4, '#d8d6ce'); box(.8, 1.05, .05, 722.6, 1.5, -231.02, '#6a3426'); box(.62, .86, .05, 722.6, 1.5, -231.04, '#9ab0b8'); box(.04, .86, .05, 722.6, 1.5, -231.06, '#6a3426'); box(.75, 1.15, .05, 723.75, 1.55, -231.02, '#c02c22'); for (let k = 0; k < 5; k++) box(.5, .04, .05, 723.75, 1.9 - k * .18, -231.04, '#f0e8e0'); for (let z = -230.6; z <= -228; z += .6) addObstacle(722.8, z, 1.6, 'wall');
+    for (const z of [-229.3, -231.1, -232.4]) { box(.5, .45, 1.0, 725.3, .22, z, '#9a988f'); for (let k = 0; k < 9; k++) G.push(paint(new T.IcosahedronGeometry(.17, 0), ['#4a5a2c', '#6b6a30', '#3c4a26'][k % 3]).translate(725.3 + (k % 3 - 1) * .12, at(725.3, z, .62 + (k % 4) * .17), z + (k % 5 - 2) * .17)); addObstacle(725.3, z, .45, 'wall'); } }
+  // the Orange Garden's game board and closed parasols, and the yellow house with its balcony behind
+  { box(.06, 1.25, 3.3, 714.6, 1.0, -249.3, '#1e3a3a'); sign(3.1, 1.05, ['GAME ZONE', 'CSOCSÓ · BASKETBALL', 'FLIPPER'], '#1e3a3a', '#f0d048', 714.64, at(714.6, -249.3, 1.0), -249.3, Math.PI / 2); solid([714.6, -251], [714.6, -247.6], .2);
+    for (const [x, z] of [[716.3, -247.8], [717, -246.6]]) { cyl(.05, .05, 3.4, x, 0, z, '#8d8f88', 6); cyl(.34, .1, 2.1, x, 1.35, z, '#c9c3b0', 9); addObstacle(x, z, .2, 'wall'); }
+    box(4.5, 5.2, 6, 701.5, 2.6, -247.5, '#d9c97e'); box(4.9, .16, 6.4, 701.5, 5.28, -247.5, '#5a564e'); box(.9, .1, 6, 704.1, 2.75, -247.5, '#cfc8b8'); for (let z = -244.8; z > -250.4; z -= .3) box(.04, .8, .04, 704.5, 3.2, z, '#e8e6de'); box(.06, .05, 6, 704.5, 3.62, -247.5, '#e8e6de'); for (const z of [-245.8, -247.6, -249.4]) box(.05, 1.3, 1.2, 703.78, 3.8, z, '#54707c'); }
+  // the terrace over the bank: the brown picket fence, black lamp stakes, a string of bulbs
+  { for (let z = -236; z >= -261; z -= .16) G.push(post(735.7, at(735.7, z), at(735.7, z, .85 + (Math.round(z / .16) % 14 ? 0 : .2)), z, .07, '#5a2e1c')); G.push(beam([735.7, -236], [735.7, -261], at(735.7, -248, .55), .07, .04, '#4a2416')); solid([735.7, -236], [735.7, -261], .15);
+    for (const [x, z, h] of [[731.8, -254.6, 3.7], [731.9, -244.3, 3.5]]) { cyl(.05, .04, h, x, 0, z, '#1c1d1f', 6); addObstacle(x, z, .1, 'wall'); }
+    for (let i = 0; i < 24; i++) { const z = -239 - i * .7, y = 2.9 - .25 * Math.sin((i % 8) / 8 * Math.PI); G.push(beam([735.3, z], [735.3, z - .7], at(735.3, -248, y), .015, .015, '#222324')); if (i % 2) G.push(paint(new T.SphereGeometry(.06, 6, 4), '#e8c860').translate(735.3, at(735.3, -248, y - .09), z)); } }
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
 }
 function hekk(scene) {
@@ -284,7 +324,7 @@ function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
   // the bank as photographed (762,-618; 765,-598): trodden earth with leaves and tufts on the upper slope, warm sand below
   const sand = leafy(over(grain('#b89a70', ['#a2845c', '#c8ae84', '#8d7350', '#d6c098'], 2600, 11)), .3), soil = leafy(over(grain('#6d5a3e', ['#5a4a32', '#80694a', '#4a3c28', '#6b6b34', '#77702f', '#94764c'], 3600, 17, 3)), 1);
-  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) { ribbon(scene, z0, z1, 1, Array.from({ length: 14 }, (_, i) => at(11.5 - i * .5)) /* half-metre columns and a centimetre higher: the squeezed profile bends anywhere between 5 and 11.5 */, soil, .04, 3); if (z0 < -450 && z1 > -450) ribbon(scene, -478, -432, 1, [17, 15, 13, 11.5, 9, 7, 5].map(at), sand, .05, 3); /* the sand reaches far up the bank by the slipway (panorama from 743.4,-466.7) */ ribbon(scene, z0, z1, 1, [5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, -.5, -2, -3.5, -5, -8].map(at), sand, .02, 3); } // not across the stream's mouth
+  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) { ribbon(scene, z0, z1, 1, Array.from({ length: 14 }, (_, i) => at(11.5 - i * .5)) /* half-metre columns and a centimetre higher: the squeezed profile bends anywhere between 5 and 11.5 */, soil, .053, 3); if (z0 < -450 && z1 > -450) ribbon(scene, -478, -432, 1, [17, 15, 13, 11.5, 9, 7, 5].map(at), sand, .05, 3); /* the sand reaches far up the bank by the slipway (panorama from 743.4,-466.7) */ ribbon(scene, z0, z1, 1, [5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, -.5, -2, -3.5, -5, -8].map(at), sand, .02, 3); } // not across the stream's mouth
   // water: a level sheet with two drifting ripple fields; the far bank is out of reach of the map
   const u = { tm: wind, nz: { value: noise } };
   const water = new T.MeshStandardMaterial({ color: '#66747a', roughness: .14, metalness: .55, envMapIntensity: 1.1 }); water.defines = { NO_TERRAIN: '', NO_SNOW: '' };

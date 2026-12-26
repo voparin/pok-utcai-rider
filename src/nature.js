@@ -98,6 +98,12 @@ function shaped(sh, y) {
 // a bare many-stemmed shrub as photographed: whips fanning from one foot to its width and height, each with a few side twigs
 function whips(sh, y) {
   const r = rng(Math.round(sh.x * 97 + sh.z * 31) >>> 0 || 1), F = new T.Vector3(sh.x, y - .1, sh.z), g = [], n = Math.round(7 + sh.w * 5);
+  if (sh.h >= 4.5) {   // a thicket of slim young trees: single stems from their own feet, side branches from a third of the way up
+    for (let i = 0; i < 9; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * sh.w / 2, A = F.clone().add(new T.Vector3(Math.cos(a) * d, 0, Math.sin(a) * d)), top = sh.h * (.7 + r() * .3), M = A.clone().add(new T.Vector3((r() - .5) * .9, top * .55, (r() - .5) * .9)), E = M.clone().add(new T.Vector3((r() - .5) * 1.2, top * .45, (r() - .5) * 1.2)), w = .03 + r() * .045;
+      g.push(limb(A, M, w, w * .6, 4), limb(M, E, w * .6, .006, 3));
+      for (let k = 0; k < 11; k++) { const q = k < 7 ? M.clone().lerp(E, r()) : A.clone().lerp(M, .5 + r() * .5), b = r() * 6.283, l = .35 + r() * .9; g.push(limb(q, q.clone().add(new T.Vector3(Math.cos(b) * l * .6, l * (.4 + r() * .8), Math.sin(b) * l * .6)), w * .3, .004, 3)); } }
+    return mergeGeometries(g);
+  }
   for (let i = 0; i < n; i++) { const a = r() * 6.283, out = Math.sqrt(r()) * sh.w / 2, top = sh.h * (.6 + r() * .4), M = F.clone().add(new T.Vector3(Math.cos(a) * out * .45 + (r() - .5) * sh.w * .35, top * (.4 + r() * .3), Math.sin(a) * out * .45 + (r() - .5) * sh.w * .35)), E = F.clone().add(new T.Vector3(Math.cos(a) * out, top, Math.sin(a) * out)), w = .012 + sh.h * .006;
     g.push(limb(F, M, w, w * .65, 3), limb(M, E, w * .65, .005, 3));
     for (let k = 0; k < 7; k++) { const q = k % 2 ? M.clone().lerp(E, r()) : F.clone().lerp(M, .4 + r() * .6), b = r() * 6.283, l = sh.h * (.1 + r() * .18); g.push(limb(q, q.clone().add(new T.Vector3(Math.cos(b) * l, l * (.3 + r()), Math.sin(b) * l)), w * .35, .004, 3)); } }

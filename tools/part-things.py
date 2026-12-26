@@ -137,6 +137,21 @@ for t in json.load(open(ROOT + '/tools/part-stems.json')):
 # the birch and the two big bare trees left of the boathouse, each crossed from 741.7,-328.9 and 740.4,-332.6
 for k, x, z, h, r, w in [('p', 733.7, -330.1, 12, 3.6, .34), ('t', 725.8, -319.7, 17, 4.5, .7), ('t', 719.2, -330.4, 15, 5, .65)]:
     seen(k, x, z, 0, [(pid, round(math.degrees(math.atan2(x - cx, cz - z)) % 360, 1)) for pid, cx, cz in (('19133817', 741.7, -328.9), ('24867995', 740.4, -332.6))], h=h, r=r, w=w)
+# z -330 .. -230 as the panoramas of 8 and 4 December show it (docs/naplo.md 61): the poles with their green bins, the gazebos and planters of the terrace, the conifers behind the
+# padel club's fence, the young planes before it, the benches.  Marks of the old reading that these replace are dropped first.
+out = [e for e in out if not (-326 < e['z'] < -227 and 690 < e['x'] < 775 and (e['k'] in ('u', 'k', 'pk', 'Sesem', 'Skalacs')))]
+def at_(k, x, z, pids, face=0, **more):
+    seen(k, x, z, face, [(pid, round(math.degrees(math.atan2(x - cx, cz - z)) % 360, 1)) for pid, cx, cz in pids], **more)
+W329, W319, W310, W301, W291, W282, W273, W264, W256, W249, W237 = [('19133817', 741.7, -328.9)], [('18302879', 740.2, -319.4)], [('17273039', 738.6, -310.2)], [('13558656', 737.4, -300.9)], [('20315016', 732.4, -290.8)], [('17519147', 731, -282.1)], [('27376100', 730, -272.8)], [('10315156', 728.8, -263.9)], [('17897249', 728.8, -253.9)], [('17095098', 725.2, -249.5)], [('17818028', 727.5, -237.5)]
+for x, z, src in [(742.9, -318, W319 + W329), (742.6, -305, W301 + W310), (736.6, -290, W291 + W282), (733.2, -262.2, W264 + W256), (731.5, -245.5, W249 + W237)]: at_('u', x, z, src)
+for x, z, src in [(742.6, -318.2, W319), (736.5, -290.3, W291), (733.1, -262.5, W264)]: at_('n', x, z, src)
+for z, x, src in [(-252.5, 734.3, W256 + W249), (-244, 734.3, W249 + W237), (-236.3, 733.8, W237)]: at_('k', x, z, src)
+for x, z, src in [(729.8, -254, W249), (730.9, -251, W249), (730.8, -247.9, W249), (730.3, -245, W249)]: at_('pk', x, z, src)
+for x, z, src in [(715, -296, W291 + W301), (713.5, -289, W291 + W282), (712.5, -282, W282 + W273), (715.5, -276, W273 + W282), (713, -267, W273 + W264), (708, -254, W256 + W249), (711, -240.5, W249 + W237)]: at_('tc', x, z, src, h=16)
+for x, z, src in [(724.6, -292, W291), (724.5, -282, W282), (723.4, -272.5, W273), (721.2, -260.4, W264), (720.3, -249, W249 + W256), (717.5, -236.5, W237)]:
+    out = [e for e in out if not (e['k'] == 't' and math.hypot(e['x'] - x, e['z'] - z) < 2.5)]; at_('t', x, z, src, h=11, r=3, w=.3)
+for x, z, src in [(722.6, -290, W291), (717.8, -262.5, W256)]:
+    if not any(e['k'] == 'b' and math.hypot(e['x'] - x, e['z'] - z) < 2.5 for e in out): at_('b', x, z, src, face=90)
 # bent and forked trunks, drawn through their points (tools/part-shapes.txt -> src/part-shapes.json); they replace the straight poles read at the same feet
 SHAPES = json.load(open(ROOT + '/src/part-shapes.json'))
 out = [e for e in out if not (e['k'] in ('t', 'st') and any(math.hypot(e['x'] - t['x'], e['z'] - t['z']) < 1.3 for t in SHAPES))]
