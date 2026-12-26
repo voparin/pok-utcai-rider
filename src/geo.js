@@ -12,6 +12,7 @@ import { height } from './terrain.js';
 import { all, STREETS } from './streets/index.js';
 import PART from './part.json';
 export const map = raw;
+PART.houses = PART.houses.filter(h => !all('nopart').includes(h.id)); // nopart: houses of the Romai part's data that a street file draws itself
 export const DRIVE = new Set(['primary', 'primary_link', 'secondary', 'tertiary', 'residential', 'living_street', 'service']);
 // grass pavers in front of the garages are parking places, though the ground treats them like paving
 export const onGrid = (x, z) => map.areas.some(a => a.grid && !a.gut && within(a.p, x, z)) && !map.roads.some(r => { if (DRIVE.has(r.k)) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const vx = r.p[i + 2] - r.p[i], vz = r.p[i + 3] - r.p[i + 1], t = Math.max(0, Math.min(1, ((x - r.p[i]) * vx + (z - r.p[i + 1]) * vz) / (vx * vx + vz * vz || 1))); if (Math.hypot(x - r.p[i] - vx * t, z - r.p[i + 1] - vz * t) < r.w / 2 + .2) return true; } return false; });
@@ -182,6 +183,7 @@ export function buildFields() {
   for (const p of all('asphalt')) stampPoly(A, 0, pts(p)); // mouths of junctions wider than the two lanes that meet there
   for (const [x, z, r] of [[6.6, -188.6, 1.3], [17.6, -179.4, 1.5], [11.6, -175.6, 1.3], [...onL(265.5, 11), 1.5], ...all('earth')]) for (let j = Math.floor((z - r - 2 - OZ) / PX); j < (z + r + 2 - OZ) / PX; j++) for (let i = Math.floor((x - r - 2 - OX) / PX); i < (x + r + 2 - OX) / PX; i++) { const k = (j * NX + i) * 4 + 1; A[k] = Math.max(A[k], enc(r - Math.hypot(OX + (i + .5) * PX - x, OZ + (j + .5) * PX - z))); } // earth round the trees of the school yard, and round the golden rain tree among the pavers of Lőpormalom utca (photo -13,170)
   for (const b of map.b) { b.poly = pts(b.p); if (b.k !== 'roof') stampPoly(A, 3, b.poly); }
+  for (const p of all('footprints')) stampPoly(A, 3, pts(p)); // houses a street file draws that the map does not have
   for (const p of PART.solid || []) stampPoly(A, 3, p);          // Romai part: its own houses
   // the streets of the Romai part last, after a copy of what was there without them (isGrassOld)
   const i0 = Math.floor((555 - OX) / PX), i1 = Math.ceil((660 - OX) / PX), j0 = Math.floor((295 - OZ) / PX), j1 = Math.ceil((425 - OZ) / PX), rows = [];
