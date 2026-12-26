@@ -186,6 +186,16 @@ for k, X, Z, o in json.load(open(ROOT + '/tools/part-fixed.json')):
 # the board and the book column, which src/part.js draws itself, and the second entries of a bench, a pallet seat and the forked tree with the notice
 e = point('sc', 747.3, -373.1, 0, [[full('18921815'), 14]]); e.update(r=1.2, h=2.5)
 out = [e for e in out if not any(e['k'] == k and math.hypot(e['x'] - x, e['z'] - z) < r for k, x, z, r in [('i', 739.9, -427.4, 1.2), ('i', 751.0, -419.0, 1.6), ('b', 731.7, -400.2, .5), ('pb', 731.4, -361.5, .5), ('t', 747.3, -373.1, .5), ('t', 763.6, -426.0, .4)])] + [e]
+# z -230 .. -130 (docs/naplo.md 61): each old mark of one photo from far away looked at on a crop of its own; lamps, the terrace rail and the flagpoles as the near panoramas show them
+def near_(e, k, x, z, r=1.0): return e['k'] == k and math.hypot(e['x'] - x, e['z'] - z) < r
+NOT_THERE = [('um', 704.9, -211.3), ('t', 732.0, -208.9), ('fp', 733.5, -191.8), ('t', 694.8, -179.3), ('t', 692.4, -172.7), ('fp', 694.7, -163.7), ('fp', 697.3, -163.4), ('fp', 699.9, -163.3),
+             ('fp', 702.1, -163.2), ('t', 714.0, -161.1), ('fp', 697.2, -150.8), ('fp', 699.2, -149.9), ('n', 726.2, -148.8), ('t', 694.5, -143.1), ('bs', 694.8, -134.3)]
+out = [e for e in out if not any(near_(e, *g) for g in NOT_THERE) and not (e['k'] == 'l' and -232 < e['z'] < -200 and e['x'] > 725)]
+lines = [l for l in lines if not (l['k'] == 'R' and all(-232 < q[1] < -205 and q[0] > 725 for q in l['p']))]
+for x, z in [(730.6, -228.0), (732.5, -226.9), (733.6, -224.9), (734.4, -223.0), (734.4, -219.3), (730.4, -210.7)]: seen('l', x, z, 270, [('24257267', round(math.degrees(math.atan2(x - 727.6, -227.1 - z)) % 360, 1))])
+for x, z, pid, cx, cz in [(725.3, -208.9, '14761418', 724.8, -212.1), (732.5, -233.4, '24257267', 727.6, -227.1)]: seen('u', x, z, 0, [(pid, round(math.degrees(math.atan2(x - cx, cz - z)) % 360, 1))])
+seen('k', 732.8, -229.6, 270, [('24257267', 62.0)]); seen('tc', 696.2, -138.5, 0, [('11680181', 262.0)], h=5.5)
+seen('fp', 703.2, -157.4, 0, [('14768909', 279.0)])
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
 import collections
 c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')

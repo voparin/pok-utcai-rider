@@ -59,5 +59,8 @@ for (const w of WAYS.filter(w => !w.side)) for (let i = 1; i < w.s.length; i++) 
 const piers = W.filter(w => w.tags?.man_made === 'pier').map(w => way(w));
 const byId = id => way(W.find(w => w.id === id)), slips = SLIPS.map(([id, w, rails]) => ({ w, rails, p: byId(id) })), fences = FENCES.map(byId);
 const out = { prom, shore, roads, allow, bare, clear, houses, solid, ways: WAYS, piers, slips, fences };
+// two footprints of the map that the panoramas do not bear out (727.6,-227 .. 709,-186 show an open paved lane and a terrace deck there)
+for (const h of out.houses) if ([340892430, 1051016886].includes(h.id)) out.solid = out.solid.filter(q => JSON.stringify(q) !== JSON.stringify(h.p));
+out.houses = out.houses.filter(h => ![340892430, 1051016886].includes(h.id));
 fs.writeFileSync('src/part.json', JSON.stringify(out));
 console.log('promenade', prom.length, 'points', prom[0], prom.at(-1), '| shore', shore.length, '| roads', roads.length);
