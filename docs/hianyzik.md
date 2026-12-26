@@ -314,3 +314,15 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Törzsek: az új helyek egy panorámáról, ±2 m; a -396 … -373 közötti parton csak a biztosan látszók
 - [ ] Törzs a 747,5,-592,3 helyen: keresztezve megvan, de a térkép gyalogútja átfedi; kihagytuk
 - [ ] Partprofil z -425 … -330 és -640 … -485 között: nincs szelvényenként megmérve
+
+### z -330 … -230 (2026-12-26)
+- [ ] Sötét fabódé hirdetményekkel és parabolaantennával (kb. 713,-236), mellette faoszlop (713…715,-233…-239) és zöld kerekes konténer
+- [ ] Kék palánk és fekete kerekes konténerek az Orange mögött (kb. 708,-234)
+- [ ] Sárga kerekes kuka (kb. 724,-266)
+- [ ] Jégkrémes A-táblák a teraszon (kb. 730,8,-233,5 és 726,4,-238,4)
+- [ ] Rövid fekete cölöp (745,1,-326), két vékony karó a sólya mellett (kb. 743,-300), rövid fa cölöp (kb. 736,-272), beton szegélykő a fűben (kb. 730,-301)
+- [ ] Padelpályák hálói és fényoszlopai a kerítés mögött; a kerítés kapui; a klubok táblaképei (csak felirat)
+- [ ] Csónakház: kőszobor-sor, a ponyvák ablakkivágásai egyenként, az oldalszárnyak
+- [ ] Borostyán a törzseken (-273, -264); uszadékfa és gyökértuskó a parton (kb. 744,-319)
+- [ ] A sétány keresztben még lejt z -750 … -600, 75 … 200 és a -240 … -190 sáv egyes részein (a terasz végének átmenete)
+- [ ] Vízszint: a lehajlásszögek kb. 1 m-rel magasabb vizet adnak a modellnél (-329 … -301); nincs eldöntve

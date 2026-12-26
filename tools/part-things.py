@@ -140,6 +140,9 @@ for k, x, z, h, r, w in [('p', 733.7, -330.1, 12, 3.6, .34), ('t', 725.8, -319.7
 # z -330 .. -230 as the panoramas of 8 and 4 December show it (docs/naplo.md 61): the poles with their green bins, the gazebos and planters of the terrace, the conifers behind the
 # padel club's fence, the young planes before it, the benches.  Marks of the old reading that these replace are dropped first.
 out = [e for e in out if not (-326 < e['z'] < -227 and 690 < e['x'] < 775 and (e['k'] in ('u', 'k', 'pk', 'Sesem', 'Skalacs')))]
+# marks from one photo over 16 m away that the near panoramas of December do not bear out: two bins, two stems, a board in the padel yard
+GONE = [('n', 746.8, -310.0), ('t', 751.8, -292.1), ('t', 747.3, -268.5), ('Spadel', 710.7, -268.3), ('n', 743.1, -254.2)]
+out = [e for e in out if not any(e['k'] == k and math.hypot(e['x'] - x, e['z'] - z) < 1 for k, x, z in GONE)]
 def at_(k, x, z, pids, face=0, **more):
     seen(k, x, z, face, [(pid, round(math.degrees(math.atan2(x - cx, cz - z)) % 360, 1)) for pid, cx, cz in pids], **more)
 W329, W319, W310, W301, W291, W282, W273, W264, W256, W249, W237 = [('19133817', 741.7, -328.9)], [('18302879', 740.2, -319.4)], [('17273039', 738.6, -310.2)], [('13558656', 737.4, -300.9)], [('20315016', 732.4, -290.8)], [('17519147', 731, -282.1)], [('27376100', 730, -272.8)], [('10315156', 728.8, -263.9)], [('17897249', 728.8, -253.9)], [('17095098', 725.2, -249.5)], [('17818028', 727.5, -237.5)]

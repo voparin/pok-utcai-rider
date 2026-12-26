@@ -556,3 +556,13 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - **Sorszámlálás**, 56 sor, mindegyik két panorámán nézve: 39 a helyén (egy részük csak az egyik képen látszik), 8 mozgatva, 5 törölve (kettőzés vagy bokor), 4 nem igazolható (3 zászlórúd, 1 vékony fiatal fa). Hozzáadva: 1 virágágyás fával, 1 dőlt platán, 1 bokor.
 - Nem ellenőrzött: a kamerák iránya a 4. decemberi képeken 10°-ig eltérhet; a panorámák dőlését a túlpart vízvonalából vettük le.
 
+
+### 61. folytatás: törzsalakok, majd z -330 … -230 (2026-12-26)
+
+- **Törzsalakok**: egy törzs 2–4 leolvasott ponton (tő, hajlás, villa, csúcs) megy át (`tools/part-shapes.txt` → `tools/part-shapes.py`), a közös tő egy vaskos alap. Fűzfa lelógó vesszőkkel kb. 2 m-ig; csupasz tősarj- és alacsony lombos bokrok, sűrű fiatal törzsek.
+- **A sétány vízszintes keresztben** z -420 … -240 között (`squeeze()` a `terrain.js`-ben; új szabály: `tests/part.mjs` „the walk is level”). A sörkert terasza a kerítésig sík.
+- **z -330 … -230**: Csónakház (vászonponyvás emelet, nyitott fa terasz, oromfal felirattal, terméskő fal púpokkal, napernyők, tábla), a padelklub kovácsoltvas kerítése kőpillérekkel és tábláival, mögötte fenyők, előtte fiatal platánok; Orange Garden (játéktábla, ernyők, sárga ház), két büfé, a fehér büfé betonládákkal; a terasz cölöpkerítése, pavilonjai, ládái, karcsú lámpakarói, égősora, sötét faoszlop; 5 villanyoszlop, 3 zöld kuka, kőpad, 2 kis tábla.
+- **Detektorjelöltek** z -330 … -230 (a jelöléseinkkel nem fedett): 61 oszlop, 30 tábla, 7 kuka, 0 pad; mind megnézve képkivágáson. Oszlop: a valódiak beépítve (a kukás villanyoszlopok, a terasz karói és sötét oszlopa); a többi törzs, cölöp, ernyőrúd vagy üres hely; ami hiányzik, a `hianyzik.md`-ben. Tábla: a padelklub, a Csónakház és az Orange táblái beépítve, a többi ugyanezek ismétlése vagy üres. Kuka: a zöld oszlopkukák beépítve, a hátsó udvar fekete konténerei hiányoznak.
+- **Partprofil**: a túlsó és az innenső vízvonal lehajlásszögéből a kamera a víz felett 2,9 m (-329), 3,2 m (-319), 3,2 m (-301), 4,7 m (-264, sólya); a modellben 4,0 m. A vízszintet nem változtattuk (globális érték, a korábbi becslés ±0,7 m); nyitott.
+- **„none” bizonyítékú tárgyak**: 118 → 105; z -430 … -230 között 0 (ami maradt ott 5 jel, a decemberi panorámák nem igazolták: törölve). A többi 105 ezen a szakaszon kívül van, nem néztük.
+- **Gyenge**: a homlokzatok méretei egy-egy panorámáról (±0,5 m), nem két nézetből mérve; az őszi koronák a parton sűrűbbek és sárgábbak a fotónál (a fotók decemberiek); télen a föld egyszínű szürke; a bokrok legyezőszerűek és nyáron is csupaszok; a „két képen” soronkénti ellenőrzés csak a páros lapokon látható sorokra történt meg.

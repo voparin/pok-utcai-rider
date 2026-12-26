@@ -248,6 +248,10 @@ function terraces(scene) {
   { box(2.3, 2.45, 2.7, 734.9, 1.22, -279.9, '#2a221c'); box(2.1, 2.25, 2.9, 735.1, 1.12, -277, '#77706a'); box(2.8, .12, 3.0, 734.7, 2.52, -280, '#3a2a22'); box(2.5, .1, 3.0, 734.9, 2.3, -277, '#4a423c');
     box(.05, .95, 2.2, 733.72, .75, -280, '#27488a'); box(.05, .7, .5, 734.0, 1.55, -277.6, '#e8e0d8'); box(.05, .35, .42, 734.0, .9, -277.2, '#d8a0c0'); sign(1.9, .24, ['Kürtőskalács'], '#e8e4da', '#2a2420', 733.66, at(733.7, -280, 2.05), -280, -Math.PI / 2);
     for (let z = -281.2; z <= -275.6; z += .5) addObstacle(734.6, z, 1.1, 'wall'); }
+  // the stone bench by the kiosk, the two small notices on stakes over the bank, the tall dark pole on the terrace
+  box(.45, .42, 1.6, 734.7, .24, -283.6, '#8d897d', .5); addObstacle(734.7, -283.6, .6, 'wall');
+  for (const [x, z] of [[736.5, -290.9], [735.6, -260.5]]) { cyl(.025, .025, 1.05, x, 0, z, '#24262a', 6); box(.03, .3, .42, x, 1.15, z, '#eeeee8'); addObstacle(x, z, .1, 'wall'); }
+  cyl(.11, .08, 7, 730.4, 0, -238, '#2b221c', 8); addObstacle(730.4, -238, .2, 'wall');
   // the white kiosk with the red foot at the end of the terrace (727.7,-232 looking west)
   { box(3.4, 2.5, 3.2, 722.6, 1.25, -229.4, '#e8e6de'); box(3.45, .55, 3.25, 722.6, .28, -229.4, '#b2302a'); box(3.7, .14, 3.5, 722.6, 2.57, -229.4, '#d8d6ce'); box(.8, 1.05, .05, 722.6, 1.5, -231.02, '#6a3426'); box(.62, .86, .05, 722.6, 1.5, -231.04, '#9ab0b8'); box(.04, .86, .05, 722.6, 1.5, -231.06, '#6a3426'); box(.75, 1.15, .05, 723.75, 1.55, -231.02, '#c02c22'); for (let k = 0; k < 5; k++) box(.5, .04, .05, 723.75, 1.9 - k * .18, -231.04, '#f0e8e0'); for (let z = -230.6; z <= -228; z += .6) addObstacle(722.8, z, 1.6, 'wall');
     for (const z of [-229.3, -231.1, -232.4]) { box(.5, .45, 1.0, 725.3, .22, z, '#9a988f'); for (let k = 0; k < 9; k++) G.push(paint(new T.IcosahedronGeometry(.17, 0), ['#4a5a2c', '#6b6a30', '#3c4a26'][k % 3]).translate(725.3 + (k % 3 - 1) * .12, at(725.3, z, .62 + (k % 4) * .17), z + (k % 5 - 2) * .17)); addObstacle(725.3, z, .45, 'wall'); } }
