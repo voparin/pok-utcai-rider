@@ -11,6 +11,25 @@ const strip = (a, b, v0, v1) => { const n = Math.ceil((b - a) / 5), o = []; for 
 const row = (a, b, v) => { const n = Math.max(1, Math.ceil((b - a) / 5)); return Array.from({ length: n + 1 }, (_, i) => P(a + (b - a) * i / n, v)).flat(); };
 // the retaining wall of the yellow house
 const wz = x => -191.3 + .117 * (x - 652);
+// The thickets of both sides as the panoramas of 2026-10-13 show them: a continuous mass, so only its front line, depth and make-up are measured,
+// the single stems inside it are not (their places are good to 2-3 m). The same numbers at every start.
+const hash = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1;
+const band = (a, b, v, step, s0, s1, gaps = []) => { const o = []; for (let x = a; x <= b; x += step) { const k = x * 7 + v * 13; if (!gaps.some(([g, h]) => x > g && x < h)) o.push(['bush', ...P(x + hash(k) * .8 - .4, v + hash(k + 1) * 1.2 - .6), s0 + hash(k + 2) * (s1 - s0)]); } return o; };
+const THICKET = [
+  // north: shrubs and young growth from the bay ends back, the lane at x 572…579 and the camper's place left open
+  ...band(548, 668, -9.3, 1.8, 1.6, 2.4, [[571.5, 580], [590, 600]]), ...band(549, 667, -11.8, 2.1, 1.9, 2.9, [[571.5, 580], [589, 600]]), ...band(550, 666, -15, 3, 2.2, 3.2, [[570, 581]]),
+  // young columnar poplars, yellow, thick together between x 549 and 571
+  ...[[549.5, -13], [553, -15.5], [556.5, -12.5], [560, -16], [563.5, -13.5], [567, -15], [570, -12], [581.5, -14], [585, -16]].map(([x, v]) => ['poplar', ...P(x, v), 1, [1.6, 11 + hash(x) * 5, .8]]),
+  // the tall poplars standing above and behind them
+  ...[[552, -22], [563, -21], [567, -25], [584, -24], [590, -31], [597, -29], [622, -20], [640, -21]].map(([x, v]) => ['poplar', ...P(x, v), 1, [2.3, 19 + hash(x) * 4, 2]]),
+  // the dense dark yews with red creeper beyond the barrier, broad trees with their crowns to the ground, the ivy-covered trunk
+  ...[[601, -10.5, 9], [604.5, -12, 11], [608, -10, 8.5]].map(([x, v, h]) => ['spruce', ...P(x, v), 1, [3, h, .2]]),
+  ...[[616, -11, 10], [622, -10, 12], [629, -11.5, 9], [636, -10.5, 11], [642, -12, 13], [657, -11, 10]].map(([x, v, h]) => ['broad', ...P(x, v), 1, [4.2, h, .6]]),
+  // south: shrubs behind the slat fence below the apartment house
+  ...band(549, 578, 13, 3.2, 1.8, 2.6),
+  ...Array.from({ length: 17 }, (_, i) => ['thuja', ...P(550 + i * 1.7, 11.3 + hash(i) * .9), .55 + hash(i + 5) * .35]), // dark evergreen and dark green growth
+];
+
 // parked where the newest panoramas show them, noses to the pavilions or the hedge
 const SOUTH = [489, 492.5, 499, 502, 505.5, 510, 512.5, 518, 521.5, 533, 536.5, 546.5, 551, 568, 573, 577.5, 580.5, 599, 602, 605.5];
 const NORTH = [488.3, 492.5, 497, 500.8, 504.5, 507.5, 512, 516, 520.5];
@@ -22,7 +41,7 @@ export default () => ({
   // the two marked disabled bays of the north side beyond x 579 are asphalt; the mouth of the barrier lane to the south
   asphalt: [strip(579, 590, -7.2, -2.8), strip(591.2, 596, 2.8, 9), strip(591.2, 596, -7, -2.8)],
   // the crushed-stone verges where cars stand, from the barriers to the bank
-  bays: [strip(596, 663, -6.6, -2.8), strip(663, 700, -6.4, -2.8), strip(596, 635, 2.8, 8.5), [...row(635, 690, 2.8), 690, +(wz(690) - .2).toFixed(2), 635, +(wz(635) - .2).toFixed(2)]],
+  bays: [[573, -215.5, 577.6, -215, 577.6, -231, 573, -231.5], strip(596, 663, -6.6, -2.8), strip(663, 700, -6.4, -2.8), strip(596, 635, 2.8, 8.5), [...row(635, 690, 2.8), 690, +(wz(690) - .2).toFixed(2), 635, +(wz(635) - .2).toFixed(2)]],
   walks: [[1.4, ...row(484.5, 588, 8.6)], [3, 622.8, +zr(622.8).toFixed(2), 623.5, -196.8], [5, 471, -181.6, 496, -181.3]],
   area: [strip(483, 590, -8.2, -2.8), strip(483, 590, 2.8, 8.2), strip(590, 701, -7, -2.8), strip(590, 701, 2.8, 14)],
   // Cars on the verges below the yellow house and by the toilets. Those seen around x 619…642 are left out: the terrain falls 9 % there and no car may stand on a slope.
@@ -39,18 +58,17 @@ export default () => ({
     // the food court: two ivy-clad poplars at the corner, the trunks between the pavilions, the bare spruce
     ['broad', 493.5, -229, .7, [3.6, 10, 3.2]], ['broad', 509, -227.6, .8, [3.8, 12, 3.4]], ['broad', 515.5, -227.8, .8, [3.6, 12.5, 3.6]],
     ['spruce', 525, -230, 1, [1.6, 13, 2]], ['broad', 542.5, -225.5, .8, [3.8, 11, 3]], ['broad', ...P(545.5, -6), .25, [1.3, 3.8, 1.6]],
-    // the thick wood behind the north bays
-    ...[[554, -13, 18, 'poplar'], [559, -10, 17, 'poplar'], [564, -12, 16, 'broad'], [569, -10.5, 18, 'poplar'], [574, -13, 12, 'broad'], [581, -10, 10, 'broad'], [587, -13, 18, 'poplar'], [598, -10, 9, 'broad'], [603, -9.5, 14, 'broad'],
-      [608, -10.5, 18, 'poplar'], [614, -9, 12, 'plane'], [620, -10.5, 17, 'poplar'], [626, -9, 12, 'broad'], [632, -10.5, 18, 'poplar'], [638, -9, 11, 'plane'], [644, -10, 15, 'broad'], [650, -8.5, 15, 'poplar'], [657, -9.5, 9, 'broad'],
-    ].map(([x, v, h, k]) => [k, ...P(x, v), 1, [k === 'poplar' ? 2.2 : 4, h, k === 'poplar' ? 1.5 : 2.6]]),
+    ...THICKET,
+    ...[[554, -13, 18, 'poplar'], [564, -12, 16, 'broad'], [574, -17, 12, 'broad'], [587, -13, 18, 'poplar'], [614, -9, 12, 'plane'], [626, -9, 12, 'broad'], [632, -10.5, 18, 'poplar'], [638, -9, 11, 'plane'], [650, -8.8, 15, 'poplar']]
+      .map(([x, v, h, k]) => [k, ...P(x, v), 1, [k === 'poplar' ? 2.2 : 4, h, k === 'poplar' ? 1.5 : 2.2]]),
     ['plane', 669, -209.4, 1, [5, 17, 4.5]], ['plane', 674, -209, .9, [4.5, 15, 4.5]], ['plane', 687.4, -207, 1.1, [5.5, 18, 5]], ['spruce', 681.5, -212, .7, [1.8, 8, .8]], ['broad', 663, -212, .7, [3.5, 8, 1.5]], ['broad', 701, -206, .9, [4.5, 11, 2.5]],
     // south: the screen of trees and shrubs between the bays' pavement and the apartment house
-    ...[[492, 11, 7, 'broad'], [499, 11.5, 8, 'broad'], [506, 11, 7.5, 'broad'], [513, 12, 9, 'broad'], [521, 11, 6, 'broad'], [529, 11.5, 6.5, 'broad'], [537, 12, 7, 'broad'], [552, 11.5, 6, 'broad'],
-      [559, 11.5, 8, 'broad'], [566, 12, 8.5, 'broad'], [573, 11.5, 8, 'broad'], [580, 12, 9, 'broad']].map(([x, v, h, k]) => [k, ...P(x, v), .7, [2.9, h, 1.4]]),
+    ...[[492, 11, 7, 'broad'], [499, 11.5, 8, 'broad'], [506, 11, 7.5, 'broad'], [513, 12, 9, 'broad'], [521, 11, 6, 'broad'], [529, 11.5, 6.5, 'broad'], [537, 12, 7, 'broad'], 
+      [580, 12, 9, 'broad']].map(([x, v, h, k]) => [k, ...P(x, v), .7, [2.9, h, 1.4]]),
     ['spruce', ...P(585.5, 12), 1, [2.6, 11.5, 1]], ['spruce', ...P(599, 11.5), 1, [2.2, 10, 1]], ['broad', ...P(593, 9.8), .5, [1.9, 5.5, 1.8]], ['broad', ...P(609, 10), .9, [4, 10, 3]], ['broad', ...P(615, 10.5), .9, [4, 11, 2.5]],
     ['willow', 628, -192.6, .9, [3.6, 9, 2]], ['broad', 692.5, -186.5, .9, [4.5, 11, 1.5]], ['broad', 698, -190, .7, [3.5, 8, 1]],
   ],
-  hedges: [[1.3, ...row(486, 556, 9.9)]],
+  hedges: [[1.3, ...row(486, 548, 9.9)], [.7, ...row(549, 578, 9.7)]],
   lamps: [[543.5, -205.6, 9, 180], [573, -202.6, 9, 180], [591.4, -203.2, 9, 180], [636, -195.8, 9, 180], [665.5, -193.6, 9, 180], [695.5, -190.8, 9, 180]],
 
   build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo }) => {
@@ -189,6 +207,13 @@ export default () => ({
     // the courtyard's bins behind the north bays: two big green containers and the small yellow and green ones beside them
     for (const x of [551.8, 553.4]) { block(x, -218.4, .12, 1.35, 1.05, 1.05, '#4c8f4a'); block(x, -218.4, 1.17, 1.4, .14, 1.1, '#5a9d56'); addObstacle(x, -218.4, .7, 'bin'); }
     for (const [x, c] of [[548.9, '#e0b41e'], [549.6, '#2c6b45'], [550.3, '#2c6b45']]) { block(x, -218.4, .05, .56, .95, .62, c); block(x, -218.4, 1, .6, .08, .7, c); addObstacle(x, -218.4, .34, 'bin'); }
+
+    // the lane that leads north between the thickets, its crowd barrier, and the white banner behind them
+    { const M = new T.MeshStandardMaterial({ map: photo.pebble, color: new T.Color(.9, .83, .7), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), V = [], U = [], I = [];
+      for (let i = 0; i <= 8; i++) for (const x of [573, 577.6]) { const z = zr(575) - 2.8 - i * 2; V.push(x, .009, z); U.push(x / 2, z / 2); } for (let i = 0; i < 8; i++) I.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+      const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(V, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(V.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I); scene.add(new T.Mesh(G, M)); }
+    { const A = P(578, -5.5), B = P(579.4, -12.5); for (const y of [.25, 1.05]) rod(A, B, y, y + .05, .05, '#b9bcbe'); for (let t = 0; t <= 1; t += .04) post(...lerp(A, B, t), .25, 1.05, .025, '#b9bcbe'); for (let t = 0; t <= 1; t += .1) addObstacle(...lerp(A, B, t), .2, 'fence'); }
+    for (const x of [562.3, 565.9]) post(x, zr(x) - 8.7, 0, 5.6, .12, '#8a8c8e'); board(564.1, zr(564) - 8.6, 4.7, 3.6, 1.5, 180, words('#eeeae4', '#b3332c', ['▼ ▼ ▼ ▼ ▼', '—————'], .5), 80);
 
     // ================= signs
     const pole = (x, z, h = 2.6) => { post(x, z, 0, h, .07, '#9a9d9e'); addObstacle(x, z, .08, 'post'); };
