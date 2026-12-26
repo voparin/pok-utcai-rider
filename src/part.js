@@ -186,7 +186,17 @@ function terraces(scene) {
       addObstacle(x, z, .45, 'wall'); }
     box(1.1, .55, .45, 740.8, .28, -422.7, '#17181a', 1.2); box(.8, 1.55, .07, 740.8, 1.35, -422.7, '#121a2a', 1.2); box(.6, .2, .08, 740.8, 1.92, -422.7, '#e8e8e4', 1.2); for (let j = 0; j < 7; j++) box(.56, .045, .08, 740.8, 1.65 - j * .15, -422.7, j % 3 ? '#8fa0b4' : '#4f8fc0', 1.2); solid([740.8, -423.2], [740.8, -422.2], .3);
     ropes([731, -431], [729.8, -418], '#1f7f8a'); solid([731, -431], [729.8, -418], .15);
-    for (const dx of [-1.3, 1.3]) for (const dz of [-1.3, 1.3]) cyl(.06, .06, 2.5, 737.4 + dx, 0, -385 + dz, '#1f6f74', 6); G.push(paint(new T.ConeGeometry(2.3, .9, 4).rotateY(Math.PI / 4), '#2c3034').translate(737.4, at(737.4, -385, 2.95), -385)); }
+    for (const dx of [-1.3, 1.3]) for (const dz of [-1.3, 1.3]) { cyl(.06, .06, 2.5, 739.4 + dx, 0, -386.6 + dz, '#1f6f74', 6); addObstacle(739.4 + dx, -386.6 + dz, .1, 'wall'); }
+    G.push(paint(new T.ConeGeometry(2.3, .9, 4).rotateY(Math.PI / 4), '#2c3034').translate(739.4, at(739.4, -386.6, 2.95), -386.6));
+    // the lantern posts beside it, the dark screen behind, and the little three-wheeled sweet van (on the pictures of both 4 and 8 December)
+    for (const [x, z] of [[737.7, -384.6], [737.5, -386.4], [737.6, -388.4]]) { cyl(.04, .03, 1.45, x, 0, z, '#e4e4de', 6); cyl(.07, .13, .22, x, 1.45, z, '#f0efe6', 6); cyl(.15, .02, .1, x, 1.67, z, '#e4e4de', 6); addObstacle(x, z, .12, 'wall'); }
+    { const a = [732.3, -386.8], b = [733.1, -391.2]; G.push(beam(a, b, at(732.7, -389, 0), 2.1, .12, '#23272a')); solid(a, b, .15); }
+    { const x = 734.6, z = -393, side = 1.55;
+      box(side, 1.75, 1.9, x, 1.5, z + .85, '#eceeea'); box(side + .06, .12, 2.0, x, 2.43, z + .85, '#d6d8d4'); box(side * .96, .62, 3.3, x, .66, z + .15, '#d9dbd6');
+      box(side * .92, .75, 1.15, x, 1.02, z - .75, '#e07c22'); box(side * .9, .62, .95, x, 1.68, z - .68, '#e07c22'); box(side * .93, .4, .7, x, 1.72, z - .72, '#27333a'); box(side * .72, .42, .3, x, .85, z - 1.42, '#e07c22');
+      for (const [dx, dz] of [[-.66, 1.35], [.66, 1.35], [0, -1.4]]) G.push(paint(new T.CylinderGeometry(.27, .27, .17, 12).rotateZ(Math.PI / 2), '#161718').translate(x + dx, at(x + dx, z + dz, .27), z + dz));
+      G.push(paint(new T.CircleGeometry(.42, 18).rotateY(Math.PI / 2).scale(1, .68, 1), '#4a9fd0').translate(x + side / 2 + .015, at(x, z, 1.75), z + .9));
+      for (let dz = -1.2; dz <= 1.4; dz += .5) addObstacle(x, z + dz, .8, 'wall'); } }
   // four black wheeled bins by the walk (744,-386 looking 200 deg; 741.9,-382.5)
   for (let i = 0; i < 4; i++) { const x = 742.6 - i * .72, z = -382.9 + i * .28; box(.58, .95, .7, x, .56, z, '#1b1d1f', .35); box(.64, .09, .76, x, 1.08, z, '#242628', .35); } solid([740.4, -382], [742.9, -383], .4);
   // capsule toy machines by the restaurant: red and yellow drums on posts
