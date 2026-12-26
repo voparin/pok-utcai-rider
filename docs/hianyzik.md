@@ -326,3 +326,5 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Borostyán a törzseken (-273, -264); uszadékfa és gyökértuskó a parton (kb. 744,-319)
 - [ ] A sétány keresztben még lejt z -750 … -600, 75 … 200 és a -240 … -190 sáv egyes részein (a terasz végének átmenete)
 - [ ] Vízszint: a lehajlásszögek kb. 1 m-rel magasabb vizet adnak a modellnél (-329 … -301); nincs eldöntve
+- [ ] Csónakház (738,6,-310,2 nyugatra): a terméskő fal a játékban sima szürke hasábsor, a vászonponyvás emelet lapos; a kövek és a ponyvák redői hiányoznak
+- [ ] Felállított evezősdeszkák (744,-429 nyugatra): a játékban feltűnően nagyobbak és világosabbak, mint a fotón
