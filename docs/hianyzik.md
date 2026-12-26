@@ -363,3 +363,5 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] A partra vezető ösvény (696…705, -2…1) csak kavicsfolt; a lejtőn a fák gyökerei
 - [ ] Gallyak, gyökércsomó a 33-as kukánál (697,33); a folyami táblák víz felőli (olvasható) oldala
 - [ ] A motorcsónak utánfutón (700,-30) csak a 12-08-i képen áll; a formája egyszerű
+
+- [ ] Kadosa utca kelet, Nánási út keleti oldala (részletek: docs/utcak/kadosa-kelet.md): fekete kerékpártároló (482,-243); zöld kukák (478,-272); a sarki tértől keletre autók és táblák (x > 485, z -235…-260, a játékban gyep); vékony oszlop és megállító tábla (483,-327); ponyvakerítés (549,-224); autók x 619…642 (a terep 9 %-ot lejt); a büfé melletti virágágy gömbökből áll (480,-236); a mozgássérült-parkoló sraffozása (590,-211); a narancs kerítés az utca végén (697,-199) a fotón keletebbre kezdődik; két WC egymás mellett áll, nálunk egymás mögött (part.js); őszi bozót túl egyszínű sárga

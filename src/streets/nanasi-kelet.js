@@ -1,0 +1,170 @@
+// The east side of Nánási út between z -330 and -130, from the panoramas of photos/cross (2025-09 … 2026-10), docs/utcak/kadosa-kelet.md:
+// the corner house of Kadosa utca, the Wellness II gate, the corner of the food court, the fruit stall, the Cziniel confectionery and the wires.
+export default () => ({
+  footprints: [
+    [481.6, -283, 484.6, -283.4, 485, -277.4, 482, -277], // the fruit stall
+  ],
+  ownhouses: [386, 393, 483],
+  // the square at the corner is crushed stone, not grass
+  bays: [[475.6, -262, 481, -262, 481, -247.5, 486.5, -247.5, 486.5, -241, 484.6, -239, 484.6, -224, 478, -224, 475.8, -226]],
+  // the car park behind the hedge: cars with their noses to it
+  pavers: [[477.1, -176, 482.4, -176, 482.4, -140, 477.1, -140]],
+  carmix: [[478.6, -299, 1], [478.8, -293.4, 0], [479.8, -172, 7], [479.8, -167.3, 0], [479.8, -164.6, 5], [479.8, -161.8, 6]],
+  cars: [[478.6, -299, 180, 0], [478.8, -293.4, 180, 0], [479.8, -172, 270, 1], [479.8, -167.3, 270, 1], [479.8, -164.6, 270, 1], [479.8, -161.8, 270, 1]],
+  // the hedge is clipped and nothing grows out of it towards the pavement; the lane by the fruit stall is open
+  noshrub: [[472.5, -135, 4], [472.5, -130, 4], [479, -295, 4], [479, -301, 4], [478, -287.5, 3.5], ...[-140, -145, -150, -155, -160, -165, -170, -175].map(z => [472.5, z, 4]), [480, -285.5, 5]],
+  clear: [[474.8, -135, 2.6], [474.8, -130.5, 2.6], [479, -295, 3], [479, -301, 3], [484.5, -190.5, 5], ...[-140, -145, -150, -155, -160, -165, -170, -175].flatMap(z => [[474.8, z, 2.6], [479.5, z, 2.8]]), [480, -285.5, 4.5], [479, -290, 3], [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4]],
+  // the trees behind the hedge and the big ones by the corner house
+  plants: [...[-173, -167, -161, -155, -149, -143].map(z => ['broad', 478.2, z, .35, [2.7, 4.8, 1.3]]), // the row of round maples behind the hedge
+    ['broad', 481, -172.2, .9, [4.5, 15, 3.5]], ['broad', 480.5, -212.8, .5, [1.7, 5.5, 1.3]], ['spruce', 493, -296.5, 1, [2.6, 17, 1.5]], ['spruce', 498.5, -290.3, 1, [2.4, 16, 1.5]], ['poplar', 496, -285, 1, [1.8, 18, 1]], // the tall trees behind the parking by the lane
+    ['broad', 478.6, -190.5, .9, [3.8, 10, 2.6]], ['broad', 478.2, -205.5, .5, [1.8, 5, 1.6]]],
+  clipped: [[1.3, 475.9, -133, 475.9, -167.2], [1.3, 475.9, -169, 475.9, -177.5], [1.2, 480.3, -263, 480.6, -276], [1.2, 481.6, -289.5, 482, -303]],
+  nolamps: [[479, -252.2], [478.7, -245.4], [476.4, -239.3], [477.5, -227.4], [480.5, -311.9], [468.5, -193.9]],
+
+  build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo }) => {
+    const rot = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]), len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    // a slab along a -> b, from y0 to y1 above the ground g, t thick
+    const rod = (a, b, y0, y1, t, c, g = height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) => put(tint(box(len(a, b), y1 - y0, t, 0, (y1 - y0) / 2, 0), c), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, rot(a, b), g + y0);
+    const post = (x, z, y0, y1, w, c, g = height(x, z)) => put(tint(box(w, y1 - y0, w, 0, (y1 - y0) / 2, 0), c), x, z, 0, g + y0);
+    const block = (x, z, y0, w, h, d, c, a = 0, g = height(x, z)) => put(tint(box(w, h, d, 0, h / 2, 0), c), x, z, a, g + y0);
+    const face = (pts, c) => put(quad(pts, c), 0, 0, 0, 0);
+    const tri = (a, b, c, col) => face([a, b, c, c], col);
+    // a painted board: centre, height of its middle above the ground, size, compass bearing its face looks at
+    const board = (x, z, y, w, h, deg, draw, px = 160) => { const [c, g] = canvas(Math.round(w * px), Math.round(h * px)); draw(g, c.width, c.height); const M = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex(c), roughness: .7, transparent: true, alphaTest: .05 })); M.position.set(x, height(x, z) + y, z); M.rotation.y = Math.PI - deg * Math.PI / 180; own.add(M); };
+    const words = (bg, fg, lines, size = .5) => (g, W, H) => { if (bg) { g.fillStyle = bg; g.fillRect(0, 0, W, H); } g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const n = lines.length; lines.forEach((s, i) => { let f = H / n * (size * 1.6); g.font = `700 ${f}px Arial`; const m = g.measureText(s).width; if (m > W * .94) g.font = `700 ${f * W * .94 / m}px Arial`; g.fillText(s, W / 2, H * (i + .5) / n); }); };
+
+    // ================= the corner house of Nánási út 41–43: the north half pink plaster with a half-hipped gable to the street, the south half bare brick with its gable to the south
+    { const g = height(487, -196), V = (x, y, z) => [x, g + y, z];
+      const PK = '#cbb2a2', BR = '#a98a68', TL = '#7c4434';
+      // north half: walls 4.7 m, ridge east–west at 8.9 m
+      const a = [480.8, -203.7], b = [494.7, -202.6], c = [494.1, -195.6], d = [480.6, -195.7];
+      for (const [p, q] of [[a, b], [b, c], [d, a]]) rod(p, q, 0, 4.7, .25, PK, g);
+      // the street gable with its big four-light window, the sides of the hood tiled
+      face([V(480.75, 4.7, -203.2), V(480.75, 7.6, -201.6), V(480.75, 7.6, -198), V(480.75, 4.7, -196.3)], PK); tri(V(480.75, 7.6, -201.6), V(480.75, 8.9, -199.8), V(480.75, 7.6, -198), '#6a4a38');
+      for (const [z0, z1, z2] of [[-203.9, -201.9, -200], [-195.6, -197.7, -199.6]]) { face([V(480.3, 4.55, z0), V(480.3, 7.75, z1), V(482.2, 8.9, z2), V(494.5, 8.9, z2)], TL); face([V(480.3, 4.55, z0), V(482.2, 8.9, z2), V(494.5, 8.9, z2), V(494.5, 4.55, z0)], TL);
+        rod([480.33, z0], [480.33, z0 + .01], 4.5, 4.6, .1, '#5a3a2c', g); }
+      face([V(480.3, 7.75, -201.9), V(480.3, 9.05, -199.8), V(481.6, 9.05, -199.8), V(482.2, 8.9, -200)], '#6e3c2e'); face([V(480.3, 7.75, -197.7), V(480.3, 9.05, -199.8), V(481.6, 9.05, -199.8), V(482.2, 8.9, -199.6)], '#6e3c2e');
+      tri(V(494.7, 4.7, -202.6), V(494.4, 8.85, -199.4), V(494.1, 4.7, -195.6), PK);
+      const west = (z0, z1, y0, y1, o, col) => rod([480.7 - o, z0], [480.7 - o, z1], y0, y1, .05, col, g);
+      west(-201.55, -198.65, 5, 7.3, .06, '#c9bfae'); for (const [z0, z1] of [[-201.45, -200.85], [-200.73, -200.13], [-200.01, -199.41], [-199.29, -198.75]]) west(z0, z1, 5.12, 7.18, .1, '#2a3336');
+      west(-200.3, -199.1, 1.1, 2.75, .06, '#d6d0c0'); west(-200.2, -199.2, 1.2, 2.65, .1, '#2a3336'); west(-199.72, -199.68, 1.2, 2.65, .12, '#d6d0c0'); west(-202.7, -201.7, 0, 2.2, .1, '#5a3c2a'); post(480.55, -203.3, 0, 4.6, .1, '#8d8a80', g);
+      // south half: brick, gable to the south with its ridge north–south, the long slope to the east
+      const e = [479.8, -188], f = [493.4, -187], h = [494, -195.6], i = [480.5, -195.7];
+      rod(e, f, 0, 3.8, .3, BR, g); rod(e, i, 0, 5.6, .3, BR, g); rod(f, h, 0, 3.8, .3, BR, g);
+      tri(V(479.8, 3.8, -187.95), V(484.2, 8.4, -187.65), V(493.4, 3.8, -187), BR); face([V(479.8, 3.8, -187.95), V(479.8, 5.6, -187.95), V(484.2, 8.4, -187.65), V(484.2, 3.8, -187.65)], BR);
+      face([V(479.4, 5.5, -187.6), V(484.2, 8.55, -187.3), V(485, 8.55, -196), V(480.2, 5.5, -196)], '#5d4438'); face([V(484.2, 8.55, -187.3), V(493.9, 3.75, -186.6), V(494.4, 3.75, -196), V(485, 8.55, -196)], '#5d4438');
+      tri(V(480.5, 5.6, -195.7), V(485, 8.4, -195.7), V(494, 3.8, -195.6), BR);
+      for (const [x, y0, y1, w] of [[487.8, 1.2, 2.2, .8], [483.6, 5.2, 5.75, .18], [484.3, 5.2, 5.75, .18]]) rod([x - w / 2, -187.45 + (x - 484) * .07], [x + w / 2, -187.45 + (x - 484) * .07], y0, y1, .08, '#2b251f', g);
+      block(482.2, -189.2, 6.4, .5, 2.3, .5, '#7d6350', 0, g); }
+    // its white bar fence with green frame and the lattice gate, along the pavement
+    { const run2 = [[476.3, -209.3], [476.9, -199.2]]; for (const y of [.12, 1.55]) rod(...run2, y, y + .06, .05, '#3f6a4c'); for (let t = .03; t < 1; t += .055) post(...lerp(...run2, t), .12, 1.6, .045, '#dcdcd4'); for (const t of [0, 1]) post(...lerp(...run2, t), 0, 1.7, .08, '#3f6a4c');
+      for (const y of [.15, .9, 1.7]) rod([476.9, -199.2], [477, -197.6], y, y + .04, .04, '#5f7a62'); for (let t = .05; t < 1; t += .1) post(...lerp([476.9, -199.2], [477, -197.6], t), .15, 1.72, .018, '#7d8a7c'); post(477, -197.6, 0, 1.8, .08, '#3f6a4c'); for (let t = 0; t <= 1; t += .07) addObstacle(...lerp([476.3, -209.3], [477, -197.6], t), .2, 'fence');
+      board(476.33, -206.5, 1.35, .45, .3, 270, words('#ece9dc', '#222', ['Kadosa u.']), 300); }
+
+    // ================= Római WellnessOtthon II: the named beam over the drive, the brown gatehouse, the red barriers
+    { const G = '#6b4f3c';
+      for (const z of [-187.2, -172.4]) { post(496, z, 0, 4.4, .6, G); addObstacle(496, z, .4, 'post'); }
+      rod([496, -188], [496, -171.6], 4.35, 5.4, .5, '#4a3a30'); board(495.7, -180, 4.87, 10.5, .8, 270, words(null, '#f0ede4', ['Római WellnessOtthon II.'], .55), 90);
+      rod([496.3, -175.4], [496.3, -166], 0, 3.3, .5, '#8a6448'); rod([496.3, -175.4], [496.3, -166], 3.3, 3.45, .8, '#5d4a3c');
+      // two barrier posts on the island, the arms raised so that the drive stays open
+      for (const [x, z] of [[480.6, -181.4], [485.5, -181.4]]) { block(x, z, 0, .35, 1.1, .35, '#d8561f'); post(x, z, 1.1, 4.1, .1, '#e8e4da'); for (let y = 1.5; y < 4; y += .7) post(x, z, y, y + .3, .11, '#c4372a'); addObstacle(x, z, .25, 'post'); }
+      for (const [a, b] of [[[482, -186.6], [492, -186.3]], [[482, -176.6], [492, -176.3]]]) { for (const y of [.55, 1]) rod(a, b, y, y + .05, .05, '#d5d8d6'); for (let t = 0; t <= 1.01; t += .2) { const q = lerp(a, b, t); post(...q, 0, 1.05, .06, '#d5d8d6'); } for (let t = 0; t <= 1; t += .07) addObstacle(...lerp(a, b, t), .25, 'fence'); }
+      block(476.4, -186.3, 0, .35, 1.05, .3, '#5c5f50'); addObstacle(476.4, -186.3, .2, 'post'); }
+
+    // ================= the corner furniture of Nánási út north of Kadosa utca
+    const stand = (x0, z0, x1, z1, n = 5) => { for (let i = 0; i < n; i++) { const q = lerp([x0, z0], [x1, z1], i / (n - 1)); for (const d of [-.18, .18]) post(q[0] + d, q[1], 0, .65, .04, '#c4c8c8'); block(q[0], q[1], .62, .4, .04, .04, '#c4c8c8'); addObstacle(...q, .25, 'post'); } };
+    stand(478.3, -224.4, 481.6, -224.8);
+    // cash machine, the green information board
+    block(479.2, -230.2, 0, .75, 1.7, .6, '#d9b12a'); block(478.82, -230.2, .9, .04, .55, .45, '#27343c'); board(478.8, -230.2, 1.92, .6, .35, 270, words('#e8c21e', '#14365c', ['ATM']), 220); addObstacle(479.2, -230.2, .45, 'post');
+    for (const z of [-228.3, -227.2]) post(479.6, z, 0, 2, .08, '#2f4a32'); board(479.55, -227.75, 1.45, 1.3, 1.05, 270, (g, W, H) => { g.fillStyle = '#1f2a20'; g.fillRect(0, 0, W, H); g.fillStyle = '#9ec43a'; g.fillRect(6, 6, W - 12, H - 12); g.fillStyle = '#eef0e4'; for (let i = 0; i < 4; i++) g.fillRect(W * .55, H * (.14 + i * .2), W * .36, H * .15); g.fillRect(W * .1, H * .2, W * .36, H * .66); });
+    // the crushed stone of the square
+    { const M = new T.MeshStandardMaterial({ map: photo.pebble, color: new T.Color(.95, .9, .8), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+      for (const [x0, x1, z0, z1] of [[475.8, 484.6, -241, -224], [475.6, 486.5, -247.5, -241], [475.6, 481, -262, -247.5]]) { const nx = Math.ceil((x1 - x0) / 1.5), nz = Math.ceil((z1 - z0) / 1.5), V = [], U = [], I = [];
+        for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz; V.push(x, .009, z); U.push(x / 2, z / 2); }
+        for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const q = j * (nx + 1) + i; I.push(q, q + nx + 1, q + 1, q + 1, q + nx + 1, q + nx + 2); }
+        const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(V, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(V.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I); const m = new T.Mesh(G, M); m.receiveShadow = true; scene.add(m); } }
+    // the green bench (red until the summer of 2026) and the green telephone booth with its yellow panels and domed head
+    block(479.4, -245.6, .42, .45, .06, 1.7, '#4c9a3c'); block(479.65, -245.6, .62, .06, .25, 1.7, '#4c9a3c'); for (const d of [-.7, .7]) post(479.4, -245.6 + d, 0, .42, .1, '#8d8f88'); addObstacle(479.4, -245.6, .5, 'bench');
+    { const x = 480.7, z = -243.8; for (const a of [-.42, .42]) for (const b of [-.42, .42]) post(x + a, z + b, 0, 2.3, .1, '#1f4a34'); block(x, z, 0, .94, .12, .94, '#1f4a34'); block(x, z, 2.2, 1, .2, 1, '#1f4a34');
+      for (const [dx, dz, w, d] of [[0, -.42, .76, .03], [0, .42, .76, .03], [.42, 0, .03, .76], [-.42, 0, .03, .76]]) { block(x + dx, z + dz, .12, w, .5, d, '#d9b92a'); block(x + dx, z + dz, .66, w, 1.5, d, '#8fa8a8'); block(x + dx, z + dz, 1.9, w, .06, d, '#1f4a34'); }
+      put(tint(new T.SphereGeometry(.52, 12, 6, 0, 6.3, 0, 1.57).scale(1, .65, 1).toNonIndexed(), '#1f4a34'), x, z, 0, height(x, z) + 2.4); for (const [dx, dz] of [[-.51, 0], [.51, 0], [0, -.51], [0, .51]]) block(x + dx, z + dz, 2.42, dx ? .03 : .55, .22, dz ? .03 : .55, '#d9b92a'); addObstacle(x, z, .62, 'post'); }
+    // the wooden pole with its grey cabinet, the blue one-way arrow by the bench, the green litter bin on the sign post, the pale bollard
+    put(tint(new T.CylinderGeometry(.11, .15, 8, 8).translate(0, 4, 0).toNonIndexed(), '#8a7458'), 478.9, -241, 0, height(478.9, -241)); block(478.9, -240.75, 0, .3, .95, .2, '#a9a79c'); block(478.75, -241, 1.7, .05, .5, .24, '#2b5ea8'); addObstacle(478.9, -241, .18, 'post');
+    put(tint(new T.CylinderGeometry(.23, .18, .7, 10).translate(0, .75, 0).toNonIndexed(), '#5da832'), 476.3, -237.3, 0, height(476.3, -237.3)); post(476.3, -237.3, 0, .45, .07, '#5a5c58'); addObstacle(476.3, -237.3, .25, 'bin');
+    put(tint(new T.CylinderGeometry(.13, .13, .8, 10).translate(0, .4, 0).toNonIndexed(), '#9fc4ba'), 478.9, -237.6, 0, height(478.9, -237.6)); addObstacle(478.9, -237.6, .15, 'post');
+    // two bicycles leaning by the pole
+    for (const [z, c] of [[-239.7, '#23262a'], [-238.9, '#33383d']]) { const x = 479.9, g = height(x, z); for (const d of [-.52, .52]) put(tint(new T.TorusGeometry(.33, .028, 5, 16).toNonIndexed(), '#1b1b1b'), x + d, z, 0, g + .34);
+      rod([x - .5, z], [x + .02, z], .34, .38, .04, c, g); rod([x - .2, z], [x + .42, z], .72, .76, .04, c, g); post(x - .2, z, .36, .95, .04, c, g); post(x + .45, z, .34, 1.05, .04, c, g); block(x - .22, z, .93, .24, .05, .08, '#111', 0, g); block(x - .5, z, .5, .3, .28, .2, '#1b1d20', 0, g); addObstacle(x, z, .4, 'post'); }
+    // the rose bed and low shrubs before the café
+    for (let i = 0; i < 130; i++) { const h = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, x = 478.6 + h(i + 1) * 3, z = -236.8 + h(i + 77) * 4.6, s = .11 + h(i + 31) * .16; put(tint(new T.IcosahedronGeometry(s, 1).scale(1, .8, 1).toNonIndexed(), ['#3f5d2c', '#4d6b30', '#35522a', '#a33a3a'][i % 7 ? i % 3 : 3]), x, z, i, height(x, z) + s * .6); }
+    for (let z = -236.5; z < -232; z += 1) addObstacle(480, z, .9, 'fence');
+    // the tall pruned trunks wrapped in ivy and the clipped tall cone beyond the side road
+    { const h = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, ivy = (x, z, H, R, n) => { const g = height(x, z); put(tint(new T.CylinderGeometry(.16, .3, H + 1.4, 8).translate(0, (H + 1.4) / 2, 0).toNonIndexed(), '#77685a'), x, z, 0, g);
+          for (let i = 0; i < n; i++) { const t = h(i + 3), a = h(i + 50) * 6.283, r = R * (1 - .45 * t) * (.55 + h(i + 9) * .5); put(tint(new T.IcosahedronGeometry(.27 + h(i + 13) * .18, 0).toNonIndexed(), ['#2f4a22', '#3d5a26', '#4a6a2c'][i % 3]), x + Math.cos(a) * r, z + Math.sin(a) * r, i, g + .3 + t * (H - .6)); } addObstacle(x, z, .5, 'post'); };
+      ivy(484.3, -254.5, 13, 1.25, 210); ivy(482, -228.8, 11, 1.2, 190); ivy(486, -228.4, 12.5, 1.25, 210);
+      put(tint(new T.ConeGeometry(.95, 4.3, 10).translate(0, 2.35, 0).toNonIndexed(), '#2e4a26'), 491.3, -256.3, 0, height(491.3, -256.3)); addObstacle(491.3, -256.3, .8, 'post'); }
+    // the tall black sign of the courtyard with its name plates (only one name could be read)
+    post(481.2, -258.2, 0, 4.6, .14, '#202224'); post(481.2, -256.9, 0, 4.6, .14, '#202224'); block(481.2, -257.55, .9, .16, 3.7, 1.25, '#26282a'); addObstacle(481.2, -257.55, .75, 'post');
+    ['', '', '', '', 'VIRÁG', ''].forEach((s, i) => board(481.1, -257.55, 4.2 - i * .52, 1.1, .4, 270, words(['#4f9a3c', '#e8e6de', '#e8c21e', '#e8e6de', '#e3c9d2', '#e8e6de'][i], '#3a1f24', [s || ' ']), 120));
+    // the raised red-white barrier of the side road
+    block(486.6, -248.2, 0, .3, 1.05, .3, '#c4372a'); rod([486.6, -248.4], [486.6, -253.6], 3.5, 3.62, .09, '#e8e4da'); for (let z = -248.6; z > -253.4; z -= 1) rod([486.62, z], [486.62, z - .45], 3.49, 3.63, .1, '#c4372a'); post(486.6, -248.3, 1.05, 3.6, .1, '#c4372a'); addObstacle(486.6, -248.2, .2, 'post');
+    // the fruit stall "Dióbél" with its striped awning and chalk boards
+    { const g = height(483, -280); for (const [a, b] of [[[484.7, -283.3], [485, -277.4]], [[481.8, -283], [484.7, -283.3]], [[482, -277], [485, -277.4]]]) rod(a, b, 0, 2.6, .12, '#1d1c1a', g); block(483.2, -280.2, 2.6, 3.5, .2, 6.6, '#232220', .05, g);
+      for (let z = -283; z < -277.2; z += .6) { rod([481.2, z], [481.2, z + .3], 2.2, 2.45, .5, '#e8e4da', g); rod([481.2, z + .3], [481.2, z + .6], 2.2, 2.45, .5, '#b8382e', g); }
+      for (const z of [-282, -280.6, -279.2, -277.8]) { block(482.4, z, 0, .9, .8, 1.1, '#6a4a2e', 0, g); block(482.4, z, .8, .8, .18, 1, ['#b8382e', '#c99a2e', '#4a7a32', '#8a5a2c'][Math.round(-z * 10 / 14) % 4], 0, g); addObstacle(482.4, z, .55, 'post'); }
+      board(480.9, -283.4, .75, .8, 1, 270, words('#181816', '#f0e8d0', ['Dióbél', 'EXTRA']), 120); board(481.1, -276.6, 1.3, .9, .65, 270, words('#181816', '#f0e8d0', ['Dióbél', '3598'], .5), 140); }
+    // the two advertising boards on posts
+    for (const [z0, z1, bg, fg, s] of [[-304, -301.2, '#eef0f2', '#1b4f8c', ['KAJAK-KENU', 'KÖLCSÖNZŐ']], [-300.4, -297, '#e07a34', '#fff', ['Önkiszolgáló', 'kutyamosó', 'és mosoda']]]) { for (const z of [z0 + .2, z1 - .2]) { post(486, z, 0, 2.9, .1, '#4a4c4e'); addObstacle(486, z, .1, 'post'); } board(485.9, (z0 + z1) / 2, 2.25, z1 - z0, 1.3, 270, words(bg, fg, s, .5), 100); }
+    board(485.9, -302.6, 1.15, 2.2, .7, 270, words('#123a24', '#9fd25a', ['SPORT- ÉS KALANDTÁBOR']), 100);
+    // the long printed hoarding of the café at its car park
+    rod([485.1, -326], [485.1, -311], 0, 2.9, .12, '#b9a67e');
+    // lower row of printed pictures, in turn white with fruit, yellow-green, dark cake and coffee photographs
+    [['#efe9e6', '#c4556a'], ['#c3cd58', '#c3cd58'], ['#3a2c26', '#e8d8c4'], ['#d8a878', '#f0e2cc'], ['#c9bf4e', '#f4f0d8'], ['#2b2220', '#c8a070']].forEach(([bg, fg], i) => board(484.96, -324.7 + i * 2.45, 1.05, 2.4, 1.75, 270, (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.fillStyle = fg; const h = k => Math.abs(Math.sin((k + i * 17) * 12.9898) * 43758.5453) % 1; for (let k = 0; k < 14; k++) { g.beginPath(); g.ellipse(W * h(k + 1), H * (.35 + .55 * h(k + 40)), W * (.03 + .08 * h(k + 80)), H * (.03 + .08 * h(k + 9)), h(k) * 3, 0, 7); g.fill(); } }, 70));
+    // the upper band: round emblems, the white panel with the name, the green one with the offer and the arrow to the car park
+    board(484.95, -323.8, 2.45, 4.3, .85, 270, (g, W, H) => { g.fillStyle = '#a7c23a'; g.fillRect(0, 0, W, H); for (let i = 0; i < 4; i++) { g.fillStyle = '#eef0e4'; g.beginPath(); g.arc(W * (.13 + i * .245), H / 2, H * .4, 0, 7); g.fill(); g.fillStyle = '#8aa03a'; g.fillRect(W * (.13 + i * .245) - H * .16, H * .42, H * .32, H * .2); } }, 90);
+    board(484.95, -319.4, 2.45, 4.4, .85, 270, words('#f2f0e8', '#33261e', ['Cziniel', 'cukrászda és kávéház'], .55), 90);
+    board(484.95, -314.1, 2.45, 6, .85, 270, words('#a7c23a', '#fff', ['TORTÁK • BRUNCH • SÓS & ÉDES', 'P → Parkoló'], .5), 90);
+    // the ivy that grows over the north end of the hoarding
+    { const h = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, g = height(484.4, -326); for (let i = 0; i < 230; i++) { const t = h(i + 3), a = h(i + 50) * 6.283, r = 1.25 * (1 - .65 * t) * (.4 + h(i + 9) * .7); put(tint(new T.IcosahedronGeometry(.24 + h(i + 13) * .16, 0).toNonIndexed(), ['#2f4a22', '#3d5a26', '#4a6a2c'][i % 3]), 484.4 + Math.cos(a) * r, -326 + Math.sin(a) * r, i, g + .2 + t * 3.9); } addObstacle(484.4, -326, 1, 'post'); }
+    // red-white posts at the mouth of the car park
+    for (const [x, z] of [[480.2, -311], [479.6, -305]]) { for (let y = 0; y < 1.05; y += .21) post(x, z, y, y + .21, .1, Math.round(y / .21) % 2 ? '#eeeae0' : '#c4372a'); block(x, z, 0, .3, .06, .3, '#2a2c2e'); addObstacle(x, z, .12, 'post'); }
+    for (let z = -326; z <= -311; z += .8) addObstacle(485.1, z, .4, 'fence');
+
+    // ================= the confectioner's house (map building 393): low grey house under a brown tiled hip roof with a flat dormer band to the street
+    { const p = [[492.2, -323.8], [492.6, -334.3], [492.9, -340.4], [494.5, -340.3], [494.9, -348.7], [505.9, -348.2], [505.5, -338.8], [506.8, -338.7], [506.1, -323.2]], g = height(499, -336), W = '#cfcdc6', TL = '#6e4232';
+      for (let i = 0; i < p.length; i++) rod(p[i], p[(i + 1) % p.length], 0, 3.6, .25, W, g);
+      const V = (x, y, z) => [x, g + y, z], e = [[491.7, -323.4], [492.4, -348.9], [507, -348.4], [506.6, -322.8]], r0 = V(499.5, 6.7, -330), r1 = V(499.8, 6.7, -342);
+      face([V(e[0][0], 3.5, e[0][1]), r0, r1, V(e[1][0], 3.5, e[1][1])], TL); face([V(e[3][0], 3.5, e[3][1]), r0, r1, V(e[2][0], 3.5, e[2][1])], TL); tri(V(e[0][0], 3.5, e[0][1]), V(e[3][0], 3.5, e[3][1]), r0, TL); tri(V(e[1][0], 3.5, e[1][1]), V(e[2][0], 3.5, e[2][1]), r1, TL);
+      block(495, -333.5, 4, 3.4, 1.9, 9, '#8e8f92', .03, g); block(495, -333.5, 5.9, 3.7, .12, 9.3, '#54565a', .03, g); for (const z of [-336.5, -333.5, -330.5]) { rod([493.22, z - .9], [493.28, z + .9], 4.5, 5.55, .05, '#e8e8e4', g); rod([493.18, z - .8], [493.24, z + .8], 4.58, 5.47, .05, '#3c4a52', g); }
+      const zf = x => -323.8 - (x - 492.2) * 10.5 / .4; // the street wall runs from (492.2,-323.8) to (492.9,-340.4)
+      for (const [z, w, h] of [[-326, 1.1, 2.5], [-329.6, 2.4, 2.6], [-332.8, 2.4, 2.6], [-336, 2.4, 2.6], [-339, 1.6, 2.6]]) { const x = 492.2 + (-323.8 - z) * .042 - .16; rod([x, z - w / 2], [x, z + w / 2], .1, h, .05, '#26282a', g); rod([x - .03, z - w / 2 + .12], [x - .03, z + w / 2 - .12], .22, h - .12, .05, '#3f5058', g); }
+      board(492.0, -341, 3.1, 1.6, .7, 270, words('#1c1c1e', '#f0ede4', ['Cziniel']), 140);
+      for (const [x, z] of [[488, -340], [488, -343.4], [488, -346.8], [490.3, -345]]) { post(x, z, 0, 2.3, .07, '#dcdcd6', g); put(tint(new T.ConeGeometry(1.45, .5, 8).translate(0, .25, 0).toNonIndexed(), '#eeeae0'), x, z, 0, g + 2.15); post(x, z, 0, .72, .5, '#4a4644', g); addObstacle(x, z, .5, 'post'); } }
+
+    // the two clipped thujas in barrels at the Wellness drive
+    for (const x of [477.6, 480.6]) { put(tint(new T.CylinderGeometry(.34, .3, .6, 12).translate(0, .3, 0).toNonIndexed(), '#5a3a26'), x, -180.2, 0, height(x, -180.2)); put(tint(new T.ConeGeometry(.3, 1.5, 10).translate(0, 1.3, 0).toNonIndexed(), '#8a7c34'), x, -180.2, 0, height(x, -180.2)); addObstacle(x, -180.2, .35, 'post'); }
+    // containers: blue paper and a black one before the hoarding, the green one with cardboard by the lane at the fruit stall
+    for (const [x, z, c, w] of [[483.9, -316, '#1f4f9e', 1.2], [484, -312.6, '#232527', .7], [483.6, -286, '#4c8f4a', 1.3]]) { block(x, z, .15, w, 1.05, w, c); block(x, z, 1.2, w * .85, .2, w * .85, c); addObstacle(x, z, w / 2, 'bin'); }
+    block(483.6, -286.3, 1.4, .8, .35, .6, '#a9814f', .4);
+
+    // by the cash machine the lit screen high on its two posts and the framed poster below it (panorama beside 481,-230)
+    for (const z of [-232.3, -230.9]) post(480.1, z, 0, 4.8, .09, '#3a3d40'); board(480, -231.6, 4.1, 1.8, 1.2, 270, words('#8a3f8c', '#f2d8f2', ['Omega', '———'], .5), 90);
+    for (const z of [-229.3, -228.3]) post(481, z, 0, 2.2, .07, '#2b2e30'); board(480.93, -228.8, 1.6, 1.15, 1.15, 270, words('#2f7f8c', '#fff', ['AMFI', 'FESZT'], .55), 110); addObstacle(481, -228.8, .5, 'post'); addObstacle(480.1, -231.6, .5, 'post');
+
+    // the white tube hoops on the grass strip between the road and the pavement north of -130 (gridview, way 517)
+    for (let z = -134; z >= -144; z -= 2.5) { for (const d of [-.45, .45]) post(475.3, z + d, 0, .72, .055, '#d9dcda'); rod([475.3, z - .48], [475.3, z + .48], .68, .735, .055, '#d9dcda'); addObstacle(475.3, z, .35, 'post'); }
+
+    // the strawberry by the road that advertises the fruit stall
+    { const x = 479, z = -289.4, g = height(x, z); put(tint(new T.ConeGeometry(.3, .6, 10).rotateX(Math.PI).translate(0, .55, 0).toNonIndexed(), '#c4332a'), x, z, 0, g); put(tint(new T.ConeGeometry(.2, .14, 8).translate(0, .92, 0).toNonIndexed(), '#3f7a2c'), x, z, 0, g); post(x, z, 0, .3, .06, '#4a4a48'); addObstacle(x, z, .3, 'post'); }
+
+    // ================= overhead: the wooden poles with their wires and the strings of lime-green lamp shades
+    const wire = (a, b, sag, lamps) => { const n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.2)); let q = null; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t];
+          if (q) face([q, p, [p[0], p[1] + .025, p[2]], [q[0], q[1] + .025, q[2]]], '#2a2b2c');
+          if (lamps && i && i < n) put(tint(new T.CylinderGeometry(.11, .24, .24, 8).toNonIndexed(), '#a9d63a'), p[0], p[2], 0, p[1] - .2); q = p; } };
+    for (const [x, z, h] of [[475.9, -171, 8], [476.9, -209.2, 8], [476.9, -231.2, 8], [478.6, -259.5, 7.5], [480.4, -300.5, 7.5]]) { put(tint(new T.CylinderGeometry(.11, .15, h, 8).translate(0, h / 2, 0).toNonIndexed(), '#8a7458'), x, z, 0, height(x, z)); addObstacle(x, z, .17, 'post'); }
+    { const x = 479.3, z = -285.6, a = [x, height(x, z) + 7, z - 1.6], b = [x, height(x, z), z + .6]; face([a, b, [b[0] + .2, b[1], b[2]], [a[0] + .2, a[1], a[2]]], '#7c6648'); addObstacle(x, z + .6, .15, 'post'); } // the strut leaning on the pole
+    const Y = (x, z, y) => [x, height(x, z) + y, z];
+    wire(Y(476.9, -231.2, 5), Y(481.2, -257.5, 4.7), .5, 1); wire(Y(481.2, -257.5, 4.7), Y(478.6, -282, 4.9), .5, 1); wire(Y(476.9, -231.2, 4.9), Y(486.6, -252.5, 4.4), .5, 1);
+    for (const [a, b] of [[[476.9, -231.2], [478.6, -259.5]], [[478.6, -259.5], [480.4, -300.5]], [[476.9, -231.2], [477.2, -211.1]]]) for (const [dy, dx] of [[0, -.3], [0, .3], [.7, 0]]) wire(Y(a[0] + dx, a[1], 6.7 + dy), Y(b[0] + dx, b[1], 6.7 + dy), .3, 0);
+  },
+});
