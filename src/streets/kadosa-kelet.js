@@ -29,13 +29,9 @@ export default () => ({
     // on the verges: the white van at the gate, the cars below the yellow house and by the toilets
     [...P(619, 5.6), 340, 1], [...P(641.5, 5.3), 300, 1], [...P(681, 5.4), 354, 1], [...P(687.5, 5.4), 340, 1], [...P(685, -4.6), 84, 0], [...P(622, -4.5), 84, 0]],
   nopart: [265940290], // the promenade's data has the yellow house too, as a plain white one: this file draws it instead (its solid footprint stays)
-  footprints: [
-    [481.6, -283, 484.6, -283.4, 485, -277.4, 482, -277], // the fruit stall
-  ],
-  ownhouses: [221, 386, 393, 480, 481, 483],
+  ownhouses: [221, 480, 481],
   // the machine planted trees and shrubs in the parking bays, in the car park behind the hedge of Nánási út and in the pavilions: none of it is on the photos
-  clear: [[478.5, -210.5, 3], [486.5, -210.5, 3.5], [506.5, -210.5, 3.5], [503, -212, 4], [504.5, -225.5, 3], [519.5, -224.5, 3], [484.5, -190.5, 5], [487.5, -233.5, 3], [478.2, -236.8, 2], [479.5, -231.5, 3], [495.5, -233.5, 3],
-    [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4],
+  clear: [[478.5, -210.5, 3], [486.5, -210.5, 3.5], [506.5, -210.5, 3.5], [503, -212, 4], [504.5, -225.5, 3], [519.5, -224.5, 3], [487.5, -233.5, 3], [478.2, -236.8, 2], [479.5, -231.5, 3], [495.5, -233.5, 3],
     ...[500, 512, 524, 536, 548, 560, 572, 584].flatMap(x => [[...P(x, -5.3), 3.2], [...P(x, 5.3), 3.2]])],
   plants: [
     // the food court: two ivy-clad poplars at the corner, the trunks between the pavilions, the bare spruce
@@ -51,12 +47,8 @@ export default () => ({
       [559, 11.5, 8, 'broad'], [566, 12, 8.5, 'broad'], [573, 11.5, 8, 'broad'], [580, 12, 9, 'broad']].map(([x, v, h, k]) => [k, ...P(x, v), .7, [2.9, h, 1.4]]),
     ['spruce', ...P(585.5, 12), 1, [2.6, 11.5, 1]], ['spruce', ...P(599, 11.5), 1, [2.2, 10, 1]], ['broad', ...P(593, 9.8), .5, [1.9, 5.5, 1.8]], ['broad', ...P(609, 10), .9, [4, 10, 3]], ['broad', ...P(615, 10.5), .9, [4, 11, 2.5]],
     ['willow', 628, -192.6, .9, [3.6, 9, 2]], ['broad', 692.5, -186.5, .9, [4.5, 11, 1.5]], ['broad', 698, -190, .7, [3.5, 8, 1]],
-    // Nánási út: the two bare-crowned trees behind the hedge and the big ones over the corner house
-    ['broad', 480.5, -163, .6, [3.6, 6.5, 2]], ['broad', 481, -151, .7, [3.6, 7, 2]], ['broad', 478.6, -190.5, .9, [3.8, 10, 2.6]], ['broad', 478.2, -205.5, .5, [1.8, 5, 1.6]],
   ],
   hedges: [[1.3, ...row(486, 556, 9.9)]],
-  clipped: [[1.3, 475.9, -141, 475.9, -177.5], [1.2, 480.3, -263, 480.6, -276], [1.2, 480.8, -289.5, 481, -296]],
-  nolamps: [[479, -252.2], [478.7, -245.4], [476.4, -239.3], [477.5, -227.4], [480.5, -311.9], [468.5, -193.9]],
   lamps: [[543.5, -205.6, 9, 180], [573, -202.6, 9, 180], [591.4, -203.2, 9, 180], [636, -195.8, 9, 180], [665.5, -193.6, 9, 180], [695.5, -190.8, 9, 180]],
 
   build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo }) => {
@@ -150,45 +142,6 @@ export default () => ({
         rod(q(.05, .7), q(.95, .7), f, f + .14, 1.4, '#cfccc3', g); rod(q(.05, 1.35), q(.95, 1.35), f + .14, f + 1.15, .05, '#69777c', g); for (const t of [.2, .7]) { rod(q(t - .09, .15), q(t + .09, .15), f + .14, f + 2.3, .06, '#4d5d66', g); } }
       for (let t = 0; t <= 1; t += .125) { const s = lerp([558.95, -184.6], [559.3, -192.2], t); post(s[0] - 1.3, s[1], 11.7, 15.2, .08, '#9aa0a2', g); rod([s[0] - 1.4, s[1]], [s[0] + 1.5, s[1]], 15.15, 15.22, .08, '#9aa0a2', g); } }
 
-    // ================= the corner house of Nánási út 41–43: the north half pink plaster with a half-hipped gable to the street, the south half bare brick with its gable to the south
-    { const g = height(487, -196), V = (x, y, z) => [x, g + y, z];
-      const PK = '#cbb2a2', BR = '#a98a68', TL = '#7c4434';
-      // north half: walls 4.7 m, ridge east–west at 8.9 m
-      const a = [480.8, -203.7], b = [494.7, -202.6], c = [494.1, -195.6], d = [480.6, -195.7];
-      for (const [p, q] of [[a, b], [b, c], [d, a]]) rod(p, q, 0, 4.7, .25, PK, g);
-      // the street gable with its big four-light window, the sides of the hood tiled
-      face([V(480.75, 4.7, -203.2), V(480.75, 7.6, -201.6), V(480.75, 7.6, -198), V(480.75, 4.7, -196.3)], PK); tri(V(480.75, 7.6, -201.6), V(480.75, 8.9, -199.8), V(480.75, 7.6, -198), '#6a4a38');
-      for (const [z0, z1, z2] of [[-203.9, -201.9, -200], [-195.6, -197.7, -199.6]]) { face([V(480.3, 4.55, z0), V(480.3, 7.75, z1), V(482.2, 8.9, z2), V(494.5, 8.9, z2)], TL); face([V(480.3, 4.55, z0), V(482.2, 8.9, z2), V(494.5, 8.9, z2), V(494.5, 4.55, z0)], TL);
-        rod([480.33, z0], [480.33, z0 + .01], 4.5, 4.6, .1, '#5a3a2c', g); }
-      face([V(480.3, 7.75, -201.9), V(480.3, 9.05, -199.8), V(481.6, 9.05, -199.8), V(482.2, 8.9, -200)], '#6e3c2e'); face([V(480.3, 7.75, -197.7), V(480.3, 9.05, -199.8), V(481.6, 9.05, -199.8), V(482.2, 8.9, -199.6)], '#6e3c2e');
-      tri(V(494.7, 4.7, -202.6), V(494.4, 8.85, -199.4), V(494.1, 4.7, -195.6), PK);
-      const west = (z0, z1, y0, y1, o, col) => rod([480.7 - o, z0], [480.7 - o, z1], y0, y1, .05, col, g);
-      west(-201.55, -198.65, 5, 7.3, .06, '#c9bfae'); for (const [z0, z1] of [[-201.45, -200.85], [-200.73, -200.13], [-200.01, -199.41], [-199.29, -198.75]]) west(z0, z1, 5.12, 7.18, .1, '#2a3336');
-      west(-200.3, -199.1, 1.1, 2.75, .06, '#d6d0c0'); west(-200.2, -199.2, 1.2, 2.65, .1, '#2a3336'); west(-199.72, -199.68, 1.2, 2.65, .12, '#d6d0c0'); west(-202.7, -201.7, 0, 2.2, .1, '#5a3c2a'); post(480.55, -203.3, 0, 4.6, .1, '#8d8a80', g);
-      // south half: brick, gable to the south with its ridge north–south, the long slope to the east
-      const e = [479.8, -188], f = [493.4, -187], h = [494, -195.6], i = [480.5, -195.7];
-      rod(e, f, 0, 3.8, .3, BR, g); rod(e, i, 0, 5.6, .3, BR, g); rod(f, h, 0, 3.8, .3, BR, g);
-      tri(V(479.8, 3.8, -187.95), V(484.2, 8.4, -187.65), V(493.4, 3.8, -187), BR); face([V(479.8, 3.8, -187.95), V(479.8, 5.6, -187.95), V(484.2, 8.4, -187.65), V(484.2, 3.8, -187.65)], BR);
-      face([V(479.4, 5.5, -187.6), V(484.2, 8.55, -187.3), V(485, 8.55, -196), V(480.2, 5.5, -196)], '#5d4438'); face([V(484.2, 8.55, -187.3), V(493.9, 3.75, -186.6), V(494.4, 3.75, -196), V(485, 8.55, -196)], '#5d4438');
-      tri(V(480.5, 5.6, -195.7), V(485, 8.4, -195.7), V(494, 3.8, -195.6), BR);
-      for (const [x, y0, y1, w] of [[487.8, 1.2, 2.2, .8], [483.6, 5.2, 5.75, .18], [484.3, 5.2, 5.75, .18]]) rod([x - w / 2, -187.45 + (x - 484) * .07], [x + w / 2, -187.45 + (x - 484) * .07], y0, y1, .08, '#2b251f', g);
-      block(482.2, -189.2, 6.4, .5, 2.3, .5, '#7d6350', 0, g); }
-    // its white bar fence with green frame and the lattice gate, along the pavement
-    { const run2 = [[476.3, -209.3], [476.9, -199.2]]; for (const y of [.12, 1.55]) rod(...run2, y, y + .06, .05, '#3f6a4c'); for (let t = .03; t < 1; t += .055) post(...lerp(...run2, t), .12, 1.6, .045, '#dcdcd4'); for (const t of [0, 1]) post(...lerp(...run2, t), 0, 1.7, .08, '#3f6a4c');
-      rod([476.9, -199.2], [477, -197.6], .1, 1.75, .04, '#7d8a7c'); post(477, -197.6, 0, 1.8, .08, '#3f6a4c'); for (let t = 0; t <= 1; t += .07) addObstacle(...lerp([476.3, -209.3], [477, -197.6], t), .2, 'fence');
-      board(476.33, -206.5, 1.35, .45, .3, 270, words('#ece9dc', '#222', ['Kadosa u.']), 300); }
-
-    // ================= Római WellnessOtthon II: the named beam over the drive, the brown gatehouse, the red barriers
-    { const G = '#6b4f3c';
-      for (const z of [-187.2, -172.4]) { post(496, z, 0, 4.4, .6, G); addObstacle(496, z, .4, 'post'); }
-      rod([496, -188], [496, -171.6], 4.35, 5.4, .5, '#4a3a30'); board(495.7, -180, 4.87, 10.5, .8, 270, words(null, '#f0ede4', ['Római WellnessOtthon II.'], .55), 90);
-      rod([496.3, -175.4], [496.3, -166], 0, 3.3, .5, '#8a6448'); rod([496.3, -175.4], [496.3, -166], 3.3, 3.45, .8, '#5d4a3c');
-      // two barrier posts on the island, the arms raised so that the drive stays open
-      for (const [x, z] of [[480.6, -181.4], [485.5, -181.4]]) { block(x, z, 0, .35, 1.1, .35, '#d8561f'); post(x, z, 1.1, 4.1, .1, '#e8e4da'); for (let y = 1.5; y < 4; y += .7) post(x, z, y, y + .3, .11, '#c4372a'); addObstacle(x, z, .25, 'post'); }
-      for (const [a, b] of [[[482, -186.6], [492, -186.3]], [[482, -176.6], [492, -176.3]]]) { for (const y of [.55, 1]) rod(a, b, y, y + .05, .05, '#d5d8d6'); for (let t = 0; t <= 1.01; t += .2) { const q = lerp(a, b, t); post(...q, 0, 1.05, .06, '#d5d8d6'); } for (let t = 0; t <= 1; t += .07) addObstacle(...lerp(a, b, t), .25, 'fence'); }
-      block(476.4, -186.3, 0, .35, 1.05, .3, '#5c5f50'); addObstacle(476.4, -186.3, .2, 'post'); }
-    for (const z of [-179.2, -180.3]) { block(475.4, z, 0, .7, 1.05, .6, '#232527'); block(475.4, z, 1.05, .75, .1, .65, '#2b5ea8'); addObstacle(475.4, z, .4, 'bin'); }
-
     // ================= the food court's pavilions, one storey, flat roofs
     { const cabin = (x0, x1, z0, z1, H, c, roof) => { const g = height((x0 + x1) / 2, z0); for (const [a, b] of [[[x0, z0], [x1, z0]], [[x1, z0], [x1, z1]], [[x1, z1], [x0, z1]], [[x0, z1], [x0, z0]]]) rod(a, b, 0, H, .15, c, g); block((x0 + x1) / 2, (z0 + z1) / 2, H, x1 - x0 + .3, .18, z0 - z1 + .3, roof, 0, g); return g; };
       // the white café with the Aperol awning and three pictures on its street side
@@ -228,6 +181,9 @@ export default () => ({
     // the red-white barriers, arms raised: north of the road and on the drive south
     for (const v of [-4.2, 4.4]) { const [x, z] = P(590.6, v); block(x, z, 0, .35, 1.15, .35, '#d8561f'); for (let y = 1.15; y < 4.9; y += .36) post(x, z, y, y + .36, .12, Math.round((y - 1.15) / .36) % 2 ? '#c4372a' : '#eeeae0'); addObstacle(x, z, .25, 'post'); }
 
+    // the brown slat fence behind the pavement below the apartment house (seen on the panorama at 561,-210)
+    for (let x = 550; x < 578; x += 2.5) { const a = P(x, 10.4), b = P(x + 2.45, 10.4); for (let y = .15; y < 1.75; y += .2) rod(a, b, y, y + .15, .04, '#4f3826'); post(...a, 0, 1.85, .1, '#3b2b1e'); addObstacle(...P(x + 1.2, 10.4), 1.2, 'fence'); }
+
     // ================= signs
     const pole = (x, z, h = 2.6) => { post(x, z, 0, h, .07, '#9a9d9e'); addObstacle(x, z, .08, 'post'); };
     const disabled = (g, W, H) => { g.fillStyle = '#1d4e9e'; g.fillRect(0, 0, W, H); g.strokeStyle = '#fff'; g.fillStyle = '#fff'; g.font = `700 ${H * .5}px Arial`; g.fillText('P', W * .12, H * .5); g.lineWidth = W * .06; g.beginPath(); g.arc(W * .62, H * .72, W * .17, .7, 5.4); g.stroke(); g.beginPath(); g.arc(W * .66, H * .36, W * .06, 0, 7); g.fill(); g.beginPath(); g.moveTo(W * .65, H * .45); g.lineTo(W * .65, H * .65); g.lineTo(W * .82, H * .65); g.lineTo(W * .9, H * .82); g.stroke(); };
@@ -240,52 +196,5 @@ export default () => ({
     // blue dead-end sign with its plate at the corner
     pole(477.3, -214.3); board(477.25, -214.3, 2.6, .6, .6, 270, (g, W, H) => { g.fillStyle = '#1d4e9e'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(W * .44, H * .34, W * .12, H * .5); g.fillStyle = '#c4271f'; g.fillRect(W * .24, H * .18, W * .52, H * .16); }); board(477.25, -214.3, 2.05, .6, .4, 270, words('#f4f2ea', '#222', ['—————', '————']), 120);
 
-    // ================= the corner furniture of Nánási út north of Kadosa utca
-    const stand = (x0, z0, x1, z1, n = 5) => { for (let i = 0; i < n; i++) { const q = lerp([x0, z0], [x1, z1], i / (n - 1)); for (const d of [-.18, .18]) post(q[0] + d, q[1], 0, .65, .04, '#c4c8c8'); block(q[0], q[1], .62, .4, .04, .04, '#c4c8c8'); addObstacle(...q, .25, 'post'); } };
-    stand(478.3, -224.4, 481.6, -224.8); stand(478.6, -241.6, 482.2, -241.4);
-    // cash machine, the green information board
-    block(479.2, -230.2, 0, .75, 1.7, .6, '#d9b12a'); block(478.82, -230.2, .9, .04, .55, .45, '#27343c'); board(478.8, -230.2, 1.92, .6, .35, 270, words('#e8c21e', '#14365c', ['ATM']), 220); addObstacle(479.2, -230.2, .45, 'post');
-    for (const z of [-228.3, -227.2]) post(479.6, z, 0, 2, .08, '#2f4a32'); board(479.55, -227.75, 1.45, 1.3, 1.05, 270, (g, W, H) => { g.fillStyle = '#1f2a20'; g.fillRect(0, 0, W, H); g.fillStyle = '#9ec43a'; g.fillRect(6, 6, W - 12, H - 12); g.fillStyle = '#eef0e4'; for (let i = 0; i < 4; i++) g.fillRect(W * .55, H * (.14 + i * .2), W * .36, H * .15); g.fillRect(W * .1, H * .2, W * .36, H * .66); });
-    // the green bench and the green-and-yellow telephone booth
-    block(479, -246.4, .42, .45, .06, 1.9, '#3f8a46'); block(479.25, -246.4, .62, .06, .25, 1.9, '#3f8a46'); for (const d of [-.8, .8]) post(479, -246.4 + d, 0, .42, .1, '#5a5c58'); addObstacle(479, -246.4, .55, 'bench');
-    { const x = 479.4, z = -243.6; for (const a of [-.45, .45]) for (const b of [-.45, .45]) post(x + a, z + b, 0, 2.35, .1, '#24503a'); block(x, z, 0, 1, .12, 1, '#24503a'); block(x, z, 2.2, 1.1, .3, 1.1, '#24503a'); block(x, z, 2.5, .8, .18, .8, '#d9b92a'); for (const [dx, dz, w, d] of [[0, -.45, .82, .03], [0, .45, .82, .03], [.45, 0, .03, .82]]) { block(x + dx, z + dz, .12, w, .55, d, '#d9b92a'); block(x + dx, z + dz, .7, w, 1.45, d, '#6f8f92'); } addObstacle(x, z, .65, 'post'); }
-    // the tall black sign of the courtyard with its name plates (only one name could be read)
-    post(481.2, -258.2, 0, 4.6, .14, '#202224'); post(481.2, -256.9, 0, 4.6, .14, '#202224'); block(481.2, -257.55, .9, .16, 3.7, 1.25, '#26282a'); addObstacle(481.2, -257.55, .75, 'post');
-    ['', '', '', '', 'VIRÁG', ''].forEach((s, i) => board(481.1, -257.55, 4.2 - i * .52, 1.1, .4, 270, words(['#4f9a3c', '#e8e6de', '#e8c21e', '#e8e6de', '#e3c9d2', '#e8e6de'][i], '#3a1f24', [s || ' ']), 120));
-    // the raised red-white barrier of the side road
-    block(486.6, -248.2, 0, .3, 1.05, .3, '#c4372a'); rod([486.6, -248.4], [486.6, -253.6], 3.5, 3.62, .09, '#e8e4da'); for (let z = -248.6; z > -253.4; z -= 1) rod([486.62, z], [486.62, z - .45], 3.49, 3.63, .1, '#c4372a'); post(486.6, -248.3, 1.05, 3.6, .1, '#c4372a'); addObstacle(486.6, -248.2, .2, 'post');
-    // the fruit stall "Dióbél" with its striped awning and chalk boards
-    { const g = height(483, -280); for (const [a, b] of [[[484.7, -283.3], [485, -277.4]], [[481.8, -283], [484.7, -283.3]], [[482, -277], [485, -277.4]]]) rod(a, b, 0, 2.6, .12, '#1d1c1a', g); block(483.2, -280.2, 2.6, 3.5, .2, 6.6, '#232220', .05, g);
-      for (let z = -283; z < -277.2; z += .6) { rod([481.2, z], [481.2, z + .3], 2.2, 2.45, .5, '#e8e4da', g); rod([481.2, z + .3], [481.2, z + .6], 2.2, 2.45, .5, '#b8382e', g); }
-      for (const z of [-282, -280.6, -279.2, -277.8]) { block(482.4, z, 0, .9, .8, 1.1, '#6a4a2e', 0, g); block(482.4, z, .8, .8, .18, 1, ['#b8382e', '#c99a2e', '#4a7a32', '#8a5a2c'][Math.round(-z * 10 / 14) % 4], 0, g); addObstacle(482.4, z, .55, 'post'); }
-      board(480.9, -283.4, .75, .8, 1, 270, words('#181816', '#f0e8d0', ['Dióbél', 'EXTRA']), 120); board(481.1, -276.6, 1.3, .9, .65, 270, words('#181816', '#f0e8d0', ['Dióbél', '3598'], .5), 140); }
-    // the two advertising boards on posts
-    for (const [z0, z1, bg, fg, s] of [[-304, -301.2, '#eef0f2', '#1b4f8c', ['KAJAK-KENU', 'KÖLCSÖNZŐ']], [-300.4, -297, '#e07a34', '#fff', ['Önkiszolgáló', 'kutyamosó', 'és mosoda']]]) { for (const z of [z0 + .2, z1 - .2]) { post(486, z, 0, 2.9, .1, '#4a4c4e'); addObstacle(486, z, .1, 'post'); } board(485.9, (z0 + z1) / 2, 2.25, z1 - z0, 1.3, 270, words(bg, fg, s, .5), 100); }
-    board(485.9, -302.6, 1.15, 2.2, .7, 270, words('#123a24', '#9fd25a', ['SPORT- ÉS KALANDTÁBOR']), 100);
-    // the long printed hoarding of the café at its car park
-    rod([485.1, -326], [485.1, -311], 0, 2.9, .12, '#b9a67e'); for (const [z, c] of [[-324.5, '#e6e2d6'], [-321, '#d8c25a'], [-317.5, '#e6e2d6'], [-314, '#d8c25a']]) rod([485.01, z - 1.4], [485.01, z + 1.4], .15, 1.95, .04, c);
-    board(484.98, -318.5, 2.45, 14.8, .8, 270, words('#a7c23a', '#fff', ['Cziniel   •   TORTÁK   •   Állandó BRUNCH kínálat   •   SÓS & ÉDES sütik   •   P → Parkoló'], .5), 90);
-    for (let z = -326; z <= -311; z += .8) addObstacle(485.1, z, .4, 'fence');
-
-    // ================= the confectioner's house (map building 393): low grey house under a brown tiled hip roof with a flat dormer band to the street
-    { const p = [[492.2, -323.8], [492.6, -334.3], [492.9, -340.4], [494.5, -340.3], [494.9, -348.7], [505.9, -348.2], [505.5, -338.8], [506.8, -338.7], [506.1, -323.2]], g = height(499, -336), W = '#cfcdc6', TL = '#6e4232';
-      for (let i = 0; i < p.length; i++) rod(p[i], p[(i + 1) % p.length], 0, 3.6, .25, W, g);
-      const V = (x, y, z) => [x, g + y, z], e = [[491.7, -323.4], [492.4, -348.9], [507, -348.4], [506.6, -322.8]], r0 = V(499.5, 6.7, -330), r1 = V(499.8, 6.7, -342);
-      face([V(e[0][0], 3.5, e[0][1]), r0, r1, V(e[1][0], 3.5, e[1][1])], TL); face([V(e[3][0], 3.5, e[3][1]), r0, r1, V(e[2][0], 3.5, e[2][1])], TL); tri(V(e[0][0], 3.5, e[0][1]), V(e[3][0], 3.5, e[3][1]), r0, TL); tri(V(e[1][0], 3.5, e[1][1]), V(e[2][0], 3.5, e[2][1]), r1, TL);
-      block(495, -333.5, 4, 3.4, 1.9, 9, '#8e8f92', .03, g); block(495, -333.5, 5.9, 3.7, .12, 9.3, '#54565a', .03, g); for (const z of [-336.5, -333.5, -330.5]) { rod([493.22, z - .9], [493.28, z + .9], 4.5, 5.55, .05, '#e8e8e4', g); rod([493.18, z - .8], [493.24, z + .8], 4.58, 5.47, .05, '#3c4a52', g); }
-      const zf = x => -323.8 - (x - 492.2) * 10.5 / .4; // the street wall runs from (492.2,-323.8) to (492.9,-340.4)
-      for (const [z, w, h] of [[-326, 1.1, 2.5], [-329.6, 2.4, 2.6], [-332.8, 2.4, 2.6], [-336, 2.4, 2.6], [-339, 1.6, 2.6]]) { const x = 492.2 + (-323.8 - z) * .042 - .16; rod([x, z - w / 2], [x, z + w / 2], .1, h, .05, '#26282a', g); rod([x - .03, z - w / 2 + .12], [x - .03, z + w / 2 - .12], .22, h - .12, .05, '#3f5058', g); }
-      board(492.0, -341, 3.1, 1.6, .7, 270, words('#1c1c1e', '#f0ede4', ['Cziniel']), 140);
-      for (const [x, z] of [[488, -340], [488, -343.4], [488, -346.8], [490.3, -345]]) { post(x, z, 0, 2.3, .07, '#dcdcd6', g); put(tint(new T.ConeGeometry(1.45, .5, 8).translate(0, .25, 0).toNonIndexed(), '#eeeae0'), x, z, 0, g + 2.15); post(x, z, 0, .72, .5, '#4a4644', g); addObstacle(x, z, .5, 'post'); } }
-
-    // ================= overhead: the wooden poles with their wires and the strings of lime-green lamp shades
-    const wire = (a, b, sag, lamps) => { const n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.2)); let q = null; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t];
-          if (q) face([q, p, [p[0], p[1] + .025, p[2]], [q[0], q[1] + .025, q[2]]], '#2a2b2c');
-          if (lamps && i && i < n) put(tint(new T.CylinderGeometry(.11, .24, .24, 8).toNonIndexed(), '#a9d63a'), p[0], p[2], 0, p[1] - .2); q = p; } };
-    for (const [x, z, h] of [[476.9, -231.2, 8], [478.6, -259.5, 7.5], [480.4, -300.5, 7.5]]) { put(tint(new T.CylinderGeometry(.11, .15, h, 8).translate(0, h / 2, 0).toNonIndexed(), '#8a7458'), x, z, 0, height(x, z)); addObstacle(x, z, .17, 'post'); }
-    { const x = 479.3, z = -285.6, a = [x, height(x, z) + 7, z - 1.6], b = [x, height(x, z), z + .6]; face([a, b, [b[0] + .2, b[1], b[2]], [a[0] + .2, a[1], a[2]]], '#7c6648'); addObstacle(x, z + .6, .15, 'post'); } // the strut leaning on the pole
-    const Y = (x, z, y) => [x, height(x, z) + y, z];
-    wire(Y(476.9, -231.2, 5), Y(481.2, -257.5, 4.7), .5, 1); wire(Y(481.2, -257.5, 4.7), Y(478.6, -282, 4.9), .5, 1); wire(Y(476.9, -231.2, 4.9), Y(486.6, -252.5, 4.4), .5, 1);
-    for (const [a, b] of [[[476.9, -231.2], [478.6, -259.5]], [[478.6, -259.5], [480.4, -300.5]], [[476.9, -231.2], [477.2, -211.1]]]) for (const [dy, dx] of [[0, -.3], [0, .3], [.7, 0]]) wire(Y(a[0] + dx, a[1], 6.7 + dy), Y(b[0] + dx, b[1], 6.7 + dy), .3, 0);
   },
 });

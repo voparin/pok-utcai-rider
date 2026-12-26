@@ -8,6 +8,8 @@ import { photo } from './photos.js';
 import { tint, onSteps, boards } from './buildings.js';
 import { KNOWN, PLANTS, HEDGES, CLEAR, LOWCLEAR } from './plants.js';
 import TREES from './trees.json';
+import { all } from './streets/index.js';
+const NOSHRUB = all('noshrub'); // circles where a measured shrub of trees.json is not on the photos
 import PART from './part.json';
 import PT from './part-things.json';
 import SHAPES from './part-shapes.json';
@@ -139,7 +141,7 @@ export function createNature(scene) {
   function pruned(x, z, [R, H, B]) { let need = B; for (let u = -.9; u <= .9; u += .3) for (let v = -.9; v <= .9; v += .3) { const q = Math.hypot(u, v); if (q > .9 || road(x + u * R, z + v * R) >= -.3) continue; const c = Math.sqrt(1 - q * q); need = Math.max(need, (7.2 - H * (1 - c)) / (1 + c)); } if (need <= B) return [R, H, B]; if (need <= H - 1.5) return [R, H, need]; const r = R * .85; return r < .4 ? [R, H, H - 1.5] : pruned(x, z, [r, H, B]); };   // a crown too short to clear the lane is drawn narrower instead
   // Measured trees (tools/plant.py): place and size are real; the kind (5th value) was read off photos, without it the tree is an ordinary broadleaf.
   for (const [i, [x0, z0, h, , kind, fit0]] of TREES.entries()) { const know = h > 0 && KNOWN.find(q => Math.hypot(q[0] - x0, q[1] - z0) < .6), [x, z] = know?.[5] || [x0, z0], fit = know?.[3] || fit0;
-    if (h < 0) { if (road(x, z) > -1.6 && path(x, z) > -.9 && parking(x, z) > -1.6 && dirt(x, z) > -.4 && play(x, z) > -.5 && bld(x, z) > .3 && !(mobile && r() < .4)) { const n = T_.bush.length; shrub(x, z, -h * .62 + r() * .15); if (T_.bush.length > n) T_.bush.at(-1).src = -2 - i; } continue; }
+    if (h < 0) { if (!NOSHRUB.some(o => Math.hypot(x - o[0], z - o[1]) < o[2]) && road(x, z) > -1.6 && path(x, z) > -.9 && parking(x, z) > -1.6 && dirt(x, z) > -.4 && play(x, z) > -.5 && bld(x, z) > .3 && !(mobile && r() < .4)) { const n = T_.bush.length; shrub(x, z, -h * .62 + r() * .15); if (T_.bush.length > n) T_.bush.at(-1).src = -2 - i; } continue; }
     if (CLEAR.some(o => Math.hypot(x - o[0], z - o[1]) < o[2])) { treeFate.push(['clear', x, z, i]); continue; } if (mobile && r() < .25) continue;
     // positions are good to a metre or two: a trunk that lands on a road, path or wall goes to the nearest free place within 3 m
     let X = x, Z = z; if (!amid(x, z)) { let hit = false; for (let d = .25; d <= 3 && !hit; d += .25) for (let a = 0; a < 6.28 && !hit; a += .3) if (amid(x + Math.cos(a) * d, z + Math.sin(a) * d)) { X = x + Math.cos(a) * d; Z = z + Math.sin(a) * d; hit = true; } if (!hit) { treeFate.push(['no room', x, z, i]); continue; } treeFate.push(['moved', x, z, i, Math.hypot(X - x, Z - z), X, Z]); }
