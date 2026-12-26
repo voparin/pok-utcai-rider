@@ -303,11 +303,14 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] A csonk a 768…775,-611 körül a játékban vékony oszlopnak látszik, a fotón vastag, ágcsonkos törzs
 
 ### z -430 … -330 és maradék (2026-12-26)
-- [ ] A Lido háza (kb. 725…735, -415…-385): magas, oromfalas, íves türkiz ablakok; a játékban lapos, alacsony
-- [ ] A kavicsos kert: padok, asztalok, türkiz napernyők, fehér pergola, gömblámpák; a lépcsős betonszegély a sövény előtt
-- [ ] A fűzfa lecsüngő koronája (kb. 731,-354); a csónakház lépcsője, korlátja, felirata; raklappadok szerkezete
-- [ ] Törzsek z -400 … -370 és -360 … -330 között: a vízparti vastag, többtörzsű fák egy része még hiányzik (pl. 745,-367-ből 82° és 91° irányban)
-- [ ] Parti bozót z -430 … -330: egy folt kész; a többi (pl. 744,-348 és 744,-358 előtt) hiányzik
+- [ ] Lido-ház: a második oromfal felirata (két sor) és az ovális tábla szövege; a nyugati szárny (x 700…722) részletei; a ház déli oldala (saroképítés, ablak)
+- [ ] Vörös cserépfedésű tetők messze nyugatra (744,-424-ből 250…262°), 30 m-en túl; körvonaluk nem ismert
+- [ ] Barna fabódé fehér tetővel a burkolt udvar mögött (744,-424-ből kb. 257°), távolsága nem mérhető; további felállított csónakok a nyugati kerítésnél (742,-438-ból 220…250°)
+- [ ] Zászlórudak (727,7,-418), (732,7,-422), (734,6,-425): a két fotón nem választhatók szét, helyük nem igazolt; vékony fiatal fa (748,4,-377)
+- [ ] A kert egyik virágágyásának helye kb. ±1,5 m; a gömblámpás oszlopok sorrendje nincs egyenként leolvasva
+- [ ] Sárga kajakos kisbusz (kb. 719,-338) és más járművek; felfújható Mikulás, pálmák dézsában, menütáblák a Ragazzi előtt (idényjellegű)
+- [ ] A CSÓNAKHÁZ melletti kőoszlopok és becsukott napernyők (z -325 … -315); a csónakház előtti kék kerítés mögötti terasz
+- [ ] Parti bozót z -430 … -330: három folt kész; a többi (pl. 744,-348 előtt) hiányzik
+- [ ] Törzsek: az új helyek egy panorámáról, ±2 m; a -396 … -373 közötti parton csak a biztosan látszók
 - [ ] Törzs a 747,5,-592,3 helyen: keresztezve megvan, de a térkép gyalogútja átfedi; kihagytuk
 - [ ] Partprofil z -425 … -330 és -640 … -485 között: nincs szelvényenként megmérve
-- [ ] A 60 m-en belüli háttér (házak, fák nyugaton) z -430 … -330 között nincs átnézve

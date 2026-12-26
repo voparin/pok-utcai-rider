@@ -545,3 +545,14 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - A vastag (>0,5 m) törzsek 2,4-3,6 m-en két-három görbe vázágra oszlanak (`fork1`, `fork2`). A csonkolt koronák alakja nincs külön.
 - A táblákon tömbökben a tartalom (térkép, kép, szövegsorok).
 - **z -430 … -330**: 14 törzs (13 legalább 3 helyről); 15 egyéb jelet néztünk két fotón: 5 a helyén (ebből 4 csak az egyiken látszik), 6 mozgatva, 2 törölve, 1 négy gurulós kukára cserélve, 1 nem dőlt el (pad 731,7,-400,2). Hozzáadva: téglaszegély köteles oszlopokkal, tujasövény, menütábla, türkiz oszlopsor, pavilon, egy ritka bozótfolt.
+
+### 61. folytatás: a z -430 … -330 szakasz újraépítése (2026-12-26)
+- **Lido-ház** (`lido()`, `src/part.js`): magas, íves ablakos csarnok, két meredek oromfal türkiz deszkákkal, sötét tetejű tornác, a nyugati alacsony szárny, két felállított csónak. Az ablakszélek két panorámáról; a magasságok kb. ±0,5 m (eresz 5,4 m, gerinc 9,2–9,4 m). Az oromfal felirata egyik képen sem olvasható.
+- **Kert**: virágágyások terméskőből, bennük fenyő (`cedar`; egy gyűrű a fotókon üres), téglaszegély, fehér golyós és türkiz oszlopok kötéllel, kavics, nyírt tuják lombbal, padok, fehér keret, becsukott napernyő, kerékpártároló, zászlórudak, ciprusok. Cukorkaárus jármű, pavilon (a helyére téve), lámpák, sötét paraván.
+- **Csillag csónakház** és a CSÓNAKHÁZ homlokzata (`boathouse()`, `csonakhaz()`); egy dőlt, sötét törzsű fűzfa (`willow2`) a két régi jel helyett.
+- **Parti fák** z -415 … -328: tőből induló törzsek dőléssel és vastagsággal (`tools/part-stems.json`), egy panorámáról, a távolság a tő lehajlásszögéből, ±2 m. A korábbi, 2–6 helyről keresztezett, vékony, átlagosan néhány méterrel kijjebb álló jelek helyén; hogy az új helyek pontosabbak, csak a képpárok mutatják, mérés nem.
+- **Talaj** szakaszonként (`PATCHES`): burkolt udvar, letaposott föld, kavics, homokpálya, deszkaburkolat, betonlapos gyalogút a tornáchoz.
+- **Háttér** 60 m-en belül nyugatra: a Ragazzi feliratos acélváza és kétszintes része, kordon, fehér konténer, kék kerítés.
+- **Sorszámlálás**, 56 sor, mindegyik két panorámán nézve: 39 a helyén (egy részük csak az egyik képen látszik), 8 mozgatva, 5 törölve (kettőzés vagy bokor), 4 nem igazolható (3 zászlórúd, 1 vékony fiatal fa). Hozzáadva: 1 virágágyás fával, 1 dőlt platán, 1 bokor.
+- Nem ellenőrzött: a kamerák iránya a 4. decemberi képeken 10°-ig eltérhet; a panorámák dőlését a túlpart vízvonalából vettük le.
+

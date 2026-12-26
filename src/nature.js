@@ -19,7 +19,7 @@ export const SPEC = { // unit trees are built at real size, then scaled a little
   plane: { h: 16, trunk: .34, y: 10, rx: 4.6, ry: 6.4, n: 230, s: 2.1, lob: 20 }, silver: { h: 14, trunk: .2, y: 7.4, rx: 2.9, ry: 7.2, n: 190, s: 1.7, cone: 1, flat: 1, lob: 26 },
   willow: { h: 12, trunk: .42, y: 6.6, rx: 5, ry: 5.4, n: 220, s: 2.2, weep: 1, lob: 18 }, // the bank's thick trunks, split at 2-4 m into crooked limbs (panoramas of 8 December): two shapes, leaves and colours of the broadleaf
   fork1: { h: 11, trunk: .2, y: 7.4, rx: 3.6, ry: 3.6, n: 165, s: 2.05, fork: 3, as: 'broad' }, fork2: { h: 11, trunk: .2, y: 7.4, rx: 3.6, ry: 3.6, n: 165, s: 2.05, fork: 2, as: 'broad' },
-  cedar: { h: 15, trunk: .2, y: 10.6, rx: 2.8, ry: 4.8, n: 210, s: 1.6, cone: 1, flat: 1, lob: 24 }, // the Lido garden's dark conifers: bare to 4 m, then drooping boughs
+  cedar: { h: 14, trunk: .2, y: 8.6, rx: 3.1, ry: 5, n: 210, s: 1.6, cone: 1, flat: 1, lob: 24 }, // the Lido garden's dark conifers: bare to 4 m, then drooping boughs
   willow2: { h: 11, trunk: .3, y: 8.4, rx: 5, ry: 3.2, n: 200, s: 1.9, weep: 1, lob: 18, as: 'willow' }, // the one willow before the boathouse: its curtain ends well above the ground, the dark trunk shows
   juniper: { h: 0, trunk: 0, y: .7, rx: 1.9, ry: .8, n: 40, s: 1.3, flat: 1 }, bush: { h: 0, trunk: 0, y: .75, rx: 1, ry: .8, n: 24, s: 1.1 },
 };

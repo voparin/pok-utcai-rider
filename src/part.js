@@ -55,8 +55,8 @@ function ways(scene) {
   const M = Object.fromEntries(Object.entries(M0).map(([k, m]) => [k, leafy(m, k === 'earth' ? .45 : .2)])); M.court = over(grain('#a87a5e', ['#98694f', '#b98a6c', '#8a5c45'], 1800, 41));
   const kerb = new T.MeshStandardMaterial({ color: '#8f8c84', roughness: .95 });
   // flat pieces of ground read off the panoramas: [x0, x1, z0, z1, surface]
-  for (const [x0, x1, z0, z1, k] of PATCHES) { const nx = Math.ceil(x1 - x0), nz = Math.ceil(z1 - z0), P = [], U = [], I = [];
-    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz; P.push(x, (k === 'earth' ? .014 : .026) + drawn(x, z) - height(x, z), z); U.push(x / 2.5, z / 2.5); }
+  for (const [x0, x1, z0, z1, k] of PATCHES) { const nx = Math.ceil((x1 - x0) * 3), nz = Math.ceil((z1 - z0) * 3), P = [], U = [], I = []; /* a third of a metre: coarser sank into the bank by the way */
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz; P.push(x, (k === 'earth' ? .025 : .029) + drawn(x, z) - height(x, z), z); U.push(x / 2.5, z / 2.5); }
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1; I.push(a, c, b, b, c, c + 1); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I);
     const m = new T.Mesh(g, M[k]); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); }
