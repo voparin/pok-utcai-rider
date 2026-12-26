@@ -143,7 +143,8 @@ export default () => ({
       for (const [a, b] of [[[621.8, -194.8], [625.1, -194.55]], [[625.5, -194.45], [627.1, -194.25]]]) { rod(a, b, .1, 1.75, .06, '#4e2d20'); for (let t = .08; t < 1; t += .1) post(...lerp(a, b, t), .1, 1.8, .07, '#3f2318'); }
       for (let t = 0; t <= 1; t += .1) addObstacle(...lerp([621.6, -194.8], [635, wz(635)], t), .35, 'fence'); }
 
-    // the two hired toilets before the shed are drawn by src/part.js; here only their pink and green corner posts, as the photos show them
+    // the two hired toilets before the shed are drawn by src/part.js; here the grey of their walls seen from the street and the pink and green corner posts, as the photos show them
+    for (const z of [-203.8, -202.6]) { block(691.66, z, 0, .03, 2.2, 1.08, '#868b8f'); block(691.66, z, 1.1, .05, .09, .8, '#62666a'); } block(692.2, -202.04, 0, 1.03, 2.2, .03, '#868b8f');
     for (const [z, c] of [[-203.8, '#c8548a'], [-202.6, '#8aa84a']]) for (const d of [-.53, .53]) post(691.65, z + d, 0, 2.2, .07, c);
     // the shed behind them (house 26 of src/part.json): its corrugated roof is weathered brown, with ribs and rust stains on the slope to the street
     { const hsh = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, g = height(688, -212), A = [671.2, -213.9], B = [703.2, -210.1], A2 = [671.85, -219.5], B2 = [703.9, -215.7];
