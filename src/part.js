@@ -258,9 +258,78 @@ function shape(P, colour) { // a planar polygon or quad fan from 3D points
 }
 const post = (x, y0, y1, z, t, colour) => { const g = new T.BoxGeometry(t, y1 - y0, t).translate(x, (y0 + y1) / 2, z).toNonIndexed(), c = new T.Color(colour), a = []; g.deleteAttribute('uv'); for (let i = 0; i < g.attributes.position.count; i++) a.push(c.r, c.g, c.b); g.setAttribute('color', new T.Float32BufferAttribute(a, 3)); return g; };
 const beam = (a, b, y, h, t, colour) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), g = post(0, y, y + h, 0, 1, colour).scale(t, 1, L); g.rotateY(Math.atan2(b[0] - a[0], b[1] - a[1])); return g.translate((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2); };
+// the Lido house (340482628), read off the panoramas of 4 and 8 December from (747,-417), (746,-406), (746,-396) and (746,-386):
+// a tall hall of arched windows along the east, two steep gables with turquoise boards north of it, a dark-roofed porch
+// in front of the second gable and a low grey-roofed range to the west. Window edges by two panoramas; heights to about 0.5 m.
+function lido(G) {
+  const y0 = height(734, -403), TQ = '#2f8f8c', CR = '#ddd2a6', CR2 = '#e8dfba', RF = '#9a9ea1', DK = '#1b2326';
+  const Q = (P, c) => G.push(shape(P.map(([x, y, z]) => [x, y0 + y, z]), c));
+  const east = (x, za, zb, a, b, c) => Q([[x, a, za], [x, a, zb], [x, b, zb], [x, b, za]], c);      // a rectangle on a wall that looks east
+  const south = (z, xa, xb, a, b, c) => Q([[xa, a, z], [xb, a, z], [xb, b, z], [xa, b, z]], c);
+  // the hall: cream walls 5.4 m, a hipped metal roof, a scalloped valance under the eaves
+  const X = 729.5, S = -393.3, N = -404.2, W = 722;
+  east(X, S, N, -.3, 5.4, CR); south(S, W, X, -.3, 5.4, CR); east(W, S, N, -.3, 5.4, CR); south(N, W, X, -.3, 5.4, CR);
+  const o = .45, rm = 725.7, e = 5.4, r = 6.9;
+  Q([[X + o, e, S + o], [X + o, e, N], [rm, r, N], [rm, r, S - 3.2]], RF); Q([[W - o, e, S + o], [W - o, e, N], [rm, r, N], [rm, r, S - 3.2]], RF); Q([[W - o, e, S + o], [X + o, e, S + o], [rm, r, S - 3.2]], RF);
+  east(X + o, S + o, N, 5.22, 5.42, CR2); for (let z = S + o - .14; z > N + .1; z -= .34) Q([[X + o, 5.22, z + .14], [X + o, 5.22, z - .14], [X + o, 4.98, z]], CR2);
+  for (let z = S + o - .4; z > N; z -= 1.1) Q([[X + o - .05, 5.42, z + .08], [X + o - .05, 5.42, z - .08], [X + o - .05, 5.68, z]], CR2);
+  east(X + .03, S, N, -.1, .45, '#b9ae88'); east(X + .04, S, N, 1.55, 1.75, CR2);
+  // three great arched windows, south to north grey, blue and magenta curtains behind turquoise glazing bars
+  for (const [za, zb, c] of [[-394.1, -396.9, '#6f8288'], [-397.5, -400.4, '#35337a'], [-400.95, -403.9, '#8c2f66']]) {
+    const w = za - zb, m = (za + zb) / 2, arc = (hw, spring, top) => { const P = []; for (let i = 0; i <= 10; i++) { const u = 1 - i / 5; P.push([spring + (top - spring) * Math.sqrt(Math.max(0, 1 - u * u * u * u)), m + u * hw]); } return P; };
+    const pane = (dx, hw, a, spring, top, col) => Q([[X + dx, a, m + hw], [X + dx, a, m - hw], ...arc(hw, spring, top).reverse().map(([y, z]) => [X + dx, y, z])], col);
+    pane(.05, w / 2 + .14, 1.75, 4.15, 4.84, CR2); pane(.07, w / 2, 1.85, 4.1, 4.7, TQ); pane(.09, w / 2 - .11, 1.96, 4.05, 4.58, c);
+    for (let k = 1; k < 4; k++) east(X + .1, za - w * k / 4 + .04, za - w * k / 4 - .04, 1.96, k === 2 ? 4.5 : 4.35, TQ);
+    for (const y of [2.7, 3.35, 3.95]) east(X + .11, za - .08, zb + .08, y, y + (y > 3.9 ? .13 : .06), TQ);
+  }
+  for (const z of [-393.6, -397.2, -400.7, -404.05]) { east(X + .14, z + .11, z - .11, 3.55, 4.05, '#20282a'); east(X + .16, z + .07, z - .07, 3.62, 3.94, '#c9d3d0'); }  // lamps between the windows
+  // the two steep gables, the roofs running back to the west, turquoise boards along the verges with pointed ends
+  for (const [fx, za, zb, apex, oval] of [[730.9, -404.2, -409.3, 9.2, 1], [730.5, -409.3, -414.6, 9.35, 0]]) {
+    const m = (za + zb) / 2, ye = 5.5, bk = 722.5, fr = fx + .4;
+    Q([[fx, -.3, za], [fx, -.3, zb], [fx, ye, zb], [fx, apex - .12, m], [fx, ye, za]], CR);
+    south(za, bk, fx, -.3, ye, CR); south(zb, bk, fx, -.3, ye, CR);
+    for (const [z, s] of [[za, 1], [zb, -1]]) {
+      const zo = z + s * .34, yo = ye - .42;
+      Q([[fr, yo, zo], [fr, apex + .06, m], [bk, apex + .06, m], [bk, yo, zo]], RF);
+      Q([[fr + .02, yo - .05, zo], [fr + .02, apex, m], [fr + .02, apex - .42, m], [fr + .02, yo - .05, zo - s * .34]], TQ);
+      Q([[fr + .03, yo + .02, zo], [fr + .03, yo - .42, zo - s * .1], [fr + .03, yo - .02, zo - s * .36]], TQ);
+    }
+    Q([[fr + .03, apex - .05, m + .16], [fr + .03, apex + .45, m], [fr + .03, apex - .05, m - .16]], TQ);
+    east(fx + .03, za - .1, zb + .1, 5.05, 5.17, CR2);
+    if (oval) { const disc = (dx, rz, ry, c) => Q(Array.from({ length: 18 }, (_, i) => [fx + dx, 6.75 + ry * Math.sin(i * Math.PI / 9), m + rz * Math.cos(i * Math.PI / 9)]), c); disc(.05, .95, .72, '#dfe2de'); disc(.07, .84, .62, '#7593a0'); disc(.09, .34, .26, '#aebdc0'); }
+    else for (const [y, hw] of [[7.15, .95], [6.7, 1.15]]) for (let k = 0; k < 9; k++) east(fx + .05, m + hw - k * hw / 4.4, m + hw - k * hw / 4.4 - hw / 6.5, y, y + .2 + (k % 3) * .06, '#6d6c62'); // the lettering, not legible on any picture
+  }
+  // under the first gable: the moulded hood, the turquoise box and two narrow dark windows
+  Q([[730.9, 4.55, -404.4], [730.9, 4.55, -409.1], [731.5, 4.25, -409.1], [731.5, 4.25, -404.4]], '#c9c2a2'); east(731.5, -404.4, -409.1, 4.02, 4.26, CR2);
+  east(730.95, -404.6, -408.9, 3.35, 4.02, '#4d6a6c'); for (let z = -404.75; z > -408.7; z -= .82) east(730.98, z, z - .55, 3.45, 3.9, '#2c4448');
+  for (const z of [-405.3, -407.5]) { east(730.93, z + .07, z - .77, .75, 3.0, CR2); east(730.95, z, z - .7, .85, 2.9, DK); for (let k = 1; k < 3; k++) east(730.97, z - k * .233 + .015, z - k * .233 - .015, .85, 2.9, TQ); for (const y of [1.35, 1.85, 2.35]) east(730.98, z, z - .7, y, y + .04, TQ); }
+  east(730.93, -408.7, -409.1, -.1, 5.3, CR2); east(731.0, -404.25, -404.37, -.1, 5.45, '#7d8486');   // pilaster and downpipe
+  // the porch: a dark hipped roof with a skylight and a finial on turquoise posts, a turquoise front behind it
+  const px0 = 730.6, px1 = 735.4, pz0 = -410.1, pz1 = -415.6, ax = 732.4, az = (pz0 + pz1) / 2, pe = 3.05, pa = 5.15;
+  const C = [[px1 + .4, pe, pz0 + .4], [px1 + .4, pe, pz1 - .4], [px0, pe, pz1 - .4], [px0, pe, pz0 + .4]];
+  for (let i = 0; i < 4; i++) { const a = C[i], b = C[(i + 1) % 4]; Q(i % 2 ? [a, b, [ax, pa, az]] : [a, b, [ax, pa, az]], i === 2 ? '#262b2d' : '#33383b'); G.push(beam([a[0], a[2]], [b[0], b[2]], y0 + pe - .2, .22, .08, TQ)); }
+  Q([[734.55, 3.62, az + .9], [734.55, 3.62, az + .15], [733.95, 4.12, az + .15], [733.95, 4.12, az + .9]], '#aab8bd');
+  G.push(post(ax, y0 + pa - .1, y0 + pa + .75, az, .09, DK));
+  for (const [x, z] of [[px1, pz0], [px1, -412.85], [px1, pz1], [733, pz0], [733, pz1]]) { G.push(post(x, height(x, z) - .1, y0 + pe, z, .17, TQ)); addObstacle(x, z, .14, 'wall'); Q([[x, pe - .65, z + .06], [x, pe - .1, z + .55], [x, pe - .1, z - .43]], TQ); }
+  east(730.65, -410.1, -415.5, -.3, 3.05, CR); for (const z of [-410.7, -412.3, -413.9]) { east(730.68, z, z - 1.15, .1, 2.6, TQ); east(730.7, z - .14, z - 1.01, .85, 2.4, DK); east(730.72, z - .55, z - .6, .85, 2.4, TQ); }
+  // two old boats stood on end beside the way in, one fitted with shelves
+  for (const [x, z, shelves] of [[739.9, -412.5, 0], [738.6, -413.9, 1]]) {
+    const gy = height(x, z), side = [[-.34, 0], [-.42, .9], [-.36, 1.75], [-.2, 2.35], [0, 2.75], [.2, 2.35], [.36, 1.75], [.42, .85], [.34, 0]];
+    for (const [dx, c] of [[.11, TQ], [-.11, '#256f6d']]) G.push(shape(side.map(([w, y]) => [x + dx, gy + y, z + w]), c));
+    for (let i = 1; i < side.length; i++) { const [a, b] = [side[i - 1], side[i]]; G.push(shape([[x - .11, gy + a[1], z + a[0]], [x + .11, gy + a[1], z + a[0]], [x + .11, gy + b[1], z + b[0]], [x - .11, gy + b[1], z + b[0]]], TQ)); }
+    if (shelves) for (let k = 0; k < 4; k++) G.push(post(x + .2, gy + .45 + k * .45, gy + .57 + k * .45, z, .1, '#d9d6cc').scale(1, 1, 1), shape([[x + .24, gy + .45 + k * .45, z - .3], [x + .24, gy + .45 + k * .45, z + .3], [x + .24, gy + .57 + k * .45, z + .3], [x + .24, gy + .57 + k * .45, z - .3]], '#d9d6cc'));
+    addObstacle(x, z, .3, 'wall');
+  }
+  // the low range to the west: a grey hipped roof over a turquoise front towards the yard
+  const a = 701.2, b = 722, n = -411, s = -400.9;
+  south(n, a, b, -.3, 3.1, CR); south(s, a, b, -.3, 3.1, CR); east(a, s, n, -.3, 3.1, CR);
+  for (let x = a + .5; x < b - 1.6; x += 2.1) { south(n - .03, x, x + 1.7, .1, 2.55, TQ); south(n - .05, x + .18, x + 1.52, .95, 2.35, '#54777d'); }
+  const zm = (n + s) / 2; Q([[a - .4, 3.05, n - .7], [b, 3.05, n - .7], [b, 5.0, zm], [a + 4, 5.0, zm]], RF); Q([[a - .4, 3.05, s + .4], [b, 3.05, s + .4], [b, 5.0, zm], [a + 4, 5.0, zm]], RF); Q([[a - .4, 3.05, n - .7], [a - .4, 3.05, s + .4], [a + 4, 5.0, zm]], RF);
+}
 function houses(scene) {
   const G = [], signs = [];
   for (const H of PART.houses) {
+    if (H.id === 340482628) { lido(G); continue; }
     const n = H.p.length; let A = 0; for (let i = 0; i < n; i++) { const a = H.p[i], b = H.p[(i + 1) % n]; A += a[0] * b[1] - b[0] * a[1]; }
     const y0 = H.floor ? height(...H.floor) : Math.min(...H.p.map(q => height(q[0], q[1]))), top = y0 + H.h;
     // wall i: its left end as seen from outside, direction along it, outward normal
