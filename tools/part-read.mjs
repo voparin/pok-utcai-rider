@@ -5,10 +5,15 @@
 const SH = '#dedcd4', WHITE = '#dad8d1', DOOR = '#4b2f22';
 const shutters = (e, list, y0 = 1.05, y1 = 2.75) => list.flatMap(([a, b]) => [[e, a - .06, b + .06, y0 - .08, y1 + .1, '#c9c6bc'], [e, a, b, y0, y1, SH]]);
 export const HOUSES = [
-  { id: 340892429, move: { 5: [756.8, -561.5], 6: [754, -561.5], 7: [752, -561.5], 8: [750, -561.5], 9: [750, -553.5] }, /* the open terrace at the south-east corner (top view, photo 754,-546): the map outline covers it */ h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
-    d: [[8, 0, 4, 2.55, 3.05, '#b03028'], [10, 0, 8.7, 2.7, 3.15, '#b03028'], [11, 0, 9.1, 2.8, 3.1, WHITE], ...shutters(10, [[1, 3.4], [4, 6.4]], 1.1, 2.4), ...shutters(8, [[.8, 3.2], [4, 7]], 1.3, 2.4)],
-    sign: [[10, 4.2, 2.72, 3.6, .4, ['HEKKMESTER'], '#b03028', '#f6f2ea'], [8, 2, 2.6, 3.2, .4, ['HEKKMESTER'], '#b03028', '#f6f2ea'], [11, 4.4, 2.75, 3.2, .55, ['Római Gelato'], '#ecebe6', '#2f3b36']] },
-  { id: 340892437, h: 2.8, roof: 'open', wall: '#6a4426', rc: '#8a7a5c' }, // YU grill: timber, reed roof (photo 762,-563)
+  { id: 340892429, move: { 5: [756.8, -561.5], 6: [754, -561.5], 7: [752, -561.5], 8: [750, -561.5], 9: [748, -561.5], 10: [746.4, -561.5] }, /* the open terrace at the south-east corner (top view, photo 754,-546): the map outline covers it */ h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
+    d: [// the kiosk wall north of the stair (photos from 763,-566 and 763,-579): stone base, arched timber doors, LANGOS and GIPSY KITCHEN hatches
+      [0, 0, 3.6, 0, 1, '#b0946c'], [0, 3.6, 7.1, 0, 1, '#d9b96a'], [0, .6, 3.3, 1.1, 2.4, '#59585a'], [0, 3.9, 6.7, 1.1, 2.4, '#6a6a6c'],
+      ...[[2, 1.7, 3.5], [4, 2.2, 3.5], [4, 4, 5.5]].flatMap(([e, a, b]) => [[e, a, b, 0, 2.2, '#3e241c'], [e, a + .15, b - .15, 2.2, 2.42, '#3e241c'], [e, a + .4, b - .4, 2.42, 2.55, '#3e241c'], [e, a + .15, (a + b) / 2 - .05, .2, 2.1, '#59483f'], [e, (a + b) / 2 + .05, b - .15, .2, 2.1, '#59483f']]),
+      [4, .4, 1.5, .4, 2.5, '#f0ede6'], [4, .5, 1.4, 1.9, 2.4, '#b03028'], [2, .15, 1.4, 0, 2.6, '#b0946c'],
+      [10, 0, 8, 2.7, 3.05, '#b03028'], [11, 0, 9.1, 2.8, 3.1, WHITE], ...shutters(10, [[1, 3.4], [4, 6.4]], 1.1, 2.4), ...shutters(5, [[.4, 2.4]], 1.1, 2.4), ...shutters(6, [[.2, 1.8]], 1.1, 2.4), ...shutters(7, [[.2, 1.8]], 1.1, 2.4)],
+    sign: [[0, 1.9, 2.45, 2.6, .5, ['LÁNGOS'], '#f2f0ea', '#b8261f'], [0, 5.3, 2.45, 2.9, .45, ['GIPSY KITCHEN'], '#1c1c1e', '#e05a2a'], [11, 4.4, 2.75, 3.2, .55, ['Római Gelato'], '#ecebe6', '#2f3b36']] },
+  { id: 340892437, move: { 0: [766.6, -571.5], 1: [765.6, -563.4] }, /* its front stands 2 m east of the map outline: feet of the steps and posts on the photo from 763,-566 */ floor: [764.6, -567], h: 2.8, roof: 'open', // its deck stands level with the walk, on stilts over the bank
+    wall: '#6a4426', rc: '#8a7a5c' }, // YU grill: timber, reed roof (photo 762,-563)
                   // dark timber terrace on the river side (photo 764,-589)
   { id: 340892433, h: 2.55, roof: 'flat', wall: '#1d2220', rc: '#6a4a30' },                  // shed hung with black netting (747,-520)
   { id: 333385417, h: 3.05, roof: 'hip', top: 4.9, wall: '#1f6676', rc: '#8a4b37',           // teal gluten-free kiosk (746,-502; 747,-520)
@@ -61,6 +66,10 @@ export const HOUSES = [
 // Edges good to about 0.5 m, the z where one surface takes over from the next to about 5 m. kind: gravel (pale crushed stone), earth (worn, compacted, leaves trodden in),
 // blocks (grey concrete pavers), asphalt. kerb: raised concrete kerbs on both sides. side: a second track or a widening, not part of the promenade line.
 export const WAYS = [
+  { kind: 'blocks', side: 1, s: [[-571, 757.6, 761], [-567, 756.8, 761], [-561.6, 756.9, 760.6], [-556, 758.2, 760.4]] }, // brick paving along the kiosk's east wall (photos 763,-566; 764,-571)
+  { kind: 'gravel', side: 1, s: [[-563, 758, 764.4], [-556, 757, 764.4], [-550, 754, 762.5], [-544, 752, 760], [-538, 750, 756]] }, // the paved ground in front of the landing, the waffle kiosk and the Coca-Cola cooler (photos 756,-551; 761,-558)
+  { kind: 'gravel', side: 1, s: [[-550.8, 741, 753], [-546, 739, 754], [-540, 742, 752], [-536, 744, 750]] }, // open gravel where the side street meets the walk, under the bicycle racks (photo 753,-542)
+  { kind: 'blocks', side: 1, s: [[-599, 742.8, 747], [-596, 750, 757], [-592.5, 757, 764]] }, // concrete slabs from the walk to the green gate (photos from 764,-589)
   { kind: 'earth', s: [[-630, 764.8, 768.8], [-600, 764.4, 767.6], [-590, 761, 764.5], [-575, 760.4, 764.3]] },
   { kind: 'gravel', s: [[-575, 760.4, 764.3], [-556, 757.5, 763], [-545, 749, 757], [-530, 746, 751], [-515, 744.3, 749], [-500, 742.7, 747], [-480, 741.3, 746], [-450, 740, 744.8], [-420, 743.5, 747], [-400, 744.8, 748], [-375, 743.2, 746.6], [-350, 741.8, 745.4], [-325, 738.5, 742.5], [-300, 735.8, 739.8], [-290, 729.6, 734.2], [-270, 728, 733], [-250, 725.6, 730.8], [-232, 723.3, 729.2]] },
   { kind: 'earth', s: [[-232, 723.3, 729.2], [-210, 721, 728], [-195, 712, 718], [-183, 708, 712]] },

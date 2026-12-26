@@ -29,10 +29,29 @@ def foot(cam, az, el):
         if y0 + d * t <= drop(x, z): return x, z, d
         d += .1
     return None
-pts, lines = [], []
-for row in open(ROOT + '/tools/part-marks.txt'):
+# a section that was read again (tools/part-section.txt, tools/part-vetted.json): from the older marks only its trunks and scrub are kept
+AGAIN = (-640, -530)
+inside = lambda z: AGAIN[0] <= z < AGAIN[1]
+pts, lines, fixed = [], [], []
+def cross(obs):  # where the bearings (panorama, azimuth) cross, least squares
+    A = np.array([[math.cos(math.radians(a)), math.sin(math.radians(a))] for i, a in obs]); b = np.array([A[n] @ (L[i]['x'], L[i]['z']) for n, (i, a) in enumerate(obs)])
+    return [float(v) for v in np.linalg.lstsq(A, b, rcond=None)[0]]
+full = lambda pid: next(q for q in L if q.startswith(pid) and os.path.exists(ROOT + '/photos/part/pano/' + q + '.jpg'))
+def point(kind, x, z, face, obs):
+    i, a = obs[0]
+    return {'k': kind, 'x': round(x, 1), 'z': round(z, 1), 'd': round(math.hypot(x - L[i]['x'], z - L[i]['z']), 1), 'face': face, 'from': i, 'az': a, **({'also': [list(o) for o in obs[1:]]} if len(obs) > 1 else {})}
+FACE = {'i': 270, 'pi': 270, 'pg': 0, 'fl': 90, 'u': 90, 'ab': 100, 'vb': 180, 'g': 270, 'dr': 180, 'hb': 175, 'fb': 140, 'ps': 100, 'fs': 260, 'mc': 120, 'nb': 270, 'n': 90, 'b': 90, 'cm': 270, 'bk': 90, 'pp': 0, 't': 270}
+for v in json.load(open(ROOT + '/tools/part-vetted.json')):
+    if v['decision'] != 'real' or not v['kind']: continue
+    obs = [[i, round(math.degrees(math.atan2(v['x'] - L[i]['x'], L[i]['z'] - v['z'])) % 360, 1)] for i in v['photos']]
+    fixed.append(point(v['kind'], v['x'], v['z'], FACE[v['kind']], obs))
+rows = [(False, r) for r in open(ROOT + '/tools/part-marks.txt')] + [(True, r) for r in open(ROOT + '/tools/part-section.txt')]
+for new, row in rows:
     row = row.strip()
     if not row or row[0] == '#': continue
+    if row[0] == '@':
+        head, body = row[1:].split('|'); kind, face = head.split(); obs = [[full(t.split(':')[0]), float(t.split(':')[1])] for t in body.split()]
+        x, z = cross(obs); fixed.append(point(kind, x, z, int(face), obs)); continue
     head, body = row.split('|'); k, pid, side = head.split()
     i = next(q for q in L if q.startswith(pid) and os.path.exists(ROOT + '/photos/part/pano/' + q + '.jpg')); m = L[i]; cam = (m['x'], m['z'])
     a0, off = (0, 0) if side == 'E' else (180, 306); off += 612 * int(k)
@@ -52,6 +71,7 @@ for row in open(ROOT + '/tools/part-marks.txt'):
         if not -30 < el < 8: sys.exit(f'mark off its row: {pid} {side} {tok}')
         r = foot(cam, az, el)
         if not r or r[2] > 24: continue
+        if not new and inside(r[1]) and kind not in ('t', 'p', 'v', 'c', 'bs'): continue  # read again
         e = {'k': kind, 'x': round(r[0], 1), 'z': round(r[1], 1), 'd': round(r[2], 1), 'face': round((az + 180) % 360), 'from': i, 'az': round(az % 360, 1)}
         if w: e['w'] = round(2 * r[2] * math.tan(math.radians(w / 20)), 2)
         pts.append(e)
@@ -63,6 +83,8 @@ for e in sorted(pts, key=lambda e: e['d']):
     same = next((o for o in out if group(o['k']) == group(e['k']) and math.hypot(o['x'] - e['x'], o['z'] - e['z']) < tol), None)
     if same: same.setdefault('also', []).append([e['from'], e['az']]); continue
     out.append(e)
+out += fixed
+lines += json.load(open(ROOT + '/tools/part-fences.json'))
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
 import collections
 c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')

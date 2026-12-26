@@ -13,7 +13,7 @@ POLE = ('object--support--utility-pole', 'object--support--pole', 'object--stree
 CLASS = {'u': POLE, 'l': POLE, 'n': ('object--trash-can',), 'b': ('object--bench',), 'r': ('object--bike-rack',), 'mh': ('object--manhole',),
          'i': ('object--sign--advertisement', 'object--sign--store', 'object--sign--information', 'object--sign--other', 'object--traffic-sign--front', 'object--banner')}
 held = lambda i: zlib.crc32(i.encode()) % 5 == 0
-PANOS = sorted(i for i in V.DET if i in V.L)
+PANOS = sorted(i for i in V.DET if i in V.L and V.L[i]['pano'])  # flat photos project differently: left out
 _det = {}
 def bearings(i, names):
     """(bearing, half width) in degrees of every detection of these classes in one photo."""
@@ -77,7 +77,7 @@ def evidence():
         read = S.get(key(e), [])
         obs += [(full(p), float(a)) for p, a in read if a != '-']
         no = sum(a == '-' for p, a in read)
-        det = detected(e, lambda i: not held(i))
+        det = [] if -640 <= e['z'] < -530 and len(obs) > 1 else detected(e, lambda i: not held(i))  # a section read again: its sightings are not mixed with a neighbour's detections
         obs += sorted(det, key=lambda o: aim(o[0], e['x'], e['z'])[1])[:6]
         obs = list(dict((i, (i, a)) for i, a in obs).values())
         c = cross(obs, e['x'], e['z'])
@@ -133,7 +133,8 @@ if __name__ == '__main__':
     else:
         E = evidence()
         json.dump([{k: v for k, v in q.items() if k != 'thing'} for q in E], open(ROOT + '/tools/part-evidence.json', 'w'), separators=(',', ':'))
-        keep = [{**{k: v for k, v in q['thing'].items() if k not in ('from', 'az', 'also')}, 'x': q['x'], 'z': q['z'], 'e': q['how']} for q in E if q['how'] != 'not found']   # 'none': one photo from over 12 m, not yet looked for in others: stays until its section is audited
+        E2 = [q for q in E if not (-640 <= q['z'] < -530) or q['how'] == 'crossed']  # section read again: one sighting is not enough
+        keep = [{**{k: v for k, v in q['thing'].items() if k not in ('from', 'az', 'also')}, 'x': q['x'], 'z': q['z'], 'e': q['how']} for q in E2 if q['how'] != 'not found']   # 'none': one photo from over 12 m, not yet looked for in others: stays until its section is audited
         json.dump({'things': keep, 'lines': RAW['lines']}, open(ROOT + '/src/part-things.json', 'w'), separators=(',', ':'))
         import collections
         c = collections.Counter((q['k'], q['how']) for q in E); print(collections.Counter(q['how'] for q in E)); print(sorted(c.items()))

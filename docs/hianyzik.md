@@ -273,3 +273,12 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] A patak gyaloghídja nem járható; a déli parti út a hídon túl nincs bekötve (569,437)
 - [ ] 142 tárgy még csak egy 12 m-nél távolabbi fotón: a többi képen meg kell keresni (tools/part-evidence.py crops), ami nem látszik, törlendő
 - [ ] Házak, móló, kerítés, falvonal: nincs még bizonyíték-rekordjuk
+
+### z -640 … -530 az újraolvasás után (2026-12-26)
+- [ ] A kerítés mögötti magas nyárfák, fenyő és házak a gyep nyugati oldalán (kb. 700…740, -640…-590); a gyep sövényeinek pontos íve
+- [ ] Egy fotón látott, ezért törölt törzsek: (737,-543), (758,-602), (752,-588), (772,-604), (743,-553), (777,-630), (751,-606), (761,-591), (781,-580), (752,-602), (756,-592), (745,-591), (780,-612), (770,-539), (749,-604), (776,-539)
+- [ ] Parti bozót és fűz a korlát előtt (755…766, -548…-538); borostyán a törzseken; avar mindenütt
+- [ ] Csonk/cölöp a part szélén (kb. 767,-585 és 766,-589); a kiugró második lámpája (780,-553) és a reflektoros oszlop (770,-560)
+- [ ] Játszótér: a padok a kerítés mentén (egy kivételével), a kupola (z -515 körül); a hinta a szakaszon kívül
+- [ ] Parkoló autók és e-roller a mellékutcában (720…742, -550); a nád-eresz a YU grillen, az asztalok, székek, virágládák a fedélzeten; a LANGOS ablakrácsai és az ajtók valódi íve; a tetőkorlát hullámos vasa; a Hekk-étlapok és a parktábla szövege
+

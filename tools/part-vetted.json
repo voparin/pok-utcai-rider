@@ -1,0 +1,1322 @@
+[
+{
+"n": 0,
+"cls": "bench",
+"x": 762.35,
+"z": -588.93,
+"places": 3,
+"decision": "dup",
+"what": "the bench across the path",
+"kind": "",
+"photos": [
+"4722627664685165",
+"1446072867596956",
+"29065855803103192"
+]
+},
+{
+"n": 1,
+"cls": "bench",
+"x": 765.87,
+"z": -587.29,
+"places": 3,
+"decision": "dup",
+"what": "one of the two benches",
+"kind": "",
+"photos": [
+"1185601726774703",
+"1141647325133847",
+"1141647325133847"
+]
+},
+{
+"n": 2,
+"cls": "bench",
+"x": 774.61,
+"z": -584.74,
+"places": 3,
+"decision": "false",
+"what": "river bushes",
+"kind": "",
+"photos": [
+"1861844407715248",
+"1861844407715248",
+"1861844407715248"
+]
+},
+{
+"n": 3,
+"cls": "bench",
+"x": 748.13,
+"z": -552.68,
+"places": 3,
+"decision": "dup",
+"what": "the far bench of the Hekk terrace (placed from its own bearings)",
+"kind": "",
+"photos": [
+"1321426136296791",
+"2995008014202096",
+"1012652888583630"
+]
+},
+{
+"n": 4,
+"cls": "bin",
+"x": 759.35,
+"z": -573.3,
+"places": 3,
+"decision": "false",
+"what": "the red Palacsinta banner, not a bin",
+"kind": "",
+"photos": [
+"1440973614457931",
+"1440973614457931",
+"1440973614457931"
+]
+},
+{
+"n": 5,
+"cls": "bin",
+"x": 757.22,
+"z": -560.24,
+"places": 3,
+"decision": "false",
+"what": "Hekk Mester menu column, not a bin",
+"kind": "",
+"photos": [
+"1356108729327472",
+"347037765112864",
+"1871685464429914"
+]
+},
+{
+"n": 6,
+"cls": "bin",
+"x": 765.53,
+"z": -552.73,
+"places": 5,
+"decision": "false",
+"what": "Coca-Cola cooler, not a bin (placed as cooler)",
+"kind": "",
+"photos": [
+"1921186475908557",
+"2312801956168204",
+"2995008014202096"
+]
+},
+{
+"n": 7,
+"cls": "bin",
+"x": 740.91,
+"z": -546.3,
+"places": 5,
+"decision": "real",
+"what": "green bin on a post by the bicycle racks",
+"kind": "n",
+"photos": [
+"1321426136296791",
+"1144587711742407",
+"1144587711742407"
+]
+},
+{
+"n": 8,
+"cls": "bin",
+"x": 744.49,
+"z": -542.72,
+"places": 3,
+"decision": "dup",
+"what": "the same green bin",
+"kind": "",
+"photos": [
+"1855946555854714",
+"1048013424230757",
+"786594223821674"
+]
+},
+{
+"n": 9,
+"cls": "bin",
+"x": 755.12,
+"z": -537.46,
+"places": 3,
+"decision": "real",
+"what": "black litter bin",
+"kind": "nb",
+"photos": [
+"1140499638454367",
+"1611509334114355",
+"1889695142003812"
+]
+},
+{
+"n": 10,
+"cls": "pole",
+"x": 767.89,
+"z": -624.7,
+"places": 4,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"4701134463460856",
+"1074098801954721",
+"1133012689158121"
+]
+},
+{
+"n": 11,
+"cls": "pole",
+"x": 766.97,
+"z": -604.1,
+"places": 8,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1145286858480053",
+"29345915091717531",
+"29345915091717531"
+]
+},
+{
+"n": 12,
+"cls": "pole",
+"x": 763.4,
+"z": -601.55,
+"places": 5,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"2152989679426818",
+"1141647325133847",
+"1141647325133847"
+]
+},
+{
+"n": 13,
+"cls": "pole",
+"x": 765.19,
+"z": -599.47,
+"places": 4,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1700662541052423",
+"1141647325133847",
+"2208874433284299"
+]
+},
+{
+"n": 14,
+"cls": "pole",
+"x": 766.73,
+"z": -590.51,
+"places": 5,
+"decision": "real",
+"what": "Romai part map board on two posts",
+"kind": "i",
+"photos": [
+"1141647325133847",
+"1446072867596956",
+"29345915091717531"
+]
+},
+{
+"n": 15,
+"cls": "pole",
+"x": 767.97,
+"z": -589.01,
+"places": 6,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"968055249416707",
+"1097357336414627",
+"1097357336414627"
+]
+},
+{
+"n": 16,
+"cls": "pole",
+"x": 780.69,
+"z": -587.53,
+"places": 4,
+"decision": "dup",
+"what": "the same map board",
+"kind": "",
+"photos": [
+"792729856664750",
+"792729856664750",
+"1269985734318363"
+]
+},
+{
+"n": 17,
+"cls": "pole",
+"x": 760.67,
+"z": -585.98,
+"places": 3,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"968055249416707",
+"1168248088926177",
+"29345915091717531"
+]
+},
+{
+"n": 18,
+"cls": "pole",
+"x": 766.92,
+"z": -582.9,
+"places": 4,
+"decision": "dup",
+"what": "post of a covered table",
+"kind": "",
+"photos": [
+"905258675377703",
+"1185601726774703",
+"1185601726774703"
+]
+},
+{
+"n": 19,
+"cls": "pole",
+"x": 761.39,
+"z": -575.91,
+"places": 8,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1635953614153065",
+"1635953614153065",
+"1635953614153065"
+]
+},
+{
+"n": 20,
+"cls": "pole",
+"x": 767.25,
+"z": -569.13,
+"places": 3,
+"decision": "dup",
+"what": "post of the YU grill",
+"kind": "",
+"photos": [
+"1666266912179024",
+"1168248088926177",
+"1635953614153065"
+]
+},
+{
+"n": 21,
+"cls": "pole",
+"x": 758.42,
+"z": -568.32,
+"places": 3,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1094137326453568",
+"1094137326453568",
+"1127292373644051"
+]
+},
+{
+"n": 22,
+"cls": "pole",
+"x": 763.89,
+"z": -565.4,
+"places": 5,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1915031549515687",
+"1186114033900178",
+"2312801956168204"
+]
+},
+{
+"n": 23,
+"cls": "pole",
+"x": 770.27,
+"z": -559.66,
+"places": 4,
+"decision": "dup",
+"what": "the pillar with grey box (placed from its own bearings, 4 m nearer than the detector put it)",
+"kind": "",
+"photos": [
+"347037765112864",
+"347037765112864",
+"1186114033900178"
+]
+},
+{
+"n": 24,
+"cls": "pole",
+"x": 760.61,
+"z": -557.8,
+"places": 8,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1186114033900178",
+"1636264254365928",
+"2320501895428060"
+]
+},
+{
+"n": 25,
+"cls": "pole",
+"x": 752.54,
+"z": -556.93,
+"places": 5,
+"decision": "real",
+"what": "white pergola post of the Hekk terrace",
+"kind": "pg",
+"photos": [
+"1636264254365928",
+"1636264254365928",
+"1921186475908557"
+]
+},
+{
+"n": 26,
+"cls": "pole",
+"x": 743.4,
+"z": -556.08,
+"places": 5,
+"decision": "real",
+"what": "black feather flag of the gelato kiosk",
+"kind": "fl",
+"photos": [
+"3875768222718139",
+"1611509334114355",
+"2129694084222292"
+]
+},
+{
+"n": 27,
+"cls": "pole",
+"x": 774.39,
+"z": -556.01,
+"places": 3,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"347037765112864",
+"1186114033900178",
+"2312801956168204"
+]
+},
+{
+"n": 28,
+"cls": "pole",
+"x": 746.56,
+"z": -554.58,
+"places": 9,
+"decision": "real",
+"what": "utility pole",
+"kind": "u",
+"photos": [
+"1855946555854714",
+"1321426136296791",
+"3875768222718139"
+]
+},
+{
+"n": 29,
+"cls": "pole",
+"x": 745.11,
+"z": -554.24,
+"places": 3,
+"decision": "dup",
+"what": "the same pole",
+"kind": "",
+"photos": [
+"3875768222718139",
+"3875768222718139",
+"3875768222718139"
+]
+},
+{
+"n": 30,
+"cls": "pole",
+"x": 756.06,
+"z": -553.62,
+"places": 7,
+"decision": "dup",
+"what": "post with round Coca-Cola and Dreher signs",
+"kind": "",
+"photos": [
+"1921186475908557",
+"1636264254365928",
+"1636264254365928"
+]
+},
+{
+"n": 31,
+"cls": "pole",
+"x": 734.17,
+"z": -553.5,
+"places": 3,
+"decision": "false",
+"what": "parked car",
+"kind": "",
+"photos": [
+"2129694084222292",
+"2129694084222292",
+"1855946555854714"
+]
+},
+{
+"n": 32,
+"cls": "pole",
+"x": 752.85,
+"z": -553.37,
+"places": 5,
+"decision": "real",
+"what": "menu column of the Hekk terrace",
+"kind": "mc",
+"photos": [
+"1636264254365928",
+"1611509334114355",
+"2995008014202096"
+]
+},
+{
+"n": 33,
+"cls": "pole",
+"x": 750.43,
+"z": -552.07,
+"places": 9,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1889695142003812",
+"1611509334114355",
+"1611509334114355"
+]
+},
+{
+"n": 34,
+"cls": "pole",
+"x": 767.56,
+"z": -551.94,
+"places": 6,
+"decision": "dup",
+"what": "post behind the cooler",
+"kind": "",
+"photos": [
+"1636264254365928",
+"1636264254365928",
+"1012652888583630"
+]
+},
+{
+"n": 35,
+"cls": "pole",
+"x": 765.82,
+"z": -551.7,
+"places": 7,
+"decision": "dup",
+"what": "the cooler",
+"kind": "",
+"photos": [
+"2570959416682123",
+"1636264254365928",
+"1636264254365928"
+]
+},
+{
+"n": 36,
+"cls": "pole",
+"x": 729.97,
+"z": -548.61,
+"places": 6,
+"decision": "real",
+"what": "notice board on two wooden legs in the side street",
+"kind": "ab",
+"photos": [
+"1339854847486701",
+"2618021405329986",
+"2618021405329986"
+]
+},
+{
+"n": 37,
+"cls": "pole",
+"x": 744.12,
+"z": -548.27,
+"places": 3,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1321426136296791",
+"1321426136296791",
+"1855946555854714"
+]
+},
+{
+"n": 38,
+"cls": "pole",
+"x": 741.37,
+"z": -547.66,
+"places": 15,
+"decision": "dup",
+"what": "park sign",
+"kind": "",
+"photos": [
+"3875768222718139",
+"2618021405329986",
+"2618021405329986"
+]
+},
+{
+"n": 39,
+"cls": "pole",
+"x": 731.98,
+"z": -547.45,
+"places": 3,
+"decision": "real",
+"what": "wooden utility pole in the side street",
+"kind": "u",
+"photos": [
+"2618021405329986",
+"3875768222718139",
+"3875768222718139"
+]
+},
+{
+"n": 40,
+"cls": "pole",
+"x": 740.57,
+"z": -546.34,
+"places": 15,
+"decision": "dup",
+"what": "park sign",
+"kind": "",
+"photos": [
+"3875768222718139",
+"3875768222718139",
+"3875768222718139"
+]
+},
+{
+"n": 41,
+"cls": "pole",
+"x": 763.96,
+"z": -545.69,
+"places": 3,
+"decision": "real",
+"what": "leaning trunk at the bank",
+"kind": "t",
+"photos": [
+"2570959416682123",
+"2570959416682123",
+"445598768347496"
+]
+},
+{
+"n": 42,
+"cls": "pole",
+"x": 728.29,
+"z": -545.07,
+"places": 4,
+"decision": "false",
+"what": "parked car",
+"kind": "",
+"photos": [
+"2129694084222292",
+"2129694084222292",
+"2012930366097699"
+]
+},
+{
+"n": 43,
+"cls": "pole",
+"x": 743.76,
+"z": -544.62,
+"places": 4,
+"decision": "dup",
+"what": "bicycle racks",
+"kind": "",
+"photos": [
+"1855946555854714",
+"1144587711742407",
+"445598768347496"
+]
+},
+{
+"n": 44,
+"cls": "pole",
+"x": 763.75,
+"z": -543.85,
+"places": 10,
+"decision": "dup",
+"what": "the same trunk",
+"kind": "",
+"photos": [
+"2570959416682123",
+"445598768347496",
+"1889695142003812"
+]
+},
+{
+"n": 45,
+"cls": "pole",
+"x": 739.3,
+"z": -543.13,
+"places": 3,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1144587711742407",
+"1144587711742407",
+"1048013424230757"
+]
+},
+{
+"n": 46,
+"cls": "pole",
+"x": 757.19,
+"z": -540.7,
+"places": 7,
+"decision": "dup",
+"what": "the concrete pole",
+"kind": "",
+"photos": [
+"1564202581852978",
+"1140499638454367",
+"2995008014202096"
+]
+},
+{
+"n": 47,
+"cls": "pole",
+"x": 757.14,
+"z": -539.47,
+"places": 16,
+"decision": "real",
+"what": "concrete utility pole",
+"kind": "u",
+"photos": [
+"1063879376510103",
+"1071649172057761",
+"1071649172057761"
+]
+},
+{
+"n": 48,
+"cls": "pole",
+"x": 745.99,
+"z": -539.34,
+"places": 6,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1305469724594233",
+"1611509334114355",
+"1855946555854714"
+]
+},
+{
+"n": 49,
+"cls": "pole",
+"x": 760.22,
+"z": -539.19,
+"places": 4,
+"decision": "dup",
+"what": "the concrete pole",
+"kind": "",
+"photos": [
+"1063879376510103",
+"1063879376510103",
+"1071649172057761"
+]
+},
+{
+"n": 50,
+"cls": "pole",
+"x": 764.04,
+"z": -538.79,
+"places": 5,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1063879376510103",
+"1564202581852978",
+"1845414496623483"
+]
+},
+{
+"n": 51,
+"cls": "pole",
+"x": 741.46,
+"z": -538.71,
+"places": 6,
+"decision": "real",
+"what": "blue post of the Muhely terrace",
+"kind": "pp",
+"photos": [
+"1667892291662828",
+"1855946555854714",
+"2995008014202096"
+]
+},
+{
+"n": 52,
+"cls": "pole",
+"x": 765.28,
+"z": -538.34,
+"places": 4,
+"decision": "dup",
+"what": "the concrete pole (dusk)",
+"kind": "",
+"photos": [
+"1063879376510103",
+"1063879376510103",
+"1564202581852978"
+]
+},
+{
+"n": 53,
+"cls": "pole",
+"x": 756.47,
+"z": -537.74,
+"places": 18,
+"decision": "dup",
+"what": "camera lamp",
+"kind": "",
+"photos": [
+"1140499638454367",
+"1140499638454367",
+"1063879376510103"
+]
+},
+{
+"n": 54,
+"cls": "pole",
+"x": 755.8,
+"z": -536.53,
+"places": 13,
+"decision": "dup",
+"what": "lamp with camera and solar panel (placed from its own bearings)",
+"kind": "",
+"photos": [
+"1140499638454367",
+"1140499638454367",
+"1140499638454367"
+]
+},
+{
+"n": 55,
+"cls": "pole",
+"x": 745.24,
+"z": -535.85,
+"places": 8,
+"decision": "real",
+"what": "blue post of the Muhely terrace",
+"kind": "pp",
+"photos": [
+"1144587711742407",
+"1667892291662828",
+"1071649172057761"
+]
+},
+{
+"n": 56,
+"cls": "pole",
+"x": 755.57,
+"z": -535.13,
+"places": 5,
+"decision": "dup",
+"what": "camera lamp",
+"kind": "",
+"photos": [
+"1144587711742407",
+"1144587711742407",
+"1144587711742407"
+]
+},
+{
+"n": 57,
+"cls": "pole",
+"x": 746.83,
+"z": -532.42,
+"places": 4,
+"decision": "real",
+"what": "blue vending box",
+"kind": "bk",
+"photos": [
+"1667892291662828",
+"1305469724594233",
+"1510293384394556"
+]
+},
+{
+"n": 58,
+"cls": "sign",
+"x": 784.76,
+"z": -589.94,
+"places": 3,
+"decision": "dup",
+"what": "the heart sign on a tree (triangulated far out)",
+"kind": "",
+"photos": [
+"792729856664750",
+"1861844407715248",
+"2208874433284299"
+]
+},
+{
+"n": 59,
+"cls": "sign",
+"x": 760.95,
+"z": -574.98,
+"places": 6,
+"decision": "dup",
+"what": "LANGOS lettering on the kiosk wall (house)",
+"kind": "",
+"photos": [
+"1168248088926177",
+"1440973614457931",
+"2312801956168204"
+]
+},
+{
+"n": 60,
+"cls": "sign",
+"x": 763.28,
+"z": -572.18,
+"places": 6,
+"decision": "dup",
+"what": "Hekk Langos banner",
+"kind": "",
+"photos": [
+"2227833460961084",
+"1440973614457931",
+"1871685464429914"
+]
+},
+{
+"n": 61,
+"cls": "sign",
+"x": 761.65,
+"z": -572.09,
+"places": 8,
+"decision": "real",
+"what": "Hekk Langos banner on a concrete post",
+"kind": "vb",
+"photos": [
+"1440973614457931",
+"1440973614457931",
+"2227833460961084"
+]
+},
+{
+"n": 62,
+"cls": "sign",
+"x": 770.04,
+"z": -567.74,
+"places": 3,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"2312801956168204",
+"1168248088926177",
+"1636264254365928"
+]
+},
+{
+"n": 63,
+"cls": "sign",
+"x": 756.55,
+"z": -566.27,
+"places": 3,
+"decision": "dup",
+"what": "folded red parasol under the outside stair (house)",
+"kind": "",
+"photos": [
+"1636264254365928",
+"2227833460961084",
+"1127292373644051"
+]
+},
+{
+"n": 64,
+"cls": "sign",
+"x": 762.38,
+"z": -564.1,
+"places": 5,
+"decision": "dup",
+"what": "YU grill sign (house)",
+"kind": "",
+"photos": [
+"1012652888583630",
+"1094137326453568",
+"347037765112864"
+]
+},
+{
+"n": 65,
+"cls": "sign",
+"x": 747.7,
+"z": -563.35,
+"places": 3,
+"decision": "dup",
+"what": "kiosk menu (house)",
+"kind": "",
+"photos": [
+"1855946555854714",
+"1921186475908557",
+"1889695142003812"
+]
+},
+{
+"n": 66,
+"cls": "sign",
+"x": 758.43,
+"z": -563.14,
+"places": 6,
+"decision": "dup",
+"what": "menu board on the wall (house)",
+"kind": "",
+"photos": [
+"2312801956168204",
+"347037765112864",
+"1186114033900178"
+]
+},
+{
+"n": 67,
+"cls": "sign",
+"x": 756.01,
+"z": -562.25,
+"places": 4,
+"decision": "dup",
+"what": "menu board on the wall (house)",
+"kind": "",
+"photos": [
+"1356108729327472",
+"1915031549515687",
+"1921186475908557"
+]
+},
+{
+"n": 68,
+"cls": "sign",
+"x": 766.13,
+"z": -561.24,
+"places": 5,
+"decision": "dup",
+"what": "the ice cream cone on its stand (placed where its three bearings cross)",
+"kind": "",
+"photos": [
+"1012652888583630",
+"1636264254365928",
+"2227833460961084"
+]
+},
+{
+"n": 69,
+"cls": "sign",
+"x": 758.98,
+"z": -559.74,
+"places": 7,
+"decision": "dup",
+"what": "menu column",
+"kind": "",
+"photos": [
+"1012652888583630",
+"1921186475908557",
+"1666266912179024"
+]
+},
+{
+"n": 70,
+"cls": "sign",
+"x": 743.14,
+"z": -557.96,
+"places": 3,
+"decision": "dup",
+"what": "feather flag",
+"kind": "",
+"photos": [
+"1855946555854714",
+"3875768222718139",
+"1339854847486701"
+]
+},
+{
+"n": 71,
+"cls": "sign",
+"x": 758.8,
+"z": -557.04,
+"places": 13,
+"decision": "dup",
+"what": "round drink signs",
+"kind": "",
+"photos": [
+"2320501895428060",
+"1186114033900178",
+"1186114033900178"
+]
+},
+{
+"n": 72,
+"cls": "sign",
+"x": 756.33,
+"z": -553.89,
+"places": 9,
+"decision": "real",
+"what": "round Coca-Cola and Dreher signs on the gate post",
+"kind": "dr",
+"photos": [
+"1356108729327472",
+"1012652888583630",
+"1921186475908557"
+]
+},
+{
+"n": 73,
+"cls": "sign",
+"x": 753.92,
+"z": -553.52,
+"places": 5,
+"decision": "real",
+"what": "red Hekk billboard on two posts",
+"kind": "hb",
+"photos": [
+"1636264254365928",
+"1921186475908557",
+"2570959416682123"
+]
+},
+{
+"n": 74,
+"cls": "sign",
+"x": 758.46,
+"z": -552.9,
+"places": 4,
+"decision": "dup",
+"what": "round drink signs",
+"kind": "",
+"photos": [
+"2570959416682123",
+"1564202581852978",
+"1564202581852978"
+]
+},
+{
+"n": 75,
+"cls": "sign",
+"x": 755.05,
+"z": -552.46,
+"places": 18,
+"decision": "dup",
+"what": "the Hekk gate, already built",
+"kind": "",
+"photos": [
+"786594223821674",
+"786594223821674",
+"1889695142003812"
+]
+},
+{
+"n": 76,
+"cls": "sign",
+"x": 752.45,
+"z": -551.17,
+"places": 15,
+"decision": "real",
+"what": "FITNESS board",
+"kind": "fb",
+"photos": [
+"1611509334114355",
+"1611509334114355",
+"1889695142003812"
+]
+},
+{
+"n": 77,
+"cls": "sign",
+"x": 756.76,
+"z": -550.79,
+"places": 6,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"2570959416682123",
+"2320501895428060",
+"1071649172057761"
+]
+},
+{
+"n": 78,
+"cls": "sign",
+"x": 751.89,
+"z": -549.4,
+"places": 4,
+"decision": "dup",
+"what": "the red billboard",
+"kind": "",
+"photos": [
+"445598768347496",
+"2570959416682123",
+"2320501895428060"
+]
+},
+{
+"n": 79,
+"cls": "sign",
+"x": 758.12,
+"z": -549.17,
+"places": 4,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1889695142003812",
+"1889695142003812",
+"1356108729327472"
+]
+},
+{
+"n": 80,
+"cls": "sign",
+"x": 742.25,
+"z": -546.84,
+"places": 11,
+"decision": "dup",
+"what": "park sign",
+"kind": "",
+"photos": [
+"3875768222718139",
+"1321426136296791",
+"1321426136296791"
+]
+},
+{
+"n": 81,
+"cls": "sign",
+"x": 740.99,
+"z": -546.33,
+"places": 16,
+"decision": "real",
+"what": "park sign, white with red ring, two posts",
+"kind": "ps",
+"photos": [
+"3875768222718139",
+"1321426136296791",
+"1321426136296791"
+]
+},
+{
+"n": 82,
+"cls": "sign",
+"x": 752.31,
+"z": -545.14,
+"places": 8,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1889695142003812",
+"1140499638454367",
+"1144587711742407"
+]
+},
+{
+"n": 83,
+"cls": "sign",
+"x": 767.19,
+"z": -541.84,
+"places": 3,
+"decision": "false",
+"what": "nothing stands on the line in the crop (walk, leaves, bank or trees behind)",
+"kind": "",
+"photos": [
+"1845414496623483",
+"1845414496623483",
+"1889695142003812"
+]
+},
+{
+"n": 84,
+"cls": "sign",
+"x": 756.26,
+"z": -534.7,
+"places": 9,
+"decision": "dup",
+"what": "camera sign on the camera lamp",
+"kind": "",
+"photos": [
+"1845414496623483",
+"445598768347496",
+"445598768347496"
+]
+},
+{
+"n": 85,
+"cls": "sign",
+"x": 754.56,
+"z": -534.39,
+"places": 8,
+"decision": "real",
+"what": "notice on the playground fence",
+"kind": "fs",
+"photos": [
+"1667892291662828",
+"1845414496623483",
+"1305469724594233"
+]
+},
+{
+"n": 86,
+"cls": "sign",
+"x": 765.0,
+"z": -533.81,
+"places": 5,
+"decision": "dup",
+"what": "no-smoking sign seen at dusk",
+"kind": "",
+"photos": [
+"1845414496623483",
+"1564202581852978",
+"1564202581852978"
+]
+},
+{
+"n": 87,
+"cls": "sign",
+"x": 754.41,
+"z": -531.32,
+"places": 4,
+"decision": "real",
+"what": "no-smoking sign on the playground fence",
+"kind": "fs",
+"photos": [
+"1305469724594233",
+"1144587711742407",
+"3875768222718139"
+]
+}
+]

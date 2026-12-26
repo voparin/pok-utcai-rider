@@ -461,6 +461,15 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 
 **Visszatartott ötöd** (csak felismerhető osztályok, 10 m-en belül; találat/mulasztás, oldalirányú medián): oszlop 35/73, 0,24 m; lámpa 9/11, 0,57 m; tábla 4/19, 0,39 m; pad 3/42, 0,23 m; kuka 1/30; akna 0/9; kerékpártartó 0/3. A sok mulasztás a felismerő hiányosságát és a tárgylista hibáit együtt tartalmazza, ezeket nem választottam szét; fára, bokorra nincs felismerő.
 
+### Az első szakasz újraolvasva: z -640 … -530 (2026-12-26)
+
+- Független lista (`tools/part-detect.py`): 88 jelölt, mind kivágáson megnézve (`tools/part-vetted.json`): valódi 21, kettős 40, téves 27 (oszlop 12 / 18 / 18, tábla 7 / 18 / 5, kuka 2 / 1 / 3, pad 0 / 3 / 1).
+- A szakasz tárgyai most két helyről látott irányokból vannak: **69 áll** (ebből 22 törzs, 3 bokor, 44 egyéb). Az egy fotós 16 törzs és 2 bokor törölve.
+- Újonnan megépítve: LANGOS és GIPSY KITCHEN bódé, íves ajtók, külső vaslépcső, tetőterasz korláttal és piros székekkel, Hekkmester pergola, YU grill (bódé, fedélzet, korlát, tetőfelirat), a víz fölötti beton kiugró korláttal és lejáróval, Coca-Cola hűtő, gofris bódé, játszótér tarka léckerítése és homokja, kamerás lámpa, kukák, parktábla, kerékpártartók, hirdetőtáblák, oszlopfeliratok, burkolatok, zöld kapukerítés.
+- Javítás: a lapos fotók 360°-osként kerültek a felismerő-illesztésbe; most kimaradnak.
+- **Visszatartott ötöd a szakaszon** (találat/mulasztás): oszlop 3/2 (0,11 m), pad 0/6, kuka 0/1, kerékpártartó 0/2. Kevés az adat, és az ellenőrzött jelöltekből átvett tárgyaknál nem független (a jelöltlista minden fotóból készült).
+- physical 0 hiba, part.mjs rendben.
+
 ## 62. Szánkó a babakocsi helyett (2026-12-25)
 
 - **Kérés:** babakocsi helyett szánkóval közlekedés. A babakocsi mód kikerült; a szánkó (ródli: két hajlított fatalp vassal, léces ülés, húzókötél) a helyén van (második gomb, 2-es billentyű). A tárolt „babakocsi” beállítás nem rontja el az indulást: biciklivel indul. A módgomboknak a játékban nincs ikonja, ezért a szánkónak sincs.
