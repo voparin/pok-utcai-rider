@@ -186,8 +186,9 @@ function terraces(scene) {
     // the bicycle rack along the yard's edge and the rope posts behind it
     for (let x = 735.4; x <= 740.8; x += .45) { for (const dz of [0, .12]) G.push(tube([x, at(x, -418.9, 0), -418.9 + dz], [x + .16, at(x, -418.9, .42), -418.9 + dz], .018, '#c4c8ca')); G.push(tube([x + .16, at(x, -418.9, .42), -418.9], [x + .16, at(x, -418.9, .42), -418.78], .018, '#c4c8ca')); }
     ropes([729.8, -419.6], [740.9, -419.6], '#1f7f8a'); solid([729.8, -419.6], [740.9, -419.6], .12);
+    cyl(.13, .1, 7.2, 738.1, 0, -431.9, '#3d342a', 8); box(.3, .4, .03, 738.25, 1.45, -431.9, '#e8e8e0', 1.4); addObstacle(738.1, -431.9, .25, 'wall');   // the wooden pole beside them (crossed from 742,-433 and 744,-429)
     // two tall boats stood on end where the yard is entered (crossed from 742,-433 and 742,-438)
-    for (const [x, z] of [[736.3, -430.9], [735.4, -432.6]]) { const gy = height(x, z), side = [[-.42, 0], [-.5, 1.4], [-.4, 3], [-.2, 4], [0, 4.5], [.2, 4], [.4, 3], [.5, 1.4], [.42, 0]];
+    for (const [x, z] of [[736.3, -430.9], [735.4, -432.6]]) { const gy = height(x, z), side = [[-.34, 0], [-.4, 1.2], [-.33, 2.5], [-.17, 3.3], [0, 3.75], [.17, 3.3], [.33, 2.5], [.4, 1.2], [.34, 0]];   // 3.7 m by the elevation from 742,-433
       for (const [d, c] of [[.12, '#1f6f74'], [-.12, '#1a5a5e']]) G.push(shape(side.map(([w, y]) => [x + d, gy + y, z + w]), c));
       for (let i = 1; i < side.length; i++) { const [a, b] = [side[i - 1], side[i]]; G.push(shape([[x - .12, gy + a[1], z + a[0]], [x + .12, gy + a[1], z + a[0]], [x + .12, gy + b[1], z + b[0]], [x - .12, gy + b[1], z + b[0]]], '#1f6f74')); }
       addObstacle(x, z, .45, 'wall'); }
@@ -231,9 +232,14 @@ function terraces(scene) {
     sign(3.8, .45, ['CSÓNAKHÁZ'], '#2e2723', '#e8e4d8', 720.47, y0 + 5.08, -310.6, Math.PI / 2);
     east(721.7, -316.6, -321.5, 0, 2.3, '#5a2620'); Q([[722, 2.45, -316.4], [722, 2.45, -321.8], [719.5, 3.1, -321.8], [719.5, 3.1, -316.4]], '#3a302a');
     for (let z = -304.8; z >= -321.5; z -= .5) addObstacle(722.3, z, .35, 'wall'); }
-  // the rough stone wall in front of it, its humps, the ramp through the middle; two closed white parasols
-  { const seg = (za, zb) => { const L = Math.abs(zb - za), n = Math.round(L / .42); for (let i = 0; i < n; i++) { const z = za + (zb - za) * (i + .5) / n, hump = i % 4 === 0; box(.55, .55, L / n * 1.05, 732.3, .27, z, ['#77746a', '#85827a', '#6b675e'][i % 3]); if (hump) { cyl(.34, .2, .55, 732.3, .5, z, '#7d7a70', 6); cyl(.2, .08, .2, 732.3, 1.02, z, '#8e8b82', 6); } } solid([732.3, za], [732.3, zb], .35); };
-    seg(-302.8, -307.8); seg(-311, -316.6); for (const z of [-308, -310.8]) { cyl(.34, .26, 1.15, 732.3, 0, z, '#7d7a70', 7); addObstacle(732.3, z, .35, 'wall'); }
+  // the rubble wall in front of it: rounded pillars, the top scooped between them, two dark red rails from pillar to pillar, the ramp through the middle (739,-310 az 258 and 286); two closed white parasols
+  { const X = 731.5, runs = [[-303.4, -304.7, -305.9, -307.1, -308.2], [-310.6, -311.75, -312.95, -314.55, -316.3]], grey = ['#8b877c', '#6f6b62', '#a09b8d', '#5d5a52', '#96907f', '#7d7668'], rnd = i => { const v = Math.sin(i * 127.1) * 43758.5453; return v - Math.floor(v); }; let n = 0;
+    const stone = (x, y, z, r) => { G.push(paint(new T.DodecahedronGeometry(r).rotateX(rnd(n) * 3).rotateY(rnd(n + .5) * 3), grey[(rnd(n + .3) * grey.length) | 0]).translate(x, at(x, z, y), z)); n++; };
+    for (const run of runs) { run.forEach((z, i) => { cyl(.27, .2, 1.18, X, 0, z, '#7b766a', 9); cyl(.2, .13, .13, X, 1.18, z, '#8b877c', 9); for (let k = 0; k < 46; k++) { const y = .05 + (k / 46) * 1.2, a = k * 2.4 + i, r = .27 - .06 * y; stone(X + Math.cos(a) * r, y, z + Math.sin(a) * r, .05 + .035 * rnd(k + i * 50)); }
+        if (!i) return; const za = run[i - 1], top = t => .5 + .55 * Math.pow(Math.abs(2 * t - 1), 2.2); for (let k = 0; k < 8; k++) { const t = (k + .5) / 8; box(.3, top(t), (za - z) / 8 * 1.04, X, top(t) / 2, za + (z - za) * t, '#77736a'); }
+        for (let k = 0; k < 64; k++) { const t = rnd(k + i * 17), y = rnd(k + i * 31) * top(t); stone(X + (k % 2 ? .15 : -.15), y + .03, za + (z - za) * t, .045 + .045 * rnd(k + 7)); } for (let k = 0; k < 9; k++) stone(X, top(k / 8), za + (z - za) * k / 8, .08);
+        for (const y of [.78, 1.0]) G.push(beam([X, za], [X, z], at(X, (za + z) / 2, y), .05, .05, '#5c241c')); });
+      solid([X, run[0]], [X, run[run.length - 1]], .35); }
     for (const [x, z] of [[729.8, -305.3], [729.4, -315]]) { cyl(.04, .04, 3.1, x, 0, z, '#8d8f88', 6); cyl(.28, .08, 1.7, x, 1.3, z, '#e4e2da', 9); addObstacle(x, z, .15, 'wall'); }
     box(.08, 1.15, 2.1, 732.7, .95, -304.5, '#f0efea'); for (const z of [-303.6, -305.4]) box(.06, 1.5, .06, 732.7, .75, z, '#3a3c3e'); sign(1.9, .5, ['CSÓNAKHÁZ RENDEZVÉNYHÁZ'], '#f0efea', '#2d4a72', 732.76, at(732.7, -304.5, 1.15), -304.5, Math.PI / 2);
     for (let k = 0; k < 14; k++) { const x = 731.6 + (k % 4) * .34, z = -317.2 - (k % 5) * .36, r = .2 + (k % 3) * .07; G.push(paint(new T.DodecahedronGeometry(r), ['#8a877e', '#76736a', '#98958c'][k % 3]).translate(x, at(x, z, r * .7), z)); } addObstacle(732, -318, .8, 'wall'); }
@@ -604,7 +610,8 @@ function things(scene) {
         if (q.d < 5 && q.w === undefined && Math.abs(x - 767) > 30) signs.push({ at: [[-.5, 1.1], [.5, 1.1], [.5, 1.9], [-.5, 1.9]].map(([X, Y]) => new T.Vector3(X, Y, .04).applyMatrix4(M).toArray()), w: 1, h: .8, lines: [''], bg: '#c9d4d2', fg: '#333' }); break;
       case 'st': for (let i = 0; i < 3; i++) box(4 - i * .7, .18, 3 - i * .7, 0, .09 + i * .18, 0, i % 2 ? '#b4b1a9' : '#a29f97'); solid = 1.6; break;
       case 'x': cyl(.07, .07, .8, 0, 0, 0, '#8d2f28'); solid = .1; break;
-      case 'k': for (const X of [-.9, .9]) for (const Z of [-.7, .7]) box(.12, 2.1, .12, X, 1.05, Z, '#6e3a26'); for (const s of [-1, 1]) add(new T.BoxGeometry(1.35, .07, 1.9).rotateZ(-s * .48).translate(s * .58, 2.38, 0), '#8c3232'); box(.7, .07, 1.4, 0, .75, 0, '#7a432c'); for (const X of [-.72, .72]) { box(.3, .06, 1.4, X * .92, .45, 0, '#7a432c'); box(.05, .3, 1.4, X * 1.12, .82, 0, '#7a432c'); } solid = 1; break;
+      case 'k': if (x > 755 && z < -560) { for (const X of [-.8, .8]) for (const Z of [-.95, .95]) box(.11, 2.1, .11, X, 1.05, Z, '#6e3226'); box(2.0, .09, 2.3, 0, 2.15, 0, '#3f3b2b'); box(2.06, .07, 2.36, 0, 2.08, 0, '#4a2a1c'); box(.7, .07, 1.6, 0, .75, 0, '#6f5a40'); for (const X of [-.7, .7]) { box(.3, .06, 1.6, X * .92, .45, 0, '#6f5a40'); box(.05, .3, 1.6, X * 1.12, .82, 0, '#6e3226'); } solid = 1; break; }   // YU grill's three: flat dark mossy roofs (763,-579 az 80)
+        for (const X of [-.9, .9]) for (const Z of [-.7, .7]) box(.12, 2.1, .12, X, 1.05, Z, '#6e3a26'); for (const s of [-1, 1]) add(new T.BoxGeometry(1.35, .07, 1.9).rotateZ(-s * .48).translate(s * .58, 2.38, 0), '#8c3232'); box(.7, .07, 1.4, 0, .75, 0, '#7a432c'); for (const X of [-.72, .72]) { box(.3, .06, 1.4, X * .92, .45, 0, '#7a432c'); box(.05, .3, 1.4, X * 1.12, .82, 0, '#7a432c'); } solid = 1; break;
       case 'pl': for (let c = 0; c < 2; c++) for (let i = 0; i < 13; i++) { const t = (i + c * .5) / 13 * Math.PI * 2, rr = .84 + .03 * Math.sin(i * 5 + c); add(new T.BoxGeometry(.24, .2, .4 + .03 * Math.sin(i * 3)).rotateY(-t).translate(Math.cos(t) * rr, .1 + c * .2, Math.sin(t) * rr), ['#8e8a82', '#7b776f', '#9a968c', '#827e75'][(i + c * 2) % 4]); } add(new T.CircleGeometry(.76, 14).rotateX(-Math.PI / 2).translate(0, .33, 0), '#4a3b2a'); solid = 1; break;
       case 'pk': box(.95, .5, .5, 0, .25, 0, '#7b4527'); solid = .45; break;
       case 'fp': cyl(.05, .035, 7, 0, 0, 0, '#dfe0dc', 6); solid = .1; break;

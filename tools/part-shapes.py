@@ -44,7 +44,7 @@ for t in trees:
             a, b = q[-2], q[-1]; l = math.dist(a[:3], b[:3]) or 1; q.append([round(b[i] + (b[i] - a[i]) / l * 3.5, 2) for i in range(3)] + [round(b[3] * .45, 2)])
         paths.append({'base': base, 'p': q} if base else {'p': q})
     tips = [p['p'][-1] for p in paths if not p.get('base')]; top = max(q[1] for q in tips); c = [sum(q[i] for q in tips) / len(tips) for i in (0, 2)]
-    out.append({'n': t['n'], 'h': round(top + 1.5, 1), 'r': round(max(2, min(6, sum(math.dist((q[0], q[2]), c) for q in tips) / len(tips) + 1.5)), 1), 'c': [round(c[0], 2), round(c[1], 2)], 'w': round(paths[0]['p'][0][3], 2), 'x': round(X, 2), 'z': round(Z, 2), 'd': round(d, 1), 'pano': pano, 'az': round(baz, 1), 'paths': paths})
+    out.append({'n': t['n'], 'h': round(top + 1.5, 1), 'r': round(max(2, min(6, sum(math.dist((q[0], q[2]), c) for q in tips) / len(tips) + 1.5)), 1), 'c': [round(c[0], 2), round(c[1], 2)], 'w': round(paths[0]['p'][0][3], 2), 'x': round(X, 2), 'z': round(Z, 2), 'd': round(d, 1), 'pano': pano, 'date': next(V.L[q]['date'] for q in V.HAVE if q.startswith(pano)), 'az': round(baz, 1), 'paths': paths})
 json.dump(out, open(ROOT + '/src/part-shapes.json', 'w'), separators=(',', ':'))
 for t in out:
     print(t['n'], t['x'], t['z'], 'd', t['d'], 'az', t['az'], 'h', t['h'], 'r', t['r'], 'foot width', t['w'])
