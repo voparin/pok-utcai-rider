@@ -1,0 +1,1264 @@
+{
+"candidates": [
+{
+"id": "pole-000",
+"x": 736.7,
+"z": -229.97,
+"result": "rejected",
+"note": "a stem of the bank trees or a bar of the terrace railing"
+},
+{
+"id": "pole-001",
+"x": 705.53,
+"z": -229.6,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-002",
+"x": 731.45,
+"z": -228.16,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-003",
+"x": 721.41,
+"z": -228.02,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "bin-004",
+"x": 712.92,
+"z": -227.59,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "pole-005",
+"x": 736.59,
+"z": -226.58,
+"result": "rejected",
+"note": "a stem of the bank trees or a bar of the terrace railing"
+},
+{
+"id": "sign-006",
+"x": 722.29,
+"z": -225.06,
+"result": "built",
+"note": "1.1 m from the thing built"
+},
+{
+"id": "pole-007",
+"x": 738.35,
+"z": -224.42,
+"result": "rejected",
+"note": "a stem of the bank trees or a bar of the terrace railing"
+},
+{
+"id": "sign-008",
+"x": 727.37,
+"z": -223.44,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-009",
+"x": 734.45,
+"z": -223.36,
+"result": "rejected",
+"note": "a stem of the bank trees or a bar of the terrace railing"
+},
+{
+"id": "pole-010",
+"x": 741.01,
+"z": -222.7,
+"result": "rejected",
+"note": "a stem of the bank trees or a bar of the terrace railing"
+},
+{
+"id": "sign-011",
+"x": 714.85,
+"z": -222.39,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-012",
+"x": 714.35,
+"z": -221.97,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-013",
+"x": 724.16,
+"z": -221.64,
+"result": "built",
+"note": "1.9 m from the thing built"
+},
+{
+"id": "pole-014",
+"x": 722.51,
+"z": -221.12,
+"result": "built",
+"note": "0.5 m from the thing built"
+},
+{
+"id": "pole-015",
+"x": 719.47,
+"z": -220.43,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-016",
+"x": 732.85,
+"z": -219.83,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "bench-017",
+"x": 733.66,
+"z": -219.36,
+"result": "built",
+"note": "0.7 m from the thing built"
+},
+{
+"id": "pole-018",
+"x": 740.69,
+"z": -219.28,
+"result": "rejected",
+"note": "a stem of the bank trees or a bar of the terrace railing"
+},
+{
+"id": "pole-019",
+"x": 708.92,
+"z": -219.12,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-020",
+"x": 723.36,
+"z": -218.84,
+"result": "built",
+"note": "1.3 m from the thing built"
+},
+{
+"id": "pole-021",
+"x": 727.05,
+"z": -218.46,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-022",
+"x": 725.28,
+"z": -217.82,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-023",
+"x": 707.01,
+"z": -217.55,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-024",
+"x": 728.91,
+"z": -216.5,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-025",
+"x": 722.05,
+"z": -216.17,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-026",
+"x": 716.79,
+"z": -216.14,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-027",
+"x": 737.8,
+"z": -215.7,
+"result": "rejected",
+"note": "a stem of the bank trees or a bar of the terrace railing"
+},
+{
+"id": "bin-028",
+"x": 709.65,
+"z": -215.55,
+"result": "built",
+"note": "0.9 m from the thing built"
+},
+{
+"id": "pole-029",
+"x": 725.75,
+"z": -215.54,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-030",
+"x": 724.07,
+"z": -215.45,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "bin-031",
+"x": 711.3,
+"z": -215.3,
+"result": "built",
+"note": "1.3 m from the thing built"
+},
+{
+"id": "pole-032",
+"x": 727.19,
+"z": -215.26,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-033",
+"x": 715.32,
+"z": -215.13,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-034",
+"x": 723.16,
+"z": -214.83,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-035",
+"x": 737.22,
+"z": -213.91,
+"result": "rejected",
+"note": "a stem of the bank trees or a bar of the terrace railing"
+},
+{
+"id": "sign-036",
+"x": 718.84,
+"z": -213.32,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-037",
+"x": 732.31,
+"z": -213.29,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-038",
+"x": 722.18,
+"z": -212.99,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "bin-039",
+"x": 710.38,
+"z": -212.66,
+"result": "built",
+"note": "1.7 m from the thing built"
+},
+{
+"id": "pole-040",
+"x": 724.8,
+"z": -212.15,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-041",
+"x": 710.32,
+"z": -211.66,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "sign-042",
+"x": 713.59,
+"z": -211.64,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-043",
+"x": 730.53,
+"z": -210.28,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-044",
+"x": 722.44,
+"z": -209.87,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-045",
+"x": 727.58,
+"z": -209.45,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-046",
+"x": 725.59,
+"z": -208.74,
+"result": "built",
+"note": "0.3 m from the thing built"
+},
+{
+"id": "sign-047",
+"x": 725.33,
+"z": -208.42,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-048",
+"x": 700.99,
+"z": -207.93,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-049",
+"x": 731.72,
+"z": -207.29,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-050",
+"x": 726.57,
+"z": -207.17,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-051",
+"x": 707.26,
+"z": -206.56,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-052",
+"x": 702.54,
+"z": -206.44,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-053",
+"x": 717.51,
+"z": -206.05,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-054",
+"x": 729.04,
+"z": -205.78,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-055",
+"x": 723.2,
+"z": -204.88,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-056",
+"x": 701.37,
+"z": -204.58,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-057",
+"x": 698.52,
+"z": -204.54,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-058",
+"x": 725.79,
+"z": -204.21,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-059",
+"x": 701.82,
+"z": -203.3,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "bin-060",
+"x": 692.41,
+"z": -203.25,
+"result": "built",
+"note": "0.3 m from the thing built"
+},
+{
+"id": "pole-061",
+"x": 738.59,
+"z": -203.15,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-062",
+"x": 731.99,
+"z": -203.0,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-063",
+"x": 706.8,
+"z": -202.95,
+"result": "built",
+"note": "1.8 m from the thing built"
+},
+{
+"id": "pole-064",
+"x": 713.61,
+"z": -202.56,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-065",
+"x": 709.17,
+"z": -202.43,
+"result": "built",
+"note": "0.8 m from the thing built"
+},
+{
+"id": "sign-066",
+"x": 701.78,
+"z": -202.39,
+"result": "built",
+"note": "1.4 m from the thing built"
+},
+{
+"id": "pole-067",
+"x": 724.06,
+"z": -202.16,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-068",
+"x": 717.18,
+"z": -201.88,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-069",
+"x": 700.71,
+"z": -201.78,
+"result": "built",
+"note": "0.2 m from the thing built"
+},
+{
+"id": "bin-070",
+"x": 700.65,
+"z": -201.58,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "sign-071",
+"x": 700.95,
+"z": -201.38,
+"result": "built",
+"note": "0.4 m from the thing built"
+},
+{
+"id": "pole-072",
+"x": 731.22,
+"z": -200.81,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "bin-073",
+"x": 704.04,
+"z": -200.76,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "pole-074",
+"x": 712.71,
+"z": -200.67,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-075",
+"x": 727.61,
+"z": -200.67,
+"result": "built",
+"note": "1.4 m from the thing built"
+},
+{
+"id": "pole-076",
+"x": 717.58,
+"z": -200.3,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-077",
+"x": 720.64,
+"z": -199.7,
+"result": "built",
+"note": "2.0 m from the thing built"
+},
+{
+"id": "pole-078",
+"x": 727.53,
+"z": -199.21,
+"result": "built",
+"note": "0.8 m from the thing built"
+},
+{
+"id": "pole-079",
+"x": 703.09,
+"z": -199.14,
+"result": "built",
+"note": "1.8 m from the thing built"
+},
+{
+"id": "sign-080",
+"x": 714.55,
+"z": -199.11,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-081",
+"x": 718.44,
+"z": -198.54,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-082",
+"x": 696.79,
+"z": -198.49,
+"result": "rejected",
+"note": "parked car or tree stem in the car park"
+},
+{
+"id": "pole-083",
+"x": 706.23,
+"z": -198.36,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-084",
+"x": 698.52,
+"z": -198.1,
+"result": "rejected",
+"note": "parked car or tree stem in the car park"
+},
+{
+"id": "pole-085",
+"x": 714.89,
+"z": -197.03,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-086",
+"x": 722.74,
+"z": -196.91,
+"result": "built",
+"note": "1.6 m from the thing built"
+},
+{
+"id": "pole-087",
+"x": 719.12,
+"z": -196.53,
+"result": "built",
+"note": "1.8 m from the thing built"
+},
+{
+"id": "pole-088",
+"x": 697.62,
+"z": -196.51,
+"result": "rejected",
+"note": "parked car or tree stem in the car park"
+},
+{
+"id": "pole-089",
+"x": 695.23,
+"z": -195.56,
+"result": "built",
+"note": "0.2 m from the thing built"
+},
+{
+"id": "pole-090",
+"x": 724.21,
+"z": -195.54,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-091",
+"x": 715.08,
+"z": -195.28,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-092",
+"x": 720.36,
+"z": -195.15,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-093",
+"x": 697.94,
+"z": -194.96,
+"result": "built",
+"note": "1.9 m from the thing built"
+},
+{
+"id": "sign-094",
+"x": 716.09,
+"z": -194.41,
+"result": "built",
+"note": "1.1 m from the thing built"
+},
+{
+"id": "pole-095",
+"x": 693.75,
+"z": -194.27,
+"result": "rejected",
+"note": "parked car or tree stem in the car park"
+},
+{
+"id": "bin-096",
+"x": 699.43,
+"z": -193.8,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "pole-097",
+"x": 718.77,
+"z": -193.62,
+"result": "built",
+"note": "1.7 m from the thing built"
+},
+{
+"id": "pole-098",
+"x": 700.03,
+"z": -193.61,
+"result": "built",
+"note": "0.6 m from the thing built"
+},
+{
+"id": "pole-099",
+"x": 695.66,
+"z": -193.48,
+"result": "rejected",
+"note": "parked car or tree stem in the car park"
+},
+{
+"id": "sign-100",
+"x": 702.11,
+"z": -192.23,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-101",
+"x": 711.63,
+"z": -191.99,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-102",
+"x": 716.29,
+"z": -191.61,
+"result": "rejected",
+"note": "a post of the deck railing or a white post of the deck (the deck and its posts are built)"
+},
+{
+"id": "pole-103",
+"x": 715.03,
+"z": -190.92,
+"result": "built",
+"note": "1.3 m from the thing built"
+},
+{
+"id": "box-104",
+"x": 715.87,
+"z": -190.21,
+"result": "rejected",
+"note": "nothing of the class on the crop"
+},
+{
+"id": "pole-105",
+"x": 700.79,
+"z": -188.55,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-106",
+"x": 711.82,
+"z": -188.24,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "sign-107",
+"x": 706.99,
+"z": -187.57,
+"result": "built",
+"note": "1.8 m from the thing built"
+},
+{
+"id": "pole-108",
+"x": 700.43,
+"z": -186.41,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-109",
+"x": 710.8,
+"z": -186.29,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-110",
+"x": 709.39,
+"z": -186.1,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-111",
+"x": 705.57,
+"z": -186.06,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-112",
+"x": 706.82,
+"z": -185.93,
+"result": "built",
+"note": "0.3 m from the thing built"
+},
+{
+"id": "pole-113",
+"x": 707.0,
+"z": -185.82,
+"result": "rejected",
+"note": "wall, corner or porch post of the herringbone kiosk (built)"
+},
+{
+"id": "pole-114",
+"x": 713.8,
+"z": -185.52,
+"result": "rejected",
+"note": "wall, corner or porch post of the herringbone kiosk (built)"
+},
+{
+"id": "sign-115",
+"x": 709.86,
+"z": -185.28,
+"result": "built",
+"note": "1.5 m from the thing built"
+},
+{
+"id": "sign-116",
+"x": 711.72,
+"z": -183.94,
+"result": "built",
+"note": "1.3 m from the thing built"
+},
+{
+"id": "pole-117",
+"x": 711.07,
+"z": -183.46,
+"result": "rejected",
+"note": "wall, corner or porch post of the herringbone kiosk (built)"
+},
+{
+"id": "sign-118",
+"x": 714.85,
+"z": -183.07,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "sign-119",
+"x": 707.71,
+"z": -182.64,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-120",
+"x": 707.78,
+"z": -182.1,
+"result": "rejected",
+"note": "wall, corner or porch post of the herringbone kiosk (built)"
+},
+{
+"id": "sign-121",
+"x": 703.1,
+"z": -180.43,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-122",
+"x": 708.9,
+"z": -179.72,
+"result": "rejected",
+"note": "wall, corner or porch post of the herringbone kiosk (built)"
+},
+{
+"id": "sign-123",
+"x": 706.81,
+"z": -179.54,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "sign-124",
+"x": 710.12,
+"z": -179.51,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "sign-125",
+"x": 719.86,
+"z": -179.1,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-126",
+"x": 716.79,
+"z": -178.67,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-127",
+"x": 713.17,
+"z": -177.97,
+"result": "built",
+"note": "0.7 m from the thing built"
+},
+{
+"id": "pole-128",
+"x": 710.37,
+"z": -177.89,
+"result": "rejected",
+"note": "wall, corner or porch post of the herringbone kiosk (built)"
+},
+{
+"id": "sign-129",
+"x": 714.23,
+"z": -175.82,
+"result": "built",
+"note": "0.6 m from the thing built"
+},
+{
+"id": "pole-130",
+"x": 714.07,
+"z": -175.77,
+"result": "built",
+"note": "1.4 m from the thing built"
+},
+{
+"id": "pole-131",
+"x": 706.88,
+"z": -174.16,
+"result": "rejected",
+"note": "wall, corner or porch post of the herringbone kiosk (built)"
+},
+{
+"id": "pole-132",
+"x": 710.3,
+"z": -173.66,
+"result": "rejected",
+"note": "wall, corner or porch post of the herringbone kiosk (built)"
+},
+{
+"id": "pole-133",
+"x": 719.93,
+"z": -172.21,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-134",
+"x": 712.97,
+"z": -171.94,
+"result": "built",
+"note": "0.4 m from the thing built"
+},
+{
+"id": "sign-135",
+"x": 708.2,
+"z": -171.78,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-136",
+"x": 717.25,
+"z": -170.57,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-137",
+"x": 710.92,
+"z": -170.37,
+"result": "built",
+"note": "1.2 m from the thing built"
+},
+{
+"id": "pole-138",
+"x": 715.05,
+"z": -169.54,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "sign-139",
+"x": 707.18,
+"z": -169.27,
+"result": "rejected",
+"note": "a house wall, window board or an earlier sign seen again"
+},
+{
+"id": "pole-140",
+"x": 706.14,
+"z": -167.2,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-141",
+"x": 703.74,
+"z": -166.74,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-142",
+"x": 708.16,
+"z": -165.49,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-143",
+"x": 732.47,
+"z": -164.9,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-144",
+"x": 716.93,
+"z": -162.4,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-145",
+"x": 711.98,
+"z": -160.65,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-146",
+"x": 702.03,
+"z": -160.3,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-147",
+"x": 699.56,
+"z": -160.27,
+"result": "rejected",
+"note": "lawn before the apartment blocks, no pole on the crop"
+},
+{
+"id": "pole-148",
+"x": 726.95,
+"z": -159.01,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-149",
+"x": 734.03,
+"z": -158.49,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-150",
+"x": 704.66,
+"z": -157.76,
+"result": "built",
+"note": "1.5 m from the thing built"
+},
+{
+"id": "pole-151",
+"x": 702.32,
+"z": -157.24,
+"result": "built",
+"note": "0.9 m from the thing built"
+},
+{
+"id": "pole-152",
+"x": 699.76,
+"z": -156.76,
+"result": "built",
+"note": "1.8 m from the thing built"
+},
+{
+"id": "pole-153",
+"x": 702.37,
+"z": -155.61,
+"result": "built",
+"note": "0.1 m from the thing built"
+},
+{
+"id": "pole-154",
+"x": 720.13,
+"z": -155.29,
+"result": "rejected",
+"note": "stem of a shrub or tree of the thicket"
+},
+{
+"id": "pole-155",
+"x": 727.45,
+"z": -154.14,
+"result": "rejected",
+"note": "stem of a shrub or tree of the thicket"
+},
+{
+"id": "pole-156",
+"x": 703.48,
+"z": -154.0,
+"result": "built",
+"note": "1.7 m from the thing built"
+},
+{
+"id": "pole-157",
+"x": 709.73,
+"z": -152.95,
+"result": "rejected",
+"note": "stem of a shrub or tree of the thicket"
+},
+{
+"id": "pole-158",
+"x": 706.07,
+"z": -152.52,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-159",
+"x": 708.61,
+"z": -152.23,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-160",
+"x": 698.12,
+"z": -151.8,
+"result": "rejected",
+"note": "lawn before the apartment blocks, no pole on the crop"
+},
+{
+"id": "pole-161",
+"x": 704.61,
+"z": -151.42,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-162",
+"x": 714.41,
+"z": -151.39,
+"result": "rejected",
+"note": "stem of a shrub or tree of the thicket"
+},
+{
+"id": "pole-163",
+"x": 701.01,
+"z": -149.14,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "bin-164",
+"x": 716.98,
+"z": -148.85,
+"result": "rejected",
+"note": "nothing of the class on the crop"
+},
+{
+"id": "pole-165",
+"x": 717.79,
+"z": -148.42,
+"result": "built",
+"note": "1.4 m from the thing built"
+},
+{
+"id": "pole-166",
+"x": 706.65,
+"z": -148.03,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-167",
+"x": 715.58,
+"z": -147.66,
+"result": "built",
+"note": "1.0 m from the thing built"
+},
+{
+"id": "pole-168",
+"x": 714.03,
+"z": -147.25,
+"result": "built",
+"note": "1.2 m from the thing built"
+},
+{
+"id": "sign-169",
+"x": 697.84,
+"z": -146.68,
+"result": "rejected",
+"note": "the car park: the round signs are built at the post bins, the rest parked cars and the villa"
+},
+{
+"id": "sign-170",
+"x": 697.1,
+"z": -145.76,
+"result": "rejected",
+"note": "the car park: the round signs are built at the post bins, the rest parked cars and the villa"
+},
+{
+"id": "bin-171",
+"x": 720.94,
+"z": -144.55,
+"result": "rejected",
+"note": "nothing of the class on the crop"
+},
+{
+"id": "pole-172",
+"x": 707.5,
+"z": -142.68,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-173",
+"x": 698.19,
+"z": -141.97,
+"result": "built",
+"note": "0.3 m from the thing built"
+},
+{
+"id": "pole-174",
+"x": 706.88,
+"z": -141.95,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-175",
+"x": 705.77,
+"z": -141.58,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-176",
+"x": 704.46,
+"z": -140.75,
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
+},
+{
+"id": "pole-177",
+"x": 714.54,
+"z": -138.72,
+"result": "rejected",
+"note": "stem of a shrub or tree of the thicket"
+},
+{
+"id": "pole-178",
+"x": 711.31,
+"z": -136.54,
+"result": "rejected",
+"note": "stem of a shrub or tree of the thicket"
+},
+{
+"id": "pole-179",
+"x": 713.15,
+"z": -135.92,
+"result": "rejected",
+"note": "stem of a shrub or tree of the thicket"
+}
+]
+}

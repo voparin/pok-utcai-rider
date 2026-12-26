@@ -195,7 +195,6 @@ lines = [l for l in lines if not (l['k'] == 'R' and all(-232 < q[1] < -205 and q
 for x, z in [(730.6, -228.0), (732.5, -226.9), (733.6, -224.9), (734.4, -223.0), (734.4, -219.3), (730.4, -210.7)]: seen('l', x, z, 270, [('24257267', round(math.degrees(math.atan2(x - 727.6, -227.1 - z)) % 360, 1))])
 for x, z, pid, cx, cz in [(725.3, -208.9, '14761418', 724.8, -212.1), (732.5, -233.4, '24257267', 727.6, -227.1)]: seen('u', x, z, 0, [(pid, round(math.degrees(math.atan2(x - cx, cz - z)) % 360, 1))])
 seen('k', 732.8, -229.6, 270, [('24257267', 62.0)]); seen('tc', 696.2, -138.5, 0, [('11680181', 262.0)], h=5.5)
-seen('fp', 703.2, -157.4, 0, [('14768909', 279.0)])
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
 import collections
 c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')

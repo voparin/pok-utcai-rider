@@ -333,6 +333,17 @@ function lane(scene) {
   xfence([[724, -191.2], [718.5, -194.7], [721.5, -199.8], [728, -202]], 1.0, '#4a2a1e', 0);
   for (const [x, z] of [[722, -198.3], [724, -193.4], [728.3, -199.5], [729.5, -194.5]]) { cyl(.06, .05, 3.0, x, 0, z, '#e4e4de'); addObstacle(x, z, .12, 'wall'); }
   for (const [x, z] of [[722.6, -195.8], [725.2, -196.3], [727.8, -196.8], [723.4, -199], [726, -199.6], [726.2, -193.6]]) { box(.7, .07, 1.5, x, .74, z, '#3a2420'); box(.1, .72, .1, x, .36, z, '#2a1a16'); for (const d of [-.62, .62]) { box(.28, .06, 1.5, x + d, .45, z, '#3a2420'); box(.08, .45, 1.2, x + d, .22, z, '#2a1a16'); } addObstacle(x, z, .9, 'wall'); }
+  // behind the kiosk the galvanised refuse containers, by the dark house two green ones; the hired toilets; the car park's post bins under round signs and its grey pole
+  for (const [x, z, c] of [[711.4, -227.9, '#9a9c9a'], [712.9, -227.7, '#8e9090'], [714.4, -227.5, '#9a9c9a'], [710.2, -214.4, '#24502e'], [710.3, -216.1, '#24502e']]) { box(1.15, .85, .8, x, .62, z, c); box(1.2, .16, .86, x, 1.12, z, c); for (const d of [-.45, .45]) box(.1, .2, .1, x + d, .1, z, '#1c1c1c'); addObstacle(x, z, .6, 'wall'); }
+  for (const z of [-203.8, -202.6]) { box(1.05, 2.2, 1.1, 692.2, 1.1, z, '#b9bcbc'); box(.04, 1.9, .8, 692.74, 1.05, z, '#8a8e90'); addObstacle(692.2, z, .7, 'wall'); }
+  for (const [x, z] of [[700.6, -201.6], [704.0, -200.7], [699.5, -193.8]]) { cyl(.035, .035, 2.4, x, 0, z, '#7d8084', 6); cyl(.19, .22, .55, x + .22, .45, z, '#3f9a30'); cyl(.3, .3, .04, x, 2.4, z, '#d8d8d4', 12); addObstacle(x, z, .3, 'wall'); }
+  cyl(.11, .07, 9, 695.4, 0, -195.5, '#9b9d99'); addObstacle(695.4, -195.5, .15, 'wall');
+  // the coffee house's garden: closed dark green parasols and the lettered timber porch (713,-201 on the crops of 4 December)
+  for (const [x, z] of [[708.6, -199.6], [709.2, -203.4], [712.6, -207]]) { cyl(.04, .04, 2.5, x, 0, z, '#2a2a28', 6); cyl(.3, .07, 1.5, x, .95, z, '#1d4a34', 8); addObstacle(x, z, .2, 'wall'); }
+  for (const x of [708.4, 710.6]) for (const z of [-202.2, -200]) { box(.14, 2.5, .14, x, 1.25, z, '#2a1c16'); addObstacle(x, z, .14, 'wall'); }
+  box(2.6, .12, 2.6, 709.5, 2.55, -201.1, '#2e2420'); box(.08, .42, 2.2, 710.7, 2.3, -201.1, '#2a1c16'); sign(2.0, .34, ['KÁVÉHÁZ'], '#2a1c16', '#d8b868', 710.76, at(710.7, -201.1, 2.3), -201.1, Math.PI / 2);
+  // the four flagpoles in the shrub bed (seen from 708.6,-140; the detector's strong spots)
+  for (const x of [701.2, 702.5, 703.9, 705.1]) { cyl(.06, .035, 8, x, 0, -155.6, '#e8e8e4', 6); addObstacle(x, -155.6, .12, 'wall'); }
   // the camera mast with its solar panel and notice, the wooden poles with their cabinet
   cyl(.06, .05, 4.3, 717.2, 0, -194.3, '#9a9c98'); box(.4, .5, .18, 717.1, 2.55, -194.3, '#d8d8d2'); box(.3, .2, .24, 717.2, 4.35, -194.3, '#e4e4e0'); G.push(paint(new T.BoxGeometry(1.0, .06, .55).rotateZ(-.9), '#3a4658').translate(717.65, at(717.2, -194.3, 3.35), -194.3)); box(.03, .42, .55, 717.1, 1.9, -194.3, '#eeeee8', -.4); addObstacle(717.2, -194.3, .12, 'wall');
   for (const [x, z] of [[713.6, -189.1], [714.7, -148.2]]) { cyl(.14, .1, 7.5, x, 0, z, '#5a4330'); addObstacle(x, z, .18, 'wall'); }
