@@ -45,15 +45,18 @@ function pavers() {
   const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
 }
 // the Lido garden: gravel behind the brick kerb, paving slabs along the house (746,-406, 746,-396, 747,-417)
-const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks']];
+const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks'], [726, 740.9, -431.5, -419.8, 'blocks'],
+  [741.3, 745, -431, -391, 'earth'],                                                   // leaf-covered bare ground under the planes (744,-424; 746,-406)
+  [739, 744, -391, -371, 'gravel'], [733, 744, -371, -345, 'earth'],                   // gravel beside the way, trodden earth under the willow (746,-383; 743,-357); the grass between stays
+  [722, 734, -376, -368, 'court'], [727, 735, -381.5, -377, 'asphalt']];                // the sand court and the grey decking before the restaurant (743,-367 az 270; 745,-376)
 // the ways as measured, each in its own surface
 function ways(scene) {
   const M0 = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), earth: over(grain('#76695a', ['#655849', '#857766', '#554a3e', '#94866f', '#8a6238', '#7a4f2e'], 2600, 31, 3)), blocks: over(pavers()), asphalt: over(grain('#6e6e6c', ['#5f5f5e', '#80807d', '#4f4f4f'], 1800, 41, 1)) };
-  const M = Object.fromEntries(Object.entries(M0).map(([k, m]) => [k, leafy(m, k === 'earth' ? .45 : .2)]));
+  const M = Object.fromEntries(Object.entries(M0).map(([k, m]) => [k, leafy(m, k === 'earth' ? .45 : .2)])); M.court = over(grain('#a87a5e', ['#98694f', '#b98a6c', '#8a5c45'], 1800, 41));
   const kerb = new T.MeshStandardMaterial({ color: '#8f8c84', roughness: .95 });
   // flat pieces of ground read off the panoramas: [x0, x1, z0, z1, surface]
   for (const [x0, x1, z0, z1, k] of PATCHES) { const nx = Math.ceil(x1 - x0), nz = Math.ceil(z1 - z0), P = [], U = [], I = [];
-    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz; P.push(x, .028 + drawn(x, z) - height(x, z), z); U.push(x / 2.5, z / 2.5); }
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz; P.push(x, (k === 'earth' ? .014 : .026) + drawn(x, z) - height(x, z), z); U.push(x / 2.5, z / 2.5); }
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1; I.push(a, c, b, b, c, c + 1); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I);
     const m = new T.Mesh(g, M[k]); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); }
@@ -164,6 +167,9 @@ function terraces(scene) {
     for (let i = 0; i <= 11; i++) { const z = -414 + i * 1.5, white = i % 2 === 0, x = 741.15; cyl(.055, .05, .8, x, .45, z, white ? '#e4e2da' : '#1f7f8a', 6);
       G.push(paint(new T.SphereGeometry(white ? .11 : .07, 8, 6), white ? '#eef0ea' : '#1f7f8a').translate(x, at(x, z, 1.33), z));
       if (i < 11) for (let j = 0; j < 4; j++) { const y = k => 1.12 - .22 * (1 - (2 * k / 4 - 1) ** 2); G.push(tube([x, at(x, z + j * .375, y(j)), z + j * .375], [x, at(x, z + (j + 1) * .375, y(j + 1)), z + (j + 1) * .375], .028, '#cfc8b8')); } }
+    // the narrow way of concrete slabs from the walk to the porch, a square slab where it starts (747,-417)
+    for (let i = 0; i < 9; i++) { const t = (i + .5) / 9, x = 745.2 - 6 * t, z = -417.6 + 5 * t; box(.86, .05, 1.0, x, .03, z, i % 2 ? '#aaa9a4' : '#b3b2ad', Math.atan2(-6, 5)); }
+    box(1.3, .05, 1.3, 745.7, .032, -418.1, '#bcbbb5', Math.atan2(-6, 5));
     // the stepped kerb of rough stones in front of the clipped thujas
     for (let z = -400.4, k = 0; z < -391.6; z += .62, k++) { const x = 744.25 + .22 * Math.sin(z * .7); box(.3, .17 + .03 * (k % 2), .58, x, .08, z, ['#a7a39a', '#96928a', '#b2ada2'][k % 3], .05 * Math.sin(z * 3)); }
     // two clipped thuja blocks (746,-396 and 747,-401)
