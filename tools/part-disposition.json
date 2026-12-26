@@ -1054,15 +1054,15 @@
 "id": "pole-150",
 "x": 704.66,
 "z": -157.76,
-"result": "built",
-"note": "1.5 m from the thing built"
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
 },
 {
 "id": "pole-151",
 "x": 702.32,
 "z": -157.24,
 "result": "built",
-"note": "0.9 m from the thing built"
+"note": "1.6 m from the thing built"
 },
 {
 "id": "pole-152",
