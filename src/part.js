@@ -374,10 +374,69 @@ function lido(G) {
   for (let x = a + .5; x < b - 1.6; x += 2.1) { south(n - .03, x, x + 1.7, .1, 2.55, TQ); south(n - .05, x + .18, x + 1.52, .95, 2.35, '#54777d'); }
   const zm = (n + s) / 2; Q([[a - .4, 3.05, n - .7], [b, 3.05, n - .7], [b, 5.0, zm], [a + 4, 5.0, zm]], RF); Q([[a - .4, 3.05, s + .4], [b, 3.05, s + .4], [b, 5.0, zm], [a + 4, 5.0, zm]], RF); Q([[a - .4, 3.05, n - .7], [a - .4, 3.05, s + .4], [a + 4, 5.0, zm]], RF);
 }
+// the Csillag boathouse (333248211), its east front read off the panoramas of 8 December (742,-348 az 260; 743.5,-358 az 280; 742,-339 az 260):
+// grey corrugated ground floor with blue double doors and one white, a band of dark windows, over it an open gallery with red panels and blue rails
+// under a flat dark roof; at the south end a lower block with a blue outside stair. Positions along the front to about half a metre.
+function boathouse(G) {
+  const y0 = height(721, -352), BL = '#3f70ad', BL2 = '#2f5a92', RED = '#ad3a2c', GR = '#8b8e91', DK = '#23282b', GL = '#566a72';
+  const Q = (P, c) => G.push(shape(P.map(([x, y, z]) => [x, y0 + y, z]), c));
+  const east = (x, za, zb, a, b, c) => Q([[x, a, za], [x, a, zb], [x, b, zb], [x, b, za]], c);
+  const south = (z, xa, xb, a, b, c) => Q([[xa, a, z], [xb, a, z], [xb, b, z], [xa, b, z]], c);
+  const slab = (x0, x1, za, zb, y, t, c) => { east(x1, za, zb, y, y + t, c); east(x0, za, zb, y, y + t, c); south(za, x0, x1, y, y + t, c); south(zb, x0, x1, y, y + t, c); Q([[x0, y + t, za], [x1, y + t, za], [x1, y + t, zb], [x0, y + t, zb]], c); Q([[x0, y, za], [x1, y, za], [x1, y, zb], [x0, y, zb]], c); };
+  // the front of the ground floor, proud of the map outline
+  const X = 718.95, A = -345.4, B = -361.9;
+  east(X, A, B, -.3, 4.3, GR); south(A, 712, X, -.3, 4.3, GR); south(B, 712, X, -.3, 4.3, GR);
+  for (let z = A - .15; z > B; z -= .22) east(X + .012, z, z - .06, .05, 3.0, '#7b7f83');
+  for (const [za, zb, c] of [[-346, -348.6, BL], [-348.75, -350.5, '#d9dbd6'], [-351.3, -354.3, BL], [-356.9, -359.8, BL]]) {
+    east(X + .03, za + .08, zb - .08, 0, 2.95, BL2); east(X + .045, za, zb, .05, 2.85, c);
+    if (c === BL) { east(X + .055, (za + zb) / 2 + .03, (za + zb) / 2 - .03, .05, 2.85, DK); for (const u of [.22, .62]) east(X + .06, za - (za - zb) * u, za - (za - zb) * (u + .12), 1.45, 2.0, '#e4e6e2'); for (const y of [.35, 2.55]) east(X + .057, za - .12, zb + .12, y, y + .06, BL2); }
+  }
+  east(X + .02, A, B, 3.0, 4.25, '#2b3236'); for (let z = A - .05; z > B; z -= .9) east(X + .03, z, z - .07, 3.0, 4.25, '#6f777c'); east(X + .035, A, B, 3.55, 3.62, '#6f777c');
+  for (const z of [-355.5, -360.8]) { slab(X + .15, X + .65, z + .9, z - .9, .42, .07, '#a5783f'); for (const dz of [-.7, .7]) G.push(post(X + .4, y0, y0 + .42, z + dz, .1, DK)); }
+  // the gallery: floor slab, red panels, blue rail and posts, the glazed wall set back, the flat roof
+  const g0 = -344.4;
+  slab(704, 719.25, g0, B, 4.3, .2, '#4d5258'); east(717.3, g0, B, 4.5, 7.75, GL); south(g0, 704, 717.3, 4.5, 7.75, GR); south(B, 704, 717.3, 4.5, 7.75, GR); east(704, g0, B, 4.5, 7.75, GR);
+  for (let z = g0; z > B + .5; z -= 1.15) { east(719.1, z - .05, z - 1.1, 4.55, 5.35, RED); G.push(post(719.15, y0 + 4.5, y0 + 5.8, z, .07, BL)); }
+  for (let z = g0; z > B; z -= .72) east(717.32, z, z - .08, 4.5, 7.3, '#cfd3d2'); east(717.33, g0, B, 6.45, 6.55, '#cfd3d2'); east(717.34, g0, B, 7.3, 7.75, '#3c4044');
+  G.push(beam([719.15, g0], [719.15, B], y0 + 5.75, .09, .08, BL), beam([719.15, g0], [719.15, B], y0 + 5.45, .06, .06, BL));
+  for (let z = g0; z >= B - .1; z -= 4.35) G.push(post(719.05, y0 + 4.4, y0 + 7.8, z, .12, '#3c4044'));
+  slab(703.6, 719.7, g0 + .3, B - .3, 7.78, .28, '#2c2e31');
+  // the lower block at the south end and the stair up to the gallery in front of it
+  const S = -338.6, W = 715.2;
+  east(W, S, A, -.3, 4.3, GR); south(S, 708, W, -.3, 4.3, GR); for (let z = S - .15; z > A; z -= .22) east(W + .012, z, z - .06, .05, 4.2, '#7b7f83');
+  east(W, S, g0, 4.3, 6.35, RED); south(S, 708, W, 4.3, 6.35, RED); for (let z = S; z > g0; z -= .95) east(W + .02, z, z - .06, 4.3, 6.35, '#7c2a20');
+  east(W - .01, S, g0, 6.35, 7.05, GL); south(S, 708, W - .01, 6.35, 7.05, GL); for (let z = S; z > g0; z -= .72) east(W + .01, z, z - .07, 6.35, 7.05, '#cfd3d2');
+  slab(707.8, W + .45, S + .3, g0, 7.05, .22, '#2c2e31');
+  const x0 = 716.3, x1 = 717.5, za = -339.8, zb = -344.6, top = 4.45;
+  for (let i = 0; i < 22; i++) { const u = i / 22, z = za + (zb - za) * u; slab(x0, x1, z, z + (zb - za) / 22 * 1.25, top * (i + 1) / 22 - .05, .05, '#5c87bd'); }
+  for (const x of [x0, x1]) { Q([[x, -.05, za], [x, .3, za], [x, top, zb], [x, top - .4, zb]], BL); Q([[x, 1.0, za], [x, 1.1, za], [x, top + 1.1, zb], [x, top + 1.0, zb]], BL); for (let i = 0; i <= 4; i++) G.push(post(x, y0 + top * i / 4, y0 + top * i / 4 + 1.05, za + (zb - za) * i / 4, .06, BL)); }
+  slab(W, x1, zb, zb - 1.2, top - .12, .12, BL); G.push(post(x1, y0, y0 + top, zb - 1.1, .12, BL), post(x1, y0, y0 + top, -342.3, .1, BL));
+  // the blue railing along the ground in front of the stair
+  G.push(beam([719.3, -338.4], [719.3, -345.6], y0 + 1.05, .07, .06, BL), beam([719.3, -338.4], [719.3, -345.6], y0 + .55, .05, .05, BL)); for (let z = -338.4; z >= -345.6; z -= .3) G.push(post(719.3, y0, y0 + 1.05, z, .045, BL));
+  for (let z = -338.6; z >= -361.8; z -= .5) addObstacle(719.1, z, .45, 'wall');
+}
+// the front of the old timber boathouse marked CSÓNAKHÁZ, seen from the yard (742,-339 and 742,-341): cream boarding above, brown below, a white panelled cabin beside it
+function csonakhaz(G, signs) {
+  const y0 = height(721, -322), Q = (P, c) => G.push(shape(P.map(([x, y, z]) => [x, y0 + y, z]), c));
+  const east = (x, za, zb, a, b, c) => Q([[x, a, za], [x, a, zb], [x, b, zb], [x, b, za]], c);
+  const X = 720.2, A = -316.5, B = -329.2;
+  east(X, A, B, -.3, 2.9, '#4a2a22'); east(X + .02, A, B, 2.9, 3.15, '#2a1c17');
+  Q([[X + .03, 3.15, A], [X + .03, 3.15, B], [X + .03, 4.9, B], [X + .03, 5.7, B + 3], [X + .03, 6.1, -322.8], [X + .03, 5.7, A - 3], [X + .03, 4.9, A]], '#d9d2bc');
+  for (let z = A - 1.6; z > B; z -= 1.6) east(X + .045, z, z - .07, 3.15, 4.9, '#8f8874');
+  for (const [za, zb] of [[A, -322.8], [-322.8, B]]) Q([[718, 6.25, za], [718, 6.25, zb], [X + .4, 4.95, zb], [X + .4, 4.95, za]], '#4b4844');
+  for (let z = A - 1; z > B; z -= 2.1) { east(X + .03, z, z - 1.1, .3, 2.2, '#241a16'); }
+  signs.push({ at: [[X + .1, y0 + 4.75, -320.6], [X + .1, y0 + 4.75, -325], [X + .1, y0 + 5.55, -325], [X + .1, y0 + 5.55, -320.6]], w: 4.4, h: .8, lines: ['CSÓNAKHÁZ'], bg: '#d9d2bc', fg: '#2a2320' });
+  // the white cabin with its panels, and the obstacles
+  east(721.6, -329.8, -334, 0, 2.15, '#e9ebe8'); Q([[719.6, 2.15, -329.8], [721.7, 2.15, -329.8], [721.7, 2.15, -334], [719.6, 2.15, -334]], '#c9ccca'); for (const z of [-329.8, -334]) Q([[719.6, 0, z], [721.6, 0, z], [721.6, 2.15, z], [719.6, 2.15, z]], '#e9ebe8');
+  for (let z = -330; z > -334; z -= 1.35) { east(721.62, z, z - 1.15, .7, 1.75, '#4c5a62'); east(721.64, z - .55, z - .6, .7, 1.75, '#e9ebe8'); }
+  for (let z = -316.5; z >= -334; z -= .5) addObstacle(z > -329.5 ? X : 721.4, z, .4, 'wall');
+}
 function houses(scene) {
   const G = [], signs = [];
   for (const H of PART.houses) {
     if (H.id === 340482628) { lido(G); continue; }
+    if (H.id === 333248211) boathouse(G);
+    if (H.id === 333248205) csonakhaz(G, signs);
     const n = H.p.length; let A = 0; for (let i = 0; i < n; i++) { const a = H.p[i], b = H.p[(i + 1) % n]; A += a[0] * b[1] - b[0] * a[1]; }
     const y0 = H.floor ? height(...H.floor) : Math.min(...H.p.map(q => height(q[0], q[1]))), top = y0 + H.h;
     // wall i: its left end as seen from outside, direction along it, outward normal

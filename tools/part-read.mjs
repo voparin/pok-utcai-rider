@@ -43,10 +43,8 @@ export const HOUSES = [
     pf: [[5, [[5.6, 7.6], [6.8, 7.6], [9.4, 5.35], [8.2, 4.85], [7, 4.85], [8, 5.35]], '#b7924f'], [5, [[1.6, 4.85], [3, 4.85], [5.6, 0], [4.4, 0]], '#b7924f']] },
   { id: 340482628, h: 3.6, roof: 'flat', wall: '#d8cda4', rc: '#77736a',                      // cream pavilion with arched coloured windows (746,-406)
     d: [0, 1, 2, 3].flatMap(i => [[6, .5 + i * 1.45, 1.6 + i * 1.45, 1.1, 2.6, ['#5b5f9a', '#8a4358'][i % 2]], [6, .42 + i * 1.45, 1.68 + i * 1.45, 2.6, 2.75, '#3d8f8a']]) },
-  { id: 333248211, h: 6.3, roof: 'flat', wall: '#8b8e91', rc: '#3a3b3d',                      // Csillag boathouse (744,-358): blue doors below, a red upper floor, an outside stair
-    d: [1, 3, 5, 7].flatMap(e => [[e, 0, 30, 0, .15, '#777'], [e, 0, 30, 3.15, 3.35, '#4d5258'], [e, 0, 30, 3.5, 5.9, '#a8382c']]).concat([3, 5, 7].flatMap(e => [[e, .4, 2, 0, 2.3, '#3f6ea8'], [e, 2.5, 4.1, 0, 2.3, '#3f6ea8']])),
-    sign: [] },
-  { id: 333248205, h: 3, roof: 'gable', top: 5.3, wall: '#43302a', rc: '#5a544c', d: [1, 3].flatMap(e => [[e, .5, 9, 3, 4.3, '#d8cdb0'], [e, .5, 9, 0, 2.2, '#241c18']]) }, // timber boathouse with cream cloth, a terrace (739,-310)
+  { id: 333248211, h: 4.3, roof: 'flat', wall: '#8b8e91', rc: '#3a3b3d' },                  // Csillag boathouse (744,-358): the ground floor; its front and upper storey are boathouse() in src/part.js
+  { id: 333248205, h: 3, roof: 'gable', top: 5.3, wall: '#43302a', rc: '#5a544c' },          // timber boathouse, a terrace (739,-310); its lettered front is csonakhaz() in src/part.js
   { id: 333248220, h: 3.3, roof: 'flat', wall: '#33241c', rc: '#2c2622',                      // Orange Garden bar (727,-256)
     sign: [[1, 6, 1.5, 7.5, 1.3, ['ORANGE GARDEN', 'BAR'], '#33241c', '#d9602a']] },
   { id: 340892445, h: 2.7, roof: 'flat', wall: '#34241b', rc: '#2a2420', sign: [[1, 3.6, 1.75, 4.2, .55, ['ORANGE  BAR'], '#34241b', '#d6562e']] },
