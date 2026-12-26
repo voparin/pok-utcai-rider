@@ -17,7 +17,7 @@ Pontosság: úttest, kerítések, falak kb. 1 m; fák, tárgyak 1–3 m; épüle
 ## Második kör
 - Sarki tér: murvás burkolat, zöld-sárga kupolás telefonfülke, faoszlop szekrénnyel, zöld pad, egyirányú nyíl, repkényes törzsek, nyírt kúptuja, cégoszlop névtáblákkal, biciklik, virágágyás. A piros pad és a fehér biciklitartó keretek fényképen megvannak (maradtak).
 - Kadosa: északon sűrű bozót és oszlopos nyárak a gyalogsávval, kordonnal, molinóval; délen cserjesáv a léckerítés előtt és fölött.
-- A pajta melletti világos törzsű platán, ezüstfenyő, juhar; a pajta rozsdás barna hullámtetője; két szürke mobil vécé (rózsaszín és zöld sarokoszloppal); a korábbi zöld-piros ajtók törölve.
+- A pajta melletti világos törzsű platán, ezüstfenyő, juhar; a pajta rozsdás barna hullámtetője; a korábbi zöld-piros ajtók törölve. A két mobil vécét és a (699.5,-194) kukát a `src/part.js` rajzolja; a saját másolataimat töröltem, csak a rózsaszín és zöld sarokoszlopot tettem rá. A `part.js` a két vécét egymás mögé állítja, a fényképen egymás mellett állnak (javítandó).
 - A parkoló autók karosszériája vegyes (`carmix`); a színük véletlen, mert több dátumon azonosítható autót nem találtam.
 
 ## Közös fájlok módosításai

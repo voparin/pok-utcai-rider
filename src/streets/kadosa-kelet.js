@@ -143,8 +143,8 @@ export default () => ({
       for (const [a, b] of [[[621.8, -194.8], [625.1, -194.55]], [[625.5, -194.45], [627.1, -194.25]]]) { rod(a, b, .1, 1.75, .06, '#4e2d20'); for (let t = .08; t < 1; t += .1) post(...lerp(a, b, t), .1, 1.8, .07, '#3f2318'); }
       for (let t = 0; t <= 1; t += .1) addObstacle(...lerp([621.6, -194.8], [635, wz(635)], t), .35, 'fence'); }
 
-    // the two hired toilets in front of the shed: grey, one with pink corner posts, one with green
-    for (const [x, c] of [[692.3, '#c8548a'], [693.7, '#8aa84a']]) { block(x, -206.6, 0, 1.15, 2.25, 1.15, '#8d9296'); for (const d of [-.57, .57]) post(x + d, -206.02, 0, 2.25, .09, c); block(x, -206, .15, .82, 1.9, .03, '#7b8085'); block(x, -205.98, 1.1, .8, .09, .03, '#6e7276'); block(x - .12, -205.97, 1.92, .34, .12, .02, '#e8e8e4'); block(x, -206.6, 2.25, 1.22, .1, 1.22, '#c9cccd'); addObstacle(x, -206.6, .65, 'post'); }
+    // the two hired toilets before the shed are drawn by src/part.js; here only their pink and green corner posts, as the photos show them
+    for (const [z, c] of [[-203.8, '#c8548a'], [-202.6, '#8aa84a']]) for (const d of [-.53, .53]) post(691.65, z + d, 0, 2.2, .07, c);
     // the shed behind them (house 26 of src/part.json): its corrugated roof is weathered brown, with ribs and rust stains on the slope to the street
     { const hsh = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, g = height(688, -212), A = [671.2, -213.9], B = [703.2, -210.1], A2 = [671.85, -219.5], B2 = [703.9, -215.7];
       const at = (u, t, up) => [A[0] + (B[0] - A[0]) * u + (A2[0] - A[0]) * t, g + 3.3 + 2.4 * t + up, A[1] + (B[1] - A[1]) * u + (A2[1] - A[1]) * t];
@@ -222,9 +222,6 @@ export default () => ({
       const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(V, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(V.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I); scene.add(new T.Mesh(G, M)); }
     { const A = P(578, -5.5), B = P(579.4, -12.5); for (const y of [.25, 1.05]) rod(A, B, y, y + .05, .05, '#b9bcbe'); for (let t = 0; t <= 1; t += .04) post(...lerp(A, B, t), .25, 1.05, .025, '#b9bcbe'); for (let t = 0; t <= 1; t += .1) addObstacle(...lerp(A, B, t), .2, 'fence'); }
     for (const x of [562.3, 565.9]) post(x, zr(x) - 8.7, 0, 5.6, .12, '#8a8c8e'); board(564.1, zr(564) - 8.6, 4.7, 3.6, 1.5, 180, words('#eeeae4', '#b3332c', ['▼ ▼ ▼ ▼ ▼', '—————'], .5), 80);
-
-    // the green litter bin on its post at the east end
-    put(tint(new T.CylinderGeometry(.23, .18, .65, 10).translate(0, .72, 0).toNonIndexed(), '#8fc226'), 699.4, -193.3, 0, height(699.4, -193.3)); post(699.4, -193.3, 0, .45, .07, '#5a5c58'); addObstacle(699.4, -193.3, .25, 'bin');
 
     // ================= signs
     const pole = (x, z, h = 2.6) => { post(x, z, 0, h, .07, '#9a9d9e'); addObstacle(x, z, .08, 'post'); };
