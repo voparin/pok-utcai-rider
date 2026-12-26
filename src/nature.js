@@ -11,6 +11,7 @@ import TREES from './trees.json';
 import PART from './part.json';
 import PT from './part-things.json';
 import SHAPES from './part-shapes.json';
+import SHRUBS from './part-shrubs.json';
 import COL from './part-colours.json';   // autumn colour of the bank's plants as the November panoramas show it (tools/part-colours.py)
 export const wind = { value: 0 }, planted = [], handFit = new Set(), treeFate = []; // treeFate: [reason, x, z, i] for every measured tree that was moved or left out by a rule (tests/physical.mjs counts them)
    // handFit: planted rows whose crown a street file measured by hand   // planted: every tree and shrub as it stands, for tools/crowns.py
@@ -94,6 +95,14 @@ function shaped(sh, y) {
   }
   return mergeGeometries(g);
 }
+// a bare many-stemmed shrub as photographed: whips fanning from one foot to its width and height, each with a few side twigs
+function whips(sh, y) {
+  const r = rng(Math.round(sh.x * 97 + sh.z * 31) >>> 0 || 1), F = new T.Vector3(sh.x, y - .1, sh.z), g = [], n = Math.round(7 + sh.w * 5);
+  for (let i = 0; i < n; i++) { const a = r() * 6.283, out = Math.sqrt(r()) * sh.w / 2, top = sh.h * (.6 + r() * .4), M = F.clone().add(new T.Vector3(Math.cos(a) * out * .45 + (r() - .5) * sh.w * .35, top * (.4 + r() * .3), Math.sin(a) * out * .45 + (r() - .5) * sh.w * .35)), E = F.clone().add(new T.Vector3(Math.cos(a) * out, top, Math.sin(a) * out)), w = .012 + sh.h * .006;
+    g.push(limb(F, M, w, w * .65, 3), limb(M, E, w * .65, .005, 3));
+    for (let k = 0; k < 7; k++) { const q = k % 2 ? M.clone().lerp(E, r()) : F.clone().lerp(M, .4 + r() * .6), b = r() * 6.283, l = sh.h * (.1 + r() * .18); g.push(limb(q, q.clone().add(new T.Vector3(Math.cos(b) * l, l * (.3 + r()), Math.sin(b) * l)), w * .35, .004, 3)); } }
+  return mergeGeometries(g);
+}
 const Q = new URLSearchParams(location.search), CROWN = +(Q.get('crown') || 1.5), TALL = +(Q.get('tall') || 1), BUSHY = +(Q.get('bushy') || 1.2); // sizes tried against the photos with tests/photo.mjs
 export function createNature(scene) {
   const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], spruce: [], thuja: [], plum: [], golden: [], willow: [], plane: [], silver: [], juniper: [], bush: [], fork1: [], fork2: [], cedar: [], willow2: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
@@ -156,6 +165,9 @@ export function createNature(scene) {
   cur = 0;
   { const m = new T.MeshStandardMaterial({ map: photo.bark, color: '#a08c74', roughness: 1 }); m.defines = { ...m.defines, SNOW_BOUGH: '' };
     for (const k in T_) for (const t of T_[k]) if (t.sh) { const g = new T.Mesh(shaped(t.sh, bankY(t.sh.x, t.sh.z, height(t.sh.x, t.sh.z))), m); g.userData.plant = 1; g.userData.tree = 'shaped'; g.castShadow = g.receiveShadow = true; scene.add(g); } }
+  { const m = new T.MeshStandardMaterial({ map: photo.bark, color: '#8d7b68', roughness: 1 }), g = [];
+    for (const q of SHRUBS) if (track(q.x, q.z) > 1.62 + q.w * .3) { if (q.k === 'bare') { g.push(whips(q, bankY(q.x, q.z, height(q.x, q.z)))); placed.push(['bush', q.x, q.z, q.w * .3]); } else { const n = T_.bush.length; put('bush', q.x, q.z, q.w / (2 * SPEC.bush.rx) /* width as read */); if (T_.bush.length > n) Object.assign(T_.bush.at(-1), { h: q.h / (SPEC.bush.y + SPEC.bush.ry) / BUSHY, fall: q.k === 'yellow' ? [.26, .19, .025] : [.11, .13, .03] }); } }
+    if (g.length) { const M = new T.Mesh(mergeGeometries(g), m); M.userData.plant = 1; M.userData.tree = 'shrubs'; M.castShadow = true; scene.add(M); } }
   const THIN = 'if(fract(sin(float(gl_VertexID/4)*12.9898+ph)*43758.5453)<uThin) transformed=vec3(0.);';   // drops whole sprigs: a sparser crown without another geometry
   const shaderSway = m => { const u = m.userData.season = { uThin: { value: 0 }, uGrey: { value: 0 } }; m.onBeforeCompile = s => { s.uniforms.wind = wind; Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wind,uThin;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2; float sw=position.y*.006; transformed.x+=sin(wind*1.1+ph)*sw+sin(wind*3.7+position.x*2.+position.y)*.025; transformed.z+=cos(wind*.9+ph)*sw+cos(wind*3.1+position.z*2.)*.02; ' + THIN + '\n#endif'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGrey;').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(sampledDiffuseColor.rgb,vec3(.3,.6,.1))*7.),uGrey);').replace('#include <alphatest_fragment>', '{ vec2 a=dFdx(vMapUv*512.),b=dFdy(vMapUv*512.); diffuseColor.a*=1.+max(0.,.25*log2(max(dot(a,a)*dot(b,b),1e-6)))*.32; vec3 fc=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))); diffuseColor.a*=smoothstep(.12,.34,abs(dot(fc,normalize(vViewPosition))))*smoothstep(.5,1.3,length(vViewPosition)); }\n#include <alphatest_fragment>').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal);').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS>0\nreflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*pow(max(dot(-geometryViewDir,directionalLights[0].direction),0.),3.)*.22;\n#endif'); }; return m; };
   const shade = m => { const d = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), u = m.userData.season; d.onBeforeCompile = s => { s.uniforms.uThin = u.uThin; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uThin;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2; ' + THIN + '\n#endif'); }; return d; };

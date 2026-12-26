@@ -137,6 +137,7 @@ for t in json.load(open(ROOT + '/tools/part-stems.json')):
 # bent and forked trunks, drawn through their points (tools/part-shapes.txt -> src/part-shapes.json); they replace the straight poles read at the same feet
 SHAPES = json.load(open(ROOT + '/src/part-shapes.json'))
 out = [e for e in out if not (e['k'] in ('t', 'st') and any(math.hypot(e['x'] - t['x'], e['z'] - t['z']) < 1.3 for t in SHAPES))]
+out = [e for e in out if not (e['k'] in ('t', 'st') and math.hypot(e['x'] - 748.4, e['z'] + 377.4) < .5)]
 for t in SHAPES: seen('t', t['x'], t['z'], 0, [(t['pano'], t['az'])], w=t['w'], h=t['h'], r=t['r'], sh=t['n'])
 # the willow before the boathouse, the landmark of the place: one dark trunk leaning south under a wide hanging crown (crossed from 743.5,-358, 742,-348 and 745,-367); it replaces two sightings of it
 out = [e for e in out if not (e['k'] == 'v' and 725 < e['x'] < 736 and -367 < e['z'] < -356)]

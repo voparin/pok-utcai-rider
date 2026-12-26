@@ -16,13 +16,14 @@ def ground(x, z):
 F = 500 / math.tan(math.radians(50)); c10, s10 = math.cos(math.radians(10)), math.sin(math.radians(10))
 def ray(u, v, az):   # -> compass bearing, tangent of the elevation
     r, up = u - 500, 375 - v; h = F * c10 - up * s10; return az + math.degrees(math.atan2(r, h)), (F * s10 + up * c10) / math.hypot(h, r)
-trees = []; view = None
+trees = []; shrubs = []; view = None
 for line in open(ROOT + '/tools/part-shapes.txt'):
     s = line.split()
     if not s or s[0] == '#': continue
     if s[0] == 'V':
         i = next(q for q in V.HAVE if q.startswith(s[1])); az = float(s[2]); off = math.degrees(math.atan(ray(500, float(s[3]), az)[1])) + .7; view = (V.L[i]['x'], V.L[i]['z'], az, off, s[1])
     elif s[0] == 'T': trees.append({'n': s[1], 'view': view, 'paths': [], 'D': float(s[2]) if len(s) > 2 else None})
+    elif s[0] == 'S': shrubs.append((s[1], view, tuple(map(float, s[2].split(',')))))
     else: trees[-1]['paths'].append((s[0] == 'B', [tuple(map(float, q.split(','))) for q in s[1:]]))
 out = []
 for t in trees:
@@ -47,3 +48,14 @@ for t in trees:
 json.dump(out, open(ROOT + '/src/part-shapes.json', 'w'), separators=(',', ':'))
 for t in out:
     print(t['n'], t['x'], t['z'], 'd', t['d'], 'az', t['az'], 'h', t['h'], 'r', t['r'], 'foot width', t['w'])
+sh_out = []
+for kind, (cx, cz, az, off, pano), (u, v, w, vt) in shrubs:
+    el = lambda ta: math.tan(math.atan(ta) - math.radians(off)); baz, ta = ray(u, v, az); tf = el(ta); d = 2.5
+    while d < 14:
+        X, Z = cx + d * math.sin(math.radians(baz)), cz - d * math.cos(math.radians(baz))
+        if 1.6 + d * tf <= ground(X, Z): break
+        d += .05
+    h = d * (el(ray(u, vt, az)[1]) - tf)
+    sh_out.append({'k': kind, 'x': round(X, 2), 'z': round(Z, 2), 'w': round(min(4, w * d / math.hypot(F, u - 500, 375 - v)), 2), 'h': round(max(.5, min(4.5, h)), 2), 'pano': pano})
+json.dump(sh_out, open(ROOT + '/src/part-shrubs.json', 'w'), separators=(',', ':'))
+for q in sh_out: print(q['k'], q['x'], q['z'], 'w', q['w'], 'h', q['h'])
