@@ -470,6 +470,36 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - **Visszatartott ötöd a szakaszon** (találat/mulasztás): oszlop 3/2 (0,11 m), pad 0/6, kuka 0/1, kerékpártartó 0/2. Kevés az adat, és az ellenőrzött jelöltekből átvett tárgyaknál nem független (a jelöltlista minden fotóból készült).
 - physical 0 hiba, part.mjs rendben.
 
+### Harmadik kör: növényzet az egész sávon, és a z -530 … -430 szakasz (2026-12-26)
+
+**Az egész sávon (hibafajtánként).**
+- Őszi színek a 2026. novemberi panorámákról, növényenként (`tools/part-colours.py` → `src/part-colours.json`, 227 növény: sárga 147, okker 48, olíva 16, barna 4, nem olvasható 12 → sárgásbarna). Piros nincs a sávon; a régi lakótelep növényei nem változtak.
+- Avar a fák körül és a sáv burkolatán ősszel és hó nélküli télen.
+- Fűszál a sáv burkolatán: új szabály a `tests/part.mjs`-ben, 28 549 pontból 0.
+- A rézsű föld (fent) és homok (lent), nem csupasz szürke.
+- Az egy fotó miatt törölt 16 törzsből 9-nek lett második iránya a szomszéd panorámákon, 7-nek nem; a 2 bokor egy fűzbokor, visszakerült. A kétirányú metszésnek nincs maradéka, ezért ez gyengébb bizonyíték, mint a háromirányú.
+- Háttér: tíz térképi körvonalú ház (magasság ±1 m, ablak nélkül), 2 magas fenyő és 6 nyártörzs z -624…-606 között (±1 m). A többi magas fát és házat nem mértük ki. Az automatikus távoli törzs-szavazás nem adott jelet (valódi 86, véletlenre 109), ezért kidobtam.
+- Az összevető lapok ősziek: a játékban nincs hó nélküli, lombtalan évszak.
+
+**z -640 … -530 maradék:** YU grill fedélzete, lépcsői, nádszegélye és egy táblája; fagylalttölcsér (két fotóból mérve kb. 2,5 m, nem 1,7); dobozos és terméskő pillér; íves ajtók; a játszótér teljes kerítése, padjai és homokja; dőlő fehér nyárak (4-ből 3).
+
+**z -530 … -430.**
+- Független lista (`tools/part-detect.py`): 101 jelölt, mind kivágáson megnézve: valódi 16, kettős 10, ház falán lévő 25, téves 50.
+
+| osztály | valódi | kettős | házon | téves |
+|---|---|---|---|---|
+| oszlop | 7 | 7 | 13 | 40 |
+| tábla | 5 | 2 | 12 | 3 |
+| kuka | 1 | 1 | 0 | 7 |
+| pad | 1 | 0 | 0 | 1 |
+| postaláda | 0 | 0 | 0 | 1 |
+
+- Tárgyak: 24 áll, mind két helyről látott irányból (oszlop 3, lámpa 3, törzs 4, pad 3, bokor 3, kuka 2, hinta 2, egyéb 4). Egy helyről látott, ezért törölt: 4 (láda 1, törzs 3).
+- Megépítve a fotók alapján: a teraszok zúzottköve, zöld léckerítések, folyóparti korlát, „Üdvözlünk a teraszunkon” keret asztalokkal és kerékpártartó ívekkel, csukott napernyők, átlátszó kupola két Dreher hordóasztallal, Party Cocktail pult sátorral, ITAL KIADÁS csíkos tető pultokkal, Party Sörkert feliratok, gurulós konténer, nádfonat paravánok, láncos oszlopok, deszkák (SUP), kapszulás játékautomaták, könyves oszlop, fehér favédő tábla. **Ezeknek a kódban megépített elemeknek nincs gépi bizonyíték-rekordjuk**, helyüket többnyire egy-két panorámáról olvastam le (±1 m).
+- **Visszatartott ötöd a szakaszon** (találat/mulasztás): oszlop 7/0 (0,13 m), lámpa 6/1 (0,48 m), pad 0/3, kuka 0/4, tábla 0/1. Az egész sávon: oszlop 30/32, lámpa 7/1, pad 2/24, kuka 1/14, tábla 0/2, kerékpártartó 0/2, akna 0/7.
+- **Ami a lapokon még eltér:** a lombkorona tele van (a fotók lombtalanok); a sátrak lapos tetők, díszcsík, füzér, asztalok és egymásra rakott padok nélkül; a nyugati sátor előtti automata, a partra vezető beton lejáró és lépcső hiányzik; a Lido kertje vázlatos; a kék adagoló a 744,-463-as novemberi képen nem látszik, a decemberieken igen.
+- **Próbák:** physical, part, doors, steer, outside, tracks, orbit, startup rendben.
+
 ## 62. Szánkó a babakocsi helyett (2026-12-25)
 
 - **Kérés:** babakocsi helyett szánkóval közlekedés. A babakocsi mód kikerült; a szánkó (ródli: két hajlított fatalp vassal, léces ülés, húzókötél) a helyén van (második gomb, 2-es billentyű). A tárolt „babakocsi” beállítás nem rontja el az indulást: biciklivel indul. A módgomboknak a játékban nincs ikonja, ezért a szánkónak sincs.

@@ -133,7 +133,7 @@ if __name__ == '__main__':
     else:
         E = evidence()
         json.dump([{k: v for k, v in q.items() if k != 'thing'} for q in E], open(ROOT + '/tools/part-evidence.json', 'w'), separators=(',', ':'))
-        E2 = [q for q in E if not (-640 <= q['z'] < -530) or q['how'] == 'crossed']  # section read again: one sighting is not enough
+        E2 = [q for q in E if not (-640 <= q["z"] < -430) or q['how'] == 'crossed']  # section read again: one sighting is not enough
         keep = [{**{k: v for k, v in q['thing'].items() if k not in ('from', 'az', 'also')}, 'x': q['x'], 'z': q['z'], 'e': q['how']} for q in E2 if q['how'] != 'not found']   # 'none': one photo from over 12 m, not yet looked for in others: stays until its section is audited
         json.dump({'things': keep, 'lines': RAW['lines']}, open(ROOT + '/src/part-things.json', 'w'), separators=(',', ':'))
         import collections

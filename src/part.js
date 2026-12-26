@@ -106,14 +106,14 @@ function terraces(scene) {
   for (const [x, z] of [[748.9, -502.3], [748.6, -499.6]]) { cyl(.04, .04, 2.6, x, 0, z, '#d8d8d2'); cyl(.2, .05, 1.3, x, 1.35, z, '#e2d8bc'); addObstacle(x, z, .15, 'wall'); }
   // the clear dome on its floor, two blue chairs and a table inside, the two green barrel tables
   { const [x, z] = [751.4, -513.5], m = new T.Mesh(new T.SphereGeometry(1.8, 20, 10, 0, Math.PI * 2, 0, Math.PI * .6).translate(x, at(x, z, .56), z), new T.MeshStandardMaterial({ color: '#dfe8ee', transparent: true, opacity: .34, roughness: .1, metalness: .1, side: T.DoubleSide, depthWrite: false })); m.userData.cls = 'other'; standalone(m); scene.add(m);
-    box(3, .05, 3, x, .02, z, '#5a3426'); G.push(paint(new T.TorusGeometry(1.75, .09, 5, 28).rotateX(Math.PI / 2), '#eceeee').translate(x, at(x, z, .1), z)); cyl(.35, .35, .04, x, .72, z, '#3a3c3e'); cyl(.03, .03, .72, x, 0, z, '#3a3c3e'); for (const d of [-.8, .8]) { box(.45, .05, .45, x + d, .45, z, '#3f8fc8'); box(.05, .5, .45, x + d * 1.3, .7, z, '#3f8fc8'); } addObstacle(x, z, 1.7, 'wall'); }
+    box(3, .05, 3, x, .02, z, '#5a3426'); G.push(paint(new T.TorusGeometry(1.75, .05, 5, 28).rotateX(Math.PI / 2), '#eceeee').translate(x, at(x, z, .1), z)); cyl(.35, .35, .04, x, .72, z, '#3a3c3e'); cyl(.03, .03, .72, x, 0, z, '#3a3c3e'); for (const d of [-.8, .8]) { box(.45, .05, .45, x + d, .45, z, '#3f8fc8'); box(.05, .5, .45, x + d * 1.3, .7, z, '#3f8fc8'); } addObstacle(x, z, 1.7, 'wall'); }
   for (const [x, z] of [[750.8, -514.9], [749.6, -510.8]]) { cyl(.2, .2, 1.05, x, 0, z, '#1f4a34'); cyl(.42, .42, .06, x, 1.05, z, '#7aa394', 16); cyl(.34, .34, .06, x, .02, z, '#1f4a34', 16); addObstacle(x, z, .4, 'wall'); }
   // the Party Cocktail counter: a green frame with cream panels; the green stair rail and the steps down to the beach beside it
   for (const [a, b] of [[[746.6, -477.2], [747, -475.7]], [[747, -475.2], [747.1, -473.8]]]) { G.push(beam(a, b, at(a[0], a[1], .08), .92, .05, '#e6d9a8'), beam(a, b, at(a[0], a[1], 1.0), .06, .08, '#1f5a38')); solid(a, b); }
   for (const [x, z] of [[746.6, -477.2], [747, -475.7], [747, -475.2], [747.1, -473.8], [749.4, -477], [749.6, -474]]) G.push(post(x, at(x, z), at(x, z, 2.35), z, .08, '#1f5a38'));
   G.push(shape([[746.4, at(746.4, -477.6, 2.35), -477.6], [746.9, at(746.9, -473.4, 2.35), -473.4], [749.9, at(749.9, -473.6, 2.55), -473.6], [749.6, at(749.6, -477.5, 2.55), -477.5]], '#e8dfc4'), beam([746.4, -477.6], [746.9, -473.4], at(746.65, -475.5, 2.05), .38, .04, '#e8dfc4'));
-  sign(3.2, .34, ['PARTY SÖRKERT'], '#e8dfc4', '#2a2620', 746.52, at(746.65, -475.5, 2.24), -475.5, -Math.PI / 2 - .12);
-  for (const z of [-476.45, -474.5]) sign(1.3, .72, ['PARTY', 'COCKTAIL'], '#e6d9a8', '#7a3a24', 746.66 + (z + 476.45) * .12, at(746.8, z, .55), z, -Math.PI / 2 - .12);
+  sign(3.2, .34, ['PARTY SÖRKERT'], '#e8dfc4', '#2a2620', 746.42, at(746.65, -475.5, 2.24), -475.5, -Math.PI / 2 - .12);
+  for (const z of [-476.45, -474.5]) sign(1.3, .72, ['PARTY', 'COCKTAIL'], '#e6d9a8', '#7a3a24', 746.6 + (z + 476.45) * .15, at(746.8, z, .55), z, -Math.PI / 2 - .12);
   sign(9.8, .5, ['ÉTEL KIADÁS     PARTYSÖRKERT     ITAL KIADÁS'], '#e8e2d2', '#a8323a', 741.73, at(741.7, -487.4, 2.32), -487.4, Math.PI / 2);
   rail([749.4, -477], [749.6, -474], 1.05, '#1f5a38'); rail([748, -473.6], [752.6, -473], 1.0, '#1f5a38'); solid([747, -473.6], [752.6, -473]); solid([747, -477.4], [749.6, -477]);
   // ÉTEL KIADÁS / ITAL KIADÁS: the striped roof on four brown posts before the kiosk, two white counter cabinets

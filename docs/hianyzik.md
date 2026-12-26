@@ -258,15 +258,15 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] A futópálya padjai a fotón fekete-fa hasábpadok; a játékban -229,-50 körül kék támlás padok látszanak
 
 ## Római part (61. szakasz): fotón látszik, nincs megépítve
-- [ ] Házak, amelyeket nem lehetett elolvasni (takarva vagy messze), ezért hiányoznak: (726,-620), (708,-578) lakóház, (696,-379), (669,-320), (666,-278) a Padel Garden kerítése mögött, (729,-201), (689,-79); a Molo étterem barna faháza és felirata (kb. 625,262)
-- [ ] Ragazzi di Roma betűs felirata és a felfújt Mikulás (kb. 720,-380); Lido „kajak” tábla (kb. 725,-457); Hekk Lángos álló táblák (762,-563), (764,-589)
+- [ ] Házak, amelyeket nem lehetett elolvasni (takarva vagy messze), ezért hiányoznak: (708,-578) lakóház, (696,-379), (669,-320), (666,-278) a Padel Garden kerítése mögött, (729,-201), (689,-79); a Molo étterem barna faháza és felirata (kb. 625,262)
+- [ ] Ragazzi di Roma betűs felirata és a felfújt Mikulás (kb. 720,-380); Lido „kajak” tábla és kajakplakátok az északi falon (kb. 725,-457); Hekk Lángos álló táblák (762,-563), (764,-589)
 - [ ] Hekkmester: külső vaslépcső és piros csónakorr a déli falon (762,-563), csőkorlátos betonterasz a víz fölött és fagylaltos pult (768,-563)
 - [ ] Büfék berendezése: asztalok, padok (705,-90; 744,-500…-460), napernyők, virágládák, virágtartós narancs kerítés lámpái (712,-200), fényfüzérek, hűtők, hirdetőtáblák szövege (a megépített táblák többsége üres)
 - [ ] Csónakok és utánfutók a narancs fal mögötti telepen (685…695, -30…-80) és a parton; Orange Bike sárga furgonja
 - [ ] A part lejáró betonútjai, amelyek nincsenek a térképen: (752,-478), (737,-301), (709,-148); a strand betonlapjai, kikötőpontonok a térképi mólókon kívül (pl. 701,-46 előtt)
 - [ ] Drótkerítések a nyugati telkeken (680…690, 40…200) csak részben; vízművek aknafedelei és csövei (660,150)
 - [ ] A vasúti híd s = 315 m-nél távolabbi pillérei (nem volt irányozható), a túlsó part (csak sziluett), a híd déli oldalának részletei
-- [ ] Fák magassága és koronája egyenként (a törzs vastagságából becsült); a parti bozótos sűrűsége (csak a megjelölt bokrok állnak); avar a földön
+- [ ] Fák magassága és koronája egyenként (a törzs vastagságából becsült); a parti bozótos sűrűsége (csak a megjelölt bokrok állnak)
 - [ ] A kapuk a térképen (741,-593), (762,-706) nincsenek külön modellezve
 
 - [ ] A töltés két földhalma az aszfaltút két oldalán (640…652, 305…345) nincs a terepben
@@ -275,10 +275,19 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Házak, móló, kerítés, falvonal: nincs még bizonyíték-rekordjuk
 
 ### z -640 … -530 az újraolvasás után (2026-12-26)
-- [ ] A kerítés mögötti magas nyárfák, fenyő és házak a gyep nyugati oldalán (kb. 700…740, -640…-590); a gyep sövényeinek pontos íve
-- [ ] Egy fotón látott, ezért törölt törzsek: (737,-543), (758,-602), (752,-588), (772,-604), (743,-553), (777,-630), (751,-606), (761,-591), (781,-580), (752,-602), (756,-592), (745,-591), (780,-612), (770,-539), (749,-604), (776,-539)
-- [ ] Parti bozót és fűz a korlát előtt (755…766, -548…-538); borostyán a törzseken; avar mindenütt
+- [ ] A kerítés mögötti magas fák és fenyők a sáv többi részén (csak z -624…-606 között mértük ki); a gyep sövényeinek pontos íve
+- [ ] Törzsek, amelyeknek egyik szomszéd panorámán sem lett második irányuk: (777,-630), (772,-614), (751,-606), (754,-581), (781,-580), (757,-575)
+- [ ] Parti bozót a korlát előtt (755…766, -548…-538), a fűzbokor kivételével; borostyán a törzseken (pl. 767,-617-ből 317-323° irányban)
 - [ ] Csonk/cölöp a part szélén (kb. 767,-585 és 766,-589); a kiugró második lámpája (780,-553) és a reflektoros oszlop (770,-560)
-- [ ] Játszótér: a padok a kerítés mentén (egy kivételével), a kupola (z -515 körül); a hinta a szakaszon kívül
+- [ ] Játszótér: a rugós játékok (kb. 753,-525); a homokozó játékai
 - [ ] Parkoló autók és e-roller a mellékutcában (720…742, -550); a nád-eresz a YU grillen, az asztalok, székek, virágládák a fedélzeten; a LANGOS ablakrácsai és az ajtók valódi íve; a tetőkorlát hullámos vasa; a Hekk-étlapok és a parktábla szövege
+- [ ] Házak a térképen, amelyeket a sétányról nem lehetett azonosítani: OSM 333248221, 1028919356, 1288615631, 354700430, 354700438, 354700478, 354700503, 325474737, 331333842, 1051016887, 333248230, 333248250; piros molinós barna ház (kb. 705…726, -620); a megépített tíz ház ablakai
 
+### z -530 … -430 (2026-12-26)
+- [ ] Ételautomata a nyugati sátor előtt, mellette zöld és fekete kuka (kb. 739,-478; 2026 októberi panoráma 744,-472, 340°) — egy helyről látva, nem mértük
+- [ ] Beton lejáró a partra a koktélos pult déli oldalán, zöld csőkorlátos lépcsővel és betonlapokkal (kb. 746…760, -468…-458); a homokon heverő beton tuskó (kb. 757,-455)
+- [ ] Teraszok: egymásra rakott padok és asztalok (kb. 750,-495), a sátrak hullámos fekete díszcsíkja és villanykörte-füzérei, a nyugati sátor hátsó fafala és Hekk tábláit; fehér ponyva a kapu mellett (kb. 729,-458)
+- [ ] ÉTEL KIADÁS / ITAL KIADÁS pultok étlapjai és szövege; a Leander Terasz étlaptáblái, hullámos domborműve, narancs napellenzője, Coca-Cola feliratai; a „GLUTÉN- és LAKTÓZMENTES” bódé mintás fala
+- [ ] A fa lámpaoszlop (nem külön modell); a hirdetőtáblák szövege és a fatörzsre tűzött papírok (pl. 748,-462)
+- [ ] Egy helyről látott, ezért törölt: láda/lg (751,-456), törzsek (746,-430), (750,-445), (753,-468)
+- [ ] A Lido udvarának zöld-fehér lombfala: kék csukott napernyők, hamburgeres molinó, fehér zászlórudak (kb. 735…745, -425…-405) csak részben; a kék-fehér vendéglő a kert végében
