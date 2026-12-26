@@ -48,6 +48,7 @@ function pavers() {
 const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks'], [726, 740.9, -431.5, -419.8, 'blocks'],
   [741.3, 745, -431, -391, 'earth'],                                                   // leaf-covered bare ground under the planes (744,-424; 746,-406)
   [739, 744, -391, -371, 'gravel'], [733, 744, -371, -345, 'earth'],                   // gravel beside the way, trodden earth under the willow (746,-383; 743,-357); the grass between stays
+  [720, 733, -345, -312, 'earth'], [733, 741.4, -345, -312, 'gravel'],                                                    // the worn yard before the Csonakhaz and the boathouse (742,-339; 742,-348 az 260)
   [722, 734, -376, -368, 'court'], [727, 735, -381.5, -377, 'asphalt']];                // the sand court and the grey decking before the restaurant (743,-367 az 270; 745,-376)
 // the ways as measured, each in its own surface
 function ways(scene) {
@@ -190,7 +191,7 @@ function terraces(scene) {
       for (const [d, c] of [[.12, '#2f8f8c'], [-.12, '#256f6d']]) G.push(shape(side.map(([w, y]) => [x + d, gy + y, z + w]), c));
       for (let i = 1; i < side.length; i++) { const [a, b] = [side[i - 1], side[i]]; G.push(shape([[x - .12, gy + a[1], z + a[0]], [x + .12, gy + a[1], z + a[0]], [x + .12, gy + b[1], z + b[0]], [x - .12, gy + b[1], z + b[0]]], '#2f8f8c')); }
       addObstacle(x, z, .45, 'wall'); }
-    box(1.1, .55, .45, 739.3, .28, -427.1, '#17181a', 1.2); box(.8, 1.55, .07, 739.3, 1.35, -427.1, '#121a2a', 1.2); box(.6, .2, .08, 739.3, 1.92, -427.1, '#e8e8e4', 1.2); for (let j = 0; j < 7; j++) box(.56, .045, .08, 739.3, 1.65 - j * .15, -427.1, j % 3 ? '#8fa0b4' : '#4f8fc0', 1.2); solid([739.3, -427.6], [739.3, -426.6], .3);
+    box(1.1, .55, .45, 741, .28, -423.4, '#17181a', 1.92); box(.8, 1.55, .07, 741, 1.35, -423.4, '#121a2a', 1.92); box(.6, .2, .08, 741, 1.92, -423.4, '#e8e8e4', 1.92); for (let j = 0; j < 7; j++) box(.56, .045, .08, 741, 1.65 - j * .15, -423.4, j % 3 ? '#8fa0b4' : '#4f8fc0', 1.92); solid([741.2, -423.9], [740.8, -422.9], .3);
     ropes([731, -431], [729.8, -418], '#1f7f8a'); solid([731, -431], [729.8, -418], .15);
     for (const dx of [-1.3, 1.3]) for (const dz of [-1.3, 1.3]) { cyl(.06, .06, 2.5, 739.4 + dx, 0, -386.6 + dz, '#1f6f74', 6); addObstacle(739.4 + dx, -386.6 + dz, .1, 'wall'); }
     G.push(paint(new T.ConeGeometry(2.3, .9, 4).rotateY(Math.PI / 4), '#2c3034').translate(739.4, at(739.4, -386.6, 2.95), -386.6));
@@ -203,8 +204,15 @@ function terraces(scene) {
       for (const [dx, dz] of [[-.66, 1.35], [.66, 1.35], [0, -1.4]]) G.push(paint(new T.CylinderGeometry(.27, .27, .17, 12).rotateZ(Math.PI / 2), '#161718').translate(x + dx, at(x + dx, z + dz, .27), z + dz));
       G.push(paint(new T.CircleGeometry(.42, 18).rotateY(Math.PI / 2).scale(1, .68, 1), '#4a9fd0').translate(x + side / 2 + .015, at(x, z, 1.75), z + .9));
       for (let dz = -1.2; dz <= 1.4; dz += .5) addObstacle(x, z + dz, .8, 'wall'); } }
-  // four black wheeled bins by the walk (744,-386 looking 200 deg; 741.9,-382.5)
-  for (let i = 0; i < 4; i++) { const x = 742.6 - i * .72, z = -382.9 + i * .28; box(.58, .95, .7, x, .56, z, '#1b1d1f', .35); box(.64, .09, .76, x, 1.08, z, '#242628', .35); } solid([740.4, -382], [742.9, -383], .4);
+  // the wheeled bins by the walk, standing loose as they were left (four black, a green one behind): feet read on the panorama from 745.4,-386.3
+  for (const [x, z, turn, c, lid] of [[743.5, -382.9, -.36, '#1b1d1f', '#242628'], [742.9, -383.1, -.55, '#1b1d1f', '#242628'], [742.65, -384, -.75, '#1b1d1f', '#242628'], [742.45, -384.85, -1.2, '#1b1d1f', '#242628'], [743, -382.05, -.4, '#25382a', '#4a6b50']]) { box(.55, .95, .66, x, .56, z, c, turn); box(.61, .09, .72, x, 1.08, z, lid, turn); addObstacle(x, z, .36, 'wall'); }
+  // the low curved stone wall round the pavilion's walk side
+  { const W = [[741.2, -384.7], [742.3, -385.7], [742.6, -386.4], [742.4, -387.1], [741.4, -387.6]]; for (let i = 1; i < W.length; i++) { const [a, c] = [W[i - 1], W[i]], L = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.ceil(L / .34), turn = Math.atan2(c[0] - a[0], c[1] - a[1]); for (let k = 0; k < n; k++) { const x = a[0] + (c[0] - a[0]) * (k + .5) / n, z = a[1] + (c[1] - a[1]) * (k + .5) / n; box(.26, .3, L / n * .93, x, .15, z, ['#8e8a82', '#7b776f', '#9a968c'][(i + k) % 3], turn); box(.3, .07, L / n * .98, x, .335, z, '#a8a59c', turn); } solid(a, c, .2); } }
+  // the thin poles of the yards north of the boathouse, and the overhead wires: from concrete pole to concrete pole along the walk, and between the yard poles
+  { const wire = (a, b, ya, yb, sag = .3) => { let q = new T.Vector3(a[0], at(a[0], a[1], ya), a[1]); for (let i = 1; i <= 8; i++) { const t = i / 8, n = new T.Vector3(a[0] + (b[0] - a[0]) * t, at(a[0], a[1], ya) * (1 - t) + at(b[0], b[1], yb) * t - sag * 4 * t * (1 - t), a[1] + (b[1] - a[1]) * t), d = n.clone().sub(q); G.push(paint(new T.CylinderGeometry(.016, .016, d.length(), 3, 1, true).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize())).translate((q.x + n.x) / 2, (q.y + n.y) / 2, (q.z + n.z) / 2), '#1c1d1f')); q = n; } };
+    for (const [x, z, h] of [[729.3, -327.6, 5.6], [729, -335.5, 6.7]]) { cyl(.11, .08, h, x, 0, z, '#6f6a60', 7); addObstacle(x, z, .16, 'wall'); }
+    const bank = [[750.4, -414.1], [750.9, -387.1], [745.9, -354.7], [746.1, -315.5]]; for (let i = 1; i < bank.length; i++) wire(bank[i - 1], bank[i], 7.3, 7.3, .45);
+    wire([729.3, -327.6], [729, -335.5], 5.45, 6.5, .12); wire([729, -335.5], [719.3, -346], 6.5, 6.8, .2); wire([745.9, -354.7], [729, -335.5], 7.3, 6.5, .4); }
   // capsule toy machines by the restaurant: red and yellow drums on posts
   for (let i = 0; i < 6; i++) { const x = 727.3 - (i % 3) * .34, z = -431.9 + (i % 3) * .2, y = i < 3 ? .5 : 1.05; if (i < 3) cyl(.04, .04, .5, x, 0, z, '#c8c8c4', 6); cyl(.16, .16, .14, x, y, z, '#c8321e'); cyl(.14, .14, .22, x, y + .14, z, '#d8e0e4'); cyl(.17, .17, .12, x, y + .36, z, '#e8b820'); addObstacle(x, z, .2, 'wall'); }
   // the white book-swap column (Római-parti KönyvMegálló)

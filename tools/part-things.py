@@ -134,6 +134,9 @@ for x, z, lean, w, src in [(741.3, -412.4, 0, .36, [('16347742', 238)]), (743.6,
 out = [e for e in out if not (e['k'] in ('t', 'st') and (753 < e['x'] < 762 and -415 < e['z'] < -403 or 746 < e['x'] < 757.5 and -371.5 < e['z'] < -353))]
 for t in json.load(open(ROOT + '/tools/part-stems.json')):
     seen('t', t['x'], t['z'], 0, [(t['pano'], t['az'])], w=t['w'], ls=t['ls'], h=t['h'], r=t['r'])
+# the birch and the two big bare trees left of the boathouse, each crossed from 741.7,-328.9 and 740.4,-332.6
+for k, x, z, h, r, w in [('p', 733.7, -330.1, 12, 3.6, .34), ('t', 725.8, -319.7, 17, 4.5, .7), ('t', 719.2, -330.4, 15, 5, .65)]:
+    seen(k, x, z, 0, [(pid, round(math.degrees(math.atan2(x - cx, cz - z)) % 360, 1)) for pid, cx, cz in (('19133817', 741.7, -328.9), ('24867995', 740.4, -332.6))], h=h, r=r, w=w)
 # bent and forked trunks, drawn through their points (tools/part-shapes.txt -> src/part-shapes.json); they replace the straight poles read at the same feet
 SHAPES = json.load(open(ROOT + '/src/part-shapes.json'))
 out = [e for e in out if not (e['k'] in ('t', 'st') and any(math.hypot(e['x'] - t['x'], e['z'] - t['z']) < 1.3 for t in SHAPES))]
