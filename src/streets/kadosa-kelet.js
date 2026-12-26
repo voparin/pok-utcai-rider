@@ -26,6 +26,8 @@ export default () => ({
   walks: [[1.4, ...row(484.5, 588, 8.6)], [3, 622.8, +zr(622.8).toFixed(2), 623.5, -196.8], [5, 471, -181.6, 496, -181.3]],
   area: [strip(483, 590, -8.2, -2.8), strip(483, 590, 2.8, 8.2), strip(590, 701, -7, -2.8), strip(590, 701, 2.8, 14)],
   // Cars on the verges below the yellow house and by the toilets. Those seen around x 619…642 are left out: the terrain falls 9 % there and no car may stand on a slope.
+  // neighbours get different bodies (hatchback, crossover, saloon, city car, estate, family van)
+  carmix: [...[SOUTH, NORTH].flatMap((L, j) => L.map((x, i) => [...P(x, j ? -5.35 : 5.35), [0, 5, 1, 6, 2, 7][(i + j * 3) % 6]])), [...P(681, 5.4), 0], [...P(687.5, 5.4), 5], [...P(685, -4.6), 1]],
   cars: [...SOUTH.map(x => [...P(x, 5.35), 354, 1]), ...NORTH.map(x => [...P(x, -5.35), 354, 1]),
     [...P(681, 5.4), 354, 1], [...P(687.5, 5.4), 340, 1], [...P(685, -4.6), 84, 0]],
   nopart: [265940290], // the promenade's data has the yellow house too, as a plain white one: this file draws it instead (its solid footprint stays)

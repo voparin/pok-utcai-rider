@@ -9,14 +9,16 @@ export default () => ({
   bays: [[475.6, -262, 481, -262, 481, -247.5, 486.5, -247.5, 486.5, -241, 484.6, -239, 484.6, -224, 478, -224, 475.8, -226]],
   // the car park behind the hedge: cars with their noses to it
   pavers: [[477.1, -176, 482.4, -176, 482.4, -140, 477.1, -140]],
-  cars: [[479.8, -172, 270, 1], [479.8, -167.3, 270, 1], [479.8, -164.6, 270, 1], [479.8, -161.8, 270, 1]],
+  carmix: [[478.6, -299, 1], [478.8, -293.4, 0], [479.8, -172, 7], [479.8, -167.3, 0], [479.8, -164.6, 5], [479.8, -161.8, 6]],
+  cars: [[478.6, -299, 180, 0], [478.8, -293.4, 180, 0], [479.8, -172, 270, 1], [479.8, -167.3, 270, 1], [479.8, -164.6, 270, 1], [479.8, -161.8, 270, 1]],
   // the hedge is clipped and nothing grows out of it towards the pavement; the lane by the fruit stall is open
-  noshrub: [...[-140, -145, -150, -155, -160, -165, -170, -175].map(z => [472.5, z, 4]), [480, -285.5, 5]],
-  clear: [[484.5, -190.5, 5], ...[-140, -145, -150, -155, -160, -165, -170, -175].flatMap(z => [[474.8, z, 2.6], [479.5, z, 2.8]]), [480, -285.5, 4.5], [479, -290, 3], [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4]],
+  noshrub: [[479, -295, 4], [479, -301, 4], [478, -287.5, 3.5], ...[-140, -145, -150, -155, -160, -165, -170, -175].map(z => [472.5, z, 4]), [480, -285.5, 5]],
+  clear: [[479, -295, 3], [479, -301, 3], [484.5, -190.5, 5], ...[-140, -145, -150, -155, -160, -165, -170, -175].flatMap(z => [[474.8, z, 2.6], [479.5, z, 2.8]]), [480, -285.5, 4.5], [479, -290, 3], [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4]],
   // the trees behind the hedge and the big ones by the corner house
   plants: [...[-173, -167, -161, -155, -149, -143].map(z => ['broad', 478.2, z, .35, [2.3, 5, 1.9]]), // the row of round maples behind the hedge
-    ['broad', 481, -172.2, .9, [4.5, 15, 3.5]], ['spruce', 484.6, -325.6, .5, [.8, 4.2, .2]], ['broad', 478.6, -190.5, .9, [3.8, 10, 2.6]], ['broad', 478.2, -205.5, .5, [1.8, 5, 1.6]]],
-  clipped: [[1.3, 475.9, -141, 475.9, -177.5], [1.2, 480.3, -263, 480.6, -276], [1.2, 480.8, -289.5, 481, -296]],
+    ['broad', 481, -172.2, .9, [4.5, 15, 3.5]], ['spruce', 493, -296.5, 1, [2.6, 17, 1.5]], ['spruce', 498.5, -290.3, 1, [2.4, 16, 1.5]], ['poplar', 496, -285, 1, [1.8, 18, 1]], // the tall trees behind the parking by the lane
+    ['broad', 478.6, -190.5, .9, [3.8, 10, 2.6]], ['broad', 478.2, -205.5, .5, [1.8, 5, 1.6]]],
+  clipped: [[1.3, 475.9, -141, 475.9, -177.5], [1.2, 480.3, -263, 480.6, -276], [1.2, 481.6, -289.5, 482, -303]],
   nolamps: [[479, -252.2], [478.7, -245.4], [476.4, -239.3], [477.5, -227.4], [480.5, -311.9], [468.5, -193.9]],
 
   build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo }) => {
@@ -116,8 +118,17 @@ export default () => ({
     for (const [z0, z1, bg, fg, s] of [[-304, -301.2, '#eef0f2', '#1b4f8c', ['KAJAK-KENU', 'KÖLCSÖNZŐ']], [-300.4, -297, '#e07a34', '#fff', ['Önkiszolgáló', 'kutyamosó', 'és mosoda']]]) { for (const z of [z0 + .2, z1 - .2]) { post(486, z, 0, 2.9, .1, '#4a4c4e'); addObstacle(486, z, .1, 'post'); } board(485.9, (z0 + z1) / 2, 2.25, z1 - z0, 1.3, 270, words(bg, fg, s, .5), 100); }
     board(485.9, -302.6, 1.15, 2.2, .7, 270, words('#123a24', '#9fd25a', ['SPORT- ÉS KALANDTÁBOR']), 100);
     // the long printed hoarding of the café at its car park
-    rod([485.1, -326], [485.1, -311], 0, 2.9, .12, '#b9a67e'); for (const [z, c] of [[-324.5, '#e6e2d6'], [-321, '#d8c25a'], [-317.5, '#e6e2d6'], [-314, '#d8c25a']]) rod([485.01, z - 1.4], [485.01, z + 1.4], .15, 1.95, .04, c);
-    board(484.98, -318.5, 2.45, 14.8, .8, 270, words('#a7c23a', '#fff', ['Cziniel   •   TORTÁK   •   Állandó BRUNCH kínálat   •   SÓS & ÉDES sütik   •   P → Parkoló'], .5), 90);
+    rod([485.1, -326], [485.1, -311], 0, 2.9, .12, '#b9a67e');
+    // lower row of printed pictures, in turn white with fruit, yellow-green, dark cake and coffee photographs
+    [['#efe9e6', '#c4556a'], ['#c3cd58', '#c3cd58'], ['#3a2c26', '#e8d8c4'], ['#d8a878', '#f0e2cc'], ['#c9bf4e', '#f4f0d8'], ['#2b2220', '#c8a070']].forEach(([bg, fg], i) => board(484.96, -324.7 + i * 2.45, 1.05, 2.4, 1.75, 270, (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.fillStyle = fg; const h = k => Math.abs(Math.sin((k + i * 17) * 12.9898) * 43758.5453) % 1; for (let k = 0; k < 14; k++) { g.beginPath(); g.ellipse(W * h(k + 1), H * (.35 + .55 * h(k + 40)), W * (.03 + .08 * h(k + 80)), H * (.03 + .08 * h(k + 9)), h(k) * 3, 0, 7); g.fill(); } }, 70));
+    // the upper band: round emblems, the white panel with the name, the green one with the offer and the arrow to the car park
+    board(484.95, -323.8, 2.45, 4.3, .85, 270, (g, W, H) => { g.fillStyle = '#a7c23a'; g.fillRect(0, 0, W, H); for (let i = 0; i < 4; i++) { g.fillStyle = '#eef0e4'; g.beginPath(); g.arc(W * (.13 + i * .245), H / 2, H * .4, 0, 7); g.fill(); g.fillStyle = '#8aa03a'; g.fillRect(W * (.13 + i * .245) - H * .16, H * .42, H * .32, H * .2); } }, 90);
+    board(484.95, -319.4, 2.45, 4.4, .85, 270, words('#f2f0e8', '#33261e', ['Cziniel', 'cukrászda és kávéház'], .55), 90);
+    board(484.95, -314.1, 2.45, 6, .85, 270, words('#a7c23a', '#fff', ['TORTÁK • BRUNCH • SÓS & ÉDES', 'P → Parkoló'], .5), 90);
+    // the ivy that grows over the north end of the hoarding
+    { const h = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, g = height(484.4, -326); for (let i = 0; i < 230; i++) { const t = h(i + 3), a = h(i + 50) * 6.283, r = 1.25 * (1 - .65 * t) * (.4 + h(i + 9) * .7); put(tint(new T.IcosahedronGeometry(.24 + h(i + 13) * .16, 0).toNonIndexed(), ['#2f4a22', '#3d5a26', '#4a6a2c'][i % 3]), 484.4 + Math.cos(a) * r, -326 + Math.sin(a) * r, i, g + .2 + t * 3.9); } addObstacle(484.4, -326, 1, 'post'); }
+    // red-white posts at the mouth of the car park
+    for (const [x, z] of [[480.2, -311], [479.6, -305]]) { for (let y = 0; y < 1.05; y += .21) post(x, z, y, y + .21, .1, Math.round(y / .21) % 2 ? '#eeeae0' : '#c4372a'); block(x, z, 0, .3, .06, .3, '#2a2c2e'); addObstacle(x, z, .12, 'post'); }
     for (let z = -326; z <= -311; z += .8) addObstacle(485.1, z, .4, 'fence');
 
     // ================= the confectioner's house (map building 393): low grey house under a brown tiled hip roof with a flat dormer band to the street
