@@ -193,9 +193,15 @@ NOT_THERE = [('um', 704.9, -211.3), ('t', 732.0, -208.9), ('fp', 733.5, -191.8),
              # z -130..-30: no crop shows them (tools/part-disposition.json 'removed'); the thickets between -115 and -75 are now drawn from the measured shrubs
              ('t', 725.9, -123.9), ('t', 721.5, -107.1), ('t', 715.5, -79.1), ('t', 700.5, -79.8), ('t', 713.9, -32.5), ('t', 710.9, -30.5), ('bs', 729.5, -115.5), ('bs', 723.9, -111.7), ('bs', 712.1, -107.1),
              ('bs', 718.5, -100.1), ('bs', 719.4, -93.6), ('bs', 717.9, -86.5), ('bs', 714.3, -84.7), ('bs', 722.4, -78.2), ('n', 706.9, -68.0), ('p', 697.2, -72.6),
+             # z -30..80: the bank's lone bush sightings are now the measured thickets (part-shapes.txt), the straight poles the shaped trunks; 698.9,7 is the wooden pole, 674.3,76.1 a utility pole
+             ('bs', 697.1, -2.7), ('bs', 701.6, -2.6), ('bs', 705.6, 0.1), ('bs', 705.1, 14.9), ('bs', 704.2, 24.4), ('bs', 707.1, 30.8), ('bs', 709.3, 43.3), ('bs', 703.9, 51.9), ('bs', 701.7, 50.4), ('bs', 702.7, 64.8), ('bs', 701.2, 71.3), ('bs', 702.5, 77.5),
+             ('t', 705.4, 6.0), ('t', 711.0, -23.8), ('t', 710.5, 26.2), ('t', 701.3, 57.0), ('t', 701.3, 73.2), ('p', 697.7, 2.3), ('u', 698.9, 7.0), ('u', 699.0, 57.2), ('t', 674.3, 76.1), ('n', 708.6, 24.3),
+             ('v', 676.6, 83.5), ('Smotor', 707.0, -15.0), ('n', 707.9, -17.2), ('i', 707.9, -20.2), ('i', 708.9, 37.8), ('bs', 684.5, 31.1),   # no weeping tree there on 30534069: a bare bush and the long house's gate
              # replaced by what stands there (src/part.js lane()): the green park benches are beer sets; the pole, bin and hydrant at the slipway measured again
              ('b', 700.8, -93.0), ('b', 700.2, -96.1), ('b', 701.0, -87.8), ('u', 717.3, -112.8), ('u', 707.5, -60.2), ('n', 707.0, -61.6), ('x', 712.3, -59.4), ('u', 691.9, -68.1), ('n', 691.0, -51.7), ('bs', 703.5, -89.5), ('bs', 703.3, -85.5), ('u', 703.6, -38.6)]
 out = [e for e in out if not any(near_(e, *g) for g in NOT_THERE) and not (e['k'] == 'l' and -232 < e['z'] < -200 and e['x'] > 725)]
+# the yard's board on the bank at the mouth of Aelia Sabina koz with its bin and the small white plate (14720086, 8 December: three rays agree at 701.6,-16; the earlier one-photo reading was 6 m too far out)
+for k, x, z, face, a in (('Smotor', 701.6, -15.6, 274, 92), ('n', 701.5, -16.9, 263, 101), ('i', 702.6, -18.6, 250, 112)): seen(k, x, z, face, [('14720086', a)])
 for e in out:   # seen bare on the December panoramas (the colours are November's): drawn as a bare thicket (710,-125.8 az 270; 704.5,-82 az 90; 699.9,-54.8 az 90)
     if e['k'] == 'bs' and any(math.hypot(e['x'] - x, e['z'] - z) < .6 for x, z in [(703.8, -123.8), (706.3, -117.7), (711.6, -85.6), (717.4, -65.9)]): e['k'] = 'bw'
 lines = [l for l in lines if not (l['k'] == 'R' and all(-232 < q[1] < -205 and q[0] > 725 for q in l['p']))]
@@ -204,6 +210,8 @@ for x, z, pid, cx, cz in [(725.3, -208.9, '14761418', 724.8, -212.1), (732.5, -2
 seen('k', 732.8, -229.6, 270, [('24257267', 62.0)]); seen('tc', 679.6, -136.4, 0, [('11680181', 262.0), ('16689051', 249.0)], h=12)
 for x, z, az in [(687.0, -41.3, 240.0), (687.0, -46.7, 262.0)]: seen('c', x, z, 0, [('18413801', az)])   # the two dark conifers behind the yard's wall (699.5,-48.5 az 252)
 # the yard's gate stands in the wall itself, over the driveway (699.9,-54.8 az 270: opening from az 252 to 288, 10 m off); the wall was marked straight across it
+for l in lines:
+    if l['k'] == 'G' and 50 < l['p'][0][1] < 62: l['k'] = 'Gi'   # the rusty gate with its blue-grey lower sheet (23347905)
 lines = [l for l in lines if not (l['k'] == 'G' and -62 < l['p'][0][1] < -50 and 685 < l['p'][0][0] < 690)]
 for l in [l for l in lines if l['k'] == 'W' and l.get('from') == '14482440']:
     lines.remove(l); lines += [{'k': 'W', 'p': [[688.6, -49.6], [688.9, -51.6]]}, {'k': 'G', 'p': [[688.9, -51.6], [689.6, -58.8]]}, {'k': 'W', 'p': [[689.6, -58.8]] + l['p'][2:]}]

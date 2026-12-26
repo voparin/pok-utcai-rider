@@ -346,9 +346,20 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Transzparensek és táblák képei (hajórajz, logók, kisbetűs szöveg), a falon a festések és a málló vakolat
 - [ ] Zöld kuka a kapu mellett (11-17-i panoráma, kb. 692,-57); a helye nem mérhető, nincs beépítve
 - [ ] Sörkert: hősugárzók (magas gombák), a kis piros tábla az ösvény végén (kb. 697,-97), a további garnitúrák a ház északi oldalán, a száraz gazos ágyás (z -102…-96)
-- [ ] A ház mögötti borostyános jegenye és a sűrű fenyősor (kb. 678…690, -100…-85); az ösvény kavicson át a lépcső felé
-- [ ] Borostyános törzscsonk (kb. 700,-103); uszadék és kidőlt törzsek a parti bozótban
 - [ ] A gyep hátsó kerítése betonoszlopokkal és a piros napernyő (z -130…-118)
 - [ ] A sólya sínei és törésvonalai, a stég korlátja és a kikötött tárgyak
-- [ ] A sólya lejtése a víz felé (700…728, -62…-46): a fotón a sétányról végig látszik a betonrámpa a stégig, a játékban a part éle takarja
 - [ ] A kaputól északra lévő transzparens rajza (688, -38): csak a felirat van meg, az is hozzávetőleges
+- [ ] Uszadék és kidőlt törzsek a parti bozótban (z -115…-80)
+
+### z -30 … 80 (2026-12-26)
+- [ ] A kerítésen túli rét (x 640…682, z -5…70): a távoli fák és cserjék, a fűben heverő tárgyak; csak a kapufutball-keret és a borostyános oszlop van meg
+- [ ] Az Aelia Sabina köz sarkától nyugatra (x < 690, z -30…-13): parkoló autó, jegenyesor, borostyánfal, a betonfal grafitijei (a későbbi szakasz utcája)
+- [ ] SZITTYA PITA bódé (686,4): a menütábla szövege, a fehér kis tábla felirata, a redőny és a papírok, a tetőn az antenna
+- [ ] A bódé mögötti nádkerítés (682,-6…0) a fotón tömör és 1,8 m, a játékban ritka léckerítés
+- [ ] Zöld-fehér elektromos rollerek a bódé mellett (10-13-i panoráma, kb. 687,-1): ideiglenes, nem került be
+- [ ] Törött betonfal rozsdás vasalata és a borostyán rajta (680,-9)
+- [ ] A hosszú fehér ház (636…673, 87…99): a kapun a fényképes tábla, a légkondicionáló, a kémények, a mögötte álló házak (kb. 625,85)
+- [ ] A kerítés (B, 674…685, z 28…92) betonoszlopai és a rajta átnövő szeder; a kapu graffitije
+- [ ] A partra vezető ösvény (696…705, -2…1) csak kavicsfolt; a lejtőn a fák gyökerei
+- [ ] Gallyak, gyökércsomó a 33-as kukánál (697,33); a folyami táblák víz felőli (olvasható) oldala
+- [ ] A motorcsónak utánfutón (700,-30) csak a 12-08-i képen áll; a formája egyszerű

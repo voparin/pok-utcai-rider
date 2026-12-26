@@ -593,3 +593,16 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - **Utolsó javítások**: a konténer a térkép 340892450 épületének alaprajzára került (a térképi nyeregtetős doboz helyett); a falnál a betonoszlop helyett faoszlop; a kaputól északra támasztott lámpás faoszlop és transzparens; a betonrámpa szélesebb; a tuják alja kitöltve.
 - **Tesztek** az utolsó forrásmódosítás után: part, physical (0 hiba), bank (minden utca nyitva, 48/48 hely a vízig), startup (100 ms fölött 0), doors (317 ajtó, 0 elzárt), steer, outside, tracks, orbit rendben. Az őszi és téli páros lapok (9 hely, mindkét irány) a végső forrásból készültek, mind megnézve.
 - **Gyenge**: a fal mögötti konténer és hajók helye egy-egy képről, ±3 m; a transzparensek rajza csak felirat; a feliratok egy része olvashatatlan, a tartalmuk rövidítve; a ház a fotón krémszínűbb; a gyep ősszel zöldebb a fotónál; a sólya lejtése a sétányról alig látszik (a part éle takarja); a parti bozót szabályos vesszőcsokrokból áll, ritkább a fotónál; a kapu a legfrissebb képek szerint zárva (10-27-én nyitva volt).
+
+
+### 61. folytatás: a PITA bódé és a köz torkolata, z -30 … 80 (2026-12-26)
+- **Maradékok**: a sólya egyetlen síkként fut a vízig, mért profillal (JS és shader egyezik), a stég a végén; a z -130 … -80 bozót sűrűbb, barna, száraz levelekkel; a büféház körüli borostyános fák és sötét fenyők beépítve.
+- **Épületek**: a SZITTYA PITA bódé a panorámákról (a térkép alaprajza 6 m-rel északabbra volt): gerendafal, ajtó, menütábla, oromfelirat, tornác piros oszlopon, fehér kemence, betonperem és járólapok. A hosszú fehér ház ablakai és erkélye.
+- **A köz torkolata**: betonoszlop, két faoszlop behajtani tilos táblával és utcanévvel, kék kútoszlop; az Aelia Sabina köz autóval nyitva.
+- **Egyebek**: kuka és oszlopcsonk, lámpaoszlop támasztékkal, folyami jelzőtáblák hátulról, villás holt törzs, kidőlt törzsek, rozsdás bak, fedlap, zöld kapufutball-keret, betonalap, borostyános oszlop, rozsdás és fehér kapu, vezetékek; a motorcsónaktelep táblája 6 m-rel közelebb, ahol három sugár metszi.
+- **Fák**: 16 törzs alakja és 58 bokor z -30 … 90 között (`tools/part-shapes.txt`), ±2 m; a bokrok és néhány törzs távolságát egy képről, kézzel adtam meg.
+- **Járhatóság**: a sétány keresztben vízszintes z -420 … 80 között (eddig -30-ig); bank.mjs: minden utca nyitva, 48/48 hely a vízig.
+- **Jelöltek** (z -30 … 80): 53; 28 beépített dologhoz esik, 25 elvetve, mind saját indokkal.
+- **Törölt tárgyak**: az egy képről olvasott parti bokrok és egyenes törzsek (helyettük mért bozót és alak), egy szomorúfűz, amely a decemberi képen nincs, két tábla, egy kuka.
+- **Sorszámlálás** (`lines3`): 64 sor két panorámáról; ebből derült ki a kettőzött kis tábla (törölve). Több sornál az egyik kép takart vagy messziről való.
+- **Gyenge**: a parti bozót ritkább és egyenesebb szálú a fotónál; a kerítésen túli rét fái hiányoznak, ezért a nyugati oldal a fotónál jóval üresebb; az őszi lombszín sárgább, mint a decemberi képeken; a bódé helye ±1 m; a bódé mögötti nádkerítés ritka léckerítés.

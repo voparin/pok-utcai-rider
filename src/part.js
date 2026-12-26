@@ -45,7 +45,7 @@ function pavers() {
   const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
 }
 // the Lido garden: gravel behind the brick kerb, paving slabs along the house (746,-406, 746,-396, 747,-417)
-const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks'], [726, 740.9, -431.5, -419.8, 'blocks'],
+const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [695.5, 705, -2.4, .8, 'gravel'], [686.5, 689.8, 8, 11.5, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks'], [726, 740.9, -431.5, -419.8, 'blocks'],
   [741.3, 745, -431, -391, 'earth'],                                                   // leaf-covered bare ground under the planes (744,-424; 746,-406)
   [739, 744, -391, -371, 'gravel'], [733, 744, -371, -345, 'earth'],                   // gravel beside the way, trodden earth under the willow (746,-383; 743,-357); the grass between stays
   [720, 733, -345, -322, 'earth'], [722.6, 737, -302, -282, 'earth'], [722.4, 733, -275, -258, 'earth'], [731, 735.6, -261.5, -236, 'gravel'], [715, 730, -256, -228, 'gravel'], [720, 729.4, -228, -207, 'blocks'], [729.4, 732.4, -228, -207, 'earth'], [715, 725, -207, -196, 'gravel'], [700, 715, -227, -217.5, 'blocks'], [703, 706.5, -151.8, -148.4, 'blocks'], [683, 697, -138, -126, 'gravel'], [709.5, 717, -184, -175, 'blocks'], [724, 732, -325, -303, 'gravel'], [733, 741.4, -345, -312, 'gravel'],                                                    // the worn yard before the Csonakhaz and the boathouse (742,-339; 742,-348 az 260)
@@ -451,6 +451,70 @@ function lane(scene) {
       addObstacle(x, z, .55, 'wall'); }
     { const x = 700.2, z = -103.3; stick([x, 0, z], [x + .15, 3.4, z], .42, .3, '#5a4a38'); stick([x + .15, 3.4, z], [x - .1, 5.2, z + .1], .3, .12, '#5a4a38'); for (const [y, r, o] of [[3.3, 1.0, -.3], [4.4, 1.35, 0], [5.3, 1.15, .25], [2.2, .75, .3]]) foliage(G, x + o, at(x, z, y), z, r, r * .9, IVY, .1); addObstacle(x, z, .5, 'wall'); }
     for (const [x, z, h] of [[676.5, -83.5, 11], [675, -86.5, 12], [676, -89.5, 11.5], [674.5, -92.5, 12], [676.5, -95, 10.5], [675.5, -98, 11]]) { cyl(2.0, .2, h - 1.6, x, 1.0, z, '#1a271b', 8); for (let k = 0; k < 5; k++) { const y = 2 + k * (h - 2.6) / 4.4, r = 2.9 - k * .5; foliage(G, x, at(x, z, y), z, r, r * .62, ['#1e2e22', '#26382a', '#18241a'], .11); } addObstacle(x, z, 1, 'wall'); } }
+  // z -30..80 (panoramas of 17 November to 8 December).
+  { const y0 = at(688, 4.5, 0), V3 = (x, y, z) => [x, y0 + y, z], quad = (c, ...q) => G.push(shape(q.map(v => V3(...v)), c)), LOG = '#4a2c1e', ROOF = '#3e2620', DARK = '#1c1512', stick = (a, b, r0, r1, c, n = 6) => { const A = new T.Vector3(a[0], at(a[0], a[2], a[1]), a[2]), B = new T.Vector3(b[0], at(b[0], b[2], b[1]), b[2]), d = B.clone().sub(A), L = d.length(), g = new T.CylinderGeometry(r1, r0, L, n).translate(0, L / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(A.x, A.y, A.z); G.push(paint(g, c)); };
+    // the SZITTYA PITA hut (measured on 22223801, 17467883 and 22514899: the map's outline is 6 m north of it): log walls, the east front with its door, menu board and notice, a north gable with the sign
+    // and the shuttered counter, a porch on a red post with the white oven beside it
+    const x0 = 684.4, x1 = 688, z0 = 2.2, z1 = 6.5, h = 2.4, mx = (x0 + x1) / 2;
+    quad(LOG, [x1, -.1, z0], [x1, -.1, z1], [x1, h, z1], [x1, h, z0]); quad(LOG, [x0, -.1, z0], [x0, -.1, z1], [x0, h, z1], [x0, h, z0]); quad(LOG, [x0, -.1, z0], [x1, -.1, z0], [x1, h, z0], [x0, h, z0]); quad(LOG, [x0, -.1, z1], [x1, -.1, z1], [x1, h, z1], [x0, h, z1]);
+    for (let y = .18; y < h; y += .19) { quad('#331d13', [x1 + .006, y, z0], [x1 + .006, y, z1], [x1 + .006, y + .025, z1], [x1 + .006, y + .025, z0]); quad('#331d13', [x0, y, z0 - .006], [x1, y, z0 - .006], [x1, y + .025, z0 - .006], [x0, y + .025, z0 - .006]); }
+    quad(LOG, [x0, h, z0], [x1, h, z0], [mx, 4.15, z0]);
+    for (const [s, e] of [[x0 - .45, 1], [x1 + .45, -1]]) { quad(ROOF, [s, h - .05, 1.6], [mx, 4.2, 1.6], [mx, 4.2, 5.3], [s, h - .05, 6.95]); }
+    quad(ROOF, [x0 - .45, h - .05, 6.95], [x1 + .45, h - .05, 6.95], [mx, 4.2, 5.3]);
+    for (const [s] of [[x0 - .45], [x1 + .45]]) G.push(beam([s, 1.6], [s, 6.95], y0 + h - .1, .09, .08, '#8d8578'));
+    quad(DARK, [x1 + .012, .2, 4.55], [x1 + .012, .2, 5.6], [x1 + .012, 2.25, 5.6], [x1 + .012, 2.25, 4.55]); for (let z = 4.65; z < 5.6; z += .16) quad('#3a2a20', [x1 + .02, .25, z], [x1 + .02, .25, z + .02], [x1 + .02, 2.2, z + .02], [x1 + .02, 2.2, z]);
+    quad('#5a4636', [x1 + .012, 1.14, 2.55], [x1 + .012, 1.14, 3.95], [x1 + .012, 2.34, 3.95], [x1 + .012, 2.34, 2.55]); quad('#1d2420', [x1 + .02, 1.2, 2.62], [x1 + .02, 1.2, 3.88], [x1 + .02, 2.28, 3.88], [x1 + .02, 2.28, 2.62]);
+    for (let k = 0; k < 7; k++) quad('#c9cdc4', [x1 + .026, 2.12 - k * .13, 2.75 + (k % 3) * .08], [x1 + .026, 2.12 - k * .13, 3.6 + (k % 2) * .18], [x1 + .026, 2.14 - k * .13, 3.6 + (k % 2) * .18], [x1 + .026, 2.14 - k * .13, 2.75 + (k % 3) * .08]);
+    sign(.34, .46, ['•'], '#e8e6df', '#5a5a5a', x1 + .025, y0 + 1.82, 6.0, Math.PI / 2);
+    quad(DARK, [685.0, 1.05, z0 - .012], [687.4, 1.05, z0 - .012], [687.4, 2.2, z0 - .012], [685.0, 2.2, z0 - .012]); for (const x of [685.02, 686.2, 687.38]) quad('#3a241a', [x - .03, 1.05, z0 - .02], [x + .03, 1.05, z0 - .02], [x + .03, 2.2, z0 - .02], [x - .03, 2.2, z0 - .02]);
+    box(2.6, .09, .34, 686.2, 1.0, z0 - .17, '#3a241a'); quad('#e4e2da', [684.55, 1.1, z0 - .02], [684.85, 1.1, z0 - .02], [684.85, 2.2, z0 - .02], [684.55, 2.2, z0 - .02]);
+    sign(1.6, .34, ['SZITTYA PITA'], '#b9a25a', '#1c1208', mx, y0 + 2.85, z0 - .03, Math.PI);
+    cyl(.05, .05, 2.4, 687.9, 0, 1.55, '#6e2a20', 8); quad(ROOF, [684.2, 2.32, z0], [688.4, 2.32, z0], [688.2, 2.12, .9], [684.4, 2.12, .9]);
+    // the oven on its iron stand
+    for (const [dx, dz] of [[-.35, -.3], [.35, -.3], [-.35, .3], [.35, .3]]) cyl(.03, .03, .75, 685.2 + dx, 0, 1.15 + dz, '#26221f', 5); box(.95, .08, .85, 685.2, .76, 1.15, '#2e2a26');
+    G.push(paint(new T.SphereGeometry(.55, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.25, .9), '#e4e2dc').translate(685.2, at(685.2, 1.15, .8), 1.15)); quad(DARK, [685.73, .85, .95], [685.73, .85, 1.35], [685.73, 1.25, 1.35], [685.73, 1.25, .95]); cyl(.07, .07, 1.1, 684.95, 1.3, 1.15, '#35302b', 8);
+    for (let z = .4; z < 7.4; z += .62) box(.6, .08, .58, 689.55, .03, z, ['#6f6c65', '#78756d'][Math.round(z / .62) % 2]); box(1.5, .2, 6.4, 688.45, .05, 4.1, '#77746c'); box(4.0, .12, 1.3, 686.3, .03, 1.2, '#706d66');
+    // the raised foundation slab north of it with its curb, the ivy-clad post by the fence, the concrete pole with the cable
+    box(3.0, .14, 6.0, 688.1, .05, 14.5, '#6f6d66'); box(.3, .1, 6.0, 689.45, .15, 14.5, '#7d7a72'); box(2.2, .06, .25, 688.0, .16, 13.2, '#57554f');
+    cyl(.22, .18, 1.5, 681, 0, 10.3, '#4a4438', 8); for (const [y, r] of [[.5, .42], [1.05, .5], [1.55, .36]]) foliage(G, 681, at(681, 10.3, y), 10.3, r, r * .9, ['#1e2c1c', '#26381f', '#1a2416'], .09); addObstacle(681, 10.3, .4, 'wall');
+    stick([686.0, 0, 34.4], [685.9, 5.2, 34.5], .14, .1, '#a9a69d', 8); addObstacle(686, 34.4, .18, 'wall');
+    solid([x0, z0], [x1, z0]); solid([x1, z0], [x1, z1]); solid([x1, z1], [x0, z1]); solid([x0, z1], [x0, z0]); addObstacle(685.2, 1.15, .55, 'wall');
+    // the dark tarp, the white rubble, the broken slab of an old concrete wall, the leaning light pole
+    G.push(paint(new T.SphereGeometry(1, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(.55, .95, .9), '#26303a').translate(686.0, at(686.0, -3.8, 0), -3.8)); addObstacle(686.0, -3.8, .7, 'wall');
+    for (const [x, z, a, b] of [[685.9, -5.1, .5, .35], [685.6, -5.7, .35, .3], [686.3, -5.5, .3, .25], [685.8, -4.6, .25, .2]]) box(a, .12, b, x, .07, z, '#d9d9d4', x * z);
+    box(.3, 1.9, 2.3, 680.2, .9, -9.4, '#a19d92'); box(.34, .25, .7, 680.2, 1.1, -9.1, '#6a4a38'); solid([680.2, -10.5], [680.2, -8.3], .25);
+    stick([684.4, 0, -6.9], [684.2, 8.6, -8.4], .15, .1, '#b4b1a8', 8); addObstacle(684.4, -6.9, .2, 'wall');
+    // the south corner of Aelia Sabina koz: two wooden poles with the no-entry disc and the street's name plate; at its north corner the concrete pole and the blue standpipe by the yard wall
+    for (const [x, z] of [[686.1, -14.3], [685.6, -13.6]]) { stick([x, 0, z], [x, 8.3, z], .14, .1, '#43342a'); addObstacle(x, z, .17, 'wall'); }
+    cyl(.035, .035, 2.6, 686.45, 0, -14.0, '#8b8f92', 6); { const disc = (r, c, dx) => G.push(paint(new T.CylinderGeometry(r, r, .02, 20).rotateZ(Math.PI / 2), c).translate(686.45 + dx, at(686.45, -14, 2.6), -14)); disc(.32, '#c22a22', .03); disc(.23, '#e8e6e0', .045); } sign(.95, .2, ['Aelia Sabina köz'], '#1f6b45', '#f2f2ec', 686.5, at(686.45, -14, 2.08), -14, Math.PI / 2); addObstacle(686.45, -14, .08, 'wall');
+    stick([687.6, 0, -21.1], [687.6, 6.6, -21.1], .14, .1, '#a5a299', 8); box(.3, .4, .22, 687.6, 4.6, -20.9, '#83878a'); addObstacle(687.6, -21.1, .16, 'wall');
+    cyl(.09, .11, .85, 684.3, 0, -20.4, '#4a6f98', 10); cyl(.12, .12, .1, 684.3, .85, -20.4, '#3b5a7e', 10); addObstacle(684.3, -20.4, .13, 'wall');
+    box(.75, .02, .55, 693.9, .065, -1.17, '#3d3c39');
+    // the utility pole with its lamp by the long house's gate, and the cable along the west side
+    stick([675.0, 0, 76.0], [675.0, 7.6, 76.0], .14, .1, '#54432f'); box(.5, .12, .22, 675.3, 7.45, 76, '#55595c'); addObstacle(675, 76, .17, 'wall');
+    for (const [a, b] of [[[687.6, 6.5, -21.1], [685.9, 7.9, -14.0]], [[685.9, 7.9, -14.0], [684.25, 8.3, -8.3]], [[684.25, 8.3, -8.3], [685.9, 5.1, 34.5]], [[685.9, 5.1, 34.5], [675.0, 7.4, 76.0]]]) { const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 6), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - .4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; for (let i = 0; i < n; i++) stick(P(i / n), P((i + 1) / n), .012, .012, '#1c1c1c', 4); }
+    // the green goal frame in the meadow beyond the fence
+    for (const z of [30, 33]) { cyl(.06, .06, 2.2, 683, 0, z, '#2e6b3c', 8); addObstacle(683, z, .1, 'wall'); } box(.11, .11, 3.1, 683, 2.2, 31.5, '#2e6b3c');
+    // bank side: the wooden poles with their green bins and concrete stubs, the lamp pole with its stay, the cable
+    const bin = (x, z) => { cyl(.16, .19, .48, x, .55, z, '#4ea32c', 10); cyl(.2, .2, .06, x, 1.03, z, '#3c8224', 10); cyl(.035, .035, .6, x - .05, 0, z, '#3a3d40', 6); addObstacle(x, z, .2, 'wall'); }, stub = (x, z) => { box(.2, .7, .2, x, .35, z, '#8b8a83'); addObstacle(x, z, .15, 'wall'); };
+    stick([696.0, 0, 5.8], [696.05, 8.2, 5.8], .14, .1, '#4a3526'); bin(696.3, 6.15); stub(695.8, 5.3); addObstacle(696, 5.8, .18, 'wall');
+    bin(696.0, 33.1); stub(696.2, 33.4); bin(695.8, 40.7);
+    stick([692.0, 0, 61.6], [692.0, 5.9, 61.6], .13, .1, '#54392a'); stick([692.2, 0, 60.4], [692.0, 5.5, 61.5], .09, .07, '#54392a'); stick([692.0, 5.6, 61.6], [691.3, 5.95, 61.5], .03, .03, '#4a4d50', 5); box(.6, .14, .26, 691.1, 5.9, 61.5, '#55595c'); stub(691.8, 60.3); stub(692.0, 62.2); addObstacle(692, 61.6, .18, 'wall');
+    for (const [a, b] of [[[696.05, 8.0, 5.8], [692.0, 5.7, 61.6]], [[699.3, 7.5, -12.3], [696.05, 8.0, 5.8]]]) for (let i = 0; i < 6; i++) { const P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - 1.0 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; stick(P(i / 6), P((i + 1) / 6), .02, .02, '#1c1c1c', 4); }
+    // the river signs on their frame, seen from behind (grey plates; the faces look to the water), and the small one beside it
+    for (const [z, top] of [[40.8, 5.9], [41.8, 5.9]]) { cyl(.05, .05, 2.9, 697.7, 0, z, '#d8d8d2', 8); cyl(.045, .045, top - 2.9, 697.7, 2.9, z, '#26282a', 8); addObstacle(697.7, z, .1, 'wall'); }
+    for (const y of [3.0, 3.9, 4.8, 5.85]) box(.06, .07, 1.1, 697.7, y, 41.3, '#26282a');
+    for (const y of [3.45, 4.45, 5.4]) box(.05, .75, .7, 697.76, y, 41.75, '#8d9294');
+    for (const y of [3.6, 5.2]) { const p = (dz, dy) => [697.72, at(697.7, 40.6, y + dy), 40.6 + dz]; G.push(shape([p(.25, -.32), p(.25, .32), p(-.5, 0)], '#868b8d')); }
+    cyl(.05, .05, 2.4, 697.4, 0, 37.0, '#cfcfc8', 8); box(.05, .62, .42, 697.46, 2.05, 36.75, '#8d9294'); box(.05, .42, .38, 697.46, 1.9, 37.25, '#80868a'); addObstacle(697.4, 37, .1, 'wall');
+    // the forked dead stump, fallen and leaning trunks, the rusty bollard
+    stick([694.2, 0, 59.9], [694.2, 2.0, 59.9], .36, .28, '#4f4234', 8); stick([694.2, 1.8, 59.9], [694.15, 4.7, 59.15], .2, .13, '#5a4c3c'); stick([694.2, 1.8, 59.9], [694.2, 4.4, 60.55], .19, .14, '#5a4c3c'); addObstacle(694.2, 59.9, .4, 'wall');
+    stick([696.5, .1, 49.2], [699.4, 2.1, 52.0], .2, .13, '#4f4438'); stick([696.0, .2, 54.0], [695.2, 1.7, 56.6], .14, .08, '#4f4438'); stick([693.0, .12, 72.6], [695.6, .2, 75.2], .09, .03, '#b9b3a6');
+    cyl(.09, .11, .5, 689.6, 0, 78.0, '#4a2e22', 8); G.push(paint(new T.SphereGeometry(.16, 8, 6), '#4a2e22').translate(689.6, at(689.6, 78, .56), 78)); addObstacle(689.6, 78, .16, 'wall');
+    // the white mesh gate before the long white house, and that house's windows and balcony (map outline; openings read on 30534069)
+    for (let z = 70.4; z <= 74.6; z += .2) cyl(.015, .015, 1.7, 677 - (z - 70.4) * .6, .08, z, '#e2e3df', 4); for (const y of [.15, 1.0, 1.75]) G.push(beam([677, 70.4], [674.45, 74.65], at(676, 72, y), .05, .04, '#e2e3df')); solid([677, 70.4], [674.45, 74.65], .15);
+    { const win = (x, y, w, hh) => box(w, hh, .06, x, y, 86.95, '#4b5058'); for (const x of [670.6, 668, 665.3, 662.4, 660, 656.3, 652.6, 648.8, 645, 641.2]) win(x, 4.6, .7, .85); for (const x of [669.4, 665]) win(x, 1.6, .5, .5); box(6.5, 1.5, .05, 655, .95, 86.96, '#b9bec0');
+      for (const z of [89.4, 92.2, 95.6]) box(.06, 2.1, 1.1, 673.06, 4.45, z, '#3b424a'); box(1.2, .16, 12.4, 673.6, 3.25, 92.8, '#c9c6bd'); for (let z = 86.7; z <= 99; z += .3) cyl(.012, .012, .9, 674.15, 3.33, z, '#222426', 4); box(.05, .06, 12.4, 674.15, 4.25, 92.8, '#222426'); } }
   // the low clipped shrubs along the walk before the beer garden, and the one tall bare-topped bush among them (705.6,-86.6 az 270)
   for (const [x, z, r] of [[703.2, -84.4, .45], [703.1, -88.6, .5], [702.9, -90.4, .4], [703.3, -94.8, .45]]) { leaves(x, z, .3, r, .3, ['#6a5a2a', '#7c6428', '#4c4a26'], 0, .06); addObstacle(x, z, r * .8, 'wall'); }
   foliage(G, 703.1, at(703.1, -86.6, .75), -86.6, .5, .75, ['#4a3e30', '#5a4c3a', '#3c3228'], .1, true); leaves(703.1, -86.6, .4, .5, .4, ['#4c4a26', '#6a5a2a'], 0, .06); addObstacle(703.1, -86.6, .4, 'wall');
@@ -704,7 +768,7 @@ function houses(scene) {
   const G = [], signs = [];
   for (const H of PART.houses) {
     if (H.id === 340482628) { lido(G); continue; }
-    if ([340892431, 340892450, 340892435, 333248209, 333248206].includes(H.id)) continue;   // built from the panoramas (lane())
+    if ([340892431, 340892432, 340892450, 340892435, 333248209, 333248206].includes(H.id)) continue;   // built from the panoramas (lane())
     if (H.id === 333248211) boathouse(G);
     if (H.id === 333248205) csonakhaz(G, signs);
     const n = H.p.length; let A = 0; for (let i = 0; i < n; i++) { const a = H.p[i], b = H.p[(i + 1) % n]; A += a[0] * b[1] - b[0] * a[1]; }
@@ -810,7 +874,7 @@ function things(scene) {
       case 'um': cyl(.04, .04, 1.1, 0, 0, 0, '#777'); cyl(.3, .03, 1.5, 0, 1.0, 0, '#1f5c40'); solid = .3; break;
       case 'py': for (const X of [-.4, .4]) for (const Z of [-.4, .4]) box(.09, 11, .09, X, 5.5, Z, '#83878a'); for (let h = 1; h < 11; h += 1.4) { box(.9, .06, .06, 0, h, .4, '#83878a'); box(.9, .06, .06, 0, h, -.4, '#83878a'); box(.06, .06, .9, .4, h, 0, '#83878a'); box(.06, .06, .9, -.4, h, 0, '#83878a'); } solid = .6; break;
       case 'mh': box(1.5, .45, 1.2, 0, .22, 0, '#96928a'); box(1.35, .06, 1.05, 0, .48, 0, '#5d666b'); solid = .9; break;
-      case 'bt': for (const X of [-.8, .8]) add(new T.CylinderGeometry(.3, .3, .18, 10).rotateZ(Math.PI / 2).translate(X, .3, 0), '#222'); box(1.5, .1, 3.4, 0, .5, 0, '#555a5e'); box(1.8, .75, 4.2, 0, 1.0, 0, '#dfe2e2'); box(1.3, .45, 1.6, 0, 1.6, -.4, '#c9ced2'); solid = 1.4; break;
+      case 'bt': for (const X of [-.8, .8]) add(new T.CylinderGeometry(.3, .3, .18, 10).rotateZ(Math.PI / 2).translate(X, .3, 0), '#222'); box(1.5, .1, 3.4, 0, .5, 0, '#555a5e'); box(1.8, .75, 3.3, 0, 1.0, .45, '#dfe2e2'); add(new T.CylinderGeometry(0, 1.27, 1.3, 4).rotateY(Math.PI / 4).rotateX(-Math.PI / 2).scale(1, .42, 1).translate(0, 1.0, -1.85), '#dfe2e2'); box(1.82, .12, 3.3, 0, 1.25, .45, '#39495e'); box(1.5, .08, 3.2, 0, 1.4, .4, '#c9ced2'); box(1.2, .42, .9, 0, 1.6, -.2, '#3d4a58'); box(1.25, .18, 1.3, 0, 1.52, 1.3, '#2b5f9e'); box(.42, .62, .5, 0, 1.45, 2.35, '#22508a'); box(.14, .8, .16, 0, .75, 2.4, '#33383c'); solid = 1.4; break;
     }
     if (solid) addObstacle(x, z, solid, 'wall');
   }
@@ -825,7 +889,7 @@ function things(scene) {
   const F = { S: [.95, 1.3, .55, '#8f877a', [[0, .5]], '#9a9284'], F: [1.7, 2.8, .45, '#9c9180', [[0, .5], [1.45, .05], [.6, .05]], '#1d211f', .14], P: [1.1, 1.8, .1, '#5a3a26', [[.3, .08], [.8, .08]], '#5a3a26', .13], R: [1.05, 1.6, .07, '#20201f', [[.98, .05], [.12, .04]], '#20201f', .13], X: [1.0, 1.4, .13, '#5a3524', [[.85, .1], [.2, .1], [.5, .08]], '#5a3524'],
     Qb: [1.0, 1.2, .08, '#2f5f9c', [[.25, .07], [.72, .07]], '#2f5f9c', .14, .08], Qn: [1.0, 1.2, .08, '#9a7a66', [[.25, .07], [.72, .07]], '#9a7a66', .14, .08], // blue and weathered pickets
     Qr: [1.0, 1.2, .08, '#9c3d2c', [[.25, .07], [.72, .07]], '#9c3d2c', .14, .08], Qg: [1.0, 1.2, .08, '#3d7a42', [[.25, .07], [.72, .07]], '#3d7a42', .14, .08], Qy: [1.0, 1.2, .08, '#d9bc3e', [[.25, .07], [.72, .07]], '#d9bc3e', .14, .08],
-    O: [1.2, 1.6, .2, '#d8875c', [[.95, .13], [.25, .13]], '#d8875c'], W: [1.75, 3, .3, '#c57f5f', [[0, 1.7]], '#c98566'], Y: [1.36, 3, .3, '#c57f5f', [[0, 1.31]], '#c98566'], G: [1.6, 3, .12, '#27553f', [[1.5, .08], [0, .55]], '#27553f', .15], K: [2.6, 3, .12, '#2a2420', [[0, 2.6]], '#332a24'], B: [1.4, 2.6, .07, '#4c4a46', [[1.3, .015], [.9, .015], [.5, .015], [.15, .015]], '#6b6a66'], M: [1.8, 2.2, .07, '#e2e3df', [[1.72, .04], [1, .02], [.15, .04]], '#e2e3df', .2], H: [0, 0] };
+    O: [1.2, 1.6, .2, '#d8875c', [[.95, .13], [.25, .13]], '#d8875c'], W: [1.75, 3, .3, '#c57f5f', [[0, 1.7]], '#c98566'], Y: [1.36, 3, .3, '#c57f5f', [[0, 1.31]], '#c98566'], G: [1.6, 3, .12, '#27553f', [[1.5, .08], [0, .55]], '#27553f', .15], Gi: [1.7, 3, .1, '#3a332e', [[1.62, .06], [0, .55]], '#66787f', .14, .025], K: [2.6, 3, .12, '#2a2420', [[0, 2.6]], '#332a24'], B: [1.4, 2.6, .07, '#4c4a46', [[1.3, .015], [.9, .015], [.5, .015], [.15, .015]], '#6b6a66'], M: [1.8, 2.2, .07, '#e2e3df', [[1.72, .04], [1, .02], [.15, .04]], '#e2e3df', .2], H: [0, 0] };
   // (the map's fences only where no marked line runs beside them)
   const seen = (x, z) => THINGS.lines.some(l => l.p.some(q => Math.hypot(q[0] - x, q[1] - z) < 6));
   const mapped = PART.fences.flatMap(p => p.slice(1).flatMap((b, i) => { const a = p[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8), at = k => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]; return Array.from({ length: n }, (_, k) => ({ k: 'B', p: [at(k), at(k + 1)] })).filter(l => !l.p.some(q => seen(...q))); }));
