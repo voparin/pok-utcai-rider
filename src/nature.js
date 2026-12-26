@@ -17,7 +17,9 @@ export const SPEC = { // unit trees are built at real size, then scaled a little
   broad: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 2.05 }, birch: { h: 11, trunk: .13, y: 6.6, rx: 2.3, ry: 4.4, n: 140, s: 1.7 },
   poplar: { h: 21, trunk: .24, y: 11.6, rx: 1.75, ry: 9.6, n: 210, s: 1.9, lob: 24 }, pine: { h: 12, trunk: .18, y: 6.4, rx: 2.7, ry: 5.8, n: 140, s: 2, cone: 1, flat: 1, lob: 20 }, spruce: { h: 14, trunk: .2, y: 7.4, rx: 2.9, ry: 7.2, n: 190, s: 1.7, cone: 1, flat: 1, lob: 26 }, thuja: { h: 8, trunk: .12, y: 4.2, rx: 1.25, ry: 4.1, n: 130, s: 1.15, lob: 18 }, plum: { h: 6, trunk: .13, y: 4, rx: 2.4, ry: 2.2, n: 130, s: 1.45 }, golden: { h: 7, trunk: .15, y: 4.9, rx: 2.9, ry: 2.4, n: 140, s: 1.6 },
   plane: { h: 16, trunk: .34, y: 10, rx: 4.6, ry: 6.4, n: 230, s: 2.1, lob: 20 }, silver: { h: 14, trunk: .2, y: 7.4, rx: 2.9, ry: 7.2, n: 190, s: 1.7, cone: 1, flat: 1, lob: 26 },
-  willow: { h: 12, trunk: .42, y: 6.6, rx: 5, ry: 5.4, n: 220, s: 2.2, weep: 1, lob: 18 }, juniper: { h: 0, trunk: 0, y: .7, rx: 1.9, ry: .8, n: 40, s: 1.3, flat: 1 }, bush: { h: 0, trunk: 0, y: .75, rx: 1, ry: .8, n: 24, s: 1.1 },
+  willow: { h: 12, trunk: .42, y: 6.6, rx: 5, ry: 5.4, n: 220, s: 2.2, weep: 1, lob: 18 }, // the bank's thick trunks, split at 2-4 m into crooked limbs (panoramas of 8 December): two shapes, leaves and colours of the broadleaf
+  fork1: { h: 11, trunk: .2, y: 7.4, rx: 3.6, ry: 3.6, n: 165, s: 2.05, fork: 3, as: 'broad' }, fork2: { h: 11, trunk: .2, y: 7.4, rx: 3.6, ry: 3.6, n: 165, s: 2.05, fork: 2, as: 'broad' },
+  juniper: { h: 0, trunk: 0, y: .7, rx: 1.9, ry: .8, n: 40, s: 1.3, flat: 1 }, bush: { h: 0, trunk: 0, y: .75, rx: 1, ry: .8, n: 24, s: 1.1 },
 };
 function leaves(sp, r, dens) { // photographed sprigs hung on a dozen or so boughs, so the crown gets gaps and a broken outline
   const P = [], N = [], U = [], I = [], C = [], v = new T.Vector3(), q = new T.Quaternion(), e = new T.Euler(), n = Math.round(sp.n * dens), sz = sp.s * (dens < 1 ? 1.55 : 1), rb = rng(21), B = [], nb = sp.h ? sp.lob || 15 : 5;
@@ -36,7 +38,21 @@ const KINDS = ['broad', 'willow', 'birch', 'spruce', 'pine', 'thuja', 'poplar', 
 const LEAF = { // photo sprig and colour correction per species
   broad: ['broad', 1.0, 1.12, .8], birch: ['birch', 1.25, 1.35, .85], poplar: ['poplar', 1.25, 1.32, .95], pine: ['pine', .85, .95, .8], willow: ['willow', 1.0, 1.1, .75], spruce: ['pine', .72, .92, .86], plane: ['broad', 1.15, 1.25, .8], silver: ['pine', 1.15, 1.45, 1.75], thuja: ['pine', .9, 1.2, .7], plum: ['broad', 1.15, .42, .5], golden: ['broad', 1.2, 1.2, .72], juniper: ['pine', 1.05, 1.15, 1.15], bush: ['poplar', 1.05, 1.2, .8] };
 function limb(a, b, r0, r1, seg = 7) { const d = b.clone().sub(a), g = new T.CylinderGeometry(r1, r0, d.length(), seg, 1, true).translate(0, d.length() / 2, 0); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, u.getY(i) * d.length() / 2); return g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(a.x, a.y, a.z); }
+function forked(sp, r, near) {
+  const V = (x, y, z) => new T.Vector3(x, y, z), R = sp.trunk, low = sp.fork === 3 ? 2.4 : 3.6, F = V((r() - .5) * .25, low, (r() - .5) * .25);
+  const g = [limb(V(0, -.1, 0), V(0, .35, 0), R * 1.45, R * 1.12), limb(V(0, .35, 0), F, R * 1.12, R * .92)], turn = r() * 6.283;
+  for (let i = 0; i < sp.fork; i++) {
+    const an = turn + i * 6.283 / sp.fork + (r() - .5) * .8, out = sp.rx * (.3 + r() * .25), top = sp.h * (.76 + r() * .14);
+    const K = V(F.x + Math.cos(an) * out, low + (top - low) * (.35 + r() * .15), F.z + Math.sin(an) * out), E = V(F.x + Math.cos(an + (r() - .5) * .9) * out * 1.25, top, F.z + Math.sin(an + (r() - .5) * .9) * out * 1.25);
+    g.push(limb(F, K, R * .68, R * .46), limb(K, E, R * .46, R * .2));
+    for (let k = 0; k < (near ? 5 : 2); k++) { const a = (k % 2 ? K.clone().lerp(E, .25 + r() * .7) : F.clone().lerp(K, .45 + r() * .55)), b = an + (r() - .5) * 2.8, l = sp.rx * (.3 + r() * .35), e = a.clone().add(V(Math.cos(b) * l, l * (.25 + r() * .7), Math.sin(b) * l));
+      g.push(limb(a, e, R * .24, R * .09, near ? 5 : 3));
+      if (near) for (let j = 0; j < 3; j++) { const q = a.clone().lerp(e, .3 + r() * .7), c = b + (r() - .5) * 2.6, d = l * (.3 + r() * .4); g.push(limb(q, q.clone().add(V(Math.cos(c) * d, d * (.4 + r() * .8), Math.sin(c) * d)), R * .08, R * .02, 3)); } }
+  }
+  return mergeGeometries(g);
+}
 function trunk(sp, r, near) {
+  if (sp.fork) return forked(sp, r, near);
   const top = new T.Vector3((r() - .5) * .5, sp.h * .82, (r() - .5) * .5), mid = new T.Vector3((r() - .5) * .3, sp.h * .3, (r() - .5) * .3), g = [limb(new T.Vector3(0, -.1, 0), new T.Vector3(0, .35, 0), sp.trunk * 1.45, sp.trunk * 1.1), limb(new T.Vector3(0, .3, 0), mid, sp.trunk * 1.1, sp.trunk * .8), limb(mid, top, sp.trunk * .8, sp.trunk * .2)];
   if (near > 1) { // bare in winter: boughs that bend upwards and fork into twigs
     const m = Math.round(near / 4), _ = 0; for (let i = 0; i < m; i++) { const t = .02 + i / m * .92, a = mid.clone().lerp(top, t), an = i * 2.4 + r(), l = Math.max(.5, sp.rx * 1.25 * Math.sqrt(Math.max(.05, 1 - (t * 1.5 - .45) ** 2 * .9)) * (.75 + r() * .4)), up = sp.rx < 2 ? 1.5 : .45 + t * .8, e = a.clone().add(new T.Vector3(Math.cos(an) * l * .6, l * up * .4, Math.sin(an) * l * .6)), f = e.clone().add(new T.Vector3(Math.cos(an) * l * .4, l * up * .6, Math.sin(an) * l * .4)), w = sp.trunk * .5 * (1 - t * .6); g.push(limb(a, e, w, w * .55, 5), limb(e, f, w * .55, .012, 4));
@@ -46,7 +62,7 @@ function trunk(sp, r, near) {
 }
 const Q = new URLSearchParams(location.search), CROWN = +(Q.get('crown') || 1.5), TALL = +(Q.get('tall') || 1), BUSHY = +(Q.get('bushy') || 1.2); // sizes tried against the photos with tests/photo.mjs
 export function createNature(scene) {
-  const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], spruce: [], thuja: [], plum: [], golden: [], willow: [], plane: [], silver: [], juniper: [], bush: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
+  const r = rng(42), T_ = { broad: [], birch: [], poplar: [], pine: [], spruce: [], thuja: [], plum: [], golden: [], willow: [], plane: [], silver: [], juniper: [], bush: [], fork1: [], fork2: [] }, grid = new Map(), key = (x, z) => ((x / 4) | 0) + ',' + ((z / 4) | 0);
   let cur = 0; // what is being planted: 1 a measured tree, 0 anything else (tests and the duplicate rule below read it)
   const near = (x, z, d, only) => { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const t of grid.get(((x / 4 | 0) + i) + ',' + ((z / 4 | 0) + j)) || []) if (Math.hypot(t[0] - x, t[1] - z) < d && (only === undefined || t[2] === only)) return true; return false; };
   const put = (k, x, z, s, r = rng((Math.round(x * 10) * 73856093 ^ Math.round(z * 10) * 19349663) >>> 0 || 1)) => { s ??= .8 + r() * .45; /* a plant's own dice, thrown by its spot: planting one street must not change the trees of the others */ const R = SPEC[k].h ? SPEC[k].trunk * s + .15 : SPEC[k].rx * s * .9, e = onSteps(x, z, R); if (e) { if (!SPEC[k].h) return; const v = (x - e.x) * e.nx + (z - e.z) * e.nz, m = 3.9 + R - v; x += e.nx * m; z += e.nz * m; } /* photo positions are good to a metre or two: a tree that lands on the steps stands just in front of them */ if (track(x, z) < 1.62 + (SPEC[k].h ? SPEC[k].trunk * s : SPEC[k].rx * s * .9)) return; placed.push([SPEC[k].h ? 'tree' : 'bush', x, z, SPEC[k].h ? SPEC[k].trunk * s : SPEC[k].rx * s * .9]); T_[k].push({ x, z, y: bankY(x, z, height(x, z)), s, r: r() * 6.28, c: .82 + r() * .36, w: r() }); const g = key(x, z); if (!grid.has(g)) grid.set(g, []); grid.get(g).push([x, z, cur]); if (SPEC[k].h) addObstacle(x, z, SPEC[k].trunk * s * 1.3, 'tree'); };
@@ -98,8 +114,8 @@ export function createNature(scene) {
   cur = 1;
   // Trunk at breast height: .84 of the width marked at the foot (30 trunks read on crops at 1.3 m against their marks; median .41 m). t.dbh gives the drawn trunk that width.
   const colour = (n, x, z) => { if (n) n.col = COL[`${x.toFixed(1)}:${z.toFixed(1)}`]; };
-  for (const q of PT.things) { const w = Math.min(1.1, q.w || .4), k = { t: 'broad', p: 'birch', v: 'willow' }[q.k];
-    if (k) { const n = T_[k].length; (q.h ? put : plant)(k, q.x, q.z, k === 'broad' ? Math.max(.75, Math.min(1.55, .75 + .7 * w)) : k === 'birch' ? 1.45 : 1); if (T_[k].length > n) colour(T_[k].at(-1), q.x, q.z); if (T_[k].length > n) Object.assign(T_[k].at(-1), { white: !!q.white, lean: (q.lean || 0) * Math.PI / 180, tall: q.h, wide: q.r }); if (T_[k].length > n && q.w) T_[k].at(-1).dbh = .84 * Math.min(1.3, q.w); }
+  for (const q of PT.things) { const w = Math.min(1.1, q.w || .4), split = q.k === 't' && q.h && !q.white && !q.lean && (q.w || 0) > .5, k = split ? (Math.abs(Math.round(q.x * 7 + q.z * 13)) % 2 ? 'fork1' : 'fork2') : { t: 'broad', p: 'birch', v: 'willow' }[q.k];
+    if (k) { const n = T_[k].length; (q.h ? put : plant)(k, q.x, q.z, k === 'broad' || split ? Math.max(.75, Math.min(1.55, .75 + .7 * w)) : k === 'birch' ? 1.45 : 1); if (T_[k].length > n) colour(T_[k].at(-1), q.x, q.z); if (T_[k].length > n) Object.assign(T_[k].at(-1), { white: !!q.white, lean: (q.lean || 0) * Math.PI / 180, tall: q.h, wide: q.r }); if (T_[k].length > n && q.w) T_[k].at(-1).dbh = .84 * Math.min(1.3, q.w); }
     else if (q.k === 'c') plant('thuja', q.x, q.z, 1.1); else if (q.k === 'tp') plant('poplar', q.x, q.z, .8); else if (q.k === 'tc') plant('spruce', q.x, q.z, 1.2); else if (q.k === 'bs') { const n = T_.bush.length; plant('bush', q.x, q.z, 1.5); if (T_.bush.length > n) colour(T_.bush.at(-1), q.x, q.z); } }
   for (const l of PT.lines) if (l.k === 'H') for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1], b = l.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 14) for (let s = 0; s < L; s += .8) { const n = T_.bush.length; plant('bush', a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, 1.3); if (T_.bush.length > n) colour(T_.bush.at(-1), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } }
   for (let x = 545; x <= 600; x += 1.1) plant('thuja', x, 398.4 + (x - 545) * .02, 1.25); // the tall thuja hedge north of the stream path (panoramas 573,427 and 557,405)
@@ -111,10 +127,11 @@ export function createNature(scene) {
   const sets = [], EVER = new Set(['pine', 'spruce', 'silver', 'thuja', 'juniper']); let sea = 1;
   for (const k in T_) {
     const sp = SPEC[k], list = T_[k]; if (!list.length) continue;
-    const lm = shaderSway(new T.MeshStandardMaterial({ map: photo['leaf_' + LEAF[k][0]], color: new T.Color(...LEAF[k].slice(1)), alphaTest: .35, side: T.DoubleSide, roughness: 1, vertexColors: true, envMapIntensity: .9 })), bm = new T.MeshStandardMaterial({ map: k === 'birch' ? barkTex(true) : photo.bark, color: k === 'birch' ? '#fff' : k === 'plane' ? '#e9dfc8' : '#a08c74', roughness: 1 }); bm.defines = { ...bm.defines, SNOW_BOUGH: '' };   // thin boughs: snow along the whole upper half
+    const K_ = sp.as || k;
+    const lm = shaderSway(new T.MeshStandardMaterial({ map: photo['leaf_' + LEAF[K_][0]], color: new T.Color(...LEAF[K_].slice(1)), alphaTest: .35, side: T.DoubleSide, roughness: 1, vertexColors: true, envMapIntensity: .9 })), bm = new T.MeshStandardMaterial({ map: k === 'birch' ? barkTex(true) : photo.bark, color: k === 'birch' ? '#fff' : k === 'plane' ? '#e9dfc8' : '#a08c74', roughness: 1 }); bm.defines = { ...bm.defines, SNOW_BOUGH: '' };   // thin boughs: snow along the whole upper half
     const mk = (g, m, n, sh) => { const M = new T.InstancedMesh(g, m, n); M.count = 0; M.userData.plant = 1; M.frustumCulled = false; M.castShadow = sh; M.receiveShadow = true; M.setColorAt(0, new T.Color(1, 1, 1)); scene.add(M); return M; };
     const nN = Math.min(list.length, mobile ? 60 : !sp.h ? 300 : 170);
-    sets.push({ k, lm, ever: EVER.has(k), sp, wide: !sp.h ? 1 : sp.cone || k === 'thuja' || k === 'poplar' ? 1.15 : CROWN, list, nN, bush: !sp.h, nL: mk(leaves(sp, rng(9), mobile ? .7 : 1), lm, nN, true), nT: sp.h ? mk(trunk(sp, rng(8), true), bm, nN, true) : null, fL: mk(leaves(sp, rng(9), !sp.h ? .35 : .25), lm, list.length, false), fT: sp.h ? mk(trunk(sp, rng(8), false), bm, list.length, false) : null });
+    sets.push({ k: sp.as || k, lm, ever: EVER.has(k), sp, wide: !sp.h ? 1 : sp.cone || k === 'thuja' || k === 'poplar' ? 1.15 : CROWN, list, nN, bush: !sp.h, nL: mk(leaves(sp, rng(9), mobile ? .7 : 1), lm, nN, true), nT: sp.h ? mk(trunk(sp, rng(8), true), bm, nN, true) : null, fL: mk(leaves(sp, rng(9), !sp.h ? .35 : .25), lm, list.length, false), fT: sp.h ? mk(trunk(sp, rng(8), false), bm, list.length, false) : null });
     { const s = sets.at(-1); for (const m of [s.nL, s.fL, s.nT, s.fT]) if (m) m.userData.tree = !sp.h ? 'bush' : m === s.nT || m === s.fT ? 'trunk' : 'crown'; s.nL.customDepthMaterial = shade(lm); s.nL.userData.cheap = s.fL; if (s.nT) s.nT.userData.cheap = s.fT; } // what the mirrors draw instead
   }
   for (const s of sets) if (s.sp.h) for (const t of s.list) if (!t.hand && !t.tall) { const sx = t.s * s.wide, sy = t.s * TALL * (.92 + t.w * .2), f = t.fit || [s.sp.rx * sx, (s.sp.y + s.sp.ry) * sy, (s.sp.y - s.sp.ry) * sy], p = pruned(t.x, t.z, f); if (p[2] > f[2]) t.fit = p; }   // every tree, measured or filled in

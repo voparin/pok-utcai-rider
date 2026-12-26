@@ -85,7 +85,7 @@ while True:
     trees.append(dict(x=round(float(p[0]), 2), z=round(float(p[1]), 2), w=round(float(w), 2), places=n, res=round(res, 2), form=sorted(set(notes), key=lambda s: -notes.count(s)),
                       obs=[[O[j]['i'], round(O[j]['az'], 1)] for j, f in sorted(M, key=lambda m: m[1][1])]))
 # a crossing by chance: under this spot the panoramas show the cocktail counter and no trunk
-trees = [t for t in trees if not any(abs(t['x'] - x) < .5 and abs(t['z'] - z) < .5 for x, z in ((749.7, -476.8), (750.2, -465.3)))]  # the second: bare sand on the panorama from 743,-467
+trees = [t for t in trees if not any(abs(t['x'] - x) < .5 and abs(t['z'] - z) < .5 for x, z in ((749.7, -476.8), (750.2, -465.3), (773.6, -382.6), (769.5, -366.9)))]  # the last two cross out in the Danube  # the second: bare sand on the panorama from 743,-467
 json.dump(sorted(trees, key=lambda t: t['z']), open(ROOT + '/tools/part-trunks.json', 'w'), separators=(',', ':'))
 print('readings', len(O), 'trees', len(trees), 'with 3+ places', sum(t['places'] > 2 for t in trees), 'used', len(O) - len(free))
 for t in sorted(trees, key=lambda t: t['z']): print(f"{t['x']:6.1f} {t['z']:7.1f} w{t['w']:.2f} p{t['places']} r{t['res']:.2f} {','.join(t['form'])}")

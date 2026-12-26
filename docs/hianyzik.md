@@ -301,3 +301,13 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Törzs a 742,6,-553,3 helyen: négy helyről keresztezve megvan, de a térkép egy gyalogútja 0,9 m-rel átfedi; kihagytuk, amíg nem dől el, melyik téves
 - [ ] A part alakja a koktélos pulttól délre: a fotón a sétányról a homok, a sólya és a csónak (kb. 759,7,-455,8) látszik, a játékban a part pereme eltakarja
 - [ ] A csonk a 768…775,-611 körül a játékban vékony oszlopnak látszik, a fotón vastag, ágcsonkos törzs
+
+### z -430 … -330 és maradék (2026-12-26)
+- [ ] A Lido háza (kb. 725…735, -415…-385): magas, oromfalas, íves türkiz ablakok; a játékban lapos, alacsony
+- [ ] A kavicsos kert: padok, asztalok, türkiz napernyők, fehér pergola, gömblámpák; a lépcsős betonszegély a sövény előtt
+- [ ] A fűzfa lecsüngő koronája (kb. 731,-354); a csónakház lépcsője, korlátja, felirata; raklappadok szerkezete
+- [ ] Törzsek z -400 … -370 és -360 … -330 között: a vízparti vastag, többtörzsű fák egy része még hiányzik (pl. 745,-367-ből 82° és 91° irányban)
+- [ ] Parti bozót z -430 … -330: egy folt kész; a többi (pl. 744,-348 és 744,-358 előtt) hiányzik
+- [ ] Törzs a 747,5,-592,3 helyen: keresztezve megvan, de a térkép gyalogútja átfedi; kihagytuk
+- [ ] Partprofil z -425 … -330 és -640 … -485 között: nincs szelvényenként megmérve
+- [ ] A 60 m-en belüli háttér (házak, fák nyugaton) z -430 … -330 között nincs átnézve

@@ -15,9 +15,9 @@ const lin = P => z => { let i = 1; while (i < P.length - 1 && z > P[i][1]) i++; 
 export const shoreX = lin(PART.shore);
 // a strip that lies on the ground (the shader lifts it): stations across [x(z), ...], a row every few metres
 // the bank bends along four lines beside the water (the profile of terrain.js): a strip needs a column on each, or it sinks into the crest
-const kinked = (xs, z) => [...xs, ...[20, 13, 2, -12].map(d => Math.max(xs[0], Math.min(xs[xs.length - 1], shoreX(z) - d)))].sort((a, b) => a - b);
+const kinked = (xs, z) => [...xs, ...[24, 20, 15, 13, 9, 3, 2, -12].map(d => Math.max(xs[0], Math.min(xs[xs.length - 1], shoreX(z) - d)))].sort((a, b) => a - b);
 function ribbon(scene, z0, z1, step, cross, mat, y, tile) {
-  const P = [], U = [], I = [], n = cross.length + 4; let rows = 0;
+  const P = [], U = [], I = [], n = cross.length + 8; let rows = 0;
   for (let z = z0; z <= z1 + .1; z += step, rows++) for (const x of kinked(cross.map(f => f(z)), z)) { P.push(x, y + drawn(x, z) - height(x, z) /* on the ground as drawn, not on height(): the mesh is up to 15 cm off it */, z); U.push(x / tile, z / tile); }
   for (let j = 1; j < rows; j++) for (let i = 1; i < n; i++) { const a = (j - 1) * n + i - 1, b = a + 1, c = a + n, d = c + 1; I.push(a, c, b, b, c, d); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I);
@@ -132,12 +132,25 @@ function terraces(scene) {
   for (let i = 0; i < 4; i++) { const x = 734.1 - i * .82, z = -430.3 - i * .48; box(.45, .38, .02, x + .02, .58, z + .035, '#c8622c', .53); }
   // the concrete steps down the bank beside the cocktail counter and the slipway to the water (panoramas of 8 December from 743,-467, 743,-457 and 744,-476; feet read on the ground, ±1 m)
   for (let i = 0; i < 5; i++) { const x = 747 + i * .6; box(.62, .14, 2, x, -.04, -471, '#b9b6ae'); }
-  for (const [a, b] of [[[749.3, -462.5], [751.5, -461.2]], [[751.5, -461.2], [753.6, -459.7]], [[753.6, -459.7], [756.6, -457.7]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), turn = -Math.atan2(b[1] - a[1], b[0] - a[0]);
-    for (let s = 0; s < L; s += .5) box(.56, .1, 1, a[0] + (b[0] - a[0]) * s / L, -.03, a[1] + (b[1] - a[1]) * s / L, '#aeaba3', turn); }
+  { const a = [748, -466.6], b = [759, -465.1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), turn = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    for (let s = 0; s < L; s += .5) box(.56, .1, 1.15, a[0] + (b[0] - a[0]) * s / L, .02, a[1] + (b[1] - a[1]) * s / L, '#aeaba3', turn); }
   // the upturned boat on the sand
   G.push(paint(new T.SphereGeometry(1, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2).scale(.62, .45, 1.8).rotateY(-.58), '#4a5054').translate(759.7, at(759.7, -455.8, .14), -455.8)); solid([759.2, -454.8], [760.3, -456.8], .5);
   // the vending machine at the west tent (October panoramas from 744,-472, 746,-476 and 742,-472)
   box(.6, 1.75, 1.45, 737.9, .9, -477, '#e9ecee'); box(.04, 1.1, .5, 738.22, 1.05, -477, '#2f86c8'); for (const d of [-.48, .48]) box(.03, .7, .38, 738.21, 1.2, -477 + d, '#5a6a78'); solid([737.9, -477.6], [737.9, -476.4], .4);
+  // the Lido garden seen from the walk (panoramas of 8 December from 746,-406, 746,-396 and 744,-424; distances from the elevation of each foot, camera 1.6 m, +-0.5 m):
+  // the low brick kerb with rope posts, the clipped thuja hedge, the black menu board in its trough, the teal posts round the paved yard, the dark-roofed pavilion
+  { const run = (a, b, c, h = .28) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); G.push(beam(a, b, at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, h / 2), .22, h, c)); solid(a, b, .15); return L; };
+    const ropes = (a, b, c, y = 0) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 2)); for (let i = 0; i <= n; i++) { const x = a[0] + (b[0] - a[0]) * i / n, z = a[1] + (b[1] - a[1]) * i / n; cyl(.055, .05, .95, x, y, z, c, 6);
+      if (i < n) { const x1 = a[0] + (b[0] - a[0]) * (i + .5) / n, z1 = a[1] + (b[1] - a[1]) * (i + .5) / n, x2 = a[0] + (b[0] - a[0]) * (i + 1) / n, z2 = a[1] + (b[1] - a[1]) * (i + 1) / n; G.push(beam([x, z], [x1, z1], at(x1, z1, y + .68), .035, .035, '#cfc8b8'), beam([x1, z1], [x2, z2], at(x1, z1, y + .68), .035, .035, '#cfc8b8')); } } };
+    run([740.9, -414], [740.9, -397.5], '#a89a82'); ropes([740.9, -414], [740.9, -405], '#e4e2da', .28); ropes([740.9, -405], [740.9, -397.5], '#1f7f8a', .28);
+    for (const [z0, z1] of [[-396.2, -393], [-401, -398.4]]) for (let z = z0; z <= z1; z += .35) { cyl(.46, .38, 1.55 + .12 * Math.sin(z * 9), 741.4 + .06 * Math.sin(z * 7), 0, z, '#1d3521', 7); }
+    solid([741.4, -401], [741.4, -393], .4);
+    box(1.1, .55, .45, 740.8, .28, -422.7, '#17181a', 1.2); box(.8, 1.55, .07, 740.8, 1.35, -422.7, '#121a2a', 1.2); box(.6, .2, .08, 740.8, 1.92, -422.7, '#e8e8e4', 1.2); for (let j = 0; j < 7; j++) box(.56, .045, .08, 740.8, 1.65 - j * .15, -422.7, j % 3 ? '#8fa0b4' : '#4f8fc0', 1.2); solid([740.8, -423.2], [740.8, -422.2], .3);
+    ropes([731, -431], [729.8, -418], '#1f7f8a'); solid([731, -431], [729.8, -418], .15);
+    for (const dx of [-1.3, 1.3]) for (const dz of [-1.3, 1.3]) cyl(.06, .06, 2.5, 737.4 + dx, 0, -385 + dz, '#1f6f74', 6); G.push(paint(new T.ConeGeometry(2.3, .9, 4).rotateY(Math.PI / 4), '#2c3034').translate(737.4, at(737.4, -385, 2.95), -385)); }
+  // four black wheeled bins by the walk (744,-386 looking 200 deg; 741.9,-382.5)
+  for (let i = 0; i < 4; i++) { const x = 742.6 - i * .72, z = -382.9 + i * .28; box(.58, .95, .7, x, .56, z, '#1b1d1f', .35); box(.64, .09, .76, x, 1.08, z, '#242628', .35); } solid([740.4, -382], [742.9, -383], .4);
   // capsule toy machines by the restaurant: red and yellow drums on posts
   for (let i = 0; i < 6; i++) { const x = 727.3 - (i % 3) * .34, z = -431.9 + (i % 3) * .2, y = i < 3 ? .5 : 1.05; if (i < 3) cyl(.04, .04, .5, x, 0, z, '#c8c8c4', 6); cyl(.16, .16, .14, x, y, z, '#c8321e'); cyl(.14, .14, .22, x, y + .14, z, '#d8e0e4'); cyl(.17, .17, .12, x, y + .36, z, '#e8b820'); addObstacle(x, z, .2, 'wall'); }
   // the white book-swap column (Római-parti KönyvMegálló)
@@ -209,7 +222,7 @@ function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
   // the bank as photographed (762,-618; 765,-598): trodden earth with leaves and tufts on the upper slope, warm sand below
   const sand = leafy(over(grain('#b89a70', ['#a2845c', '#c8ae84', '#8d7350', '#d6c098'], 2600, 11)), .3), soil = leafy(over(grain('#6d5a3e', ['#5a4a32', '#80694a', '#4a3c28', '#6b6b34', '#77702f', '#94764c'], 3600, 17, 3)), 1);
-  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) { ribbon(scene, z0, z1, 1, [11.5, 9, 7, 5].map(at), soil, .02, 3); ribbon(scene, z0, z1, 1, [5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3); } // not across the stream's mouth
+  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) { ribbon(scene, z0, z1, 1, [11.5, 9, 7, 5].map(at), soil, .02, 3); if (z0 < -450 && z1 > -450) ribbon(scene, -478, -432, 1, [17, 15, 13, 11.5, 9, 7, 5].map(at), sand, .05, 3); /* the sand reaches far up the bank by the slipway (panorama from 743.4,-466.7) */ ribbon(scene, z0, z1, 1, [5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3); } // not across the stream's mouth
   // water: a level sheet with two drifting ripple fields; the far bank is out of reach of the map
   const u = { tm: wind, nz: { value: noise } };
   const water = new T.MeshStandardMaterial({ color: '#66747a', roughness: .14, metalness: .55, envMapIntensity: 1.1 }); water.defines = { NO_TERRAIN: '', NO_SNOW: '' };
@@ -306,7 +319,7 @@ function things(scene) {
       case 'pi': box(.55, 1.2, .55, 0, .6, 0, '#a7a294'); box(.42, 1.15, .32, 0, 1.78, 0, '#8b8e8c'); box(.44, .18, .34, 0, 1.29, 0, '#1c1e1c'); say(M, .5, .9, .15, ['HEKK', 'MESTER'], '#f2f0ea', '#b8261f', .29); solid = .35; break;
       case 'cm': cyl(.06, .06, 4.2, 0, 0, 0, '#b9bcbe'); box(.34, .42, .2, 0, 3.0, .1, '#dcddda'); cyl(.09, .09, .22, 0, 4.15, 0, '#e6e6e2'); box(.55, .03, .75, .25, 4.3, -.1, '#2a3344', -.5); say(M, .42, .55, 1.95, ['KAMERÁVAL', 'MEGFIGYELT', 'TERÜLET'], '#f4f4f0', '#1c1c1c', .08); solid = .15; break;
       case 'nb': cyl(.2, .26, .75, 0, 0, 0, '#17181a'); cyl(.28, .28, .07, 0, .75, 0, '#222326'); solid = .28; break;
-      case 'ab': for (const X of [-.55, .55]) cyl(.04, .04, 2.1, X, 0, 0, '#3b2418', 5); box(1.2, 1.0, .08, 0, 1.55, 0, '#3b2418'); box(1.04, .84, .02, 0, 1.55, .05, '#c99a4a'); solid = .55; break;
+      case 'ab': for (const X of [-.55, .55]) cyl(.04, .04, 2.1, X, 0, 0, '#3b2418', 5); box(1.2, 1.0, .08, 0, 1.55, 0, '#3b2418'); box(1.04, .84, .02, 0, 1.55, .05, '#c99a4a'); if (q.z < -530) { box(.96, .14, .006, 0, 1.87, .064, '#a8332a'); box(.4, .3, .006, -.25, 1.55, .064, '#d9c9a0'); for (let j = 0; j < 6; j++) box(.38 - (j % 3) * .05, .025, .006, .24, 1.7 - j * .065, .064, '#4a2c1c'); } solid = .55; break;
       case 'ps': for (const X of [-.55, .55]) cyl(.035, .035, 2.5, X, 0, -.03, '#2d3033', 6); box(1.25, 1.2, .04, 0, 2.05, 0, '#eef0ee'); add(new T.TorusGeometry(.24, .05, 6, 20).translate(0, 2.2, .03), '#c0272d'); say(M, 1.1, .28, 1.52, ['Római part', 'közpark'], '#eef0ee', '#2a3a5c', .03); solid = .6; break;
       case 'rs': cyl(.03, .03, 2.4, 0, 0, 0, '#9a9ea0', 6); add(new T.CylinderGeometry(.3, .3, .03, 18).rotateX(Math.PI / 2).translate(0, 2.4, 0), '#c9ccd0'); add(new T.TorusGeometry(.27, .035, 6, 20).translate(0, 2.4, .02), '#8a8d90'); solid = .1; break;
       case 'mc': box(.6, 1.95, .22, 0, 1.05, 0, '#f2f0ea'); box(.66, .1, .3, 0, .05, 0, '#3a3a3a'); say(M, .56, 1.85, .12, ['HEKK', 'saláták', 'limonádék', 'kávé'], '#f2f0ea', '#8c1c16', .12); say(M, .56, 1.85, .12, ['HEKK', 'MESTER'], '#f2f0ea', '#b8261f', .12, Math.PI); solid = .35; break;
@@ -326,12 +339,16 @@ function things(scene) {
       case 'n': cyl(.04, .04, .9, 0, 0, -.2, '#4a4d4a'); cyl(.19, .22, .55, 0, .45, 0, '#4ea82e'); solid = .25; break;
       case 'u': box(.3, 8, .2, 0, 4, 0, '#8f8d87'); for (let h = .8; h < 7.4; h += .55) box(.12, .3, .22, 0, h, 0, '#55544f'); solid = .2; break;
       case 'l': cyl(.06, .045, 2.7, 0, 0, 0, '#1f2b23'); cyl(.11, .19, .34, 0, 2.7, 0, '#d9d5c4', 4); cyl(.24, .02, .18, 0, 3.04, 0, '#1f2b23', 4); solid = .12; break;
-      case 'i': for (const X of [-.5, .5]) cyl(.035, .035, 1.9, X, 0, 0, '#d5d6d2'); box(1.1, .85, .05, 0, 1.5, 0, '#dcdcd6'); if (q.z < -530 && q.z > -640) say(M, 1.0, .22, 1.66, ['RÓMAI PART'], '#1d3f7a', '#ffffff', .032); solid = .5;
+      case 'i': for (const X of [-.5, .5]) cyl(.035, .035, 1.9, X, 0, 0, '#d5d6d2'); box(1.1, .85, .05, 0, 1.5, 0, '#dcdcd6'); if (q.z < -530 && q.z > -640) say(M, 1.0, .22, 1.66, ['RÓMAI PART'], '#1d3f7a', '#ffffff', .032);
+        // what the panoramas show on them, as blocks: the map with the river, a picture and columns of text (766.7,-590.5); the blue wavy bands and text (746.3,-448.2; 750.4,-418.9)
+        if (q.z < -530 && q.z > -640) { box(.42, .5, .006, .26, 1.34, .029, '#8fb07a'); box(.07, .5, .007, .33, 1.34, .03, '#4d8fc4'); box(.42, .24, .006, -.27, 1.24, .029, '#9a7a5c'); for (let j = 0; j < 5; j++) box(.46 - (j % 3) * .06, .028, .006, -.26, 1.6 - j * .055, .029, '#55585c'); }
+        else if (q.z < -400 && q.z > -460) { for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) box(.17, .085, .006, -.42 + i * .17, 1.3 - j * .14 + (i % 2) * .035, .029 + j * .001, ['#7fb6dc', '#3f7fc0', '#2a5c99'][j]); for (let j = 0; j < 4; j++) box(.8 - (j % 2) * .14, .025, .006, -.05, 1.83 - j * .06, .029, '#55585c'); }
+        solid = .5;
         if (q.d < 5 && q.w === undefined && Math.abs(x - 767) > 30) signs.push({ at: [[-.5, 1.1], [.5, 1.1], [.5, 1.9], [-.5, 1.9]].map(([X, Y]) => new T.Vector3(X, Y, .04).applyMatrix4(M).toArray()), w: 1, h: .8, lines: [''], bg: '#c9d4d2', fg: '#333' }); break;
       case 'st': for (let i = 0; i < 3; i++) box(4 - i * .7, .18, 3 - i * .7, 0, .09 + i * .18, 0, i % 2 ? '#b4b1a9' : '#a29f97'); solid = 1.6; break;
       case 'x': cyl(.07, .07, .8, 0, 0, 0, '#8d2f28'); solid = .1; break;
       case 'k': for (const X of [-.9, .9]) for (const Z of [-.7, .7]) box(.12, 2.1, .12, X, 1.05, Z, '#6e3a26'); for (const s of [-1, 1]) add(new T.BoxGeometry(1.35, .07, 1.9).rotateZ(-s * .48).translate(s * .58, 2.38, 0), '#8c3232'); box(1.4, .07, .7, 0, .75, 0, '#7a432c'); for (const Z of [-.55, .55]) box(1.4, .06, .25, 0, .45, Z, '#7a432c'); solid = 1; break;
-      case 'pl': add(new T.CylinderGeometry(1.1, 1.15, .42, 14, 1, true).translate(0, .21, 0), '#a39a86'); add(new T.RingGeometry(.8, 1.12, 14).rotateX(-Math.PI / 2).translate(0, .42, 0), '#b5ac97'); solid = 1.1; break;
+      case 'pl': add(new T.CylinderGeometry(1.1, 1.15, .42, 14, 1, true).translate(0, .21, 0), '#8d8a82'); add(new T.RingGeometry(.8, 1.12, 14).rotateX(-Math.PI / 2).translate(0, .42, 0), '#a5a29a'); add(new T.CircleGeometry(.82, 14).rotateX(-Math.PI / 2).translate(0, .34, 0), '#4a3b2a'); solid = 1.1; break;
       case 'pk': box(.95, .5, .5, 0, .25, 0, '#7b4527'); solid = .45; break;
       case 'fp': cyl(.05, .035, 7, 0, 0, 0, '#dfe0dc', 6); solid = .1; break;
       case 'h': { const P = []; for (let i = 0; i <= 48; i++) { const t = i / 48 * Math.PI * 2; P.push(new T.Vector3(1.55 * Math.sin(t) ** 3, 1.35 + (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * .09, 0)); } add(new T.TubeGeometry(new T.CatmullRomCurve3(P, true), 90, .14, 6, true), '#4d2b22'); solid = .4; break; }

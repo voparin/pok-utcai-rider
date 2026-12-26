@@ -537,3 +537,11 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - Magasság és koronaszélesség a fotón mért szögből (`tools/part-tops.txt`), egy képkivágásból, kb. ±15%; a képből kilógó nyárfáké becslés. A dőlés 12° és keleti iránya becslés, nem mérés. A villás törzs két külön törzs.
 - Javítva: két hinta iránya 90°-kal és a közelebbi színe (barna, szürke rúd, piros korongok); egy oszlop, egy tábla, egy lámpa 0,7–1,2 m-rel. Megépítve: betonlépcső és sólya a partra, felfordított csónak, ételautomata; három ritka bozótfolt. A kódba írt szerkezetek forrásai: `tools/part-records.json`.
 - Ellenőrzés: rárajzolt képek (`tools/part-over.py`) és játék/fotó párok. Nem teljes: a sétány nyugati oldalán z -620 … -545 között a nyárfaliget törzseinek nagy része hiányzik; 25 m-en belül nincs igazolva, hogy minden 10 cm-nél vastagabb törzs megvan. A sárga jelek közül 35-öt néztünk két-két fotón.
+
+### 61. folytatás: part, oszlopok, liget, faalakok, táblák, z -430 … -330 (2026-12-26)
+- **Partprofil a sólyánál** (z -485 … -425): a talaj már a sétány szélétől esik (`SLIP`, `src/terrain.js`), a víz szélének (-8°), a sólya végének (-10°) és a csónaknak (-12,5°) a látószögéből, egy panorámáról; a homok itt d=17 m-ig ér. A homok, a sólya és a csónak látszik a sétányról. **Máshol a profil nem változott**: 9 törzstalp (mind z -606 körül) alapján a régi profil hibája RMS 0,72 m; a kipróbált új 0,67 m volt, nem vettük át. Szelvényenkénti mérés 20-40 m-enként nincs, kihagyott pontos ellenőrzés nincs.
+- Oszlopok és sétány menti lámpák két-három panorámáról újramérve (`tools/part-fixed.json`); a (745,9,-452) oszlop 0,5 m-t mozdult.
+- Nyárfaliget (z -600 … -582): 6 új törzs, a világos nyárak fehérek és dőlnek. Nem teljes.
+- A vastag (>0,5 m) törzsek 2,4-3,6 m-en két-három görbe vázágra oszlanak (`fork1`, `fork2`). A csonkolt koronák alakja nincs külön.
+- A táblákon tömbökben a tartalom (térkép, kép, szövegsorok).
+- **z -430 … -330**: 14 törzs (13 legalább 3 helyről); 15 egyéb jelet néztünk két fotón: 5 a helyén (ebből 4 csak az egyiken látszik), 6 mozgatva, 2 törölve, 1 négy gurulós kukára cserélve, 1 nem dőlt el (pad 731,7,-400,2). Hozzáadva: téglaszegély köteles oszlopokkal, tujasövény, menütábla, türkiz oszlopsor, pavilon, egy ritka bozótfolt.

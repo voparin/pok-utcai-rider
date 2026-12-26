@@ -86,8 +86,8 @@ for e in sorted(pts, key=lambda e: e['d']):
 out += fixed
 lines += json.load(open(ROOT + '/tools/part-fences.json'))
 # trunks crossed from at least two places (tools/part-trunks.py) replace every older trunk mark in their stretch; height and crown from tools/part-tops.txt
-TRUNKS = (-640, -430)
-out = [e for e in out if not (e['k'] in 'tpvc' and TRUNKS[0] <= e['z'] < TRUNKS[1])]
+TRUNKS = (-640, -330)
+out = [e for e in out if not (e['k'] in ('t', 'p', 'c') and TRUNKS[0] <= e['z'] < TRUNKS[1] or e['k'] == 'v' and -640 <= e['z'] < -430)]
 TOPS = [r.split() for r in open(ROOT + '/tools/part-tops.txt') if r[0] != '#']
 for t in json.load(open(ROOT + '/tools/part-trunks.json')):
     if not TRUNKS[0] <= t['z'] < TRUNKS[1]: continue
@@ -111,18 +111,30 @@ for k, (X, Z), obs in (('u', (757.1, -539.5), (('16115093', 152), ('11445877', 8
 for e in out:
     if e['k'] == 'sw' and math.hypot(e['x'] - 754.7, e['z'] + 524) < 8: e['face'] = 90; e['wood'] = 1 if e['z'] > -525 else 0
 # (742.6,-553.3) crosses cleanly (four places) but lies 0.9 m inside a footway of the map: left out until one of the two is checked; (755.1,-484) is 3 cm inside the wall margin: 0.1 m east
-out = [e for e in out if not (e['k'] == 't' and math.hypot(e['x'] - 742.6, e['z'] + 553.3) < .3)]
+out = [e for e in out if not (e['k'] == 't' and (math.hypot(e['x'] - 742.6, e['z'] + 553.3) < .3 or math.hypot(e['x'] - 747.5, e['z'] + 592.3) < .5))]  # the second lies on the paved path of the north grove likewise
 for e in out:
     if e['k'] == 't' and math.hypot(e['x'] - 755.05, e['z'] + 484) < .3: e['x'] = 755.2
 # white poplars among them, as the panoramas of 4 December show the bark
 for e in out:
-    if e['k'] == 't' and any(math.hypot(e['x'] - x, e['z'] - z) < .5 for x, z in ((761.7, -598.4), (758.4, -595.7), (758.7, -589.1))): e['white'] = 1
+    if e['k'] == 't' and 745 < e['x'] < 764 and -600 < e['z'] < -582 and e['w'] < 1.0 and not (e['x'] < 752 and e['z'] > -590): e['white'] = 1; e['lean'] = 12   # the leaning pale grove
 # the thin tree that carries the heart sign (ts, 768.2,-594.3), crossed from the two panoramas that show it
 e = point('t', 768.2, -594.4, 0, [[full('29345915'), 143.7], [full('14460728'), 33.1]]); e['w'] = .2; out.append(e)
+# the thin scrub at the foot of the trunks seen from 745,-367 (31412811), one clump
+e = point('sc', 750.2, -368.6, 0, [[full('31412811'), 74], [full('15545505'), 140]]); e.update(r=1.4, h=1.7); out.append(e)
 # the two benches and the board at 748,-448 as the panorama from 743,-447.5 shows them: backs to the walk, the board edge-on
 for e in out:
     if e['k'] == 'b' and -451 < e['z'] < -445: e['face'] = 100
     if e['k'] == 'i' and -450 < e['z'] < -446: e['face'] = 352
+# z -430..-330, looked at on two panoramas and not to be seen there: a bench at 725,-414 and a bin at 751,-392
+out = [e for e in out if not any(e['k'] == k and math.hypot(e['x'] - x, e['z'] - z) < .8 for k, x, z in (('b', 725.1, -413.8), ('n', 751.4, -391.9), ('n', 741.9, -382.5) # the wheeled bins: part.js
+))]
+# poles, lamps and boards read again on 15 cm ticks from two or three panoramas (tools/part-fixed.json: kind, old place, bearings): placed there, and not crossed again by part-evidence.py
+for k, X, Z, o in json.load(open(ROOT + '/tools/part-fixed.json')):
+    x, z = cross(o); near = [e for e in out if e['k'] == k and math.hypot(e['x'] - X, e['z'] - Z) < 1.6]
+    if near:
+        e = min(near, key=lambda e: math.hypot(e['x'] - X, e['z'] - Z))
+        e.update(x=round(float(x), 1), z=round(float(z), 1), fixed=1, d=round(math.hypot(x - L[o[0][0]]['x'], z - L[o[0][0]]['z']), 1), **{'from': o[0][0], 'az': o[0][1], 'also': o[1:]})
+    else: print('fixed: not found', k, X, Z)
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
 import collections
 c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')

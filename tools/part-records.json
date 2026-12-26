@@ -172,5 +172,54 @@
 "x": 727,
 "z": -432,
 "seen_in": []
+},
+{
+"what": "Lido brick kerb and rope posts",
+"x": 740.9,
+"z": -406,
+"seen_in": [
+"26592971",
+"15297395"
+]
+},
+{
+"what": "clipped thuja hedge",
+"x": 741.4,
+"z": -395,
+"seen_in": [
+"15297395"
+]
+},
+{
+"what": "menu board in a trough",
+"x": 740.8,
+"z": -422.7,
+"seen_in": [
+"16249394"
+]
+},
+{
+"what": "teal rope posts round the yard",
+"x": 730.4,
+"z": -424,
+"seen_in": [
+"16249394"
+]
+},
+{
+"what": "dark-roofed pavilion",
+"x": 737.4,
+"z": -385,
+"seen_in": [
+"15297395"
+]
+},
+{
+"what": "four wheeled bins",
+"x": 741.5,
+"z": -382.6,
+"seen_in": [
+"19724506"
+]
 }
 ]
