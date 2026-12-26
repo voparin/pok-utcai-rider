@@ -30,5 +30,7 @@ for n, q in enumerate(sorted((c for c in C if -230 <= c['z'] < -130 and 640 < c[
     d = min((math.hypot(q['x'] - a, q['z'] - b) for a, b in near), default=99)
     res, note = ('built', '%.1f m from the thing built' % d) if d <= 2 else why(q)
     out.append({'id': '%s-%03d' % (q['k'], n), 'x': q['x'], 'z': q['z'], 'result': res, 'note': note})
-json.dump({'candidates': out}, open(ROOT + '/tools/part-disposition.json', 'w'), indent=0)
+try: old = json.load(open(ROOT + '/tools/part-disposition.json'))
+except OSError: old = {}
+json.dump(dict(old, candidates=out), open(ROOT + '/tools/part-disposition.json', 'w'), indent=0)
 import collections; print(len(out), dict(collections.Counter((o['id'].split('-')[0], o['result']) for o in out)))

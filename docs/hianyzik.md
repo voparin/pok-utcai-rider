@@ -326,6 +326,17 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Borostyán a törzseken (-273, -264); uszadékfa és gyökértuskó a parton (kb. 744,-319)
 - [ ] A sétány keresztben még lejt z -750 … -600, 75 … 200 és a -240 … -190 sáv egyes részein (a terasz végének átmenete)
 - [ ] Vízszint: a lehajlásszögek kb. 1 m-rel magasabb vizet adnak a modellnél (-329 … -301); nincs eldöntve
-- [ ] Csónakház (738,6,-310,2 nyugatra): a terméskő fal a játékban sima szürke hasábsor, a vászonponyvás emelet lapos; a kövek és a ponyvák redői hiányoznak
 - [ ] A Lido udvarának két felállított fél csónakja (736,-431): a fotókon (744,-429 és 744,-424 felől) keskenyebb, lécezett, polcos; a szín sötétítve, az alak még sima lap. A mellettük álló villanyoszlop hiányzik
-- [ ] A YU grill melletti három fedett pad (766,-583; 768,-581; 768,-577): a fotón (763,-579 az 80) lapos, sötét, mohás tető van rajtuk, a játékban piros nyeregtető
+
+### z -230 … -130 (2026-12-26)
+- [ ] Piros-fehér büfé (715…726,-224…-231): a feliratos tábla mögötti részletek, a tető széle, az égősor; a kiülő hosszú sárga levelű bokrok (kb. 724,5,-227…-229): a leolvasott helyük a sétányra esne, ezért nincsenek beépítve
+- [ ] A nagy platán a büfé mögött (727,6,-227-ből nyugatra): a töve nem látszik; a mögötte lévő kék palánk és sötét bódék
+- [ ] Sötét fabódé (712…718,-216…-205): a faragott tornác, a rácsos díszek, a hirdetőtábla rendes tartalma
+- [ ] A teraszon fekvő vastag ág (kb. 731,-226); a piros korlát az étterem lejáratánál (726,-209); uszadék és törmelék a part tövében
+- [ ] Autópark a z -205 … -190 sávban nyugatra: parkoló autók (évszakfüggő), a fal és a kerítés részletei
+- [ ] Turkiz villa (650…690,-188…-168): a jobb szélső oromzatos rész kiugró teteje, az alsó veranda, a fal előtti száraz bokrok valódi alakja, a drótkerítés a fal északi végénél
+- [ ] A lakótömbök (640…680,-164…-150): a homlokzat burkolata, teraszok, pirosas napernyő; a kerítés oszlopai; a homokpálya hálója (kb. 690,-132) és a körülötte lévő bokrok, a bal szélső fenyő (kb. z -120)
+- [ ] A sárga gallyas bokor a pálya szélén, az örökzöld sövény a -164-nél magasabb és szögletesebb, mint a játékban; a mellette álló sárga oszlop
+- [ ] Parti bozót -140 … -130: a vesszős bokrok ritkábbak a fotónál; uszadék rönk (kb. 718,-127)
+- [ ] Ősszel a gyep zöldebb a fotónál: a decemberi képeken barna avar borítja
+

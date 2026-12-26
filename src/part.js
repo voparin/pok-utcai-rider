@@ -317,12 +317,12 @@ function lane(scene) {
   xfence([[720.6, -212.9], [718.9, -207.3], [718, -204]], 1.15, '#b0612c', .35);
   for (const [s, w, c, t] of [[.45, 1.5, '#1f7fb4', ['NYÁRI TERASZ', 'ÉTEL · ITAL']], [1.25, .55, '#e8e4d8', ['Vágta Róma']]]) { const x = 720.6 - .292 * s * 2.9 + .09, z = -212.9 + .956 * s * 2.9; sign(w * .9, .55, t, c, c === '#1f7fb4' ? '#f6f8fa' : '#3a2a20', x, at(x, z, .78), z, 1.27); }
   for (const [x, z] of [[719.2, -211.6], [719.1, -210.6], [718.9, -209.3]]) for (let k = 0; k < 5; k++) box(.52, .07, .52, x, .55 + k * .16, z, '#1f5a3c');
-  leaves(721.6, -213.5, .75, .5, .7, ['#1d3324', '#26402c', '#2e4a34'], 90, .13); leaves(721.8, -213.1, 1.35, .32, .5, ['#1d3324', '#2e4a34'], 35, .11); addObstacle(721.6, -213.5, .55, 'wall');
+  leaves(721.6, -213.5, .75, .5, .7, ['#1d3324', '#26402c', '#2e4a34'], 420, .065); leaves(721.8, -213.1, 1.35, .32, .5, ['#1d3324', '#2e4a34'], 160, .06); addObstacle(721.6, -213.5, .55, 'wall');
   cyl(.07, .05, 7, 719.65, 0, -214.2, '#e6e6e2'); addObstacle(719.65, -214.2, .12, 'wall');
   // the restaurant's garden west of the lane: the same orange railing, black lanterns on its posts (714.5,-195 az 270)
   xfence([[704.5, -197], [712.1, -195.2], [711.2, -202]], 1.05, '#b0612c', 0);
   for (const [x, z] of [[712.1, -195.2], [709.6, -195.8], [707, -196.4], [711.6, -198.6]]) { cyl(.025, .025, .3, x, 1.1, z, '#17181a'); cyl(.07, .12, .2, x, 1.4, z, '#aab4b0', 4); cyl(.15, .02, .1, x, 1.6, z, '#17181a', 4); }
-  for (const [x, z] of [[717.4, -192.7], [716.6, -191.6]]) { leaves(x, z, .5, .6, .5, ['#22361f', '#2e4228', '#1e2e1c'], 60, .14); addObstacle(x, z, .55, 'wall'); }
+  for (const [x, z] of [[717.4, -192.7], [716.6, -191.6]]) { leaves(x, z, .5, .6, .5, ['#22361f', '#2e4228', '#1e2e1c'], 320, .06); addObstacle(x, z, .55, 'wall'); }
   // the river terrace: its dark red iron railing as measured from two cameras, stone troughs and wooden planters
   { const R = [[730.7, -228.0], [732.5, -227.0], [733.3, -225.8], [734.4, -223.3], [734.4, -219.5], [733.0, -215.8], [730.4, -210.7], [729.4, -208.8]], c = '#43211c';
     for (let i = 1; i < R.length; i++) { const [a, b] = [R[i - 1], R[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), p = s => [a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L];
@@ -354,7 +354,7 @@ function lane(scene) {
   { const vx = z => 690.9 - (z + 187) * 2 / 19, z0 = -186.8, z1 = -168.2, L = Math.hypot(z1 - z0, vx(z1) - vx(z0)), mx = (vx(z0) + vx(z1)) / 2 - .84, mz = (z0 + z1) / 2; // the shade under the verandas
     G.push(paint(new T.BoxGeometry(.04, 3.9, L).rotateY(Math.atan2(vx(z1) - vx(z0), z1 - z0)).translate(mx, at(mx, mz, 4.25), mz), '#3a423f')); }
   // the clipped round shrub and the heap of dry twigs on the lawn before the blocks (708.7,-148 az 270)
-  leaves(699.6, -152.1, .4, .75, .4, ['#2c4028', '#3a4a2a'], 90, .13); addObstacle(699.6, -152.1, .55, 'wall'); leaves(705.2, -146, .35, .6, .35, ['#4a3e30', '#5a4c3a', '#3c3228'], 260, .06); addObstacle(705.2, -146, .45, 'wall');
+  leaves(699.6, -152.1, .4, .75, .4, ['#2c4028', '#3a4a2a'], 380, .06); addObstacle(699.6, -152.1, .55, 'wall'); leaves(705.2, -146, .35, .6, .35, ['#4a3e30', '#5a4c3a', '#3c3228'], 110, .045); addObstacle(705.2, -146, .45, 'wall');
   // the camera mast with its solar panel and notice, the wooden poles with their cabinet
   cyl(.06, .05, 4.3, 717.2, 0, -194.3, '#9a9c98'); box(.4, .5, .18, 717.1, 2.55, -194.3, '#d8d8d2'); box(.3, .2, .24, 717.2, 4.35, -194.3, '#e4e4e0'); G.push(paint(new T.BoxGeometry(1.0, .06, .55).rotateZ(-.9), '#3a4658').translate(717.65, at(717.2, -194.3, 3.35), -194.3)); box(.03, .42, .55, 717.1, 1.9, -194.3, '#eeeee8', -.4); addObstacle(717.2, -194.3, .12, 'wall');
   for (const [x, z] of [[713.6, -189.1], [714.7, -148.2]]) { cyl(.14, .1, 7.5, x, 0, z, '#5a4330'); addObstacle(x, z, .18, 'wall'); }
@@ -372,12 +372,12 @@ function lane(scene) {
     sign(1.5, .34, ['JANCSI'], '#1f4a34', '#eef2e8', X - .28, y0 + 2.5, -175.9, -Math.PI / 2); block([X + .2, za], [X + .2, zb], .3); block([E - .2, za], [E - .2, zb], .3); }
   // the yellow and red chevron, the white arrow board of the kiosk, the tall notice board on the lawn
   cyl(.03, .03, .7, 711.4, 0, -185.2, '#8d9094'); box(.05, .62, .48, 711.4, .95, -185.2, '#d8e020'); for (const s of [-1, 1]) G.push(paint(new T.BoxGeometry(.02, .36, .12).rotateX(s * .7), '#c02c20').translate(711.37, at(711.4, -185.2, .95 + s * .12), -185.2));
-  for (const z of [-177.05, -175.75]) cyl(.04, .04, 1.75, 714.4, 0, z, '#3a2a20'); box(.04, .6, 1.25, 714.4, 1.45, -176.4, '#e8e6dc'); sign(1.2, .55, ['JANCSI BÜFÉ', '◀ Római Teraszok'], '#e8e6dc', '#8a2a22', 714.36, at(714.4, -176.4, 1.45), -176.4, -Math.PI / 2); block([714.4, -177], [714.4, -175.8], .2);
+  
   for (const x of [706.15, 707.05]) cyl(.05, .05, 2.35, x, 0, -185.8, '#3a2a20'); box(.95, 1.25, .08, 706.6, 1.6, -185.8, '#4a3428'); box(.8, 1.05, .1, 706.6, 1.6, -185.8, '#cfc8b4'); block([706.15, -185.8], [707.05, -185.8], .2);
   // the white wall below the turquoise villa with its row of clipped shrubs, the shrub beds round the flagpole, closed parasols before the blocks
   { const x = 691, z0 = -188, z1 = -164; for (let z = z0; z < z1; z += 2) { box(.3, 1.45, 2.02, x, .72, z + 1, '#d9d7ce'); box(.38, .1, 2.02, x, 1.5, z + 1, '#b9b6ac'); } solid([x, z0], [x, z1], .3);
     for (let z = z0 + 1; z < z1; z += 1.6) { cyl(.05, .05, .5, x + .6, 0, z, '#4a3a28', 5); leaves(x + .6, z, .85, .36, .4, ['#4a3a2a', '#5a4632', '#3e3224'], 90, .07); addObstacle(x + .6, z, .35, 'wall'); } }
-  for (let k = 0; k < 12; k++) { const x = 697.5 + k * .8, z = -157.2 + (k % 3 - 1) * .3; leaves(x, z, .22, .42, .22, ['#2c4028', '#3a4a2a', '#4a3a26'], 18, .13); addObstacle(x, z, .35, 'wall'); }
+  for (let k = 0; k < 12; k++) { const x = 697.5 + k * .8, z = -157.2 + (k % 3 - 1) * .3; leaves(x, z, .22, .42, .22, ['#2c4028', '#3a4a2a', '#4a3a26'], 80, .06); addObstacle(x, z, .35, 'wall'); }
   for (const [x, z] of [[692, -146], [690, -148.5], [689, -151], [688.5, -153.5]]) { cyl(.04, .04, 2.9, x, 0, z, '#8d8f88', 6); cyl(.26, .08, 1.5, x, 1.2, z, '#dcd9ce', 9); addObstacle(x, z, .15, 'wall'); }
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
 }

@@ -725,8 +725,8 @@
 "id": "pole-103",
 "x": 715.03,
 "z": -190.92,
-"result": "built",
-"note": "1.3 m from the thing built"
+"result": "rejected",
+"note": "no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground"
 },
 {
 "id": "box-104",
@@ -1159,8 +1159,8 @@
 "id": "pole-165",
 "x": 717.79,
 "z": -148.42,
-"result": "built",
-"note": "1.4 m from the thing built"
+"result": "rejected",
+"note": "stem of a shrub or tree of the thicket"
 },
 {
 "id": "pole-166",
@@ -1259,6 +1259,623 @@
 "z": -135.92,
 "result": "rejected",
 "note": "stem of a shrub or tree of the thicket"
+}
+],
+"lines": [
+{
+"n": 0,
+"what": "white kiosk front",
+"x": 719.8,
+"z": -225.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 1,
+"what": "kiosk river end window and pipe",
+"x": 724.9,
+"z": -225.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 2,
+"what": "parasol post",
+"x": 722.6,
+"z": -220.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 3,
+"what": "powerade stand and hoops",
+"x": 722.6,
+"z": -219.9,
+"result": "not on its own two crops; seen on the pictures of lines 2 and 7"
+},
+{
+"n": 4,
+"what": "dark two-gable house",
+"x": 716.0,
+"z": -211.0,
+"result": "one picture, the other looks past it; second view: lines 5, 6"
+},
+{
+"n": 5,
+"what": "orange fence blue boards",
+"x": 719.8,
+"z": -210.0,
+"result": "one picture; the other panorama is turned wrong"
+},
+{
+"n": 6,
+"what": "green chairs",
+"x": 719.0,
+"z": -210.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 7,
+"what": "juniper",
+"x": 721.6,
+"z": -213.5,
+"result": "one picture; the other panorama is turned wrong"
+},
+{
+"n": 8,
+"what": "white mast",
+"x": 719.6,
+"z": -214.2,
+"result": "one picture and the 724.8,-212 az 270 sheet"
+},
+{
+"n": 9,
+"what": "west orange fence",
+"x": 708.0,
+"z": -196.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 10,
+"what": "black lanterns",
+"x": 712.1,
+"z": -195.2,
+"result": "one picture"
+},
+{
+"n": 11,
+"what": "hedge balls",
+"x": 717.0,
+"z": -192.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 12,
+"what": "river railing north",
+"x": 732.8,
+"z": -226.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 13,
+"what": "river railing south",
+"x": 730.4,
+"z": -210.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 14,
+"what": "troughs and planters",
+"x": 731.0,
+"z": -214.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 15,
+"what": "deck X fence",
+"x": 721.0,
+"z": -199.0,
+"result": "one picture and the 714.5,-195 az 90 sheet; the other is hidden by brush"
+},
+{
+"n": 16,
+"what": "deck white posts",
+"x": 722.0,
+"z": -196.0,
+"result": "one picture and the 714.5,-195 az 90 sheet; the other is hidden by brush"
+},
+{
+"n": 17,
+"what": "deck tables",
+"x": 724.0,
+"z": -196.0,
+"result": "one picture and the 714.5,-195 az 90 sheet; the other is hidden by brush"
+},
+{
+"n": 18,
+"what": "camera mast",
+"x": 717.2,
+"z": -194.3,
+"result": "one picture; the other is hidden by leaves"
+},
+{
+"n": 19,
+"what": "wooden pole",
+"x": 713.6,
+"z": -189.1,
+"result": "one picture; the other is hidden by leaves"
+},
+{
+"n": 20,
+"what": "pole with cabinet",
+"x": 714.7,
+"z": -148.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 21,
+"what": "stone marker",
+"x": 713.0,
+"z": -147.3,
+"result": "confirmed on both pictures"
+},
+{
+"n": 22,
+"what": "herringbone kiosk",
+"x": 714.0,
+"z": -180.5,
+"result": "one picture and lines 24, 25"
+},
+{
+"n": 23,
+"what": "kiosk porch and sign",
+"x": 713.0,
+"z": -176.0,
+"result": "one picture"
+},
+{
+"n": 24,
+"what": "chevron sign",
+"x": 711.4,
+"z": -185.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 25,
+"what": "arrow board",
+"x": 714.4,
+"z": -176.4,
+"result": "REMOVED: the lettered board on the pictures is the one at 706.6,-185.8; none stands at the kiosk porch"
+},
+{
+"n": 26,
+"what": "notice board",
+"x": 706.6,
+"z": -185.8,
+"result": "one picture"
+},
+{
+"n": 27,
+"what": "white wall and shrubs",
+"x": 691.0,
+"z": -176.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 28,
+"what": "shrub bed strip",
+"x": 701.5,
+"z": -157.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 29,
+"what": "closed parasols at blocks",
+"x": 690.0,
+"z": -149.5,
+"result": "confirmed on both pictures"
+},
+{
+"n": 30,
+"what": "refuse containers grey",
+"x": 712.9,
+"z": -227.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 31,
+"what": "refuse containers green",
+"x": 710.2,
+"z": -215.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 32,
+"what": "portable toilets",
+"x": 692.4,
+"z": -203.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 33,
+"what": "post bin A",
+"x": 700.6,
+"z": -201.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 34,
+"what": "post bin B",
+"x": 704.0,
+"z": -200.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 35,
+"what": "post bin C",
+"x": 699.5,
+"z": -193.8,
+"result": "confirmed on both pictures"
+},
+{
+"n": 36,
+"what": "grey street pole",
+"x": 695.4,
+"z": -195.5,
+"result": "confirmed on both pictures"
+},
+{
+"n": 37,
+"what": "coffee parasols",
+"x": 708.9,
+"z": -201.5,
+"result": "confirmed on both pictures"
+},
+{
+"n": 38,
+"what": "coffee porch sign",
+"x": 710.7,
+"z": -201.1,
+"result": "confirmed on both pictures"
+},
+{
+"n": 39,
+"what": "flagpoles",
+"x": 703.0,
+"z": -155.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 40,
+"what": "villa verandas",
+"x": 689.0,
+"z": -177.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 41,
+"what": "clipped round shrub",
+"x": 699.6,
+"z": -152.1,
+"result": "confirmed on both pictures"
+},
+{
+"n": 42,
+"what": "dry twig heap",
+"x": 705.2,
+"z": -146.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 43,
+"what": "yellow paving square",
+"x": 704.7,
+"z": -150.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 44,
+"what": "sand court",
+"x": 690.0,
+"z": -132.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 45,
+"what": "thing fp (one photo)",
+"x": 712.0,
+"z": -169.9,
+"result": "one picture; weak"
+},
+{
+"n": 46,
+"what": "thing u (one photo)",
+"x": 714.0,
+"z": -190.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 47,
+"what": "thing fp (one photo)",
+"x": 712.6,
+"z": -171.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 48,
+"what": "thing t (one photo)",
+"x": 717.0,
+"z": -189.4,
+"result": "confirmed on both pictures"
+},
+{
+"n": 49,
+"what": "thing fp (one photo)",
+"x": 720.8,
+"z": -197.3,
+"result": "confirmed on both pictures"
+},
+{
+"n": 50,
+"what": "thing u (crossed)",
+"x": 716.4,
+"z": -148.6,
+"result": "weak: the pole stands about 10 degrees off the mark"
+},
+{
+"n": 51,
+"what": "thing b (one photo)",
+"x": 715.3,
+"z": -143.8,
+"result": "not on its two crops; the bench is on the 708.7,-148 az 90 sheet"
+},
+{
+"n": 52,
+"what": "thing bs (one photo)",
+"x": 699.7,
+"z": -152.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 53,
+"what": "thing bs (one photo)",
+"x": 714.6,
+"z": -139.9,
+"result": "confirmed on both pictures"
+},
+{
+"n": 54,
+"what": "thing t (one photo)",
+"x": 738.1,
+"z": -224.9,
+"result": "confirmed on both pictures"
+},
+{
+"n": 55,
+"what": "thing u (crossed)",
+"x": 698.2,
+"z": -141.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 56,
+"what": "thing t (none)",
+"x": 694.8,
+"z": -179.3,
+"result": "confirmed on both pictures"
+},
+{
+"n": 57,
+"what": "thing t (none)",
+"x": 692.4,
+"z": -172.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 58,
+"what": "thing bs (none)",
+"x": 729.6,
+"z": -142.9,
+"result": "confirmed on both pictures"
+},
+{
+"n": 59,
+"what": "thing bs (none)",
+"x": 726.2,
+"z": -139.4,
+"result": "confirmed on both pictures"
+},
+{
+"n": 60,
+"what": "thing t (crossed)",
+"x": 735.4,
+"z": -225.4,
+"result": "confirmed on both pictures"
+},
+{
+"n": 61,
+"what": "thing t (crossed)",
+"x": 736.0,
+"z": -211.2,
+"result": "confirmed on both pictures"
+},
+{
+"n": 62,
+"what": "thing t (crossed)",
+"x": 733.9,
+"z": -207.4,
+"result": "one picture"
+},
+{
+"n": 63,
+"what": "thing t (crossed)",
+"x": 718.8,
+"z": -154.1,
+"result": "confirmed on both pictures"
+},
+{
+"n": 64,
+"what": "thing l (crossed)",
+"x": 730.6,
+"z": -228.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 65,
+"what": "thing l (crossed)",
+"x": 732.5,
+"z": -226.9,
+"result": "confirmed on both pictures"
+},
+{
+"n": 66,
+"what": "thing l (crossed)",
+"x": 733.6,
+"z": -224.9,
+"result": "confirmed on both pictures"
+},
+{
+"n": 67,
+"what": "thing l (crossed)",
+"x": 734.4,
+"z": -223.0,
+"result": "confirmed on both pictures"
+},
+{
+"n": 68,
+"what": "thing l (crossed)",
+"x": 734.4,
+"z": -219.3,
+"result": "weak: the trunk stands beside the mark on one picture, under it on the other"
+},
+{
+"n": 69,
+"what": "thing l (crossed)",
+"x": 730.4,
+"z": -210.7,
+"result": "confirmed on both pictures"
+},
+{
+"n": 70,
+"what": "thing u (crossed)",
+"x": 725.3,
+"z": -208.9,
+"result": "confirmed on both pictures"
+},
+{
+"n": 71,
+"what": "thing k (crossed)",
+"x": 732.8,
+"z": -229.6,
+"result": "confirmed on both pictures"
+},
+{
+"n": 72,
+"what": "thing tc (crossed)",
+"x": 679.6,
+"z": -136.4,
+"result": "confirmed on both pictures"
+}
+],
+"removed": [
+{
+"kind": "um",
+"x": 704.9,
+"z": -211.3,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "t",
+"x": 732.0,
+"z": -208.9,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "fp",
+"x": 733.5,
+"z": -191.8,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "l",
+"x": 708.9,
+"z": -195.3,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "u",
+"x": 714.0,
+"z": -190.2,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "u",
+"x": 716.4,
+"z": -148.6,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "bs",
+"x": 699.7,
+"z": -152.0,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "fp",
+"x": 694.7,
+"z": -163.7,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "fp",
+"x": 697.3,
+"z": -163.4,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "fp",
+"x": 699.9,
+"z": -163.3,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "fp",
+"x": 702.1,
+"z": -163.2,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "t",
+"x": 714.0,
+"z": -161.1,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "fp",
+"x": 697.2,
+"z": -150.8,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "fp",
+"x": 699.2,
+"z": -149.9,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "n",
+"x": 726.2,
+"z": -148.8,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "t",
+"x": 694.5,
+"z": -143.1,
+"result": "removed: not there on its crop, or the same thing already built by hand"
+},
+{
+"kind": "bs",
+"x": 694.8,
+"z": -134.3,
+"result": "removed: not there on its crop, or the same thing already built by hand"
 }
 ]
 }
