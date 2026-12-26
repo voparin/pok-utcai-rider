@@ -4,6 +4,8 @@
 // p: other flat shapes [edge, [[s, y], ...], colour]; sign: [edge, s centre, y bottom, width, height, lines, ground, letters]. What is not listed here was not read and is not built.
 const SH = '#dedcd4', WHITE = '#dad8d1', DOOR = '#4b2f22';
 const shutters = (e, list, y0 = 1.05, y1 = 2.75) => list.flatMap(([a, b]) => [[e, a - .06, b + .06, y0 - .08, y1 + .1, '#c9c6bc'], [e, a, b, y0, y1, SH]]);
+// an arched door as a flat shape: straight to the spring of the arch, a half circle above
+const arch = (e, a, b, y, colour) => { const r = (b - a) / 2, m = (a + b) / 2; return [e, [[a, 0], ...Array.from({ length: 9 }, (_, k) => [m - r * Math.cos(Math.PI * k / 8), y - r + r * Math.sin(Math.PI * k / 8)]), [b, 0]], colour]; };
 export const HOUSES = [
   // behind the bank, west of the walk (A6): map outlines that a photo shows from the walk; height and colour read off it to about 1 m, windows not read
   { id: 333248207, h: 12.5, roof: 'flat', wall: '#9a5640', rc: '#6a5a50' },                  // the brick block, four floors by the map (seen from 766,-608)
@@ -17,9 +19,9 @@ export const HOUSES = [
   { id: 340892429, move: { 5: [756.8, -561.5], 6: [754, -561.5], 7: [752, -561.5], 8: [750, -561.5], 9: [748, -561.5], 10: [746.4, -561.5] }, /* the open terrace at the south-east corner (top view, photo 754,-546): the map outline covers it */ h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
     d: [// the kiosk wall north of the stair (photos from 763,-566 and 763,-579): stone base, arched timber doors, LANGOS and GIPSY KITCHEN hatches
       [0, 0, 3.6, 0, 1, '#b0946c'], [0, 3.6, 7.1, 0, 1, '#d9b96a'], [0, .6, 3.3, 1.1, 2.4, '#59585a'], [0, 3.9, 6.7, 1.1, 2.4, '#6a6a6c'],
-      ...[[2, 1.7, 3.5], [4, 2.2, 3.5], [4, 4, 5.5]].flatMap(([e, a, b]) => [[e, a, b, 0, 2.2, '#3e241c'], [e, a + .15, b - .15, 2.2, 2.42, '#3e241c'], [e, a + .4, b - .4, 2.42, 2.55, '#3e241c'], [e, a + .15, (a + b) / 2 - .05, .2, 2.1, '#59483f'], [e, (a + b) / 2 + .05, b - .15, .2, 2.1, '#59483f']]),
-      [4, .4, 1.5, .4, 2.5, '#f0ede6'], [4, .5, 1.4, 1.9, 2.4, '#b03028'], [2, .15, 1.4, 0, 2.6, '#b0946c'],
+            [4, .4, 1.5, .4, 2.5, '#f0ede6'], [4, .5, 1.4, 1.9, 2.4, '#b03028'], [2, .15, 1.4, 0, 2.6, '#b0946c'],
       [10, 0, 8, 2.7, 3.05, '#b03028'], [11, 0, 9.1, 2.8, 3.1, WHITE], ...shutters(10, [[1, 3.4], [4, 6.4]], 1.1, 2.4), ...shutters(5, [[.4, 2.4]], 1.1, 2.4), ...shutters(6, [[.2, 1.8]], 1.1, 2.4), ...shutters(7, [[.2, 1.8]], 1.1, 2.4)],
+    pf: [[2, 1.8, 3.2], [4, 2.2, 3.5], [4, 4, 5.5]].flatMap(([e, a, b]) => [arch(e, a, b, 2.55, '#3e241c'), arch(e, a + .15, (a + b) / 2 - .05, 2.35, '#59483f'), arch(e, (a + b) / 2 + .05, b - .15, 2.35, '#59483f')]),
     sign: [[0, 1.9, 2.45, 2.6, .5, ['LÁNGOS'], '#f2f0ea', '#b8261f'], [0, 5.3, 2.45, 2.9, .45, ['GIPSY KITCHEN'], '#1c1c1e', '#e05a2a'], [11, 4.4, 2.75, 3.2, .55, ['Római Gelato'], '#ecebe6', '#2f3b36']] },
   { id: 340892437, move: { 0: [766.6, -571.5], 1: [765.6, -563.4] }, /* its front stands 2 m east of the map outline: feet of the steps and posts on the photo from 763,-566 */ floor: [764.6, -567], h: 2.8, roof: 'open', // its deck stands level with the walk, on stilts over the bank
     wall: '#6a4426', rc: '#8a7a5c' }, // YU grill: timber, reed roof (photo 762,-563)

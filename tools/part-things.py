@@ -85,6 +85,10 @@ for e in sorted(pts, key=lambda e: e['d']):
     out.append(e)
 out += fixed
 lines += json.load(open(ROOT + '/tools/part-fences.json'))
+# pale white-poplar trunks leaning towards the walk (photos from 764,-589 towards north and from 765,-598): place, lean towards the east in degrees
+for x, z, lean in ((761.2, -599.2, 22), (758.3, -601.4, 17), (752.8, -601.3, 12), (757.3, -596.2, 14)):
+    for e in out:
+        if e['k'] == 't' and math.hypot(e['x'] - x, e['z'] - z) < .6: e.update(white=1, lean=lean)
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
 import collections
 c = collections.Counter(e['k'] for e in out); print(len(pts), 'marks ->', len(out), 'things', dict(c), '| lines', len(lines), round(sum(math.dist(a, b) for l in lines for a, b in zip(l['p'], l['p'][1:]))), 'm')

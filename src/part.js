@@ -104,14 +104,17 @@ function hekk(scene) {
   G.push(paint(new T.ConeGeometry(.55, 1.5, 8), red).rotateZ(1.2).translate(757.5, h0 + .45, -563.9));
   for (let z = -563; z >= -567; z -= .6) addObstacle(757.7, z, .55, 'wall');
   // the roof terrace: thin railing and red chairs (seen from 764,-589 and 763,-579)
+  // the pillar of squared natural stone between the arched doors, under the stair's landing (photo 762,-563 towards north-north-west)
+  for (let k = 0; k < 8; k++) { const y = y0 + k * .38, w = .82 - (k % 2) * .03, tone = ['#b79c72', '#a98f68', '#c2ab84', '#ad9772']; G.push(post(758.8, y, y + .365, -567.95 + (k % 2 ? .2 : -.2), w * .5, tone[k % 4]).translate(0, 0, 0), post(758.8, y, y + .365, -567.95 + (k % 2 ? -.2 : .2), w * .5, tone[(k + 2) % 4])); }
   const roof = y0 + 3.07, rim = [[756.7, -561.6], [756.6, -567.5], [758.6, -567.6], [758.8, -571.1], [757, -571.4], [757.4, -578.2], [750.4, -579.9]];
   for (let i = 1; i < rim.length; i++) { const a = rim[i - 1], b = rim[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); G.push(beam(a, b, roof + .95, .05, .05, iron), beam(a, b, roof + .5, .03, .03, iron)); for (let s = 0; s < L; s += .9) G.push(post(a[0] + (b[0] - a[0]) * s / L, roof, roof + .97, a[1] + (b[1] - a[1]) * s / L, .035, iron)); }
   for (const [x, z] of [[755.6, -564.5], [755.4, -566.2], [756.2, -573], [755.3, -574.4], [756.4, -575.8], [755.8, -577.3]]) { G.push(post(x, roof + .42, roof + .5, z, .45, '#b0231c'), post(x - .2, roof + .45, roof + 1, z, .07, '#b0231c')); for (const [dx, dz] of [[-.18, -.18], [.18, -.18], [-.18, .18], [.18, .18]]) G.push(post(x + dx, roof, roof + .45, z + dz, .04, '#8d1c16')); }
   // YU grill: the closed kiosk in the north half, a counter rail with two round boards and white flower boxes round the open half (photos from 763,-566 and 761,-558)
   const q = height(764.6, -567), wood = '#7a4a24';
   G.push(paint(new T.BoxGeometry(4.4, 2.65, 4.4), '#5e3c22').translate(768.6, q + 1.1, -569.2), paint(new T.BoxGeometry(.04, 1.35, 4.1), '#d9d9d4').translate(766.4, q + 1.72, -569.2));
-  G.push(shape([[766.3, q + .3, -567], [765.5, q + .3, -563.5], [772.5, q + .3, -562.4], [773.3, q + .3, -567]], '#8a6a48'), beam([765.3, -566.8], [764.9, -563.6], q - .02, .17, .45, '#7d5f40'));
+  G.push(shape([[766.3, q + .42, -567], [765.5, q + .42, -563.5], [772.5, q + .42, -562.4], [773.3, q + .42, -567]], '#8a6a48'), beam([765.3, -566.8], [764.9, -563.6], q - .02, .17, .45, '#7d5f40'));
   for (const [a, b] of [[[765.8, -566.9], [765.5, -563.5]], [[765.5, -563.5], [772.5, -562.3]], [[772.5, -562.3], [773.4, -569]]]) { G.push(beam(a, b, q + 1, .12, .14, wood), beam(a, b, q + .55, .1, .06, wood)); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = 1; s < L; s += 2.4) G.push(post(a[0] + (b[0] - a[0]) * s / L, q + 1.12, q + 1.34, a[1] + (b[1] - a[1]) * s / L, .3, '#e8e8e2')); }
+  for (const [dx, h] of [[0, .28], [-.32, .14]]) G.push(beam([765.55 + dx, -566.7], [765.25 + dx, -563.8], q, h, .34, '#8a6a48'));   // two steps up to the deck
   for (let z = -571; z <= -567.2; z += .7) for (let x = 766.5; x <= 770.9; x += .7) addObstacle(x, z, .5, 'wall');
   // the concrete landing over the water: deck, railings, open in the middle of the far end (photos from 761,-558 and 756,-551)
   const D = [[764.2, -562], [769.6, -562.6], [780.6, -558.6], [780, -552.6], [767.8, -551.7], [764.2, -551.6]], top = height(763.8, -557) + .04;
@@ -119,16 +122,20 @@ function hekk(scene) {
   for (let i = 0; i < D.length; i++) { const a = D[i], b = D[(i + 1) % D.length]; G.push(beam(a, b, top - .35, .34, .2, '#8f8a80')); }
   for (const [a, b] of [[[769.6, -562.6], [780.6, -558.6]], [[780.6, -558.6], [780.4, -556.5]], [[780.1, -554.6], [780, -552.6]], [[780, -552.6], [767.8, -551.7]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 1.6)); G.push(beam(a, b, top + .95, .07, .07, '#4a4d50'), beam(a, b, top + .5, .05, .05, '#4a4d50')); for (let i = 0; i <= n; i++) G.push(post(a[0] + (b[0] - a[0]) * i / n, top, top + 1, a[1] + (b[1] - a[1]) * i / n, .07, '#4a4d50')); }
   for (const p of [[773, -561], [778, -559], [778, -553]]) G.push(post(p[0], WATER - 1, top - .2, p[1], .35, '#8f8a80'));
-  { const at = (x, z) => [x, height(x, z) + .035, z]; G.push(shape([at(754.3, -536), at(757.6, -534.6), at(757.4, -530), at(752.8, -530)], '#b9a684'), shape([at(757.6, -534.6), at(761, -534), at(761, -530), at(757.4, -530)], '#b9a684')); }
+  { const at = (x, z) => [x, height(x, z) + .035, z], S = [[754.3, 761, -536, -534], [752.8, 759.6, -530, -530], [751.4, 758.5, -524.4, -524], [750.6, 758.4, -520.6, -520], [750, 757.5, -515.4, -515.4]]; // the playground's sand, west and east edge at each row
+    for (let k = 1; k < S.length; k++) { const [a, b] = [S[k - 1], S[k]]; G.push(shape([at(a[0], a[2]), at(a[1], a[3]), at(b[1], b[3]), at(b[0], b[2])], '#b9a684')); } }
   // the railed way down to the water beside the landing, between it and the YU grill deck (photos from 763,-566)
   { const d0 = [764.6, -562.35], d1 = [768.8, -562.45], y1 = top - 1.3; for (const [dz, up] of [[0, .95], [.0, .5]]) { const L = Math.hypot(d1[0] - d0[0], 1.3); G.push(paint(new T.BoxGeometry(L, .06, .06), '#4a4d50').rotateZ(-Math.atan2(1.3, d1[0] - d0[0])).translate((d0[0] + d1[0]) / 2, (top + y1) / 2 + up, d0[1] + dz)); }
     for (let i = 0; i <= 3; i++) { const x = d0[0] + (d1[0] - d0[0]) * i / 3, y = top + (y1 - top) * i / 3; G.push(post(x, y, y + .98, d0[1], .06, '#4a4d50')); } }
   G.push(beam([765.8, -567.4], [765.5, -563.5], q + 2.28, .55, .12, '#8a7a5c')); // the reed fascia under the roof, over the front
+  for (const [a, b] of [[[765.8, -567.4], [765.5, -563.5]], [[765.5, -563.5], [772.5, -562.3]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (b[0] > 770) G.push(beam(a, b, q + 2.28, .55, .12, '#8a7a5c'));
+    for (let s = .05; s < L; s += .09) { const x = a[0] + (b[0] - a[0]) * s / L, z = a[1] + (b[1] - a[1]) * s / L, d = .07 + .16 * ((s * 7.31) % 1); G.push(post(x, q + 2.28 - d, q + 2.3, z, .035, (s * 11.7) % 1 < .5 ? '#9a8a68' : '#75664a')); } }   // its ragged reed edge
   // closed to the rider: nothing to stand on beyond the bank
   for (let t = 0; t <= 1.001; t += .04) addObstacle(764.6 + .2 * t, -562 + 10.4 * t, .35, 'wall');
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
   add(board(1.5, .62, [['YU grill', .5, 118]], '#4a2e1e', '#f2efe8'), 765.5, q + 2.55, -566.2, -1.66);
-  for (const x of [765.45]) for (const [z, turn] of [[-563.9, -1.7], [-565.2, -1.7]]) add(board(.75, .75, [['YU grill', .5, 130]], '#141416', '#f2efe8'), x, q + .62, z, turn);
+  add(board(.75, .75, [['YU grill', .5, 130]], '#141416', '#f2efe8'), 765.45, q + .72, -565.2, -1.7);   // one on the front rail
+  for (const x of [766.9, 768.7, 770.5]) add(board(.62, .62, [['YU grill', .5, 130]], '#141416', '#f2efe8'), x, q + .72, -563.5 + (x - 765.5) * .157 + .1, -.155);   // three along the rail towards the landing
 }
 function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
@@ -215,7 +222,7 @@ function things(scene) {
   const say = (M, w, h, y0, lines, bg, fg, z = .04, turn = 0) => { const R = new T.Matrix4().makeRotationY(turn); signs.push({ at: [[-w / 2, y0], [w / 2, y0], [w / 2, y0 + h], [-w / 2, y0 + h]].map(([X, Y]) => new T.Vector3(X, Y, z).applyMatrix4(R).applyMatrix4(M).toArray()), w, h, lines, bg, fg }); };
   for (const q of THINGS.things) {
     if (/^(t|p|v|c|bs)$/.test(q.k)) continue; // the plants are set by nature.js
-    const [x, z] = offWalk(q.x, q.z, { b: 1.1, pl: 1.35, k: 1.4, st: 2.4, h: 1.7, dm: 2, sw: 1.6, bt: 2.3, pb: .8, mh: 1, r: 1.3, i: .7, wk: 1.3, ps: 1, hb: 1.1, pi: .5, fs: 0, pg: 0, pp: 0, dr: 0, cf: .7 }[q.k] ?? .45), y = height(x, z), a = -q.face * Math.PI / 180 + Math.PI, M = new T.Matrix4().makeRotationY(a).setPosition(x, y, z); // local +z looks back at the camera
+    const [x, z] = offWalk(q.x, q.z, { b: 1.1, pl: 1.35, k: 1.4, st: 2.4, h: 1.7, dm: 2, sw: 1.6, bt: 2.3, pb: .8, mh: 1, r: 1.3, i: .7, wk: 1.3, ps: 1, hb: 1.1, pi: .5, fs: 0, pg: 0, pp: 0, dr: 0, cf: .7 }[q.k] ?? .45), y = x > 764.2 && x < 780 && z > -562.6 && z < -551.6 ? height(763.8, -557) + .04 /* on the landing's deck, not on the slope under it */ : height(x, z), a = -q.face * Math.PI / 180 + Math.PI, M = new T.Matrix4().makeRotationY(a).setPosition(x, y, z); // local +z looks back at the camera
     const add = (g, colour) => G.push(paint(g, colour).applyMatrix4(M)), box = (w, h, d, X, Y, Z, colour, tilt = 0) => add(new T.BoxGeometry(w, h, d).rotateZ(tilt).translate(X, Y, Z), colour), cyl = (r0, r1, h, X, Y, Z, colour, n = 8) => add(new T.CylinderGeometry(r1, r0, h, n).translate(X, Y + h / 2, Z), colour);
     let solid = 0;
     if (q.k[0] === 'S') { const b = BOARDS[q.k]; if (q.k.startsWith('Smuzli')) { cyl(.06, .06, 3.1, 0, 0, 0, '#e4e4e0'); addObstacle(x, z, .1, 'wall'); } if (!b) continue; const [y0, w, h, lines, bg, fg] = b, o = q.k === 'Smuzli' ? 1 : 0;
@@ -225,7 +232,7 @@ function things(scene) {
     switch (q.k) {
       case 'cf': box(.72, 1.95, .66, 0, .98, 0, '#c3211b'); box(.55, .8, .02, 0, .65, .34, '#3a2224'); say(M, .66, .34, 1.45, ['Coca-Cola'], '#c3211b', '#ffffff', .345); solid = .45; break;
       case 'wk': box(1.7, 2.1, 1.3, 0, 1.05, 0, '#e8e8e4'); box(1.85, .14, 1.45, 0, 2.17, 0, '#d2d2cc'); say(M, 1.4, .75, .35, ['BELGA', 'GOFRI'], '#2a62b8', '#f6d23a', .66); solid = .9; break;
-      case 'pi': box(.55, 1.2, .55, 0, .6, 0, '#a7a294'); box(.42, 1.15, .32, 0, 1.78, 0, '#8b8e8c'); say(M, .5, .9, .15, ['HEKK', 'MESTER'], '#f2f0ea', '#b8261f', .29); solid = .35; break;
+      case 'pi': box(.55, 1.2, .55, 0, .6, 0, '#a7a294'); box(.42, 1.15, .32, 0, 1.78, 0, '#8b8e8c'); box(.44, .18, .34, 0, 1.29, 0, '#1c1e1c'); say(M, .5, .9, .15, ['HEKK', 'MESTER'], '#f2f0ea', '#b8261f', .29); solid = .35; break;
       case 'cm': cyl(.06, .06, 4.2, 0, 0, 0, '#b9bcbe'); box(.34, .42, .2, 0, 3.0, .1, '#dcddda'); cyl(.09, .09, .22, 0, 4.15, 0, '#e6e6e2'); box(.55, .03, .75, .25, 4.3, -.1, '#2a3344', -.5); say(M, .42, .55, 1.95, ['KAMERÁVAL', 'MEGFIGYELT', 'TERÜLET'], '#f4f4f0', '#1c1c1c', .08); solid = .15; break;
       case 'nb': cyl(.2, .26, .75, 0, 0, 0, '#17181a'); cyl(.28, .28, .07, 0, .75, 0, '#222326'); solid = .28; break;
       case 'ab': for (const X of [-.55, .55]) cyl(.04, .04, 2.1, X, 0, 0, '#3b2418', 5); box(1.2, 1.0, .08, 0, 1.55, 0, '#3b2418'); box(1.04, .84, .02, 0, 1.55, .05, '#c99a4a'); solid = .55; break;
@@ -257,7 +264,8 @@ function things(scene) {
       case 'pk': box(.95, .5, .5, 0, .25, 0, '#7b4527'); solid = .45; break;
       case 'fp': cyl(.05, .035, 7, 0, 0, 0, '#dfe0dc', 6); solid = .1; break;
       case 'h': { const P = []; for (let i = 0; i <= 48; i++) { const t = i / 48 * Math.PI * 2; P.push(new T.Vector3(1.55 * Math.sin(t) ** 3, 1.35 + (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * .09, 0)); } add(new T.TubeGeometry(new T.CatmullRomCurve3(P, true), 90, .14, 6, true), '#4d2b22'); solid = .4; break; }
-      case 'g': cyl(.32, .36, .06, 0, 0, 0, '#999892'); cyl(.03, .03, .8, 0, 0, 0, '#c8c8c4'); cyl(.02, .2, .75, 0, .75, 0, '#e0813f'); for (let i = 0; i < 4; i++) cyl(.21 - i * .045, .17 - i * .045, .17, 0, 1.5 + i * .16, 0, i % 2 ? '#3a2a24' : '#f1efe8'); solid = .35; break;
+      case 'g': { cyl(.3, .34, .08, 0, 0, 0, '#999892'); cyl(.03, .03, .5, 0, .08, 0, '#c8c8c4'); cyl(.03, .3, .95, 0, .5, 0, '#d98a4a', 12); // about 2.5 m (measured on two photos from 8.8 m)
+        for (let i = 0; i < 9; i++) cyl(.33 - i * .033, .25 - i * .029, .125, 0, 1.45 + i * .118, 0, i % 2 ? '#2e2624' : '#f1efe8', 12); solid = .35; break; }
       case 'dm': { const g = new T.EdgesGeometry(new T.IcosahedronGeometry(1.8, 1)).attributes.position, v = i => new T.Vector3().fromBufferAttribute(g, i); for (let i = 0; i < g.count; i += 2) { const p = v(i), r = v(i + 1); if (p.y < -.3 || r.y < -.3) continue; const d = r.clone().sub(p); add(new T.CylinderGeometry(.018, .018, d.length(), 4).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize())).translate((p.x + r.x) / 2, (p.y + r.y) / 2 + .55, (p.z + r.z) / 2), '#e9ecec'); } solid = 1.7; break; }
       case 'sw': for (const X of [-1.3, 1.3]) for (const s of [-1, 1]) add(new T.BoxGeometry(.1, 2.6, .1).rotateX(s * .3).translate(X, 1.22, s * .38), '#a83a2c'); box(2.9, .12, .12, 0, 2.45, 0, '#a83a2c'); for (const X of [-.5, .5]) box(.45, .05, .2, X, .55, 0, '#333'); solid = 1.3; break;
       case 'r': for (let i = -2; i < 3; i++) { for (const Z of [-.35, .35]) cyl(.03, .03, .7, i * .5, 0, Z, '#9a9ea0', 5); box(.05, .05, .75, i * .5, .7, 0, '#9a9ea0'); } solid = .8; break;
@@ -279,6 +287,7 @@ function things(scene) {
       if (sl.rails) for (const v of [-.6, .6]) G.push(shape([Q(k, v - .05, .13), Q(k + 1, v - .05, .13), Q(k + 1, v + .05, .13), Q(k, v + .05, .13)], '#5a504a')); } }
   // fences and walls along the marked lines: [height, post spacing, post size, post colour, rails [y, h], rail colour, bars spacing]
   const F = { S: [.95, 1.3, .55, '#8f877a', [[0, .5]], '#9a9284'], F: [1.7, 2.8, .45, '#9c9180', [[0, .5], [1.45, .05], [.6, .05]], '#1d211f', .14], P: [1.1, 1.8, .1, '#5a3a26', [[.3, .08], [.8, .08]], '#5a3a26', .13], R: [1.05, 1.6, .07, '#20201f', [[.98, .05], [.12, .04]], '#20201f', .13], X: [1.0, 1.4, .13, '#5a3524', [[.85, .1], [.2, .1], [.5, .08]], '#5a3524'],
+    Qb: [1.0, 1.2, .08, '#2f5f9c', [[.25, .07], [.72, .07]], '#2f5f9c', .14, .08], Qn: [1.0, 1.2, .08, '#9a7a66', [[.25, .07], [.72, .07]], '#9a7a66', .14, .08], // blue and weathered pickets
     Qr: [1.0, 1.2, .08, '#9c3d2c', [[.25, .07], [.72, .07]], '#9c3d2c', .14, .08], Qg: [1.0, 1.2, .08, '#3d7a42', [[.25, .07], [.72, .07]], '#3d7a42', .14, .08], Qy: [1.0, 1.2, .08, '#d9bc3e', [[.25, .07], [.72, .07]], '#d9bc3e', .14, .08],
     O: [1.2, 1.6, .2, '#d8875c', [[.95, .13], [.25, .13]], '#d8875c'], W: [1.75, 3, .3, '#c57f5f', [[0, 1.7]], '#c98566'], G: [1.6, 3, .12, '#27553f', [[1.5, .08], [0, .55]], '#27553f', .15], K: [2.6, 3, .12, '#2a2420', [[0, 2.6]], '#332a24'], B: [1.4, 2.6, .07, '#4c4a46', [[1.3, .015], [.9, .015], [.5, .015], [.15, .015]], '#6b6a66'], M: [1.8, 2.2, .07, '#e2e3df', [[1.72, .04], [1, .02], [.15, .04]], '#e2e3df', .2], H: [0, 0] };
   // (the map's fences only where no marked line runs beside them)
