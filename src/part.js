@@ -1,6 +1,7 @@
+import { uLitter } from './season.js';
 // The Romai part: the Danube bank from the railway bridge to Rozgonyi Piroska utca (docs/naplo.md 61). The land, the roads and what may be entered are in src/part.json (tools/build-part.mjs).
 import * as T from 'three';
-import { drawn } from './ground.js';
+import { drawn, uSea, LEAVES } from './ground.js';
 import PART from './part.json';
 import THINGS from './part-things.json';
 import { height, standalone, WATER, PART_LEVEL, shoreDist, STREAM, streamZ, BED, BED_HALF, BANK_SLOPE } from './terrain.js';
@@ -28,6 +29,14 @@ function grain(base, spots, n, seed, big = 2) {
   const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
 }
 const over = (map, o = {}) => new T.MeshStandardMaterial({ map, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: T.DoubleSide, ...o });
+// fallen leaves on a surface of the strip, in autumn without snow: the ground's own leaves and leaf map (nature.js), `much` of their density
+function leafy(mat, much) {
+  mat.onBeforeCompile = s => { Object.assign(s.uniforms, { uSea, tL: uLitter, much: { value: much } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 wl;').replace('#include <begin_vertex>', '#include <begin_vertex>\nwl=(modelMatrix*vec4(transformed,1.)).xz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 wl; uniform vec4 uSea; uniform sampler2D tL; uniform float much;\n' + LEAVES).replace('#include <map_fragment>', `#include <map_fragment>
+if(uSea.w>0.&&uSnow.x<=0.){ float lit=texture2D(tL,(wl-vec2(-560.,-780.))/vec2(1440.,1210.)).r; float d=clamp((.12+lit*1.2)*much,0.,.95); vec4 lv=leaves(wl,d,smoothstep(10.,30.,length(vViewPosition))); diffuseColor.rgb=mix(diffuseColor.rgb,lv.rgb,lv.a); }`); };
+  mat.customProgramCacheKey = () => 'leafy'; return mat;
+}
 
 // grey concrete pavers in staggered courses; one tile is 1.6 m
 function pavers() {
@@ -37,7 +46,8 @@ function pavers() {
 }
 // the ways as measured, each in its own surface
 function ways(scene) {
-  const M = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), earth: over(grain('#76695a', ['#655849', '#857766', '#554a3e', '#94866f', '#8a6238', '#7a4f2e'], 2600, 31, 3)), blocks: over(pavers()), asphalt: over(grain('#6e6e6c', ['#5f5f5e', '#80807d', '#4f4f4f'], 1800, 41, 1)) };
+  const M0 = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), earth: over(grain('#76695a', ['#655849', '#857766', '#554a3e', '#94866f', '#8a6238', '#7a4f2e'], 2600, 31, 3)), blocks: over(pavers()), asphalt: over(grain('#6e6e6c', ['#5f5f5e', '#80807d', '#4f4f4f'], 1800, 41, 1)) };
+  const M = Object.fromEntries(Object.entries(M0).map(([k, m]) => [k, leafy(m, k === 'earth' ? .45 : .2)]));
   const kerb = new T.MeshStandardMaterial({ color: '#8f8c84', roughness: .95 });
   for (const w of PART.ways) { const zs = w.s.map(q => q[0]), L = lin(w.s.map(q => [q[1], q[0]])), R = lin(w.s.map(q => [q[2], q[0]]));
     ribbon(scene, zs[0], zs.at(-1), 1, Array.from({ length: 9 }, (_, i) => z => L(z) + (R(z) - L(z)) * i / 8) /* the way lies over the crest of the bank: a flat strip from edge to edge sank into it */, M[w.kind], w.side ? .03 : .035, w.kind === 'blocks' ? 1.6 : 2.5);
@@ -123,7 +133,7 @@ function hekk(scene) {
 function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
   const sand = over(grain('#b5a283', ['#a08d6e', '#c4b394', '#8c7a60', '#cfc1a4'], 2600, 11));
-  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) ribbon(scene, z0, z1, 1, [11.5, 9, 7, 5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3); // not across the stream's mouth
+  const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) ribbon(scene, z0, z1, 1, [11.5, 9, 7, 5, 3, 2, 1, -2, -5, -8].map(at), sand, .02, 3);
   // water: a level sheet with two drifting ripple fields; the far bank is out of reach of the map
   const u = { tm: wind, nz: { value: noise } };
   const water = new T.MeshStandardMaterial({ color: '#66747a', roughness: .14, metalness: .55, envMapIntensity: 1.1 }); water.defines = { NO_TERRAIN: '', NO_SNOW: '' };

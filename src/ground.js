@@ -15,19 +15,19 @@ export const GLSL_FIELDS = `uniform sampler2D fA,fB; vec4 fld(sampler2D t,vec2 w
 // How deep in tree shade every spot is: under the crowns the estate has bare, leaf-strewn earth instead of lawn
 let shadeT; function shadeMap() {
   if (shadeT) return shadeT;
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 860; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 860); g.globalCompositeOperation = 'lighter';
-  for (const [x, z, h, r] of TREES) { const R = h < 0 ? 1.5 : r * 1.35 + 1.4, q = g.createRadialGradient(x + 560, z + 470, 0, x + 560, z + 470, R); q.addColorStop(0, h < 0 ? '#500' : '#900'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(x + 560 - R, z + 470 - R, 2 * R, 2 * R); }
-  g.fillStyle = '#0f0'; for (const a of map.areas) if (a.grid) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); if (a.gut) { g.closePath(); g.strokeStyle = '#0f0'; g.lineWidth = 1.6; g.stroke(); } } // green: grass pavers
-  for (const a of map.areas) if (a.strips) { g.fillStyle = a.strips === 1 ? '#008' : '#00f'; g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); } // blue: concrete wheel tracks, half for walls facing east or west
-  g.globalCompositeOperation = 'multiply'; g.fillStyle = '#ff0'; for (const a of map.areas) if (a.walk) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 470); g.fill(); }
+  const c = document.createElement('canvas'); c.width = 1440; c.height = 1210; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1440, 1210); g.globalCompositeOperation = 'lighter';
+  for (const [x, z, h, r] of TREES) { const R = h < 0 ? 1.5 : r * 1.35 + 1.4, q = g.createRadialGradient(x + 560, z + 780, 0, x + 560, z + 780, R); q.addColorStop(0, h < 0 ? '#500' : '#900'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(x + 560 - R, z + 780 - R, 2 * R, 2 * R); }
+  g.fillStyle = '#0f0'; for (const a of map.areas) if (a.grid) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 780); g.fill(); if (a.gut) { g.closePath(); g.strokeStyle = '#0f0'; g.lineWidth = 1.6; g.stroke(); } } // green: grass pavers
+  for (const a of map.areas) if (a.strips) { g.fillStyle = a.strips === 1 ? '#008' : '#00f'; g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 780); g.fill(); } // blue: concrete wheel tracks, half for walls facing east or west
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = '#ff0'; for (const a of map.areas) if (a.walk) { g.beginPath(); for (let i = 0; i < a.p.length; i += 2) g.lineTo(a.p[i] + 560, a.p[i + 1] + 780); g.fill(); }
   const t = new T.CanvasTexture(c); t.flipY = false; t.colorSpace = T.NoColorSpace; return shadeT = t;
 }
 export const uSea = { value: new T.Vector4(1, 1, 1, 0) };   // tint of the grass, fallen leaves
-const LEAVES = `// fallen leaves: one lozenge to a cell of 11 cm, the share of filled cells follows the crown above; far off, their average colour
-vec3 leafC(float h){ return h<.35?vec3(.55,.33,.03):h<.65?vec3(.45,.16,.015):h<.82?vec3(.3,.05,.015):vec3(.22,.13,.035); }
+export const LEAVES = `// fallen leaves: one lozenge to a cell of 11 cm, the share of filled cells follows the crown above; far off, their average colour
+vec3 leafC(float h, float bank){ if(bank>.5) return h<.4?vec3(.2,.105,.035):h<.75?vec3(.29,.155,.042):h<.9?vec3(.13,.07,.028):vec3(.38,.23,.06); return h<.35?vec3(.55,.33,.03):h<.65?vec3(.45,.16,.015):h<.82?vec3(.3,.05,.015):vec3(.22,.13,.035); }
 vec4 leaves(vec2 p, float dens, float far){ float best=0.; vec3 c=vec3(0.);
- for(int k=0;k<2;k++){ vec2 q=(k==0?p:vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8)+3.7)/.11, i=floor(q); float h=fract(sin(dot(i,vec2(12.9898,78.233)))*43758.5453), g=fract(h*57.31); if(g>dens) continue; vec2 f=fract(q)-.5-(vec2(fract(h*13.7),fract(h*91.3))-.5)*.3; float a=h*6.283; f=mat2(cos(a),-sin(a),sin(a),cos(a))*f; float m=1.-smoothstep(.85,1.1,length(f*vec2(2.2,3.4))); if(m>best){ best=m; c=leafC(fract(h*7.77))*(.75+.5*g); } }
- return mix(vec4(c,best),vec4(.38,.19,.025,dens*.55),far); }`;
+ for(int k=0;k<2;k++){ vec2 q=(k==0?p:vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8)+3.7)/.11, i=floor(q); float h=fract(sin(dot(i,vec2(12.9898,78.233)))*43758.5453), g=fract(h*57.31); if(g>dens) continue; vec2 f=fract(q)-.5-(vec2(fract(h*13.7),fract(h*91.3))-.5)*.3; float a=h*6.283; f=mat2(cos(a),-sin(a),sin(a),cos(a))*f; float m=1.-smoothstep(.85,1.1,length(f*vec2(2.2,3.4))); if(m>best){ best=m; c=leafC(fract(h*7.77), step(512.,p.x))*(.75+.5*g); } }
+ return mix(vec4(c,best),vec4(p.x>512.?vec3(.2,.11,.035):vec3(.38,.19,.025),dens*.55),far); }`;
 // The height of the ground as it is drawn: the flat triangle of the mesh under (x, z). Between the vertices, metres apart, it can lie
 // well above or below height(), which buries or floats anything that has to sit exactly on the snow (the sled).
 let gridX, gridZ;
@@ -56,7 +56,7 @@ float wear=smoothstep(.9,.0,min(a.y,min(a.x,a.z)))*.55+smoothstep(.62,.8,n2.b)*.
 vec3 g1=texture2D(tG,wp/1.9).rgb, g2=texture2D(tG,rot(wp)/5.3).rgb; vec3 grass=mix(g1,g2,clamp(.25+.5*far+(n2.g-.5),0.,1.)); grass*=mix(vec3(.62,.7,.62),vec3(1.12,1.02,.9),n2.g*.6+n3.b*.5); grass=mix(grass,grass*vec3(1.75,1.25,.95),smoothstep(.3,.68,n3.b*.6+n2.g*.4)*.75);
 grass*=uSea.rgb;
 vec3 soil=texture2D(tS,wp/2.4).rgb*vec3(.72,.62,.75); vec3 col=mix(grass,soil,clamp(wear*(.25+n1.g*1.1),0.,.9));
-vec2 cu0=(wp-vec2(-560.,-470.))/vec2(1080.,860.); float cn=cu0.x<0.||cu0.y<0.||cu0.x>1.||cu0.y>1.?0.:texture2D(tC,cu0).r;
+vec2 cu0=(wp-vec2(-560.,-780.))/vec2(1440.,1210.); float cn=cu0.x<0.||cu0.y<0.||cu0.x>1.||cu0.y>1.?0.:texture2D(tC,cu0).r;
 float bare=smoothstep(.04,.34,cn*1.35+(n2.g-.5)*.4+(n1.r-.5)*.25)*step(.02,cn); vec3 litter=mix(soil*vec3(1.1,1.02,.9),vec3(.44,.29,.13),smoothstep(.46,.62,texture2D(nz,wp*1.7).g*.75+texture2D(nz,rot(wp)*.61).r*.25)*(.45+.55*n2.b)); col=mix(col,litter,bare*.92);
 float wd=IN(b.w); col=mix(col,mix(vec3(.10,.085,.045),vec3(.06,.085,.025),n2.g)*(.6+.8*n1.r),wd*.7);
 float fl=smoothstep(.6,.8,n2.g*.55+n3.b*.6)*(.35+.65*n1.r)*step(uSea.w,.05)*(1.-uSnow.x); col=mix(col,vec3(.62,.6,.54),fl*.32*(1.-wd));
@@ -81,7 +81,7 @@ float gut=smoothstep(-.75,-.05,rd)*smoothstep(.38,.62,n2.g*.6+n1.g*.45); as=mix(
 vec3 slab=vec3(.36,.335,.29)*ph*(.75+.45*n2.g)*(1.-.45*jt), fill=mix(vec3(.27,.25,.21)*ph,mix(soil,grass,smoothstep(.35,.6,n2.b)),max(hole,smoothstep(.5,.66,n1.g*.5+n2.b*.5))); as=mix(as,mix(slab,fill,smoothstep(.33-aa,.33+aa,t)),on); } }
 col=mix(col,as,rk); { vec2 ku=(wp-kA.xy)/kA.zw; if(ku.x>0.&&ku.y>0.&&ku.x<1.&&ku.y<1.){ vec4 kt=texture2D(tK,ku); col=mix(col,kt.rgb*(.8+.4*n1.r),kt.a); } } gR=mix(gR,.82,rk); gK=max(max(pk,rk),max(dk,IN(b.y)));
 float lit=cu0.x<0.||cu0.y<0.||cu0.x>1.||cu0.y>1.?0.:texture2D(tL,cu0).r;
-if(uSea.w>0.&&lit>.02){ float dens=clamp(lit*(.55+.9*n2.g),0.,.95); dens*=mix(1.,mix(.12,1.,smoothstep(-1.3,-.1,rd)),rk); dens*=1.-.45*pk*(1.-smoothstep(.45,.8,n1.g)); vec4 lv=leaves(wp,dens,smoothstep(14.,45.,vViewPosition.z)); col=mix(col,lv.rgb*.85,lv.a*uSea.w); }
+if(uSea.w>0.&&lit>.02){ float dens=clamp(lit*(.55+.9*n2.g)*(wp.x>512.?1.35:1.),0.,.95); dens*=mix(1.,mix(.12,1.,smoothstep(-1.3,-.1,rd)),rk); dens*=1.-.45*pk*(1.-smoothstep(.45,.8,n1.g)); vec4 lv=leaves(wp,dens,smoothstep(14.,45.,vViewPosition.z)); col=mix(col,lv.rgb*.85,lv.a*uSea.w); }
 if(uSnow.x>0.){ // snow: untouched on grass and earth, trodden grey on the walks, slush with wet ruts on the carriageway, banked at the kerb
  vec3 white=vec3(.66,.69,.74)*(.9+.16*n2.g+.08*n1.r); float walk=max(pk,dk); vec3 sn=mix(white,col*1.2,smoothstep(.55,.95,wear+n1.g*.25)*.3);
  vec3 trod=mix(col,vec3(.36,.375,.4),.5+.45*smoothstep(.35,.7,n2.g*.6+n1.g*.45)); sn=mix(sn,trod,walk);
@@ -140,7 +140,7 @@ export function createGrass(scene) {
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, uFields, u, { uSea, tC: { value: shadeMap() } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 off; uniform vec3 cam; uniform float tm; uniform sampler2D tC; varying float vh; varying float vr; uniform vec2 uSnow; ${GLSL_FIELDS}`)
-      .replace('#include <begin_vertex>', `vec2 q=cam.xz+mod(off.xy-cam.xz,${(R * 2).toFixed(1)})-${R}.; vec4 a=fld(fA,q),b=fld(fB,q); float ok=step(.12,min(min(a.x,a.y),min(a.z,min(b.x,min(b.y,b.z)))))*step(.05,a.w); ok*=step(texture2D(tC,(q-vec2(-560.,-470.))/vec2(1080.,860.)).r*2.6,.25+fract(off.w*7.3));
+      .replace('#include <begin_vertex>', `vec2 q=cam.xz+mod(off.xy-cam.xz,${(R * 2).toFixed(1)})-${R}.; vec4 a=fld(fA,q),b=fld(fB,q); float ok=step(.12,min(min(a.x,a.y),min(a.z,min(b.x,min(b.y,b.z)))))*step(.05,a.w); ok*=step(texture2D(tC,(q-vec2(-560.,-780.))/vec2(1440.,1210.)).r*2.6,.25+fract(off.w*7.3));
 ok*=1.-uSnow.x*step(fract(off.w*13.7),.88);
 float d=distance(q,cam.xz); ok*=1.-smoothstep(${(R * .7).toFixed(1)},${R}.,d); float cs=cos(off.w),sn=sin(off.w); vh=position.y/.2; vr=fract(off.w*7.);
 vec3 transformed=vec3(position.x*cs-position.z*sn,position.y*off.z,position.x*sn+position.z*cs)*ok; transformed.xz+=vh*vh*.05*vec2(sin(tm*1.7+q.x*.6),cos(tm*1.3+q.y*.5))*ok; transformed+=vec3(q.x,0.,q.y);`);
