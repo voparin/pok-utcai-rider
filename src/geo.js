@@ -241,12 +241,14 @@ export function obstacles(x, z) { const o = [], i = Math.floor(x / CS), j = Math
 
 // The Romai part lies outside BOUNDS: there one may go only inside these polygons (the promenade up to the water's edge and the streets that lead to it)
 for (const r of PART.roads) map.roads.push({ ...r, part: 1 });
-export const allowed = (x, z) => x >= BOUNDS.x0 && x <= BOUNDS.x1 && z >= BOUNDS.z0 && z <= BOUNDS.z1 || PART.allow.some(p => polySD(p, x, z) < 0);
+// ... and the land between Nanasi ut and the bank: from the estate's edge to 3 m from the water, Rozgonyi Piroska utca to the stream. Only houses, fences and trees stop one there.
+const OPEN = [[500, -600], [530, -596], [752, -566], [760, -620], ...PART.shore.filter(q => q[1] > -625 && q[1] < 350).map(([x, z]) => [x - 3, z]), [672, 350], [660, 380], [632, 388], [610, 396], [560, 402], [500, 402]];
+export const allowed = (x, z) => x >= BOUNDS.x0 && x <= BOUNDS.x1 && z >= BOUNDS.z0 && z <= BOUNDS.z1 || polySD(OPEN, x, z) < 0 || PART.allow.some(p => polySD(p, x, z) < 0);
 // the nearest allowed point: (x, z) itself when it is allowed
 export function keepIn(x, z) {
   if (allowed(x, z)) return [x, z];
   let best = [Math.max(BOUNDS.x0, Math.min(BOUNDS.x1, x)), Math.max(BOUNDS.z0, Math.min(BOUNDS.z1, z))], d = Math.hypot(best[0] - x, best[1] - z);
-  for (const p of PART.allow) for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+  for (const p of [OPEN, ...PART.allow]) for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
     const [ax, az] = p[j], ex = p[i][0] - ax, ez = p[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))), e = Math.hypot(x - ax - ex * t, z - az - ez * t);
     if (e < d) { d = e; best = [ax + ex * t, az + ez * t]; }
   }
