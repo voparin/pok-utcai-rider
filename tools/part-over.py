@@ -3,7 +3,7 @@
   x,z,az,fov for a closer look; under 40 degrees the scale has single degrees. The lines assume level ground 1.8 m below the camera: down the bank a foot lies lower on the photo, its bearing still counts"""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import partview as V, cv2
-E = json.load(open(V.ROOT + '/tools/part-evidence.json')); S = json.load(open(V.P + 'spots.json')); W, H, FOV, PITCH = 1100, 620, 85, 4; f = W / 2 / math.tan(math.radians(FOV / 2)); T = []
+E = json.load(open(V.ROOT + '/tools/part-evidence.json')); S = json.load(open(V.P + 'spots.json')) if __import__('os').path.exists(V.P + 'spots.json') else []; W, H, FOV, PITCH = 1100, 620, 85, 4; f = W / 2 / math.tan(math.radians(FOV / 2)); T = []
 for a in sys.argv[2:]:
     x, z, az = map(float, a.split(',')[:3]); FOV = float(a.split(',')[3]) if a.count(',') > 2 else 85; f = W / 2 / math.tan(math.radians(FOV / 2)); c = V.nearest(x, z, 40, 0, 3) or V.nearest(x, z, 1, 0, 30); i = max(c, key=lambda i: V.L[i]['date']); m = V.L[i]; o = V.view(i, az, PITCH, FOV, W, H)
     def put(px, pz, col, s, up=0):
