@@ -100,7 +100,7 @@ export function createNature(scene) {
   const colour = (n, x, z) => { if (n) n.col = COL[`${x.toFixed(1)}:${z.toFixed(1)}`]; };
   for (const q of PT.things) { const w = Math.min(1.1, q.w || .4), k = { t: 'broad', p: 'birch', v: 'willow' }[q.k];
     if (k) { const n = T_[k].length; plant(k, q.x, q.z, k === 'broad' ? Math.max(.75, Math.min(1.55, .75 + .7 * w)) : k === 'birch' ? 1.45 : 1); if (T_[k].length > n) colour(T_[k].at(-1), q.x, q.z); if (T_[k].length > n && q.w) T_[k].at(-1).dbh = .84 * Math.min(1.3, q.w); }
-    else if (q.k === 'c') plant('thuja', q.x, q.z, 1.1); else if (q.k === 'bs') { const n = T_.bush.length; plant('bush', q.x, q.z, 1.5); if (T_.bush.length > n) colour(T_.bush.at(-1), q.x, q.z); } }
+    else if (q.k === 'c') plant('thuja', q.x, q.z, 1.1); else if (q.k === 'tp') plant('poplar', q.x, q.z, .8); else if (q.k === 'tc') plant('spruce', q.x, q.z, 1.2); else if (q.k === 'bs') { const n = T_.bush.length; plant('bush', q.x, q.z, 1.5); if (T_.bush.length > n) colour(T_.bush.at(-1), q.x, q.z); } }
   for (const l of PT.lines) if (l.k === 'H') for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1], b = l.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 14) for (let s = 0; s < L; s += .8) { const n = T_.bush.length; plant('bush', a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, 1.3); if (T_.bush.length > n) colour(T_.bush.at(-1), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } }
   for (let x = 545; x <= 600; x += 1.1) plant('thuja', x, 398.4 + (x - 545) * .02, 1.25); // the tall thuja hedge north of the stream path (panoramas 573,427 and 557,405)
   cur = 0;

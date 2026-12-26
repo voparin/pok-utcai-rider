@@ -5,6 +5,15 @@
 const SH = '#dedcd4', WHITE = '#dad8d1', DOOR = '#4b2f22';
 const shutters = (e, list, y0 = 1.05, y1 = 2.75) => list.flatMap(([a, b]) => [[e, a - .06, b + .06, y0 - .08, y1 + .1, '#c9c6bc'], [e, a, b, y0, y1, SH]]);
 export const HOUSES = [
+  // behind the bank, west of the walk (A6): map outlines that a photo shows from the walk; height and colour read off it to about 1 m, windows not read
+  { id: 333248207, h: 12.5, roof: 'flat', wall: '#9a5640', rc: '#6a5a50' },                  // the brick block, four floors by the map (seen from 766,-608)
+  { id: 354700441, h: 5.5, roof: 'flat', wall: '#4a362a', rc: '#3a2f28' },                   // lodges behind the green fence (seen from 767,-617)
+  { id: 354700505, h: 4.5, roof: 'flat', wall: '#4a362a', rc: '#3a2f28' },
+  { id: 340892448, h: 2.8, roof: 'flat', wall: '#2f3a33', rc: '#2a2c2a' },                   // (666,-278)
+  { id: 340892450, h: 3.1, roof: 'gable', top: 4.8, wall: '#e4e2dc', rc: '#45474c' },        // white house with a dark roof by the yacht yard (689,-79)
+  ...[1050991154, 1050991155].map(id => ({ id, h: 3, roof: 'gable', top: 4.6, wall: '#c9c4b4', rc: '#dcd8c8' })),   // white boathouses (693,-379)
+  ...[333248200, 333248215, 253131442].map(id => ({ id, h: 12, roof: 'flat', wall: '#dcd9d0', rc: '#6e6a64',       // the MOLO block: wood cladding below, white above (590,250..295)
+    d: Array.from({ length: 24 }, (_, e) => [[e, 0, 100, 0, 3.4, '#8a5a3c'], [e, 0, 100, 6.2, 6.5, '#8a5a3c'], [e, 0, 100, 9.1, 9.4, '#8a5a3c']]).flat() })),
   { id: 340892429, move: { 5: [756.8, -561.5], 6: [754, -561.5], 7: [752, -561.5], 8: [750, -561.5], 9: [748, -561.5], 10: [746.4, -561.5] }, /* the open terrace at the south-east corner (top view, photo 754,-546): the map outline covers it */ h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
     d: [// the kiosk wall north of the stair (photos from 763,-566 and 763,-579): stone base, arched timber doors, LANGOS and GIPSY KITCHEN hatches
       [0, 0, 3.6, 0, 1, '#b0946c'], [0, 3.6, 7.1, 0, 1, '#d9b96a'], [0, .6, 3.3, 1.1, 2.4, '#59585a'], [0, 3.9, 6.7, 1.1, 2.4, '#6a6a6c'],
