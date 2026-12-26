@@ -46,9 +46,10 @@ export default () => ({
   area: [strip(483, 590, -8.2, -2.8), strip(483, 590, 2.8, 8.2), strip(590, 701, -7, -2.8), strip(590, 701, 2.8, 14)],
   // Cars on the verges below the yellow house and by the toilets. Those seen around x 619…642 are left out: the terrain falls 9 % there and no car may stand on a slope.
   // neighbours get different bodies (hatchback, crossover, saloon, city car, estate, family van)
-  carmix: [...[SOUTH, NORTH].flatMap((L, j) => L.map((x, i) => [...P(x, j ? -5.35 : 5.35), [0, 5, 1, 6, 2, 7][(i + j * 3) % 6]])), [...P(681, 5.4), 0], [...P(687.5, 5.4), 5], [...P(685, -4.6), 1]],
+  carmix: [...[SOUTH, NORTH].flatMap((L, j) => L.map((x, i) => [...P(x, j ? -5.35 : 5.35), [0, 5, 1, 6, 2, 7][(i + j * 3) % 6]])), [...P(681, 5.4), 0], [...P(687.5, 5.4), 5], [...P(685.2, -4.8), 0], [...P(689.3, -5.3), 5]],
   cars: [...SOUTH.map(x => [...P(x, 5.35), 354, 1]), ...NORTH.map(x => [...P(x, -5.35), 354, 1]),
-    [...P(681, 5.4), 354, 1], [...P(687.5, 5.4), 340, 1], [...P(685, -4.6), 84, 0]],
+    [...P(681, 5.4), 354, 1], [...P(687.5, 5.4), 340, 1], [...P(685.2, -4.8), 354, 1], [...P(689.3, -5.3), 354, 1]],
+  repaint: [[1051016888, { rc: '#7a6a5c' }]], // the shed's weathered roof
   nopart: [265940290], // the promenade's data has the yellow house too, as a plain white one: this file draws it instead (its solid footprint stays)
   ownhouses: [221, 480, 481],
   // the machine planted trees and shrubs in the parking bays, in the car park behind the hedge of Nánási út and in the pavilions: none of it is on the photos
@@ -61,7 +62,7 @@ export default () => ({
     ...THICKET,
     ...[[554, -13, 18, 'poplar'], [564, -12, 16, 'broad'], [574, -17, 12, 'broad'], [587, -13, 18, 'poplar'], [614, -9, 12, 'plane'], [626, -9, 12, 'broad'], [632, -10.5, 18, 'poplar'], [638, -9, 11, 'plane'], [650, -8.8, 15, 'poplar']]
       .map(([x, v, h, k]) => [k, ...P(x, v), 1, [k === 'poplar' ? 2.2 : 4, h, k === 'poplar' ? 1.5 : 2.2]]),
-    ['plane', 669, -209.4, 1, [5, 17, 4.5]], ['plane', 674, -209, .9, [4.5, 15, 4.5]], ['plane', 687.4, -207, 1.1, [5.5, 18, 5]], ['spruce', 681.5, -212, .7, [1.8, 8, .8]], ['broad', 663, -212, .7, [3.5, 8, 1.5]], ['broad', 701, -206, .9, [4.5, 11, 2.5]],
+    ['plane', 669, -209.4, 1, [5, 17, 4.5]], ['plane', 674, -209, .9, [4.5, 15, 4.5]], ['plane', 686.4, -209.3, 1.1, [5.5, 18, 6]], ['spruce', 683.6, -210.8, .5, [1.5, 6, .3], [.17, .27, .3]], ['broad', 680, -210.3, .7, [2.8, 7, .8]], ['broad', 663, -212, .7, [3.5, 8, 1.5]], ['broad', 701, -206, .9, [4.5, 11, 2.5]],
     // south: the screen of trees and shrubs between the bays' pavement and the apartment house
     ...[[492, 11, 7, 'broad'], [499, 11.5, 8, 'broad'], [506, 11, 7.5, 'broad'], [513, 12, 9, 'broad'], [521, 11, 6, 'broad'], [529, 11.5, 6.5, 'broad'], [537, 12, 7, 'broad'], 
       [580, 12, 9, 'broad']].map(([x, v, h, k]) => [k, ...P(x, v), .7, [2.9, h, 1.4]]),
@@ -142,8 +143,15 @@ export default () => ({
       for (const [a, b] of [[[621.8, -194.8], [625.1, -194.55]], [[625.5, -194.45], [627.1, -194.25]]]) { rod(a, b, .1, 1.75, .06, '#4e2d20'); for (let t = .08; t < 1; t += .1) post(...lerp(a, b, t), .1, 1.8, .07, '#3f2318'); }
       for (let t = 0; t <= 1; t += .1) addObstacle(...lerp([621.6, -194.8], [635, wz(635)], t), .35, 'fence'); }
 
-    // the two mobile toilets and the bin on the north verge
-    for (const [x, c] of [[689.3, '#5e8f5c'], [690.6, '#a2323e']]) { block(x, -207.4, 0, 1.15, 2.25, 1.15, '#c9ccc8', .08); block(x, -206.8, .1, .9, 2.05, .04, c, .08); block(x, -207.4, 2.25, 1.2, .1, 1.2, '#e2e4e0', .08); addObstacle(x, -207.4, .65, 'post'); }
+    // the two hired toilets in front of the shed: grey, one with pink corner posts, one with green
+    for (const [x, c] of [[692.3, '#c8548a'], [693.7, '#8aa84a']]) { block(x, -206.6, 0, 1.15, 2.25, 1.15, '#8d9296'); for (const d of [-.57, .57]) post(x + d, -206.02, 0, 2.25, .09, c); block(x, -206, .15, .82, 1.9, .03, '#7b8085'); block(x, -205.98, 1.1, .8, .09, .03, '#6e7276'); block(x - .12, -205.97, 1.92, .34, .12, .02, '#e8e8e4'); block(x, -206.6, 2.25, 1.22, .1, 1.22, '#c9cccd'); addObstacle(x, -206.6, .65, 'post'); }
+    // the shed behind them (house 26 of src/part.json): its corrugated roof is weathered brown, with ribs and rust stains on the slope to the street
+    { const hsh = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, g = height(688, -212), A = [671.2, -213.9], B = [703.2, -210.1], A2 = [671.85, -219.5], B2 = [703.9, -215.7];
+      const at = (u, t, up) => [A[0] + (B[0] - A[0]) * u + (A2[0] - A[0]) * t, g + 3.3 + 2.4 * t + up, A[1] + (B[1] - A[1]) * u + (A2[1] - A[1]) * t];
+      for (let u = .012; u < .99; u += .022) face([at(u, .02, .07), at(u + .006, .02, .07), at(u + .006, .98, .07), at(u, .98, .07)], '#5d5148');
+      for (let i = 0; i < 110; i++) { const u = hsh(i + 1) * .95, t = hsh(i + 200) * .9, w = .006 + hsh(i + 400) * .03, d = .03 + hsh(i + 600) * .09; face([at(u, t, .08), at(u + w, t, .08), at(u + w * .8, t + d, .08), at(u + w * .1, t + d * .8, .08)], ['#6b4a34', '#8a735c', '#54453a'][i % 3]); } }
+    // the plane with the pale, patched bark that stands before it
+    { const x = 686.4, z = -209.3, g = height(x, z); put(tint(new T.CylinderGeometry(.3, .42, 8, 10).translate(0, 4, 0).toNonIndexed(), '#cbc4ae'), x, z, 0, g); for (let i = 0; i < 30; i++) { const h = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, a = h(i + 3) * 6.283, y = .2 + h(i + 40) * 7.2, r = .43 - y * .014; put(tint(new T.BoxGeometry(.16, .3 + h(i + 9) * .3, .02).toNonIndexed(), ['#8f8a72', '#a8a288', '#e2ddc8'][i % 3]), x + Math.sin(a) * r, z + Math.cos(a) * r, a, g + y); } addObstacle(x, z, .45, 'post'); }
 
     // ================= the white apartment house behind the south hedge (map building 221): five floors, flat roof, photos from 543, 558, 576, 589
     { const p = [[559.3, -192.3], [563.9, -192.8], [564.2, -194.5], [583, -194.9], [597.8, -194], [607.6, -187.9], [607.1, -173.3], [583.4, -176.8], [568.5, -174], [559.8, -173.7], [558.9, -184.7]], g = height(582, -184), H = 14.7, W = '#e3e0d6';
