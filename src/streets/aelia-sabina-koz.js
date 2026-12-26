@@ -99,9 +99,12 @@ export default () => ({
     // ================= north: the dark brown picket fence on its grey plinth (x 462-553), the gates with their ramps
     const BR = '#4c2b1f', PL = '#9b9a93', GATES = [[479.4, 481.1, '#8a6a58'], [486.9, 491.4], [508, 511.5], [525.6, 529]];
     { const at = x => [x, zn(x)], gate = x => GATES.find(([a, b]) => x >= a - .05 && x < b + .05), plinth = x => x < 492 ? .6 : x < 508 ? .75 : .85;
-      for (let x = 462.3, i = 0; x < 553.3; x += .125, i++) { const g = gate(x); if (x > 478.4 && x < 479.4) continue; rod(at(x), at(x + .09), g ? .08 : plinth(x) + .06, 2.08 + (g ? .04 : hash(i) * .05), .028, BR); }
-      for (let x = 462.3; x < 553.2; x += 2.5) { const b = Math.min(553.3, x + 2.5); solid(at(x), at(b)); if (!gate(x + 1.25)) { for (const y of [plinth(x) + .2, 1.85]) rod(at(x), at(b), y, y + .07, .02, '#3d2218'); post(x, zn(x) - .05, 0, 2.05, .07, '#35201a'); } }
-      for (let x = 462.3; x < 553.3; x += 1) { const b = Math.min(553.3, x + 1); if (!gate((x + b) / 2)) rod(at(x), at(b), -.2, plinth(x), .24, PL); }
+      for (let x = 468, i = 0; x < 553.3; x += .125, i++) { const g = gate(x); if (x > 478.4 && x < 479.4) continue; rod(at(x), at(x + .09), g ? .08 : plinth(x) + .06, 2.08 + (g ? .04 : hash(i) * .05), .028, BR); }
+      for (let x = 468; x < 553.2; x += 2.5) { const b = Math.min(553.3, x + 2.5); solid(at(x), at(b)); if (!gate(x + 1.25)) { for (const y of [plinth(x) + .2, 1.85]) rod(at(x), at(b), y, y + .07, .02, '#3d2218'); post(x, zn(x) - .05, 0, 2.05, .07, '#35201a'); } }
+      for (let x = 468; x < 553.3; x += 1) { const b = Math.min(553.3, x + 1); if (!gate((x + b) / 2)) rod(at(x), at(b), -.2, plinth(x), .24, PL); }
+      // its return along Nánási út, from the corner poplar north past the white house (photos of 2025-09 and 2026-06)
+      { const a = [468, zn(468)], b = [469.2, -66], L = len(a, b); for (let t = 0, i = 0; t < L; t += .125, i++) rod(lerp(a, b, t / L), lerp(a, b, Math.min(1, (t + .09) / L)), .3, 1.95 + hash(i + 40) * .05, .028, BR);
+        for (let t = 0; t < L - .1; t += 2.5) { const p = lerp(a, b, t / L), q = lerp(a, b, Math.min(1, (t + 2.5) / L)); for (const y of [.45, 1.75]) rod(p, q, y, y + .07, .02, '#3d2218'); rod(p, q, -.2, .34, .24, PL); solid(p, q); post(p[0] + .05, p[1], 0, 1.95, .07, '#35201a'); } }
       for (const [a, b] of GATES) { rod(at(a), at(b), .2, .27, .05, '#2e1a12'); rod(at(a), at(b), 1.9, 1.97, .05, '#2e1a12'); for (const x of [a - .08, b + .08]) post(x, zn(x), 0, 2.15, .12, '#38211a'); }
       // the pedestrian gate's brown post with the intercom, the white letter box, the black one, the blue house number and the warning plate
       block(478.9, zn(478.9), 0, .95, 2.15, .3, '#43281e'); block(479.05, zn(479) + .17, 1.35, .32, .22, .05, '#d8d8d2'); block(511.9, zn(511.9) + .1, 1.35, .4, .3, .12, '#2a2b2e'); block(505, zn(505) + .06, 1.3, .2, .28, .06, '#55585a');
