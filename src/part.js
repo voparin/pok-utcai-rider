@@ -260,7 +260,7 @@ function terraces(scene) {
   cyl(.11, .08, 7, 730.4, 0, -238, '#2b221c', 8); addObstacle(730.4, -238, .2, 'wall');
   // the white kiosk with the red foot at the end of the terrace (727.7,-232 looking west)
   { box(3.4, 2.5, 3.2, 722.6, 1.25, -229.4, '#e8e6de'); box(3.45, .55, 3.25, 722.6, .28, -229.4, '#b2302a'); box(3.7, .14, 3.5, 722.6, 2.57, -229.4, '#d8d6ce'); box(.8, 1.05, .05, 722.6, 1.5, -231.02, '#6a3426'); box(.62, .86, .05, 722.6, 1.5, -231.04, '#9ab0b8'); box(.04, .86, .05, 722.6, 1.5, -231.06, '#6a3426'); box(.75, 1.15, .05, 723.75, 1.55, -231.02, '#c02c22'); for (let k = 0; k < 5; k++) box(.5, .04, .05, 723.75, 1.9 - k * .18, -231.04, '#f0e8e0'); for (let z = -230.6; z <= -228; z += .6) addObstacle(722.8, z, 1.6, 'wall');
-    for (const z of [-229.3, -231.1, -232.4]) { box(.5, .45, 1.0, 725.3, .22, z, '#9a988f'); for (let k = 0; k < 9; k++) G.push(paint(new T.IcosahedronGeometry(.17, 0), ['#4a5a2c', '#6b6a30', '#3c4a26'][k % 3]).translate(725.3 + (k % 3 - 1) * .12, at(725.3, z, .62 + (k % 4) * .17), z + (k % 5 - 2) * .17)); addObstacle(725.3, z, .45, 'wall'); } }
+    for (const z of [-229.3, -231.1, -232.4]) { box(.5, .45, 1.0, 725.3, .22, z, '#9a988f'); foliage(G, 725.3, at(725.3, z, .9), z, .34, .42, ['#4a5a2c', '#6b6a30', '#3c4a26'], .09); addObstacle(725.3, z, .45, 'wall'); } }
   // the Orange Garden's low dark front with its two lettered boards (725.2,-249.5 looking 229..255)
   { const t = 1.995, nx = .91, nz = -.41; box(3.7, 2.3, .3, 715.55, 1.15, -243.6, '#1d1714', t); box(4.1, .1, 1.2, 715.75, 2.36, -243.7, '#3a3632', t);
     sign(3.5, .65, ['ORANGE GARDEN'], '#1f3a22', '#e8682a', 715.75 + nx * .17, at(715.75, -243.6, .55), -243.6 + nz * .17, t); sign(1.9, .36, ['ORANGE BAR'], '#e8d8a8', '#2a1c14', 715.95 + nx * .2, at(715.75, -243.6, 2.1), -242.9 + nz * .2, t);
@@ -276,6 +276,16 @@ function terraces(scene) {
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
 }
 // z -230 .. -130 (docs/naplo.md 61), read on the panoramas of 17 November, 4 and 8 December, both sides of the walk
+// A clump of small leaves: flat diamonds turned every way through an ellipsoid (middle x, y, z; half width rx, half height ry), ragged at the rim so it reads as foliage.
+// `leaf` is the leaf's length, at most 11 cm; `twig` draws thin dry stalks instead (a heap of cut or dead growth).
+function foliage(G, x, y, z, rx, ry, cols, leaf = .1, twig = false) {
+  const dice = rng(Math.round(x * 37 - z * 11 + y * 5)), L = Math.max(.05, Math.min(.11, leaf)), n = Math.round((rx * rx + 2 * rx * ry + .05) * (twig ? 650 : 7 / (L * L))), P = [];
+  const tris = cols.map(() => []);
+  for (let i = 0; i < n; i++) { const t = dice() * Math.PI * 2, u = dice() * 2 - 1, w = Math.sqrt(1 - u * u), k = .45 + .65 * Math.sqrt(dice()), c = [x + Math.cos(t) * w * rx * k, y + u * ry * k, z + Math.sin(t) * w * rx * k];
+    const a = new T.Vector3(dice() - .5, dice() - (twig ? .2 : .5), dice() - .5).normalize(), b = new T.Vector3(dice() - .5, dice() - .5, dice() - .5).cross(a).normalize(), l = (twig ? .34 : L) * (.7 + dice() * .6), h = twig ? .006 : l * .32;
+    const q = (s, v) => [c[0] + a.x * s + b.x * v, c[1] + a.y * s + b.y * v, c[2] + a.z * s + b.z * v], A = q(-l / 2, 0), B = q(0, h), C = q(l / 2, 0), D = q(0, -h); tris[i % cols.length].push(...A, ...B, ...C, ...A, ...C, ...D); }
+  tris.forEach((v, i) => { if (!v.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); G.push(paint(g, cols[i])); });
+}
 function lane(scene) {
   const G = [], at = (x, z, y = 0) => height(x, z) + y;
   const sign = (w, h, lines, bg, fg, x, y, z, turn) => { const [c, g] = canvas(1024, Math.max(32, Math.round(1024 * h / w))); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -284,7 +294,7 @@ function lane(scene) {
   const box = (w, h, d, x, y, z, c, turn = 0) => G.push(paint(new T.BoxGeometry(w, h, d).rotateY(turn), c).translate(x, at(x, z, y), z));
   const cyl = (r0, r1, h, x, y, z, c, n = 8) => G.push(paint(new T.CylinderGeometry(r1, r0, h, n), c).translate(x, at(x, z, y + h / 2), z));
   const solid = (a, b, r = .2) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = 0; s <= L; s += .3) addObstacle(a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, r, 'wall'); }, block = (a, b, r = .3) => solid(a, b, r);
-  const leaves = (x, z, y, rx, ry, cols, n, r = .17) => { for (let k = 0; k < n; k++) { const t = k * 2.399, u = 1 - 2 * (k + .5) / n, w = Math.sqrt(1 - u * u); G.push(paint(new T.IcosahedronGeometry(r, 0), cols[k % cols.length]).translate(x + Math.cos(t) * w * rx, at(x, z, y + u * ry), z + Math.sin(t) * w * rx)); } };
+  const leaves = (x, z, y, rx, ry, cols, n, r = .17) => foliage(G, x, at(x, z, y), z, rx, ry, cols, r);
   // the white and red kiosk with its menu boards along the lane (726,-221 az 285 and 725,-212 az 330): front measured, 9.6 m
   { const A = [715.2, -226.3], L = 9.59, u = [.959, .282], n = [-.282, .959], y0 = height(720, -224.5), P = (s, o, y) => [A[0] + u[0] * s + n[0] * o, y0 + y, A[1] + u[1] * s + n[1] * o], q = (s0, s1, a, b, c, o = 0) => G.push(shape([P(s0, o, a), P(s1, o, a), P(s1, o, b), P(s0, o, b)], c));
     q(0, L, 0, 2.75, '#ecebe4'); q(0, L, 0, .5, '#b2302a', .012); q(0, L, 0, 2.75, '#ecebe4', -3.2); for (const s of [0, L]) { G.push(shape([P(s, 0, 0), P(s, -3.2, 0), P(s, -3.2, 2.75), P(s, 0, 2.75)], '#e4e3dc')); G.push(shape([P(s * .999, .014, 0), P(s * .999, -3.2, 0), P(s * .999, -3.2, .5), P(s * .999, .014, .5)], '#b2302a')); }
@@ -317,7 +327,7 @@ function lane(scene) {
   xfence([[720.6, -212.9], [718.9, -207.3], [718, -204]], 1.15, '#b0612c', .35);
   for (const [s, w, c, t] of [[.45, 1.5, '#1f7fb4', ['NYÁRI TERASZ', 'ÉTEL · ITAL']], [1.25, .55, '#e8e4d8', ['Vágta Róma']]]) { const x = 720.6 - .292 * s * 2.9 + .09, z = -212.9 + .956 * s * 2.9; sign(w * .9, .55, t, c, c === '#1f7fb4' ? '#f6f8fa' : '#3a2a20', x, at(x, z, .78), z, 1.27); }
   for (const [x, z] of [[719.2, -211.6], [719.1, -210.6], [718.9, -209.3]]) for (let k = 0; k < 5; k++) box(.52, .07, .52, x, .55 + k * .16, z, '#1f5a3c');
-  leaves(721.6, -213.5, .75, .5, .7, ['#1d3324', '#26402c', '#2e4a34'], 420, .065); leaves(721.8, -213.1, 1.35, .32, .5, ['#1d3324', '#2e4a34'], 160, .06); addObstacle(721.6, -213.5, .55, 'wall');
+  leaves(721.6, -213.5, .75, .5, .7, ['#1d3324', '#26402c', '#2e4a34'], 420, .065); leaves(721.8, -213.1, 1.35, .32, .5, ['#1d3324', '#2e4a34'], 160, .06); addObstacle(721.6, -213.5, .55, 'wall'); leaves(721.6, -213.4, .55, .72, .5, ['#1d3324', '#26402c'], 0, .11); leaves(721.5, -213.7, 1.1, .46, .55, ['#1d3324', '#2e4a34'], 0, .11);
   cyl(.07, .05, 7, 719.65, 0, -214.2, '#e6e6e2'); addObstacle(719.65, -214.2, .12, 'wall');
   // the restaurant's garden west of the lane: the same orange railing, black lanterns on its posts (714.5,-195 az 270)
   xfence([[704.5, -197], [712.1, -195.2], [711.2, -202]], 1.05, '#b0612c', 0);
@@ -327,8 +337,8 @@ function lane(scene) {
   { const R = [[730.7, -228.0], [732.5, -227.0], [733.3, -225.8], [734.4, -223.3], [734.4, -219.5], [733.0, -215.8], [730.4, -210.7], [729.4, -208.8]], c = '#43211c';
     for (let i = 1; i < R.length; i++) { const [a, b] = [R[i - 1], R[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), p = s => [a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L];
       for (let s = 0; s < L; s += .15) { const [x, z] = p(s); G.push(post(x, at(x, z, .08), at(x, z, 1.0), z, .022, c)); } G.push(beam(a, b, at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .98), .05, .05, c), beam(a, b, at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, .14), .035, .035, c)); G.push(post(a[0], at(...a), at(...a) + 1.08, a[1], .08, c)); solid(a, b, .15); } }
-  for (const [x, z, turn] of [[730.3, -226.4, .3], [729.9, -224.3, -.4], [729.1, -219.8, -.2], [727.3, -213.7, .5]]) { box(.95, .42, .45, x, .21, z, '#8f8d84', turn); leaves(x, z, .5, .36, .12, ['#3c4a26', '#5a4a2a'], 16, .11); addObstacle(x, z, .45, 'wall'); }
-  for (const [x, z] of [[730.6, -229.0], [730.8, -231.3]]) { box(.6, .55, .6, x, .28, z, '#7b4527'); leaves(x, z, .62, .2, .1, ['#3c4a26', '#5a4a2a'], 10, .11); addObstacle(x, z, .42, 'wall'); }
+  for (const [x, z, turn] of [[730.3, -226.4, .3], [729.9, -224.3, -.4], [729.1, -219.8, -.2], [727.3, -213.7, .5]]) { box(.95, .42, .45, x, .21, z, '#8f8d84', turn); leaves(x, z, .56, .4, .18, ['#3c4a26', '#5a4a2a', '#2e3c20'], 0, .08); addObstacle(x, z, .45, 'wall'); }
+  for (const [x, z] of [[730.6, -229.0], [730.8, -231.3]]) { box(.6, .55, .6, x, .28, z, '#7b4527'); leaves(x, z, .68, .28, .18, ['#3c4a26', '#5a4a2a', '#2e3c20'], 0, .08); addObstacle(x, z, .42, 'wall'); }
   // the deck restaurant over the bank: dark crossed railing, white posts, tables with benches (714.5,-195 az 70 and 130)
   xfence([[724, -191.2], [718.5, -194.7], [721.5, -199.8], [728, -202]], 1.0, '#4a2a1e', 0);
   for (const [x, z] of [[722, -198.3], [724, -193.4], [728.3, -199.5], [729.5, -194.5]]) { cyl(.06, .05, 3.0, x, 0, z, '#e4e4de'); addObstacle(x, z, .12, 'wall'); }
@@ -353,8 +363,12 @@ function lane(scene) {
       for (const k of [1, -1]) G.push(paint(new T.BoxGeometry(.06, .07, Math.hypot(L, .9)).rotateX(k * Math.atan2(.9, L)).rotateY(turn).translate(mx, at(mx, mz, 4.6), mz), teal)); } }
   { const vx = z => 690.9 - (z + 187) * 2 / 19, z0 = -186.8, z1 = -168.2, L = Math.hypot(z1 - z0, vx(z1) - vx(z0)), mx = (vx(z0) + vx(z1)) / 2 - .84, mz = (z0 + z1) / 2; // the shade under the verandas
     G.push(paint(new T.BoxGeometry(.04, 3.9, L).rotateY(Math.atan2(vx(z1) - vx(z0), z1 - z0)).translate(mx, at(mx, mz, 4.25), mz), '#3a423f')); }
+  // the villa's carved gable over the middle of the verandas (709,-186 az 255), its two slopes grey like the roof
+  { const vx = z => 690.9 - (z + 187) * 2 / 19, z0 = -183.3, zm = -180.7, z1 = -178.1, V = (z, y, back = 0) => [vx(z) + .12 - back, at(vx(z), z, y), z];
+    G.push(shape([V(z0, 6.35), V(z1, 6.35), V(zm, 8.4)], '#2f7f74'), shape([V(z0, 6.35), V(zm, 8.4), V(zm, 8.4, 3), V(z0, 6.35, 3)], '#6d6a66'), shape([V(zm, 8.4), V(z1, 6.35), V(z1, 6.35, 3), V(zm, 8.4, 3)], '#6d6a66'));
+    for (const [a, b] of [[z0, zm], [zm, z1]]) { const ya = a === zm ? 8.45 : 6.35, yb = b === zm ? 8.45 : 6.35, P = V(a, ya), Q = V(b, yb); G.push(shape([[P[0] + .04, P[1], P[2]], [Q[0] + .04, Q[1], Q[2]], [Q[0] + .04, Q[1] - .2, Q[2]], [P[0] + .04, P[1] - .2, P[2]]], '#3f9a8c')); } }
   // the clipped round shrub and the heap of dry twigs on the lawn before the blocks (708.7,-148 az 270)
-  leaves(699.6, -152.1, .4, .75, .4, ['#2c4028', '#3a4a2a'], 380, .06); addObstacle(699.6, -152.1, .55, 'wall'); leaves(705.2, -146, .35, .6, .35, ['#4a3e30', '#5a4c3a', '#3c3228'], 110, .045); addObstacle(705.2, -146, .45, 'wall');
+  leaves(699.6, -152.1, .4, .75, .4, ['#2c4028', '#3a4a2a'], 380, .06); addObstacle(699.6, -152.1, .55, 'wall'); foliage(G, 705.2, at(705.2, -146, .32), -146, .6, .3, ['#4a3e30', '#5a4c3a', '#3c3228'], .1, true); addObstacle(705.2, -146, .45, 'wall');
   // the camera mast with its solar panel and notice, the wooden poles with their cabinet
   cyl(.06, .05, 4.3, 717.2, 0, -194.3, '#9a9c98'); box(.4, .5, .18, 717.1, 2.55, -194.3, '#d8d8d2'); box(.3, .2, .24, 717.2, 4.35, -194.3, '#e4e4e0'); G.push(paint(new T.BoxGeometry(1.0, .06, .55).rotateZ(-.9), '#3a4658').translate(717.65, at(717.2, -194.3, 3.35), -194.3)); box(.03, .42, .55, 717.1, 1.9, -194.3, '#eeeee8', -.4); addObstacle(717.2, -194.3, .12, 'wall');
   for (const [x, z] of [[713.6, -189.1], [714.7, -148.2]]) { cyl(.14, .1, 7.5, x, 0, z, '#5a4330'); addObstacle(x, z, .18, 'wall'); }
