@@ -13,6 +13,7 @@ import { all, STREETS } from './streets/index.js';
 import PART from './part.json';
 export const map = raw;
 PART.houses = PART.houses.filter(h => !all('nopart').includes(h.id)).map(h => ({ ...h, ...all('repaint').find(q => q[0] === h.id)?.[1] })); // repaint: [id, fields] a street file corrects from its photos // nopart: houses of the Romai part's data that a street file draws itself
+for (const [i, ...p] of all('partfences')) PART.fences[i] = p; // [index, [x, z], ...]: a fence ring of that data redrawn where a street file has read the real line off its photos
 export const DRIVE = new Set(['primary', 'primary_link', 'secondary', 'tertiary', 'residential', 'living_street', 'service']);
 // grass pavers in front of the garages are parking places, though the ground treats them like paving
 export const onGrid = (x, z) => map.areas.some(a => a.grid && !a.gut && within(a.p, x, z)) && !map.roads.some(r => { if (DRIVE.has(r.k)) return false; for (let i = 0; i + 3 < r.p.length; i += 2) { const vx = r.p[i + 2] - r.p[i], vz = r.p[i + 3] - r.p[i + 1], t = Math.max(0, Math.min(1, ((x - r.p[i]) * vx + (z - r.p[i + 1]) * vz) / (vx * vx + vz * vz || 1))); if (Math.hypot(x - r.p[i] - vx * t, z - r.p[i + 1] - vz * t) < r.w / 2 + .2) return true; } return false; });
