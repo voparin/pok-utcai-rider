@@ -41,7 +41,7 @@ export default () => ({
   // the two marked disabled bays of the north side beyond x 579 are asphalt; the mouth of the barrier lane to the south
   asphalt: [strip(579, 590, -7.2, -2.8), strip(591.2, 596, 2.8, 9), strip(591.2, 596, -7, -2.8)],
   // the crushed-stone verges where cars stand, from the barriers to the bank
-  bays: [[573, -215.5, 577.6, -215, 577.6, -231, 573, -231.5], strip(596, 663, -6.6, -2.8), strip(663, 700, -6.4, -2.8), strip(596, 635, 2.8, 8.5), [...row(635, 690, 2.8), 690, +(wz(690) - .2).toFixed(2), 635, +(wz(635) - .2).toFixed(2)]],
+  bays: [[573, -215.5, 577.6, -215, 577.6, -231, 573, -231.5], strip(596, 663, -6.6, -2.8), strip(663, 700, -7.8, -2.8), strip(596, 635, 2.8, 8.5), [...row(635, 690, 2.8), 690, +(wz(690) - .2).toFixed(2), 635, +(wz(635) - .2).toFixed(2)]],
   walks: [[1.4, ...row(484.5, 588, 8.6)], [3, 622.8, +zr(622.8).toFixed(2), 623.5, -196.8], [5, 471, -181.6, 496, -181.3]],
   area: [strip(483, 590, -8.2, -2.8), strip(483, 590, 2.8, 8.2), strip(590, 701, -7, -2.8), strip(590, 701, 2.8, 14)],
   // Cars on the verges below the yellow house and by the toilets. Those seen around x 619…642 are left out: the terrain falls 9 % there and no car may stand on a slope.
@@ -224,7 +224,7 @@ export default () => ({
     for (const x of [562.3, 565.9]) post(x, zr(x) - 8.7, 0, 5.6, .12, '#8a8c8e'); board(564.1, zr(564) - 8.6, 4.7, 3.6, 1.5, 180, words('#eeeae4', '#b3332c', ['▼ ▼ ▼ ▼ ▼', '—————'], .5), 80);
 
     // the green litter bin on its post at the east end
-    put(tint(new T.CylinderGeometry(.23, .18, .65, 10).translate(0, .72, 0).toNonIndexed(), '#8fc226'), 699.4, -194, 0, height(699.4, -194)); post(699.4, -194, 0, .45, .07, '#5a5c58'); addObstacle(699.4, -194, .25, 'bin');
+    put(tint(new T.CylinderGeometry(.23, .18, .65, 10).translate(0, .72, 0).toNonIndexed(), '#8fc226'), 699.4, -193.3, 0, height(699.4, -193.3)); post(699.4, -193.3, 0, .45, .07, '#5a5c58'); addObstacle(699.4, -193.3, .25, 'bin');
 
     // ================= signs
     const pole = (x, z, h = 2.6) => { post(x, z, 0, h, .07, '#9a9d9e'); addObstacle(x, z, .08, 'post'); };
