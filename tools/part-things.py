@@ -196,6 +196,8 @@ NOT_THERE = [('um', 704.9, -211.3), ('t', 732.0, -208.9), ('fp', 733.5, -191.8),
              # replaced by what stands there (src/part.js lane()): the green park benches are beer sets; the pole, bin and hydrant at the slipway measured again
              ('b', 700.8, -93.0), ('b', 700.2, -96.1), ('b', 701.0, -87.8), ('u', 717.3, -112.8), ('u', 707.5, -60.2), ('n', 707.0, -61.6), ('x', 712.3, -59.4), ('u', 691.9, -68.1), ('n', 691.0, -51.7), ('bs', 703.5, -89.5), ('bs', 703.3, -85.5), ('u', 703.6, -38.6)]
 out = [e for e in out if not any(near_(e, *g) for g in NOT_THERE) and not (e['k'] == 'l' and -232 < e['z'] < -200 and e['x'] > 725)]
+for e in out:   # seen bare on the December panoramas (the colours are November's): drawn as a bare thicket (710,-125.8 az 270; 704.5,-82 az 90; 699.9,-54.8 az 90)
+    if e['k'] == 'bs' and any(math.hypot(e['x'] - x, e['z'] - z) < .6 for x, z in [(703.8, -123.8), (706.3, -117.7), (711.6, -85.6), (717.4, -65.9)]): e['k'] = 'bw'
 lines = [l for l in lines if not (l['k'] == 'R' and all(-232 < q[1] < -205 and q[0] > 725 for q in l['p']))]
 for x, z in [(730.6, -228.0), (732.5, -226.9), (733.6, -224.9), (734.4, -223.0), (734.4, -219.3), (730.4, -210.7)]: seen('l', x, z, 270, [('24257267', round(math.degrees(math.atan2(x - 727.6, -227.1 - z)) % 360, 1))])
 for x, z, pid, cx, cz in [(725.3, -208.9, '14761418', 724.8, -212.1), (732.5, -233.4, '24257267', 727.6, -227.1)]: seen('u', x, z, 0, [(pid, round(math.degrees(math.atan2(x - cx, cz - z)) % 360, 1))])
