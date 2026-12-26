@@ -12,13 +12,13 @@ export default () => ({
   carmix: [[478.6, -299, 1], [478.8, -293.4, 0], [479.8, -172, 7], [479.8, -167.3, 0], [479.8, -164.6, 5], [479.8, -161.8, 6]],
   cars: [[478.6, -299, 180, 0], [478.8, -293.4, 180, 0], [479.8, -172, 270, 1], [479.8, -167.3, 270, 1], [479.8, -164.6, 270, 1], [479.8, -161.8, 270, 1]],
   // the hedge is clipped and nothing grows out of it towards the pavement; the lane by the fruit stall is open
-  noshrub: [[479, -295, 4], [479, -301, 4], [478, -287.5, 3.5], ...[-140, -145, -150, -155, -160, -165, -170, -175].map(z => [472.5, z, 4]), [480, -285.5, 5]],
-  clear: [[479, -295, 3], [479, -301, 3], [484.5, -190.5, 5], ...[-140, -145, -150, -155, -160, -165, -170, -175].flatMap(z => [[474.8, z, 2.6], [479.5, z, 2.8]]), [480, -285.5, 4.5], [479, -290, 3], [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4]],
+  noshrub: [[472.5, -135, 4], [472.5, -130, 4], [479, -295, 4], [479, -301, 4], [478, -287.5, 3.5], ...[-140, -145, -150, -155, -160, -165, -170, -175].map(z => [472.5, z, 4]), [480, -285.5, 5]],
+  clear: [[474.8, -135, 2.6], [474.8, -130.5, 2.6], [479, -295, 3], [479, -301, 3], [484.5, -190.5, 5], ...[-140, -145, -150, -155, -160, -165, -170, -175].flatMap(z => [[474.8, z, 2.6], [479.5, z, 2.8]]), [480, -285.5, 4.5], [479, -290, 3], [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4]],
   // the trees behind the hedge and the big ones by the corner house
-  plants: [...[-173, -167, -161, -155, -149, -143].map(z => ['broad', 478.2, z, .35, [2.3, 5, 1.9]]), // the row of round maples behind the hedge
-    ['broad', 481, -172.2, .9, [4.5, 15, 3.5]], ['spruce', 493, -296.5, 1, [2.6, 17, 1.5]], ['spruce', 498.5, -290.3, 1, [2.4, 16, 1.5]], ['poplar', 496, -285, 1, [1.8, 18, 1]], // the tall trees behind the parking by the lane
+  plants: [...[-173, -167, -161, -155, -149, -143].map(z => ['broad', 478.2, z, .35, [2.7, 4.8, 1.3]]), // the row of round maples behind the hedge
+    ['broad', 481, -172.2, .9, [4.5, 15, 3.5]], ['broad', 480.5, -212.8, .5, [1.7, 5.5, 1.3]], ['spruce', 493, -296.5, 1, [2.6, 17, 1.5]], ['spruce', 498.5, -290.3, 1, [2.4, 16, 1.5]], ['poplar', 496, -285, 1, [1.8, 18, 1]], // the tall trees behind the parking by the lane
     ['broad', 478.6, -190.5, .9, [3.8, 10, 2.6]], ['broad', 478.2, -205.5, .5, [1.8, 5, 1.6]]],
-  clipped: [[1.3, 475.9, -141, 475.9, -177.5], [1.2, 480.3, -263, 480.6, -276], [1.2, 481.6, -289.5, 482, -303]],
+  clipped: [[1.3, 475.9, -133, 475.9, -167.2], [1.3, 475.9, -169, 475.9, -177.5], [1.2, 480.3, -263, 480.6, -276], [1.2, 481.6, -289.5, 482, -303]],
   nolamps: [[479, -252.2], [478.7, -245.4], [476.4, -239.3], [477.5, -227.4], [480.5, -311.9], [468.5, -193.9]],
 
   build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo }) => {
@@ -58,7 +58,7 @@ export default () => ({
       block(482.2, -189.2, 6.4, .5, 2.3, .5, '#7d6350', 0, g); }
     // its white bar fence with green frame and the lattice gate, along the pavement
     { const run2 = [[476.3, -209.3], [476.9, -199.2]]; for (const y of [.12, 1.55]) rod(...run2, y, y + .06, .05, '#3f6a4c'); for (let t = .03; t < 1; t += .055) post(...lerp(...run2, t), .12, 1.6, .045, '#dcdcd4'); for (const t of [0, 1]) post(...lerp(...run2, t), 0, 1.7, .08, '#3f6a4c');
-      rod([476.9, -199.2], [477, -197.6], .1, 1.75, .04, '#7d8a7c'); post(477, -197.6, 0, 1.8, .08, '#3f6a4c'); for (let t = 0; t <= 1; t += .07) addObstacle(...lerp([476.3, -209.3], [477, -197.6], t), .2, 'fence');
+      for (const y of [.15, .9, 1.7]) rod([476.9, -199.2], [477, -197.6], y, y + .04, .04, '#5f7a62'); for (let t = .05; t < 1; t += .1) post(...lerp([476.9, -199.2], [477, -197.6], t), .15, 1.72, .018, '#7d8a7c'); post(477, -197.6, 0, 1.8, .08, '#3f6a4c'); for (let t = 0; t <= 1; t += .07) addObstacle(...lerp([476.3, -209.3], [477, -197.6], t), .2, 'fence');
       board(476.33, -206.5, 1.35, .45, .3, 270, words('#ece9dc', '#222', ['Kadosa u.']), 300); }
 
     // ================= Római WellnessOtthon II: the named beam over the drive, the brown gatehouse, the red barriers
@@ -70,7 +70,6 @@ export default () => ({
       for (const [x, z] of [[480.6, -181.4], [485.5, -181.4]]) { block(x, z, 0, .35, 1.1, .35, '#d8561f'); post(x, z, 1.1, 4.1, .1, '#e8e4da'); for (let y = 1.5; y < 4; y += .7) post(x, z, y, y + .3, .11, '#c4372a'); addObstacle(x, z, .25, 'post'); }
       for (const [a, b] of [[[482, -186.6], [492, -186.3]], [[482, -176.6], [492, -176.3]]]) { for (const y of [.55, 1]) rod(a, b, y, y + .05, .05, '#d5d8d6'); for (let t = 0; t <= 1.01; t += .2) { const q = lerp(a, b, t); post(...q, 0, 1.05, .06, '#d5d8d6'); } for (let t = 0; t <= 1; t += .07) addObstacle(...lerp(a, b, t), .25, 'fence'); }
       block(476.4, -186.3, 0, .35, 1.05, .3, '#5c5f50'); addObstacle(476.4, -186.3, .2, 'post'); }
-    for (const z of [-179.2, -180.3]) { block(475.4, z, 0, .7, 1.05, .6, '#232527'); block(475.4, z, 1.05, .75, .1, .65, '#2b5ea8'); addObstacle(475.4, z, .4, 'bin'); }
 
     // ================= the corner furniture of Nánási út north of Kadosa utca
     const stand = (x0, z0, x1, z1, n = 5) => { for (let i = 0; i < n; i++) { const q = lerp([x0, z0], [x1, z1], i / (n - 1)); for (const d of [-.18, .18]) post(q[0] + d, q[1], 0, .65, .04, '#c4c8c8'); block(q[0], q[1], .62, .4, .04, .04, '#c4c8c8'); addObstacle(...q, .25, 'post'); } };
@@ -151,6 +150,9 @@ export default () => ({
     // by the cash machine the lit screen high on its two posts and the framed poster below it (panorama beside 481,-230)
     for (const z of [-232.3, -230.9]) post(480.1, z, 0, 4.8, .09, '#3a3d40'); board(480, -231.6, 4.1, 1.8, 1.2, 270, words('#8a3f8c', '#f2d8f2', ['Omega', '———'], .5), 90);
     for (const z of [-229.3, -228.3]) post(481, z, 0, 2.2, .07, '#2b2e30'); board(480.93, -228.8, 1.6, 1.15, 1.15, 270, words('#2f7f8c', '#fff', ['AMFI', 'FESZT'], .55), 110); addObstacle(481, -228.8, .5, 'post'); addObstacle(480.1, -231.6, .5, 'post');
+
+    // the white tube hoops on the grass strip between the road and the pavement north of -130 (gridview, way 517)
+    for (let z = -134; z >= -144; z -= 2.5) { for (const d of [-.45, .45]) post(475.3, z + d, 0, .72, .055, '#d9dcda'); rod([475.3, z - .48], [475.3, z + .48], .68, .735, .055, '#d9dcda'); addObstacle(475.3, z, .35, 'post'); }
 
     // ================= overhead: the wooden poles with their wires and the strings of lime-green lamp shades
     const wire = (a, b, sag, lamps) => { const n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / 1.2)); let q = null; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t];
