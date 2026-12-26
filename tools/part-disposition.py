@@ -1,0 +1,36 @@
+# tools/part-disposition.json: every candidate of the detector between z -230 and -130 (photos/part/candidates.json) with what became of it.  Each was looked at on a crop
+# (tools/part-crops.py); "built" = a thing of the game stands within 2 m, the rest carries the reason read on the crop.   python3 tools/part-disposition.py /path/to/candidates.json
+import json, math, os, sys
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+C = json.load(open(sys.argv[1])); T = json.load(open(ROOT + '/src/part-things.json'))['things']
+# what src/part.js lane() builds by hand, by detector class
+HAND = {'pole': [(722.6, -220.6), (719.65, -214.2), (717.2, -194.3), (713.6, -189.1), (714.7, -148.2), (701.2, -155.6), (702.5, -155.6), (703.9, -155.6), (705.1, -155.6), (695.4, -195.5), (722, -198.3), (724, -193.4), (728.3, -199.5), (729.5, -194.5),
+                 (712.6, -180), (715.5, -176), (712.8, -177.4), (708.4, -202.2), (710.6, -200), (700.6, -201.6), (704, -200.7), (699.5, -193.8), (712.1, -195.2), (707, -196.4), (716.2, -175.4)],
+        'sign': [(722.6, -219.9), (721, -212), (710.7, -201.1), (714.4, -176.4), (706.6, -185.8), (711.4, -185.2), (717.2, -194.3), (712, -175.9), (700.6, -201.6), (704, -200.7), (699.5, -193.8), (720, -224.5), (722.5, -224)],
+        'bin': [(712.9, -227.7), (711.4, -227.9), (710.2, -214.4), (710.3, -216.1), (700.6, -201.6), (704, -200.7), (699.5, -193.8), (714.7, -148.2), (692.2, -203)], 'bench': [(734.4, -219.4)], 'box': [(713.45, -189.35)]}
+UNIT = {'pole': 'ul fp u', 'sign': 'i', 'bin': 'n', 'bench': 'b pb k', 'box': 'bx'}
+def why(q):
+    x, z, k = q['x'], q['z'], q['k']
+    if k == 'bench': return 'rejected', 'the terrace railing and a lamp at the spot, no bench (crop, 12-04)'
+    if k == 'pole':
+        if 733 < x and -232 < z < -206: return 'rejected', 'a stem of the bank trees or a bar of the terrace railing'
+        if x < 700 and -202 < z < -186: return 'rejected', 'parked car or tree stem in the car park'
+        if x > 716 and -204 < z < -188: return 'rejected', 'a post of the deck railing or a white post of the deck (the deck and its posts are built)'
+        if 706 < x < 716 and -186 < z < -170: return 'rejected', 'wall, corner or porch post of the herringbone kiosk (built)'
+        if z > -156 and x > 709: return 'rejected', 'stem of a shrub or tree of the thicket'
+        if x < 700 and z > -166: return 'rejected', 'lawn before the apartment blocks, no pole on the crop'
+        return 'rejected', 'no separate pole on the crop: a tree stem, a fence post, a house corner or bare ground'
+    if k == 'sign':
+        if 701 > x: return 'rejected', 'the car park: the round signs are built at the post bins, the rest parked cars and the villa'
+        return 'rejected', 'a house wall, window board or an earlier sign seen again'
+    return 'rejected', 'nothing of the class on the crop'
+out = []
+for n, q in enumerate(sorted((c for c in C if -230 <= c['z'] < -130 and 640 < c['x'] < 780), key=lambda c: (c['z'], c['x']))):
+    near = [(t['x'], t['z']) for t in T if t['k'] in UNIT.get(q['k'], '').split()] + HAND.get(q['k'], [])
+    d = min((math.hypot(q['x'] - a, q['z'] - b) for a, b in near), default=99)
+    res, note = ('built', '%.1f m from the thing built' % d) if d <= 2 else why(q)
+    out.append({'id': '%s-%03d' % (q['k'], n), 'x': q['x'], 'z': q['z'], 'result': res, 'note': note})
+try: old = json.load(open(ROOT + '/tools/part-disposition.json'))
+except OSError: old = {}
+json.dump(dict(old, candidates=out), open(ROOT + '/tools/part-disposition.json', 'w'), indent=0)
+import collections; print(len(out), dict(collections.Counter((o['id'].split('-')[0], o['result']) for o in out)))
