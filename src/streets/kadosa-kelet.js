@@ -35,7 +35,7 @@ export default () => ({
     ...[500, 512, 524, 536, 548, 560, 572, 584].flatMap(x => [[...P(x, -5.3), 3.2], [...P(x, 5.3), 3.2]])],
   plants: [
     // the food court: two ivy-clad poplars at the corner, the trunks between the pavilions, the bare spruce
-    ['poplar', 482, -228.8, .7, [1.3, 12, .5]], ['poplar', 486, -228.4, .75, [1.4, 13.5, 1]], ['broad', 493.5, -229, .7, [3.6, 10, 3.2]], ['broad', 509, -227.6, .8, [3.8, 12, 3.4]], ['broad', 515.5, -227.8, .8, [3.6, 12.5, 3.6]],
+    ['broad', 493.5, -229, .7, [3.6, 10, 3.2]], ['broad', 509, -227.6, .8, [3.8, 12, 3.4]], ['broad', 515.5, -227.8, .8, [3.6, 12.5, 3.6]],
     ['spruce', 525, -230, 1, [1.6, 13, 2]], ['broad', 542.5, -225.5, .8, [3.8, 11, 3]], ['broad', ...P(545.5, -6), .25, [1.3, 3.8, 1.6]],
     // the thick wood behind the north bays
     ...[[554, -13, 18, 'poplar'], [559, -10, 17, 'poplar'], [564, -12, 16, 'broad'], [569, -10.5, 18, 'poplar'], [574, -13, 12, 'broad'], [581, -10, 10, 'broad'], [587, -13, 18, 'poplar'], [598, -10, 9, 'broad'], [603, -9.5, 14, 'broad'],
@@ -196,7 +196,7 @@ export default () => ({
       const noEntry = (g, W, H) => { roundSign(g, W, H); g.fillRect(W * .2, H * .42, W * .6, H * .16); }, closed = (g, W, H) => { roundSign(g, W, H); g.beginPath(); g.arc(W / 2, H / 2, W * .37, 0, 7); g.fill(); };
       { const [X, Z] = P(551.6, -8.4); pole(X, Z, 2.3); board(X, Z + .05, 2.2, .6, .6, 180, noEntry); }
       pole(700.4, -201.8); board(700.45, -201.8, 2.45, .65, .65, 90, closed); board(700.45, -201.8, 1.95, .55, .28, 90, words('#f4f2ea', '#111', ['kivéve', 'célforgalom']), 260);
-      pole(477.6, -244.2); board(477.55, -244.2, 2.55, .6, .6, 270, (g, W, H) => { closed(g, W, H); g.fillStyle = '#222'; g.fillRect(W * .25, H * .4, W * .36, H * .2); g.fillRect(W * .63, H * .44, W * .12, H * .16); }); board(477.55, -244.2, 1.95, .55, .55, 270, (g, W, H) => { g.fillStyle = '#1d4e9e'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 1, 0, 7); g.fill(); g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = W * .1; g.beginPath(); g.moveTo(W / 2, H * .82); g.lineTo(W / 2, H * .35); g.stroke(); g.beginPath(); g.moveTo(W / 2, H * .12); g.lineTo(W * .72, H * .42); g.lineTo(W * .28, H * .42); g.fill(); }); }
+      pole(480.7, -246.5); board(480.65, -246.5, 2.55, .6, .6, 270, (g, W, H) => { closed(g, W, H); g.fillStyle = '#222'; g.fillRect(W * .25, H * .4, W * .36, H * .2); g.fillRect(W * .63, H * .44, W * .12, H * .16); }); board(480.65, -246.5, 1.95, .55, .55, 270, (g, W, H) => { g.fillStyle = '#1d4e9e'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 1, 0, 7); g.fill(); g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = W * .1; g.beginPath(); g.moveTo(W / 2, H * .82); g.lineTo(W / 2, H * .35); g.stroke(); g.beginPath(); g.moveTo(W / 2, H * .12); g.lineTo(W * .72, H * .42); g.lineTo(W * .28, H * .42); g.fill(); }); }
     // blue dead-end sign with its plate at the corner
     pole(477.3, -214.3); board(477.25, -214.3, 2.6, .6, .6, 270, (g, W, H) => { g.fillStyle = '#1d4e9e'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(W * .44, H * .34, W * .12, H * .5); g.fillStyle = '#c4271f'; g.fillRect(W * .24, H * .18, W * .52, H * .16); }); board(477.25, -214.3, 2.05, .6, .4, 270, words('#f4f2ea', '#222', ['—————', '————']), 120);
 

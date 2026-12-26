@@ -5,6 +5,8 @@ export default () => ({
     [481.6, -283, 484.6, -283.4, 485, -277.4, 482, -277], // the fruit stall
   ],
   ownhouses: [386, 393, 483],
+  // the square at the corner is crushed stone, not grass
+  bays: [[475.6, -262, 481, -262, 481, -247.5, 486.5, -247.5, 486.5, -241, 484.6, -239, 484.6, -224, 478, -224, 475.8, -226]],
   // the car park behind the hedge: cars with their noses to it
   pavers: [[477.1, -176, 482.4, -176, 482.4, -140, 477.1, -140]],
   cars: [[479.8, -172, 270, 1], [479.8, -167.3, 270, 1], [479.8, -164.6, 270, 1], [479.8, -161.8, 270, 1]],
@@ -70,13 +72,36 @@ export default () => ({
 
     // ================= the corner furniture of Nánási út north of Kadosa utca
     const stand = (x0, z0, x1, z1, n = 5) => { for (let i = 0; i < n; i++) { const q = lerp([x0, z0], [x1, z1], i / (n - 1)); for (const d of [-.18, .18]) post(q[0] + d, q[1], 0, .65, .04, '#c4c8c8'); block(q[0], q[1], .62, .4, .04, .04, '#c4c8c8'); addObstacle(...q, .25, 'post'); } };
-    stand(478.3, -224.4, 481.6, -224.8); stand(478.6, -241.6, 482.2, -241.4);
+    stand(478.3, -224.4, 481.6, -224.8);
     // cash machine, the green information board
     block(479.2, -230.2, 0, .75, 1.7, .6, '#d9b12a'); block(478.82, -230.2, .9, .04, .55, .45, '#27343c'); board(478.8, -230.2, 1.92, .6, .35, 270, words('#e8c21e', '#14365c', ['ATM']), 220); addObstacle(479.2, -230.2, .45, 'post');
     for (const z of [-228.3, -227.2]) post(479.6, z, 0, 2, .08, '#2f4a32'); board(479.55, -227.75, 1.45, 1.3, 1.05, 270, (g, W, H) => { g.fillStyle = '#1f2a20'; g.fillRect(0, 0, W, H); g.fillStyle = '#9ec43a'; g.fillRect(6, 6, W - 12, H - 12); g.fillStyle = '#eef0e4'; for (let i = 0; i < 4; i++) g.fillRect(W * .55, H * (.14 + i * .2), W * .36, H * .15); g.fillRect(W * .1, H * .2, W * .36, H * .66); });
-    // the red bench and the green-and-yellow telephone booth
-    block(479, -246.4, .42, .45, .06, 1.9, '#b0372e'); block(479.25, -246.4, .62, .06, .25, 1.9, '#b0372e'); for (const d of [-.8, .8]) post(479, -246.4 + d, 0, .42, .1, '#5a5c58'); addObstacle(479, -246.4, .55, 'bench');
-    { const x = 479.4, z = -243.6; for (const a of [-.45, .45]) for (const b of [-.45, .45]) post(x + a, z + b, 0, 2.35, .1, '#24503a'); block(x, z, 0, 1, .12, 1, '#24503a'); block(x, z, 2.2, 1.1, .3, 1.1, '#24503a'); block(x, z, 2.5, .8, .18, .8, '#d9b92a'); for (const [dx, dz, w, d] of [[0, -.45, .82, .03], [0, .45, .82, .03], [.45, 0, .03, .82]]) { block(x + dx, z + dz, .12, w, .55, d, '#d9b92a'); block(x + dx, z + dz, .7, w, 1.45, d, '#6f8f92'); } addObstacle(x, z, .65, 'post'); }
+    // the crushed stone of the square
+    { const M = new T.MeshStandardMaterial({ map: photo.pebble, color: new T.Color(.95, .9, .8), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+      for (const [x0, x1, z0, z1] of [[475.8, 484.6, -241, -224], [475.6, 486.5, -247.5, -241], [475.6, 481, -262, -247.5]]) { const nx = Math.ceil((x1 - x0) / 1.5), nz = Math.ceil((z1 - z0) / 1.5), V = [], U = [], I = [];
+        for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + (x1 - x0) * i / nx, z = z0 + (z1 - z0) * j / nz; V.push(x, .009, z); U.push(x / 2, z / 2); }
+        for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const q = j * (nx + 1) + i; I.push(q, q + nx + 1, q + 1, q + 1, q + nx + 1, q + nx + 2); }
+        const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(V, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(V.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I); const m = new T.Mesh(G, M); m.receiveShadow = true; scene.add(m); } }
+    // the green bench (red until the summer of 2026) and the green telephone booth with its yellow panels and domed head
+    block(479.4, -245.6, .42, .45, .06, 1.7, '#4c9a3c'); block(479.65, -245.6, .62, .06, .25, 1.7, '#4c9a3c'); for (const d of [-.7, .7]) post(479.4, -245.6 + d, 0, .42, .1, '#8d8f88'); addObstacle(479.4, -245.6, .5, 'bench');
+    { const x = 480.7, z = -243.8; for (const a of [-.42, .42]) for (const b of [-.42, .42]) post(x + a, z + b, 0, 2.3, .1, '#1f4a34'); block(x, z, 0, .94, .12, .94, '#1f4a34'); block(x, z, 2.2, 1, .2, 1, '#1f4a34');
+      for (const [dx, dz, w, d] of [[0, -.42, .76, .03], [0, .42, .76, .03], [.42, 0, .03, .76], [-.42, 0, .03, .76]]) { block(x + dx, z + dz, .12, w, .5, d, '#d9b92a'); block(x + dx, z + dz, .66, w, 1.5, d, '#8fa8a8'); block(x + dx, z + dz, 1.9, w, .06, d, '#1f4a34'); }
+      put(tint(new T.SphereGeometry(.52, 12, 6, 0, 6.3, 0, 1.57).scale(1, .65, 1).toNonIndexed(), '#1f4a34'), x, z, 0, height(x, z) + 2.4); for (const [dx, dz] of [[-.51, 0], [.51, 0], [0, -.51], [0, .51]]) block(x + dx, z + dz, 2.42, dx ? .03 : .55, .22, dz ? .03 : .55, '#d9b92a'); addObstacle(x, z, .62, 'post'); }
+    // the wooden pole with its grey cabinet, the blue one-way arrow by the bench, the green litter bin on the sign post, the pale bollard
+    put(tint(new T.CylinderGeometry(.11, .15, 8, 8).translate(0, 4, 0).toNonIndexed(), '#8a7458'), 478.9, -241, 0, height(478.9, -241)); block(478.9, -240.75, 0, .3, .95, .2, '#a9a79c'); block(478.75, -241, 1.7, .05, .5, .24, '#2b5ea8'); addObstacle(478.9, -241, .18, 'post');
+    put(tint(new T.CylinderGeometry(.23, .18, .7, 10).translate(0, .75, 0).toNonIndexed(), '#5da832'), 476.3, -237.3, 0, height(476.3, -237.3)); post(476.3, -237.3, 0, .45, .07, '#5a5c58'); addObstacle(476.3, -237.3, .25, 'bin');
+    put(tint(new T.CylinderGeometry(.13, .13, .8, 10).translate(0, .4, 0).toNonIndexed(), '#9fc4ba'), 478.9, -237.6, 0, height(478.9, -237.6)); addObstacle(478.9, -237.6, .15, 'post');
+    // two bicycles leaning by the pole
+    for (const [z, c] of [[-239.7, '#23262a'], [-238.9, '#33383d']]) { const x = 479.9, g = height(x, z); for (const d of [-.52, .52]) put(tint(new T.TorusGeometry(.33, .028, 5, 16).toNonIndexed(), '#1b1b1b'), x + d, z, 0, g + .34);
+      rod([x - .5, z], [x + .02, z], .34, .38, .04, c, g); rod([x - .2, z], [x + .42, z], .72, .76, .04, c, g); post(x - .2, z, .36, .95, .04, c, g); post(x + .45, z, .34, 1.05, .04, c, g); block(x - .22, z, .93, .24, .05, .08, '#111', 0, g); block(x - .5, z, .5, .3, .28, .2, '#1b1d20', 0, g); addObstacle(x, z, .4, 'post'); }
+    // the rose bed and low shrubs before the café
+    for (let i = 0; i < 130; i++) { const h = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, x = 478.6 + h(i + 1) * 3, z = -236.8 + h(i + 77) * 4.6, s = .11 + h(i + 31) * .16; put(tint(new T.IcosahedronGeometry(s, 1).scale(1, .8, 1).toNonIndexed(), ['#3f5d2c', '#4d6b30', '#35522a', '#a33a3a'][i % 7 ? i % 3 : 3]), x, z, i, height(x, z) + s * .6); }
+    for (let z = -236.5; z < -232; z += 1) addObstacle(480, z, .9, 'fence');
+    // the tall pruned trunks wrapped in ivy and the clipped tall cone beyond the side road
+    { const h = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1, ivy = (x, z, H, R, n) => { const g = height(x, z); put(tint(new T.CylinderGeometry(.16, .3, H + 1.4, 8).translate(0, (H + 1.4) / 2, 0).toNonIndexed(), '#77685a'), x, z, 0, g);
+          for (let i = 0; i < n; i++) { const t = h(i + 3), a = h(i + 50) * 6.283, r = R * (1 - .45 * t) * (.55 + h(i + 9) * .5); put(tint(new T.IcosahedronGeometry(.27 + h(i + 13) * .18, 0).toNonIndexed(), ['#2f4a22', '#3d5a26', '#4a6a2c'][i % 3]), x + Math.cos(a) * r, z + Math.sin(a) * r, i, g + .3 + t * (H - .6)); } addObstacle(x, z, .5, 'post'); };
+      ivy(484.3, -254.5, 13, 1.25, 210); ivy(482, -228.8, 11, 1.2, 190); ivy(486, -228.4, 12.5, 1.25, 210);
+      put(tint(new T.ConeGeometry(.95, 4.3, 10).translate(0, 2.35, 0).toNonIndexed(), '#2e4a26'), 491.3, -256.3, 0, height(491.3, -256.3)); addObstacle(491.3, -256.3, .8, 'post'); }
     // the tall black sign of the courtyard with its name plates (only one name could be read)
     post(481.2, -258.2, 0, 4.6, .14, '#202224'); post(481.2, -256.9, 0, 4.6, .14, '#202224'); block(481.2, -257.55, .9, .16, 3.7, 1.25, '#26282a'); addObstacle(481.2, -257.55, .75, 'post');
     ['', '', '', '', 'VIRÁG', ''].forEach((s, i) => board(481.1, -257.55, 4.2 - i * .52, 1.1, .4, 270, words(['#4f9a3c', '#e8e6de', '#e8c21e', '#e8e6de', '#e3c9d2', '#e8e6de'][i], '#3a1f24', [s || ' ']), 120));
