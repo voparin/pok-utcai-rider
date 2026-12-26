@@ -18,9 +18,10 @@ const list = async () => { if (has('list.json')) return JSON.parse(fs.readFileSy
   const L = [...all.values()]; save('list.json', L); console.log('list', L.length, 'panoramas', L.filter(m => m.pano).length, 'failed cells', bad, 'full cells', full); return L; };
 const map = osm(), [, L] = await Promise.all([features(), list()]);
 const even = (l, s, key = () => '') => { const seen = new Set(); return l.filter(m => { const k = [Math.floor(m.x / s), Math.floor(m.z / s), key(m)].join(); return !seen.has(k) && seen.add(k); }); }, fresh = L.filter(m => m.solved && m.date >= '2024').sort((a, b) => a.date < b.date ? 1 : -1);
-const P = even(fresh.filter(m => m.pano), 9), F = even(fresh.filter(m => !m.pano), 14, m => Math.floor(m.a / 90)).slice(0, 350), D = even(fresh.filter(m => m.pano), 4);
-save('chosen.json', { pano: P, flat: F }); const END = Date.now() + 500e3; let n = 0, miss = 0;
+const P = even(fresh.filter(m => m.pano), 4), F = even(fresh.filter(m => !m.pano), 9, m => Math.floor(m.a / 90)).slice(0, 1200), D = [...P, ...F];
+const END = Date.now() + 500e3; let n = 0, miss = 0;
 const pic = (d, field) => async m => { const f = `${O}${d}/${m.id}.jpg`; if (fs.existsSync(f) || Date.now() > END) return; const u = (await get(`https://graph.mapillary.com/${m.id}?fields=${field}`))?.[field], q = u && await fetch(u, { signal: AbortSignal.timeout(180000) }).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); if (q) { fs.writeFileSync(f, Buffer.from(q)); n++; } else miss++; };
 const det = async () => { const f = O + 'detections.jsonl', got = new Set(fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').map(l => JSON.parse(l).id) : []), T = D.filter(m => !got.has(m.id)), B = []; for (let i = 0; i < T.length; i += 8) B.push(T.slice(i, i + 8)); let c = 0; await pool(B, 2, async b => { if (Date.now() > END) return; const d = await get(`https://graph.mapillary.com/images?image_ids=${b.map(m => m.id)}&fields=id,computed_rotation,computed_geometry,computed_altitude,detections{value,geometry}`); for (const m of d?.data || []) { fs.appendFileSync(f, JSON.stringify(m) + '\n'); c++; } }); console.log('detections', c + got.size, 'of', D.length); };
 await Promise.all([pool(P, 4, pic('pano', 'thumb_original_url')), pool(F, 3, pic('flat', 'thumb_2048_url')), det(), map]);
 console.log({ pano: P.length, flat: F.length, fetched: n, missing: miss });
+const here = d => m => fs.existsSync(`${O}${d}/${m.id}.jpg`); save('chosen.json', { pano: P.filter(here('pano')), flat: F.filter(here('flat')) }); // only pictures that are on disk
