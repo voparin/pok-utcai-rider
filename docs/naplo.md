@@ -500,6 +500,8 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - **Ami a lapokon még eltér:** a lombkorona tele van (a fotók lombtalanok); a sátrak lapos tetők, díszcsík, füzér, asztalok és egymásra rakott padok nélkül; a nyugati sátor előtti automata, a partra vezető beton lejáró és lépcső hiányzik; a Lido kertje vázlatos; a kék adagoló a 744,-463-as novemberi képen nem látszik, a decemberieken igen.
 - **Próbák:** physical, part, doors, steer, outside, tracks, orbit, startup rendben.
 
+**Fák gépi keresése és a képsorok összeigazítása (2026-12-26).** `tools/part-see.py`: OWLv2 a 473 őszi, téli és áprilisi panorámán, 20-féle tárgy; `tools/part-spots.py`: helyek több irányból, a képek ötöde félretéve. Törzs: 117 hely, a félretett képek 27%-a látja (véletlen: 13%); kuka 41% (15%); tábla 41% (25%); oszlop 35% (27%). Csak jelöltlistának jó, elhelyezésre nem. Próba: a képsorok 80 m-es darabjainak saját eltolása közös oszlopokból; a félretett képeken rontott (0,3 m-en belül 34% eltolás nélkül, 20–28% eltolással), elvetve. Az elcsúszás tehát a saját, egy fotóról becsült jelöléseké. Ellenőrzés mostantól: `tools/part-over.py` a jelöléseket a fotóra vetíti.
+
 ## 62. Szánkó a babakocsi helyett (2026-12-25)
 
 - **Kérés:** babakocsi helyett szánkóval közlekedés. A babakocsi mód kikerült; a szánkó (ródli: két hajlított fatalp vassal, léces ülés, húzókötél) a helyén van (második gomb, 2-es billentyű). A tárolt „babakocsi” beállítás nem rontja el az indulást: biciklivel indul. A módgomboknak a játékban nincs ikonja, ezért a szánkónak sincs.
