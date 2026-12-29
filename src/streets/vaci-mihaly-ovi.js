@@ -37,7 +37,8 @@ export default () => {
     pavers: [paver(-58.4, -49.3), paver(-45.4, -33.4), paver(-29, -15), paver(-10.8, .6), paver(5, 15.5), [356, 43.4, 362.9, 43.6, 362.8, 53, 355.6, 52.6]],
     walks: [...STAIRS.map(z => [2.2, wx(z) + 4, z + .5, E(z) - .2, z + .5]),
       [1.3, 369.5, 41, 369.3, 43.2], [2, 375, 40, 374.9, 43.4], [2, 380.6, 40, 380.7, 44.5]], // to the doors on the north wall of house 78
-    plaza: [[376.7, 29.6, 389.5, 29.8, 389.5, 37.8, 376.7, 37.8], [369.2, 40.6, 385.2, 40.9, 384.3, 45, 368.7, 43.2]], // concrete slabs: the parking bay and the forecourt
+    bays: [[376.7, 29.6, 389.5, 29.8, 389.5, 37.8, 376.7, 37.8]], // the parking bay of square concrete slabs; the slabs are laid in build
+    plaza: [[369.2, 40.6, 385.2, 40.9, 384.3, 45, 368.7, 43.2]], // concrete slabs: the forecourt
     earth: [],
     nobays: [[312, -62, 392, -62, 392, 70, 312, 70]],
     area: [[312, -62, 339, -62, 339, 45, 312, 45], [352, 25, 392, 25, 392, 70, 352, 70]],
@@ -60,6 +61,8 @@ export default () => {
       const rod = (a, b, y0, y1, t, c, g) => put(tint(box(len(a, b), y1 - y0, t, 0, (y1 - y0) / 2, 0), c), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, rot(a, b), g + y0);
       // a sloped bar from (a, ha) to (b, hb)
       const bar = (a, b, ha, hb, t, c, g) => { const L = len(a, b), l = Math.hypot(L, hb - ha); put(tint(box(l, t, t).rotateZ(Math.atan2(hb - ha, L)), c), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, rot(a, b), g + (ha + hb) / 2); };
+      // ---- the slabs of the parking bay, one by one, grey with open joints
+      for (let i = 0; i < 12; i++) for (let j = 0; j < 8; j++) flat(377.24 + i * 1.02, 30.1 + j * .99 + i * .016, .96, .93, ['#8d8b85', '#959289', '#88867f'][(i * 5 + j * 3) % 3], 0, .012);
       // ---- manhole, grate, yellow hatching
       flat(374.9, 36.7, .62, .62, '#6e7378', .1, .022); flat(374.9, 36.7, .46, .46, '#8f969c', .1, .026); flat(373.9, 36.6, .55, .42, '#2a2b2c', .1, .024);
       for (let i = 0; i < 7; i++) flat(335.1, -52.2 + i * 1.05, 4.3, .12, '#c9a62c', -.62, .022);
