@@ -1,0 +1,125 @@
+// Váci Mihály tér, ways 39, 90, 91, 557, 558: the street behind house 122 (way 39), the two walks (90, 91), the drive to the garages of the house at (375,45) (557),
+// the railing round the kindergarten, the kindergarten, the back of house 122 with its four flights of steps. Read off 360-degree photos of 2025-26 set plumb; the camera
+// places were corrected by sighting the corners of houses 122, 78 and the kindergarten (they were up to 8 m off). docs/utcak/vaci-mihaly-ter.md
+export default () => {
+  // ---- way 39: the west edge of the asphalt runs x = 323.9 - .1128 z; the plinth of the kindergarten railing x = 328.3 - .15 z
+  const E = z => 323.9 - .1128 * z, F = z => 328.3 - .15 * z, wx = z => 321 - (z + 48.7) * .1186; // wx: the back wall of house 122
+  const R39 = [333.7, -67.2, 3.8, 332, -58, 2.9, 330.5, -46, 2.9, 331.2, -40, 5.5, 329.9, -30, 5.2, 327.9, -15, 4.7, 326, 0, 4.2, 324.4, 12, 3.7, 322.8, 20, 3.2, 322.2, 27.6, 3.8, 321.3, 36, 3.2, 320.9, 44.5, 3.6];
+  // ---- the walks: the real line of way 90 lies up to 4.5 m south of the mapped one west of x 388
+  const R90 = [322.2, 27.6, 2.4, 328, 30.4, 2, 334, 32.2, 1.8, 344, 34.4, 1.9, 352, 36.1, 2, 362, 37.5, 2.3, 370, 38.3, 3, 375.3, 38.6, 3.2, 386, 40, 2.4, 398, 41, 2, 408, 42.1, 2, 420, 43.2, 2, 432, 43.6, 2.1, 440, 45.3, 2, 447, 47.4, 1.9, 451.6, 47.6, 2, 461, 48.8, 2];
+  const R91 = [385.2, -60.9, 2.4, 384.2, -52, 2.2, 382.9, -40, 2.1, 381.1, -20, 2.1, 378.8, 0, 2.1, 376.4, 20, 2.1, 375.4, 30, 2.4, 375.3, 38.6, 3];
+  const R557 = [375.3, 38.6, 2, 366.6, 39.2, 2], D557 = [366.6, 38.6, 7, 366.4, 46, 7, 365.6, 53, 5.2, 362, 66, 4, 360.3, 85.4, 4];
+  // block strip along one side of a line: offset to the right (+) of the way of walking by d, .5 wide
+  const strip = (L, d, w = .48) => { const a = [], b = []; for (let i = 0; i < L.length; i++) { const p = L[Math.max(0, i - 1)], q = L[Math.min(L.length - 1, i + 1)], l = Math.hypot(q[0] - p[0], q[1] - p[1]), nx = -(q[1] - p[1]) / l, nz = (q[0] - p[0]) / l; a.push([L[i][0] + nx * d, L[i][1] + nz * d]); b.unshift([L[i][0] + nx * (d + w), L[i][1] + nz * (d + w)]); } return [...a, ...b].flat().map(v => +v.toFixed(2)); };
+  const west = (z0, z1) => Array.from({ length: Math.ceil((z1 - z0) / 6) + 1 }, (_, i) => Math.min(z1, z0 + i * 6));
+  // the fence: [kind, x, z, ...]
+  const FENCE = [334.3, -40, 331.3, -20, 328.3, 0, 326.1, 15, 325, 23.2, 325.6, 25.2, 328, 27.2, 334, 29.3, 347, 31.4, 356, 32.6, 365, 33.6, 371.2, 34];
+  const FENCE91 = [371.2, 34, 372.6, 26, 375, 5, 377.2, -15, 379.4, -35, 380.7, -47];
+  // ---- back stairs: z of the door on the back wall (the four stairwells), read off the walls set upright
+  const STAIRS = [2.86, -12.85, -31.3, -47.4];
+  // paved ground before the garages: grass pavers between the stairs' beds and walks
+  const paver = (z0, z1) => [wx(z0) + .1, z0, E(z0) - .55, z0, E(z1) - .55, z1, wx(z1) + .1, z1].map(v => +v.toFixed(2));
+  return {
+    roads: [[39, ...R39], [90, ...R90], [91, ...R91], [557, ...D557], [365, 448.9, 220.3, 2.2, 446.5, 215.1, 2.2, 447.3, 170.7, 2.2, 447.4, 146.1, 2.2, 447.4, 132.4, 2.2, 446.1, 96.7, 2.2, 424.1, 93.5, 2.2, 414.5, 65.4, 2.2, 412.3, 63.2, 2.2, 392, 60.4, 2.2, 386, 40, 2.2], [558, 388.2, 113.1, 4, 392, 60.4, 4]],
+    asphalt: [
+      [364, 36.4, 371, 34.4, 373.8, 30, 376.4, 29.5, 376.7, 37.8, 386, 38.6, 386, 41.2, 371, 40.6, 364, 39.2], // the wide place where walks 90 and 91 and the drive meet
+      [362.9, 39, 370.3, 39.2, 369.6, 41.5, 368.4, 44, 367.2, 52.5, 362.8, 52.5, 362.9, 41],                  // the drive before the garage doors
+      [332, -58.5, 338.8, -57.6, 338, -44.5, 331.4, -44.5],                                                     // the kindergarten's apron, hatched yellow
+      [320.5, 23.5, 325, 24.5, 327.5, 29, 325, 31.5, 320, 30.5, 319.6, 26],                                     // mouth of walk 90 into way 39
+      [330.5, -69.5, 337.5, -68.8, 335, -64.5, 332.8, -62, 330.8, -64.5],
+    ],
+    gutters: [
+      strip(west(-66, 24).map(z => [z < -46 ? E(z) + .02 : E(z), z]), 0, .52),   // west side of way 39
+      strip([[E(-66) + 3.3, -66], [E(-56) + 3.3, -56], [E(-45) + 3.3, -45]], -.5, .5), // and the east side as far as the hatched apron
+      strip([[331, 32.3], [334, 33.2], [344, 35.4], [352, 37.1], [362, 38.6]], 0),     // south side of walk 90
+      strip([[376.6, 37.9], [389, 38.2]], -.2, .4),                                    // edge of the slab bay
+    ],
+    pavers: [paver(-58.4, -49.3), paver(-45.4, -33.4), paver(-29, -15), paver(-10.8, .6), paver(5, 15.5), [356, 43.4, 362.9, 43.6, 362.8, 53, 355.6, 52.6]],
+    walks: [...STAIRS.map(z => [2.2, wx(z) + 4, z + .5, E(z) - .2, z + .5]),
+      [1.3, 369.5, 41, 369.3, 43.2], [2, 375, 40, 374.9, 43.4], [2, 380.6, 40, 380.7, 44.5]], // to the doors on the north wall of house 78
+    plaza: [[376.7, 29.6, 389.5, 29.8, 389.5, 37.8, 376.7, 37.8], [369.2, 40.6, 385.2, 40.9, 384.3, 45, 368.7, 43.2]], // concrete slabs: the parking bay and the forecourt
+    earth: [],
+    nobays: [[312, -62, 392, -62, 392, 70, 312, 70]],
+    area: [[312, -62, 339, -62, 339, 45, 312, 45], [352, 25, 392, 25, 392, 70, 352, 70]],
+    // [x, z, bearing of the nose: 0 south, 90 east, 1 square to the road]; colours and kinds as on the photos of September 2025
+    cars: [...[[332.2, -35], [331.3, -27.6], [330.5, -22], [329.9, -17.4], [329.1, -11.8], [327.4, -1.4], [326.1, 7]].map(([x, z]) => [x, z, 174, 0]),
+      [328.6, -57.4, 172, 0], [335.6, -50.6, 262, 1], [335.6, -54.4, 262, 1], [320.6, -37.6, 263, 1], [318.6, -17.6, 263, 1], [318.6, -4.4, 263, 1], [319.3, -7.2, 263, 1],
+      [381, 32, 28, 1], [385.4, 34, 72, 1], [359.3, 46, 92, 1], [359.1, 48.7, 92, 1], [358.9, 51.4, 92, 1]],
+    carmix: [[332.2, -35, 2, '#b4b8bd'], [331.3, -27.6, 0, '#a9adb2'], [330.5, -22, 0, '#1f4f9a'], [329.9, -17.4, 5, '#17191c'], [329.1, -11.8, 6, '#b9bcc0'], [327.4, -1.4, 0, '#26282c'], [326.1, 7, 1, '#141518'],
+      [328.6, -57.4, 0, '#8d9298'], [335.6, -50.6, 4, '#eeeeeb'], [335.6, -54.4, 5, '#1a1c20'], [320.6, -37.6, 6, '#d8d5c6'], [318.6, -17.6, 1, '#15161a'], [318.6, -4.4, 5, '#2b6f9e'], [319.3, -7.2, 0, '#c2c5c9'],
+      [381, 32, 1, '#b7bbc0'], [385.4, 34, 0, '#101113'], [359.3, 46, 5, '#5f656c'], [359.1, 48.7, 0, '#b6babf'], [358.9, 51.4, 1, '#3b3f46']],
+    fences: [['ovi', ...FENCE], ['ovi', ...FENCE91]],
+    ownhouses: [120],
+    footprints: [[340.4, -54.4, 356.9, -52.6, 356.1, -45.4, 375.8, -43.2, 373.9, -25.5, 337.7, -29.4]],
+
+    build({ T, scene, own, map, height, put, box, tint, quad, canvas, tex, addObstacle, door }) {
+      const flat = (x, z, w, d, c, a = 0, y = .02) => put(tint(box(w, .012, d, 0, y, 0), c), x, z, a);
+      const post = (x, z, y0, y1, w, c, g = height(x, z)) => put(tint(box(w, y1 - y0, w, 0, (y1 - y0) / 2, 0), c), x, z, 0, g + y0);
+      const rot = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]), len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      // a slab along a -> b, y0..y1 above g, t thick
+      const rod = (a, b, y0, y1, t, c, g) => put(tint(box(len(a, b), y1 - y0, t, 0, (y1 - y0) / 2, 0), c), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, rot(a, b), g + y0);
+      // a sloped bar from (a, ha) to (b, hb)
+      const bar = (a, b, ha, hb, t, c, g) => { const L = len(a, b), l = Math.hypot(L, hb - ha); put(tint(box(l, t, t).rotateZ(Math.atan2(hb - ha, L)), c), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, rot(a, b), g + (ha + hb) / 2); };
+      // ---- manhole, grate, yellow hatching
+      flat(374.9, 36.7, .62, .62, '#6e7378', .1, .022); flat(374.9, 36.7, .46, .46, '#8f969c', .1, .026); flat(373.9, 36.6, .55, .42, '#2a2b2c', .1, .024);
+      for (let i = 0; i < 7; i++) flat(335.1, -52.2 + i * 1.05, 4.3, .12, '#c9a62c', -.62, .022);
+      // ---- the back of house 122: four flights of nine steps out of the doors, green tube railings, red-brown walls under them
+      const b = map.b[122], y0 = b.base ?? height(318, -20), n = [.993, .118], d = [-.118, .993], GREEN = '#1d6354', TEAL = '#2c7a66';
+      const [dc, dg] = canvas(128, 256); dg.fillStyle = '#1c5a4a'; dg.fillRect(0, 0, 128, 256); for (let j = 0; j < 4; j++) for (const x of [14, 70]) { dg.fillStyle = '#27373a'; dg.fillRect(x, 14 + j * 48, 44, 38); dg.fillStyle = 'rgba(200,220,220,.14)'; dg.fillRect(x, 14 + j * 48, 44, 14); } dg.fillStyle = '#0f342b'; dg.fillRect(61, 0, 6, 256); dg.fillStyle = '#c9ccc8'; dg.fillRect(52, 130, 6, 22);
+      const dm = new T.MeshStandardMaterial({ map: tex(dc), roughness: .6 });
+      STAIRS.forEach((z, k) => { const x = wx(z), at = (u, v) => [x + d[0] * u + n[0] * v, z + d[1] * u + n[1] * v], H = 1.44, W = 2.3;
+        rod(at(-W / 2, .65), at(W / 2, .65), -.3, H, 1.3, '#a8a49b', y0);                                   // landing
+        for (let i = 0; i < 9; i++) rod(at(-W / 2, 1.3 + .31 * i + .155), at(W / 2, 1.3 + .31 * i + .155), -.3, H - (i + 1) * .144, .31, i % 2 ? '#b4b0a7' : '#a9a59c', y0);
+        for (const s of [-1, 1]) { const u = s * (W / 2 + .08);
+          rod(at(u, 0), at(u, 1.3), -.3, H, .16, '#8a4638', y0); for (let i = 0; i < 9; i++) rod(at(u, 1.3 + .31 * i), at(u, 1.61 + .31 * i), -.3, H + .06 - i * .144, .16, '#8a4638', y0);
+          for (const [v, h] of [[.08, H], [1.3, H], [2.54, H - .6], [4.05, .14]]) post(...at(u, v), h, h + .98, .05, GREEN, y0);
+          for (const dy of [.55, .96]) { bar(at(u, .08), at(u, 1.3), H + dy, H + dy, .045, GREEN, y0); bar(at(u, 1.3), at(u, 4.05), H + dy, .14 + dy, .045, GREEN, y0); }
+          for (let v = .3; v < 4; v += .42) { const h = v < 1.3 ? H : H - (v - 1.3) * .473; post(...at(u, v), h, h + .96, .022, GREEN, y0); } }
+        for (let v = .3; v < 4.2; v += .8) for (const u of [-.8, 0, .8]) addObstacle(...at(u, v), .5, 'wall');
+        const m = new T.Mesh(new T.PlaneGeometry(1.35, 2.15), dm), p = at(0, .05); m.position.set(p[0], y0 + H + 1.075, p[1]); m.rotation.y = Math.atan2(n[0], n[1]); own.add(m);
+        rod(at(-.75, .03), at(.75, .03), H + 2.15, H + 2.25, .08, '#d8d6cf', y0);
+        rod(at(-1.05, .45), at(1.05, .45), H + 2.34, H + 2.4, .9, '#9fb3ac', y0);                           // the thin canopy and its two stays
+        for (const s of [-1, 1]) bar(at(s * .98, .05), at(s * .98, .85), H + 2.75, H + 2.4, .03, '#cfd2cf', y0);
+        rod(at(.86, .03), at(1.14, .03), H + 1.6, H + 2.0, .03, '#d9d7cf', y0);                             // the board beside the door
+        door(...at(0, 4.35), n[0], n[1]); });
+      // the small green flower cages under the windows on the south face of the north end block
+      for (let f = 1; f < 5; f++) { const a = [324.1, -48.35], c = [325.1, -48.24], o = [.11, .99], p = (q, v) => [q[0] + o[0] * v, q[1] + o[1] * v], h = 2.75 * f + .45;
+        for (const dy of [0, .5, 1]) rod(p(a, .36), p(c, .36), h + dy, h + dy + .05, .04, TEAL, y0); for (let i = 0; i <= 8; i++) post(...p(lerp(a, c, i / 8), .36), h, h + 1.05, .025, TEAL, y0); for (const q of [a, c]) for (const dy of [0, 1]) rod(q, p(q, .36), h + dy, h + dy + .05, .04, TEAL, y0); }
+      // ---- the ground floor of the north wall of house 78: shop window, two doors, blue double door, canopy board
+      { const a = [384.3, 45], c = [368.7, 43.2], L = len(a, c), u = [(c[0] - a[0]) / L, (c[1] - a[1]) / L], o = [.114, -.993], at = (t, v = .05) => [a[0] + u[0] * t + o[0] * v, a[1] + u[1] * t + o[1] * v], g = map.b[78].base ?? height(376, 44);
+        const panel = (t0, t1, y, h, col, v = .04) => rod(at(t0, v), at(t1, v), y, y + h, .06, col, g);
+        panel(.7, 3.1, .25, 2.05, '#e8e8e4'); for (const t of [.85, 1.6, 2.35]) for (const y of [.95, 1.5]) panel(t, t + .62, y, .45, '#5d6c70', .08);
+        panel(3.7, 4.75, .1, 2.2, '#eef0ee'); for (const y of [1.0, 1.55]) panel(3.9, 4.55, y, .42, '#59686c', .08);
+        panel(4.85, 5.9, .1, 2.2, '#1f4535'); panel(9.2, 10.9, .1, 2.15, '#233f6e'); for (const t of [9.35, 10.15]) panel(t, t + .6, 1.75, .38, '#c9c07a', .08);
+        panel(2.9, 6.3, 2.55, .58, '#c9d3da', .12); panel(8.1, 8.9, 2.5, .2, '#c8642c', .15); // canopy boards
+        for (const t of [1.9, 4.2, 5.4, 10]) door(...at(t, .02), o[0], o[1]); }
+      // ---- the kindergarten: one storey, white walls, a sloped dark fascia on a white eaves band
+      { const P = [[340.4, -54.4], [356.9, -52.6], [356.1, -45.4], [375.8, -43.2], [373.9, -25.5], [337.7, -29.4]], g = Math.min(...P.map(q => height(...q))) + .05, WH = '#dfddd6';
+        const out = (i, k) => { const a = P[i], c = P[(i + 1) % P.length], l = len(a, c); return [(c[1] - a[1]) / l * k, -(c[0] - a[0]) / l * k]; }; // P runs clockwise seen from above with north up
+        const grow = k => P.map((q, i) => { const n0 = out((i + P.length - 1) % P.length, 1), n1 = out(i, 1), s = k / (1 + n0[0] * n1[0] + n0[1] * n1[1]); return [q[0] + (n0[0] + n1[0]) * s, q[1] + (n0[1] + n1[1]) * s]; });
+        const O = grow(.65), I = grow(-.5), Q = (p0, p1, y0q, y1q, c) => put(quad([[p0[0], y0q, p0[1]], [p1[0], y0q, p1[1]], [p1[0], y1q, p1[1]], [p0[0], y1q, p0[1]]], c), 0, 0, 0, g);
+        for (let i = 0; i < P.length; i++) { const j = (i + 1) % P.length; Q(P[i], P[j], -.6, 3.5, WH);
+          put(quad([[P[i][0], 3.5, P[i][1]], [P[j][0], 3.5, P[j][1]], [O[j][0], 3.55, O[j][1]], [O[i][0], 3.55, O[i][1]]], '#c4c2bb'), 0, 0, 0, g); Q(O[i], O[j], 3.55, 4.2, '#d8d6cf');
+          put(quad([[O[i][0], 4.2, O[i][1]], [O[j][0], 4.2, O[j][1]], [I[j][0], 5.3, I[j][1]], [I[i][0], 5.3, I[i][1]]], '#55575a'), 0, 0, 0, g);
+          for (let s = 1.6, l = len(O[i], O[j]); s < l; s += 2.2) { const a = lerp(O[i], O[j], s / l), c = lerp(I[i], I[j], s / l); bar(a, c, 4.215, 5.315, .05, '#737577', g); } }
+        for (const t of T.ShapeUtils.triangulateShape(I.map(q => new T.Vector2(...q)), [])) put(quad([...t, t[2]].map(k => [I[k][0], 5.3, I[k][1]]), '#4a4c4f'), 0, 0, 0, g);
+        // west wall, metres from its north corner: doors, windows, closed shutters, the air conditioner
+        const A = [340.4, -54.4], B = [337.7, -29.4], L = len(A, B), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], o = [-.994, -.107], at = (m, v) => [A[0] + u[0] * m + o[0] * v, A[1] + u[1] * m + o[1] * v];
+        const pane = (m0, m1, y, h, c = '#2f3a3f', v = .02) => { rod(at(m0 - .07, v), at(m1 + .07, v), y - .07, y + h + .07, .05, '#f2f1ec', g); rod(at(m0, v + .02), at(m1, v + .02), y, y + h, .05, c, g); };
+        pane(1.75, 2.6, .05, 2.3, '#283134'); pane(2.75, 3.6, .05, 2.3, '#283134'); pane(1.75, 2.6, 2.55, .5); pane(2.75, 3.6, 2.55, .5);
+        for (const m of [4.9, 7.6]) { pane(m, m + 1.1, .05, 2.25, '#e9e9e4'); pane(m + .25, m + .85, 1.0, 1.1); pane(m, m + 1.1, 2.55, .45); }
+        for (const m of [11.75, 13.2, 16.2]) { pane(m, m + 1, .9, 1.45); pane(m, m + 1, 2.55, .45); }
+        for (const m of [10.4, 14.7, 17.7]) pane(m, m + .9, 2.55, .45);
+        for (const m of [20.8, 22.5]) { pane(m, m + 1.25, .95, 2, '#d6d5cf'); for (let y = 1.05; y < 2.9; y += .16) rod(at(m, .06), at(m + 1.25, .06), y, y + .03, .02, '#b9b8b2', g); }
+        rod(at(8.9, .2), at(9.85, .2), 2.15, 2.8, .34, '#dcdbd3', g);
+        for (let i = 0; i < P.length; i++) { const j = (i + 1) % P.length, l = len(P[i], P[j]); for (let s = 0; s <= l; s += 1) addObstacle(...lerp(P[i], P[j], s / l), .35, 'wall'); }
+        // the terrace south of the walls: white posts under a sloped translucent roof
+        const Z = [[337.6, -28.8], [337.2, -23.6], [352, -22], [352.4, -27.2]];
+        for (const [x, z] of [Z[0], Z[1], [342, -23.1], [347, -22.6], Z[2]]) { post(x, z, 0, 2.7, .1, '#e8e7e2', g); addObstacle(x, z, .15, 'post'); }
+        put(quad([[Z[0][0], 3.45, Z[0][1]], [Z[1][0], 2.75, Z[1][1]], [Z[2][0], 2.75, Z[2][1]], [Z[3][0], 3.45, Z[3][1]]], '#cfd8d8'), 0, 0, 0, g);
+        for (let s = 0; s <= 1; s += .1) bar(lerp(Z[0], Z[3], s), lerp(Z[1], Z[2], s), 3.47, 2.77, .06, '#f0efea', g); }
+      // ---- the grey 1100 l waste container by the kindergarten's doors
+      { const x = 338.5, z = -44.3, h = height(x, z); put(tint(box(1, 1.05, 1.35, 0, .72, 0), '#6d7274'), x, z, -.11, h); put(tint(box(1.04, .1, 1.4, 0, 1.3, 0), '#54585a'), x, z, -.11, h); for (const [i, k] of [[-.4, -.55], [.4, -.55], [-.4, .55], [.4, .55]]) put(tint(box(.12, .2, .12, i, .1, k), '#222'), x, z, -.11, h); addObstacle(x, z, .7, 'bin'); }
+    },
+  };
+};
