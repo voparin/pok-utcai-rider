@@ -57,7 +57,7 @@ export default () => {
     ownhouses: [120],
     footprints: [[340.4, -54.4, 356.9, -52.6, 356.1, -45.4, 375.8, -43.2, 373.9, -25.5, 337.7, -29.4]],
 
-    build({ T, scene, own, map, height, put, box, tint, quad, canvas, tex, addObstacle, door }) {
+    build({ T, scene, own, map, height, put, box, tint, quad, canvas, tex, rng, addObstacle, door }) {
       const flat = (x, z, w, d, c, a = 0, y = .02) => put(tint(box(w, .012, d, 0, y, 0), c), x, z, a);
       const post = (x, z, y0, y1, w, c, g = height(x, z)) => put(tint(box(w, y1 - y0, w, 0, (y1 - y0) / 2, 0), c), x, z, 0, g + y0);
       const rot = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]), len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -125,6 +125,12 @@ export default () => {
         for (const [x, z] of [Z[0], Z[1], [342, -23.1], [347, -22.6], Z[2]]) { post(x, z, 0, 2.7, .1, '#e8e7e2', g); addObstacle(x, z, .15, 'post'); }
         put(quad([[Z[0][0], 3.45, Z[0][1]], [Z[1][0], 2.75, Z[1][1]], [Z[2][0], 2.75, Z[2][1]], [Z[3][0], 3.45, Z[3][1]]], '#cfd8d8'), 0, 0, 0, g);
         for (let s = 0; s <= 1; s += .1) bar(lerp(Z[0], Z[3], s), lerp(Z[1], Z[2], s), 3.47, 2.77, .06, '#f0efea', g); }
+      // ---- the two thujas against the north wall of house 78: dense dark cones, drawn here (the plant kinds look like ivy at this size)
+      for (const [x, z, H, R] of [[376.8, 43.1, 5.2, .72], [375.3, 42.9, 3.9, .6]]) { const h = height(x, z), r = rng(Math.round(x * 10)), g = new T.ConeGeometry(R, H, 14, 9).translate(0, H / 2 + .15, 0).toNonIndexed(), P = g.attributes.position;
+        for (let i = 0; i < P.count; i++) { const k = Math.abs(Math.sin(P.getX(i) * 91.7 + P.getY(i) * 47.3 + P.getZ(i) * 63.1)), f = 1 + (k - .5) * .5; P.setXYZ(i, P.getX(i) * f, P.getY(i), P.getZ(i) * f); } g.computeVertexNormals();
+        put(tint(g, '#2b4a2a'), x, z, r() * 6, h); addObstacle(x, z, R * .7, 'tree'); }
+      // ---- the green dog waste bin beside walk 91
+      { const h = height(383, -13); post(383, -13, 0, .55, .07, '#3a5a44', h); post(383, -13, .5, 1.0, .34, '#2f8f4a', h); post(383, -13, .84, .9, .36, '#17512a', h); addObstacle(383, -13, .25, 'post'); }
       // ---- the grey 1100 l waste container by the kindergarten's doors
       { const x = 338.5, z = -44.3, h = height(x, z); put(tint(box(1, 1.05, 1.35, 0, .72, 0), '#6d7274'), x, z, -.11, h); put(tint(box(1.04, .1, 1.4, 0, 1.3, 0), '#54585a'), x, z, -.11, h); for (const [i, k] of [[-.4, -.55], [.4, -.55], [-.4, .55], [.4, .55]]) put(tint(box(.12, .2, .12, i, .1, k), '#222'), x, z, -.11, h); addObstacle(x, z, .7, 'bin'); }
     },
