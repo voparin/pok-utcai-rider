@@ -288,7 +288,7 @@ function foliage(G, x, y, z, rx, ry, cols, leaf = .1, twig = false, few = 1) { /
   tris.forEach((v, i) => { if (!v.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); G.push(paint(g, cols[i])); });
 }
 function lane(scene) {
-  const G = [], at = (x, z, y = 0) => height(x, z) + y;
+  const G = [], D = [] /* leaves that are gone in winter */, at = (x, z, y = 0) => height(x, z) + y;
   const sign = (w, h, lines, bg, fg, x, y, z, turn) => { const [c, g] = canvas(1024, Math.max(32, Math.round(1024 * h / w))); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
     const s = c.height / lines.length; lines.forEach((t, i) => { g.font = `700 ${s * .78}px Barlow Condensed, sans-serif`; g.fillText(t, 512, (i + .5) * s, 990); });
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex(c), roughness: .8 })); m.position.set(x, y, z); m.rotation.y = turn; m.userData.cls = 'other'; standalone(m); scene.add(m); };
@@ -519,7 +519,7 @@ function lane(scene) {
         const lp = [[651.8, 0, 243.1, .27], [652.5, 2.6, 243.0, .23], [653.4, 5.4, 242.7, .18], [654.2, 8.6, 242.2, .11], [654.7, 11.5, 242.0, .05]];
         for (let i = 1; i < lp.length; i++) stick(lp[i - 1], lp[i], lp[i - 1][3], lp[i][3], i % 2 ? '#a39a84' : '#948a72'); for (const [i, dx, dy, dz] of [[2, -1.6, 2.2, -1], [3, 1.5, 1.8, 1.2], [3, -1.1, 2.6, .9], [4, .9, 1.6, -1]]) stick(lp[i], [lp[i][0] + dx, lp[i][1] + dy, lp[i][2] + dz], lp[i][3] * .6, .015, '#8d836c'); addObstacle(651.8, 243.1, .3, 'wall');
         for (const [dx, dz, y, r, turn] of [[0, 0, 0, .25, .3], [.55, .2, 0, .22, 1.2], [-.5, .35, 0, .2, -.6], [.15, .65, 0, .24, 1.8], [.2, .1, .42, .2, .9], [-.3, -.4, 0, .21, 2.4]]) { const x = 657.6 + dx, z = 195.2 + dz, h = .9, c = Math.cos(turn) * h / 2, q = Math.sin(turn) * h / 2; stick([x - c, y + r, z - q], [x + c, y + r, z + q], r, r * .92, '#4a3a2b'); } addObstacle(657.6, 195.4, .8, 'wall'); }
-      westSide({ G, at, paint, box, cyl, stick, foliage, addObstacle });
+      westSide({ G, D, at, paint, box, cyl, stick, foliage, addObstacle });
       // the sawn posts along the walk's water side, and the paved way down to the water (17427549; the one at z 218 is the map's footway)
       for (const [x, z] of [[670.0, 197.6], [664.8, 223.9], [663.9, 229.5], [664.6, 232.8], [664.7, 236.9]]) { cyl(.13, .14, .42, x, 0, z, '#4a3b2c', 9); cyl(.125, .125, .02, x, .42, z, '#b3976e', 9); addObstacle(x, z, .14, 'wall'); }
       for (const [P, w, c] of [[[[657.6, 255.0], [663, 256.0], [669, 257.2]], 2.3, '#6f675c']]) for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L / .7); for (let k = 0; k < n; k++) { const x = a[0] + (b[0] - a[0]) * (k + .5) / n, z = a[1] + (b[1] - a[1]) * (k + .5) / n; box(L / n + .15, .03, w, x, .025, z, c, -Math.atan2(b[1] - a[1], b[0] - a[0])); } }
@@ -558,6 +558,7 @@ function lane(scene) {
   // the two white cruisers on their stands behind the gate (699.9,-54.8 az 250; 702.8,-72.4 az 226)
   for (const [x, z, t] of [[683.8, -49.5, -.75], [685.6, -57.6, 1.35]]) { box(2.0, .8, 5.6, x, 1.75, z, '#e4e6e6', t); box(1.5, .6, 2.4, x, 2.45, z, '#d6dade', t); box(1.52, .22, 1.6, x, 2.6, z, '#3d4a58', t); box(.5, .3, 5.0, x, 1.25, z, '#c8cccc', t); for (const s of [-1.6, 1.6]) box(1.6, 1.1, .14, x + Math.sin(t) * s, .55, z + Math.cos(t) * s, '#3c4046', t); }
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
+  if (D.length) { const m = new T.Mesh(mergeGeometries(D), vc()); m.castShadow = m.receiveShadow = true; m.userData.dropsLeaves = 1; standalone(m); scene.add(m); }
 }
 function hekk(scene) {
   const board = (w, h, lines, bg, fg) => { const [c, g] = canvas(512, Math.round(512 * h / w)); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.textAlign = 'center'; g.textBaseline = 'middle';

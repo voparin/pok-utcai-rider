@@ -5,6 +5,11 @@ import json, math, os, sys, cv2, numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, ROOT + '/tools'); import partview as V
 S = json.load(open(ROOT + '/src/part-shrubs.json')); W, H, FOV = 200, 600, 24; F = W / 2 / math.tan(math.radians(FOV / 2)); DEC = [i for i in V.HAVE if V.L[i]['date'].startswith('2026-12')]
 def row(e, pitch=12): return int(round(H / 2 - F * math.tan(math.radians(e - pitch))))
+# no clump stands on a path down to the water (src/part-west.json shorepaths)
+W_ = json.load(open(ROOT + '/src/part-west.json'))['shorepaths']
+def off(q, a, b):
+    ux, uz = b[0] - a[0], b[1] - a[1]; t = max(0, min(1, ((q['x'] - a[0]) * ux + (q['z'] - a[1]) * uz) / (ux * ux + uz * uz))); return math.hypot(q['x'] - a[0] - ux * t, q['z'] - a[1] - uz * t)
+n0 = len(S); S = [q for q in S if all(off(q, a, b) > p['w'] / 2 + min(q['w'], 2) * .42 for p in W_ for a, b in zip(p['p'], p['p'][1:]))]; print(n0 - len(S), 'clumps taken off the paths to the water')
 tints = []
 for q in S:
     if q.get('e') != 'stretch': continue
