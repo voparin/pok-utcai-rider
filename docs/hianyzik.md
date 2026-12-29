@@ -396,6 +396,10 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] A sövények mögötti nagy fák és csonkolt, borostyános törzsek, z 325–375 (12142560, 98034427 nyugat felé).
 - [ ] MOLO teraszházai: téglaburkolatú lábazat feletti emeletek erkélyekkel, a tér lépcsői (16988876, 17427549 nyugat felé).
 - [ ] A ritka, egyenletes szélű vízparti bozót helyenként még kerítésnek hat (z 180–200, 668–676).
+- [ ] A vízhez vivő kavicsos út z 97-nél: a fotón (682,92) kelet felé látszik, nálunk z 90–95 között a bozót sűrűbb, mint a képen (11465679).
+- [ ] A csomópont z 296: burkolt sziget egy csupasz fával és talajtakaróval (kb. 640, 296; 14839657 nyugat felé).
+- [ ] (661,224)–(656,221): a Marcus Aurelius köz fájljának sötét bokorgömbjei helyett a fotón sárgászöld lombú fák (11-17).
+- [ ] A víz felőli vékony fehér nyár-csokor z 164-nél (671,164 kelet felé, 12-08); a szemetes z 140-nél; a tábla z 152-nél.
 
 ### Római part, z 180 … 282 (2026-12-29)
 - [ ] MOLO felső emeletei: erkélyek, sárga napellenző, „ELADÓ” tábla; az északi oldal.
