@@ -47,6 +47,7 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | (Átnézés) A nyugati oldal sík fű, messzi házakkal, ahol a fotókon kert, sövény, fasor van | A part csak a sétány és a víz között lett beolvasva | `tests/part.mjs`: a sétány minden 4 méteréről nyugatra 30 m-en belül fa, sövény, fal vagy ház, kivéve a fotón igazoltan nyitott szakaszt (z -30 … 404) |
 | (Átnézés) Egyforma magas, egyenletes bozótkerítés a parton; barna lemezszerű lombok decemberben | Egy magasság szakaszonként; 2 m-es levéllapok | `tools/part-brush.py` csomónként mér a panorámán; gépi szabály a lombra nincs |
 | (Saját lelet) A töltés az ösvény mellett hiányzott (z 298–399) | A két fotósorozat (ösvényről és koronáról) nem lett összevetve | Nincs gépi szabály; lásd `docs/naplo.md` 61. folytatás 6 |
+| Váci Mihály tér: az utak nem kötődnek be rendesen, a forgalomtól elzárt szakaszon nincs korlát | A tér négy útjából csak a 95. (a 122. ház előtti zsákutca) készült el; a 90. és 91. út „gazdátlanként” volt felírva, a 39. a 122. ház hátulján ellenőrzés nélkül maradt. A fotók megvoltak: 90. út 118, 91. 75, 39. 131 panoráma | Gazdátlan utak számlálása (legalább 88 a 326-ból, 2026-12-29; gépi szabály még nincs, az utcával együtt készül el); csatlakozásonként páros kép minden irányból; kerítés és korlát fotó szerint |
 
 ## Egy utca feldolgozása (sorrend, nem hagyható ki lépés)
 

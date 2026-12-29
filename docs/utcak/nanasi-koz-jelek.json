@@ -1,0 +1,455 @@
+[
+{
+"n": 0,
+"k": "pole",
+"x": 654.47,
+"z": 309.04,
+"places": 13,
+"eredmeny": "megépült",
+"ok": "betonoszlop a part felé (654, 309)"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 542.19,
+"z": 304.86,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop a kapunál"
+},
+{
+"n": 2,
+"k": "pole",
+"x": 501.88,
+"z": 313.01,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop a parkoló szélén"
+},
+{
+"n": 3,
+"k": "pole",
+"x": 597.09,
+"z": 302.65,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop (596,6, 303,6)"
+},
+{
+"n": 4,
+"k": "pole",
+"x": 539.95,
+"z": 307.57,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop a kapunál"
+},
+{
+"n": 5,
+"k": "pole",
+"x": 542.68,
+"z": 306.9,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a behajtani tilos tábla oszlopa"
+},
+{
+"n": 6,
+"k": "pole",
+"x": 543.39,
+"z": 308.71,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a behajtani tilos tábla oszlopa"
+},
+{
+"n": 7,
+"k": "pole",
+"x": 500.26,
+"z": 311.14,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "betonoszlop (497,5, 310,4)"
+},
+{
+"n": 8,
+"k": "pole",
+"x": 544.8,
+"z": 301.2,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "antennarúd a faburkolatú melléképületen"
+},
+{
+"n": 9,
+"k": "pole",
+"x": 539.04,
+"z": 303.69,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop a kapunál"
+},
+{
+"n": 10,
+"k": "pole",
+"x": 520.19,
+"z": 312.56,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a köz oszlopsorának tagja (523,5, 306,8)"
+},
+{
+"n": 11,
+"k": "pole",
+"x": 640.34,
+"z": 338.66,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "fatörzs a parton, nem oszlop"
+},
+{
+"n": 12,
+"k": "pole",
+"x": 471.38,
+"z": 312.06,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a Nánási köz névtáblája és oszlopa"
+},
+{
+"n": 13,
+"k": "pole",
+"x": 622.31,
+"z": 306.43,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "borostyános fa, az oszlop messze mögötte"
+},
+{
+"n": 14,
+"k": "pole",
+"x": 512.84,
+"z": 317.15,
+"places": 4,
+"eredmeny": "hiányzik",
+"ok": "vékony oszlop a déli bozótban (513, 317), nem igazolható, hogy lámpa vagy törzs"
+},
+{
+"n": 15,
+"k": "pole",
+"x": 522.25,
+"z": 313.21,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a köz oszlopsorának tagja (523,5, 306,8)"
+},
+{
+"n": 16,
+"k": "pole",
+"x": 506.06,
+"z": 313.27,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a köz oszlopsorának tagja (497,5, 310,4)"
+},
+{
+"n": 0,
+"k": "pole",
+"x": 464.27,
+"z": 310.38,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "elsőbbségadás és 40-es tábla a sarkon, a tárgylistában már szerepel",
+"terulet": "Nánási út kelet"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 459.57,
+"z": 234.08,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a Nánási út nyugati oldalán áll, nem ebbe a körbe tartozik",
+"terulet": "Nánási út kelet"
+},
+{
+"n": 17,
+"k": "pole",
+"x": 653.34,
+"z": 310.98,
+"places": 7,
+"share": 0.21,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop (654, 309)"
+},
+{
+"n": 18,
+"k": "pole",
+"x": 638.53,
+"z": 308.8,
+"places": 6,
+"share": 0.25,
+"eredmeny": "megépült",
+"ok": "ugyanaz a távoli oszlop (654, 309)"
+},
+{
+"n": 19,
+"k": "pole",
+"x": 643.12,
+"z": 327.68,
+"places": 5,
+"share": 0.2,
+"eredmeny": "megépült",
+"ok": "fa lámpaoszlop (642,3; 331), most pótolva"
+},
+{
+"n": 20,
+"k": "pole",
+"x": 648.74,
+"z": 320.6,
+"places": 6,
+"share": 0.13,
+"eredmeny": "megépült",
+"ok": "ugyanaz a fa lámpaoszlop"
+},
+{
+"n": 21,
+"k": "pole",
+"x": 650.95,
+"z": 309.39,
+"places": 5,
+"share": 0.18,
+"eredmeny": "megépült",
+"ok": "a (654, 309) oszlop"
+},
+{
+"n": 22,
+"k": "pole",
+"x": 642.26,
+"z": 312.45,
+"places": 5,
+"share": 0.12,
+"eredmeny": "elvetve",
+"ok": "a töltés, oszlop nincs"
+},
+{
+"n": 23,
+"k": "pole",
+"x": 653.76,
+"z": 314.51,
+"places": 5,
+"share": 0.14,
+"eredmeny": "megépült",
+"ok": "a (654, 309) oszlop"
+},
+{
+"n": 24,
+"k": "pole",
+"x": 642.45,
+"z": 330.37,
+"places": 4,
+"share": 0.25,
+"eredmeny": "megépült",
+"ok": "fa lámpaoszlop (642,3; 331), most pótolva"
+},
+{
+"n": 25,
+"k": "pole",
+"x": 544.7,
+"z": 303.65,
+"places": 4,
+"share": 0.2,
+"eredmeny": "megépült",
+"ok": "betonoszlop a kapunál (542,3; 305,7)"
+},
+{
+"n": 26,
+"k": "pole",
+"x": 478.15,
+"z": 313.81,
+"places": 3,
+"share": 1.0,
+"eredmeny": "hiányzik",
+"ok": "rácsos betonoszlop látszik (478; 313), lehet a (470,6; 311,9) oszlop rossz helymérése; nem eldönthető"
+},
+{
+"n": 27,
+"k": "pole",
+"x": 594.79,
+"z": 302.27,
+"places": 3,
+"share": 0.5,
+"eredmeny": "megépült",
+"ok": "a (596,6; 303,6) oszlop"
+},
+{
+"n": 28,
+"k": "pole",
+"x": 653.67,
+"z": 293.47,
+"places": 3,
+"share": 0.25,
+"eredmeny": "elvetve",
+"ok": "a zöld szemetes mögötti vékony rúd, nem azonosítható"
+},
+{
+"n": 29,
+"k": "pole",
+"x": 642.33,
+"z": 332.3,
+"places": 3,
+"share": 0.2,
+"eredmeny": "megépült",
+"ok": "a (642,3; 331) lámpaoszlop"
+},
+{
+"n": 30,
+"k": "pole",
+"x": 522.28,
+"z": 308.87,
+"places": 3,
+"share": 0.33,
+"eredmeny": "megépült",
+"ok": "betonoszlop (523,5; 306,8)"
+},
+{
+"n": 31,
+"k": "pole",
+"x": 523.73,
+"z": 303.44,
+"places": 3,
+"share": 0.0,
+"eredmeny": "megépült",
+"ok": "ugyanaz"
+},
+{
+"n": 32,
+"k": "pole",
+"x": 542.49,
+"z": 310.57,
+"places": 3,
+"share": 0.6,
+"eredmeny": "megépült",
+"ok": "a behajtani tilos tábla rúdja"
+},
+{
+"n": 33,
+"k": "pole",
+"x": 527.61,
+"z": 300.81,
+"places": 3,
+"share": 0.0,
+"eredmeny": "elvetve",
+"ok": "fatörzs"
+},
+{
+"n": 34,
+"k": "pole",
+"x": 559.58,
+"z": 302.84,
+"places": 3,
+"share": 0.17,
+"eredmeny": "elvetve",
+"ok": "fa és kerítésoszlop"
+},
+{
+"n": 35,
+"k": "pole",
+"x": 548.45,
+"z": 302.69,
+"places": 3,
+"share": 0.5,
+"eredmeny": "megépült",
+"ok": "a (542,3; 305,7) oszlop a lámpával"
+},
+{
+"n": 36,
+"k": "pole",
+"x": 657.19,
+"z": 307.55,
+"places": 3,
+"share": 0.12,
+"eredmeny": "elvetve",
+"ok": "fatörzs"
+},
+{
+"n": 37,
+"k": "pole",
+"x": 488.16,
+"z": 309.58,
+"places": 3,
+"share": 0.0,
+"eredmeny": "megépült",
+"ok": "vékony szürke lámpaoszlop a parkolóban (488,2; 309,6), most pótolva"
+},
+{
+"n": 38,
+"k": "pole",
+"x": 477.55,
+"z": 312.35,
+"places": 3,
+"share": 0.67,
+"eredmeny": "hiányzik",
+"ok": "ugyanaz, mint a (478; 313) oszlop"
+},
+{
+"n": 39,
+"k": "sign",
+"x": 639.43,
+"z": 312.78,
+"places": 4,
+"share": 0.11,
+"eredmeny": "elvetve",
+"ok": "zöld kerítésoszlopok"
+},
+{
+"n": 40,
+"k": "sign",
+"x": 639.09,
+"z": 307.46,
+"places": 3,
+"share": 0.0,
+"eredmeny": "elvetve",
+"ok": "kerítésoszlop, tábla nincs"
+},
+{
+"n": 41,
+"k": "sign",
+"x": 643.44,
+"z": 313.43,
+"places": 3,
+"share": 0.33,
+"eredmeny": "hiányzik",
+"ok": "kis fehér tábla a kerítésen, felirata olvashatatlan, helye bizonytalan"
+},
+{
+"n": 42,
+"k": "bin",
+"x": 654.1,
+"z": 292.82,
+"places": 3,
+"share": 0.38,
+"eredmeny": "megépült",
+"ok": "a zöld szemetes (654, 293)"
+},
+{
+"n": 43,
+"k": "bin",
+"x": 533.57,
+"z": 307.29,
+"places": 3,
+"share": 0.5,
+"eredmeny": "megépült",
+"ok": "szürke kuka a kapunál"
+},
+{
+"n": 44,
+"k": "bin",
+"x": 539.47,
+"z": 310.88,
+"places": 3,
+"share": 0.4,
+"eredmeny": "megépült",
+"ok": "a behajtani tilos tábla, kuka nem látszik"
+}
+]

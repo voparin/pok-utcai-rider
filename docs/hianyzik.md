@@ -374,6 +374,11 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Sárga lombú bokorfa a rozsdás kapunál (690,52-től nyugatra, 2026-11-04)
 
 - [ ] Aelia Sabina köz, Nánási út keleti oldala z -130…90 (részletek: docs/utcak/aelia-sabina-koz.md): kis fehér tábla és falfirka (684,-21); fekete autó a kocsibehajtóban (619.5,-35.5; a terep ott 8 %-ot lejt); a 218-as térképi ház (512…526, -69…-52) egy fotón sem látszik, doboz maradt; olvashatatlan táblák (559,-31; 466,-2; 466,23); a kontyolt tetős ház homlokzata egyszerűbb a valódinál; a Nánásin a sétáló feletti lomb ősszel sűrűbb és sárgább, mint a (nyári) fotón
+- [ ] Marcus Aurelius köz: a 178-as ház teteje (494…525, 240…255); a közből takart házak térképi dobozok (576…628, 242…258 és 484…594, 116…182); falfirkák pontos rajza (603…655, 210…213); tuskó (466, 199); piros zászló a büfénél (480, 196)
+- [ ] Nánási köz: 378-as ház (550…616, 260…286); sportpálya belseje és falfirkái (605…642, 311); vékony oszlop (513, 317); játszótér a parkolónál (500…530, 285); kaputáblák szövege (525, 320); kapu a sportpálya falán (609, 310; 621, 311)
+- [ ] Nánási út kelet: óriásplakátok képe (478…480, 346…362); hirdetőtáblák szövege (462, 338; 470, 106); gépház ablakrendje (482…506, 340…366); az 1/B kapu mögötti ház homlokzata (490…505, 232…250)
+- [ ] Nánási köz: sötét borostyános sövény a parti úttól nyugatra (641, 318…338); rácsos oszlop (478, 313); kis fehér tábla (643, 313); fedlap (476, 207); azonosítatlan kuka (538, 217)
+
 - Part, a víz felőli oldal: a vékony, leveles fiatal fa a három törzs mellett (kb. 701, 20; 14428849 az 78) – egy irányból látszik, nincs megépítve.
 - Part z 100–135 nyugat: a kerti betonutak, a nyírott sövény, a gömbbokrok és sziklák a ház előtt, a kis fekete oszlopka (kb. 676, 115).
 - Part z 84–100: a fehér kapun a fényképes tábla, a betonbehajtó; a réten a hosszú vesszős fiatal fűz (kb. 675, 85).
@@ -400,3 +405,15 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Fiatal facsemeték karóval a part szélén (z 232–262); a zöld kuka (kb. 657, 283); a betontuskó az oszlop mellett (669, 213).
 - [ ] A ferde betonpad a lejárónál (670, 177).
 - [ ] A kerti fák z 200–225 nyugaton (sárgászöld bokorfa, 23830013 az 300).
+- [ ] Marcus Aurelius köz: az árkádos ház udvari bejárata (490…500, 214): széles vörös lépcső fakorláttal, piros üvegajtó, tetőablakok és a magas oszlopos tuja a fal előtt – nálunk sima fal (panoráma 490,208 az 90 és 180)
+- [ ] Mister Wega büfé (466…475, 196…204): piros napernyők a terasz előtt, cserepes előtető – nálunk sárga-fehér sátor (panoráma 467,212 az 0; 462,215 az 90)
+- [ ] Marcus Aurelius köz x 600…645: a valódi ösvény benőtt és árnyékos, nálunk nyitott; Nánási köz x 540…640: kevesebb lomb az út felett, mint a fotón; Nánási köz sarka: narancs bogyós bokor és emlékkő (463, 308)
+- [ ] Ellenőrzés hiányzik: fák lombja a parkoló autók fölött túl alacsonyan (a Nánásin kézzel javítva, a telepre nincs megszámolva)
+
+### Váci Mihály tér, a felhasználó jelzése (2026-12-29)
+- [ ] Zöld léckerítés betonlábazaton az óvoda körül: a 90. út északi oldalán (kb. 325…375, 22…36), a 91. út nyugati oldalán (kb. 374…384, -45…32) és a 39. út keleti oldalán (kb. 325…333, -45…20) – nálunk sehol
+- [ ] 90/91. csatlakozás (375, 34): aszfaltos tér a ház előtt, íves szegély, betonlapos parkoló az autókkal, vízakna és rács – nálunk két keskeny ösvény T-ben
+- [ ] 90. út: déli oldalán 0,5 m széles betonkő sor; a garázsok behajtója (361, 33) ebbe köt be; a 90. és 39. út találkozása (323, 27) betonlapos járdával
+- [ ] 39. út: a ház hátsó bejáratainál 12 fokos lépcsők zöld korláttal, gyephézagos beállók a garázsok előtt, parkoló autók a kerítésnél, a 122. ház hátsó homlokzata – nálunk aszfalt a falig, lépcső nélkül
+- [ ] 91. út: zöld kutyaürülékes kuka (383, -13), padok, karós facsemeték; az északi torkolat (385, -61) sövényekkel és kiszélesedő aszfalttal
+- [ ] A 95. út déli vége (294, 18) és északi torkolata (304, -70): íves szegély, a sövény a sarkon; a játékban sötét sáv keresztben az úton (305, -70)
