@@ -62,3 +62,7 @@ Agenteknek a részletes munkarend: `docs/utca-agent.md`. Utcánként egy adatfá
 ## Ha a felhasználó hibát jelez
 
 Nem a megnevezett helyet javítjuk először: a hibafajtára írunk szabályt, megszámoljuk az egész telepen, mindet javítjuk, és új sort írunk ebbe a táblázatba.
+| (Átnézés) Sárga kerek bokrok a vízparton, egy fotón sincsenek | Egy távoli képről jelölt, bizonyíték nélküli `bs` és a véletlen bokrai | `tests/part.mjs`: a sétány és a víz között nincs forrás nélküli bokor (egész sétány) |
+| (Átnézés) Majdnem fekete négyemeletes ház | Egy sötétbarna szín egy fehér, fatáblás házra (`tools/part-read.mjs`) | Nincs gépi szabály; a ház fotóit kell mellé tenni |
+| (Átnézés) Szürke „út” télen a víz mentén | A hó a földtől 20 cm-en belüli felületet letaposott latyaknak vette, a homok is annak számított | `SNOW_OPEN` a homokon és a talajon; téli lapok |
+| (Saját lelet) Lakótelepi ház állt a MOLO tömb fölött | A térkép körvonala kétszer épült: `src/buildings.js` és a part | `tests/part.mjs`: a part házait a `buildings.js` nem rajzolja |

@@ -647,3 +647,25 @@ Tizenkét december 8-i panoráma „kiterített" képe; a helyeket és a panorá
 A sétány z 180-ig vízszintes (`src/terrain.js` SQ; `tests/part.mjs` z -420…180: 960 pontból 0 tér el 15 cm-nél jobban).
 
 **Tesztek a végleges forráson** (z 80–180 után): part, physical, bank, startup, doors, steer, outside, tracks, orbit – mind 0-s kilépés. Őszi és téli lapok z -30…180, 12 méterenként, mindkét oldal (`tests/out/part/`), mind átnézve. **Ami a lapokon még eltér:** a víz felőli oldal z 84–120 és 160–175 ritkább a fotóknál, a parti füzek dőlt törzsei egyenesek, a két fehér nyár csak két szál (a fotón soktörzsű csokor); a nyugati oldal négyemeletes háza sötét tömb.
+
+### 61. folytatás 5: a z 80–180 javítólistája, majd z 180–282 (2026-12-29)
+**Javítások (z 80–180):** sűrű vesszős sáv a víz felől z 84–172 (a lejáró a füzeknél nyitva); a két fűz a fényképről körberajzolva; a sok szálú fehér nyár (676, 161) szálanként; bozót az oszlop körül (669, 174) és ösvény mellette; barna lomb a sávban; a gép rakta bokrok a sétány és a víz között törölve (26 bizonyíték nélküli észlelés és a véletlen bokrai; `tests/part.mjs`); a csupasz homok télen havas (a `src/season.js` a földtől 20 cm-en belüli felületet letaposott latyaknak vette); a hántolt törzs hat panorámából 696,8, 29,7-re; a kapufutball-keret sötétzöld, 2,05 m, 684,5-nél; a z 110–135 nyugati ház nem fekete (a `tools/part-read.mjs` egy sötétbarna tömbnek olvasta), fehér, fatáblás, loggiás, garázsajtós.
+
+**Új szakasz (z 180–282), a december 8-i panorámákról:**
+| jelölt | hely (x, z) | bizonyíték | eredmény |
+|---|---|---|---|
+| lámpás faoszlopok | 656,9, 184,0; 669,1, 213,7; 666,6, 243,7; 660,2, 250,1 | 3; 5; 3; 2 irány (maradék 1° alatt) | megépítve |
+| vízparti törzsek | `tools/part-shapes.txt` b1…b6, w1, w2 | 32 alak: 3 keresztezett, 29 egy képről (távolság sík talajjal, ±3 m) | megépítve |
+| vesszős sávok a vízen | z 182–212, 258–279 | szakasz (35 csomó) | megépítve |
+| fűrészelt cölöpök | 670,0, 197,6; 664,8, 223,9; 663,9, 229,5; 664,6, 232,8; 664,7, 236,9 | egy kép | megépítve |
+| burkolt lejáró | 658–669, 255–257 | egy kép | megépítve (a z 218-asat a térkép gyalogútja adja) |
+| deszkakerítés téglalábazaton, lépcsővel | x 646,5, z 226–243 | 3 panoráma, a vonal x-e ±2 m | megépítve |
+| dőlt hántolt platán | 651,8, 243,1 | keresztezett (2) | megépítve |
+| farönkök | 657,6, 195,2 | egy irány | megépítve |
+| MOLO keleti vége | 627, 244–256 | 2 panoráma | garázsajtók, felirat, üvegsávok |
+
+**Fajtahiba:** a térkép három háza (a MOLO tömb) kétszer állt: a lakótelepi ház (kontyolt tető) a megolvasott MOLO fölött. `src/buildings.js` most kihagyja, amit a part rajzol; `tests/part.mjs` számolja (3, ebből 0 kétszer).
+A vízszintes sétány z 282-ig tart (280-ig mérve: előtte 1128 pontból 20 tért el 15 cm-nél jobban, most 0).
+A z 202–226, x < 660 sávot (Marcus Aurelius köz) nem építettem: a sárga ház rózsaszín útja, lépcsője, borókái, a nagy nyár (649,6, 217,9).
+
+**Ami a lapokon még eltér:** z 188 és 255–275 a víz felől ritkább a fotónál (z 188-nál csak vessző, a fehér törzsű és a leveles fa hiányzik); a lombkorona tömörebb, mint a csupasz ágak; a MOLO előtti burkolt tér, a díszcserjék és a sétány menti utak hiányoznak; a sétány z 240–280 burkolata nem nézve.

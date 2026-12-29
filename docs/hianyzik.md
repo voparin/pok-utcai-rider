@@ -384,3 +384,15 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - Part z 143 (662, 143): borostyános oszlop – a három irány 12°-ot téved, nincs megépítve.
 - Part z 184 (657, 184): lámpás oszlop.
 - Part, a víz felőli oldal z 86–105: a víz fölé hajló ágak és a kidőlt rönkök a homokon; z 100-nál a homokos lejáró.
+
+### Római part, z 180 … 282 (2026-12-29)
+- [ ] MOLO előtti kockakő tér és a garázsokhoz vezető út (kb. 628–652, 243–262); a kerítés menti járda a kapuig (16966722, 17427549).
+- [ ] MOLO előtt a nyírott sötét díszcserje-foltok (kb. 645–652, 252–266); a nagy platán a tér szélén.
+- [ ] MOLO felső emeletei: erkélyek, sárga napellenző, „ELADÓ” tábla; az északi oldal.
+- [ ] Sárga ház (603–648, 196–209): rózsaszín térkő út lépcsővel, borókák, sárga kapuoszlopok, felső üveges emelet (sávban: 657, 205).
+- [ ] Nagy nyár a pavilon mellett (649,6, 217,9; 2 irány) – a Marcus Aurelius köz sávjában.
+- [ ] A kerítés mögötti pavilon teteje, fehér állvány (kb. 640, 228), a nagy fák a kerítés mögött.
+- [ ] Víz felől z 185–195: fehér törzsű nyár és sötét leveles fa; z 255–275: a sűrű fiatalos.
+- [ ] Fiatal facsemeték karóval a part szélén (z 232–262); a zöld kuka (kb. 657, 283); a betontuskó az oszlop mellett (669, 213).
+- [ ] A ferde betonpad a lejárónál (670, 177).
+- [ ] A kerti fák z 200–225 nyugaton (sárgászöld bokorfa, 23830013 az 300).
