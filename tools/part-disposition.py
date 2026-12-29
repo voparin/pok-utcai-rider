@@ -16,8 +16,15 @@ OWN = {(705.07, -108.11): 'the lawn and the blocks behind a thicket; the upright
        (694.02, -70.54): 'the pole at the yard wall (built at 691.9,-68.1) seen again, ranged 3 m short', (708.11, -62.98): 'the pole at the slipway seen again, ranged 2 m long', (706.1, -60.78): 'the same slipway pole, ranged 2 m long',
        (707.72, -60.23): 'the same slipway pole, a third time', (702.84, -60.11): 'gravel of the walk at the spot; the ray runs on to the slipway pole', (703.93, -59.68): 'gravel of the walk at the spot; no pole on the crop',
        (691.08, -51.7): 'no bin at the spot on the pictures of 13 and 27 October and 4 December; the bin of 17 November by the gate is in docs/hianyzik.md', (700.44, -41.62): 'the camera mast (built 2.6 m on) seen from the side'}
+# z -30 .. 80
+for k, v in {'pole': [(696.0, 5.8), (692.0, 61.6), (692.2, 60.4), (691.8, 60.3), (692.0, 62.2), (696.2, 33.4), (695.8, 5.3), (684.4, -6.9), (686.0, 34.4), (681, 10.3), (697.7, 40.8), (697.7, 41.8), (697.4, 37.0), (683, 30), (683, 33), (687.9, 1.55), (689.6, 78.0),
+             (687.6, -21.1), (686.1, -14.3), (685.6, -13.6), (688.0, 1.7), (701.6, -15.6), (701.6, -16.4), (675.0, 76.0)],
+             'bin': [(696.3, 6.15), (696.0, 33.1), (695.8, 40.7)], 'sign': [(697.7, 41.3), (697.4, 37.0), (686.45, -14.0), (701.6, -15.6), (702.6, -18.6)],
+             'hydrant': [(684.3, -20.4)], 'manhole': [(693.9, -1.17)], 'box': [(687.6, -21.1), (701.6, -16.4)]}.items(): HAND[k] = HAND.get(k, []) + v
+OWN2 = {(684.21, -20.67): 'the standpipe at the wall corner read as a sign (the standpipe is built)', (684.15, -20.22): 'the standpipe seen as a pole (built)', (686.54, -19.24): 'the concrete pole of the north corner ranged 2 m long (built at 687.6,-21.1)', (689.83, -18.76): 'the same concrete pole ranged 3 m wrong (built)', (698.41, -17.54): 'walk gravel at the spot; the ray runs on to the yard board (built)', (660.86, -16.77): "a pole far up Aelia Sabina koz, west of x 690: the later agent's street", (685.97, -16.57): 'the south corner poles (built at 686.1,-14.3) ranged long', (704.3, -15.57): 'a stem in the thicket behind the yard board', (696.69, -15.47): 'a dark trunk in the bushes at the walk edge, no pole', (690.02, -13.85): 'the south corner poles ranged 4 m short', (696.38, -12.37): 'walk gravel, nothing of the class', (693.16, -1.86): 'walk gravel; the dark square there is the manhole (built)', (685.52, 0.86): "the hut's porch post and oven pipe (built)", (691.82, 3.98): 'walk gravel; the ray runs on to the hut', (696.15, 10.26): 'a bank tree stem (shaped trunks built)', (688.14, 29.59): 'the near post of the goal frame (built at 683,30) ranged 5 m short', (693.93, 30.51): 'the wooden pole with its bin (built at 696.2,33) ranged short', (692.2, 30.66): 'the same pole ranged short', (684.82, 31.88): 'the goal frame (built)', (692.92, 33.97): 'the river-sign frame (built) seen from afar, ranged short', (682.98, 35.16): 'the ivy-clad trunk in the meadow, no pole', (700.19, 42.77): 'the river-sign frame (built at 697.7,41) ranged 2 m long', (691.57, 50.78): 'walk and leaves, nothing of the class', (709.44, 61.49): 'the pole with bin and root heap of 30 m north, ranged long', (686.93, 70.3): 'walk and leaves, nothing of the class'}
 def why(q):
     x, z, k = q['x'], q['z'], q['k']
+    if z >= -30: return 'rejected', OWN2.get((round(x, 2), round(z, 2)), '?')
     if z >= -130: return 'rejected', OWN[(round(x, 2), round(z, 2))]
     if k == 'bench': return 'rejected', 'the terrace railing and a lamp at the spot, no bench (crop, 12-04)'
     if k == 'pole':
@@ -33,7 +40,7 @@ def why(q):
         return 'rejected', 'a house wall, window board or an earlier sign seen again'
     return 'rejected', 'nothing of the class on the crop'
 out = []
-for n, q in enumerate(sorted((c for c in C if -230 <= c['z'] < -30 and 640 < c['x'] < 780), key=lambda c: (c['z'], c['x']))):
+for n, q in enumerate(sorted((c for c in C if -230 <= c['z'] < 80 and 640 < c['x'] < 780), key=lambda c: (c['z'], c['x']))):
     near = [(t['x'], t['z']) for t in T if t['k'] in UNIT.get(q['k'], '').split()] + HAND.get(q['k'], [])
     d = min((math.hypot(q['x'] - a, q['z'] - b) for a, b in near), default=99)
     res, note = ('built', '%.1f m from the thing built' % d) if d <= 2 else why(q)

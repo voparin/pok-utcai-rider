@@ -346,15 +346,55 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Transzparensek és táblák képei (hajórajz, logók, kisbetűs szöveg), a falon a festések és a málló vakolat
 - [ ] Zöld kuka a kapu mellett (11-17-i panoráma, kb. 692,-57); a helye nem mérhető, nincs beépítve
 - [ ] Sörkert: hősugárzók (magas gombák), a kis piros tábla az ösvény végén (kb. 697,-97), a további garnitúrák a ház északi oldalán, a száraz gazos ágyás (z -102…-96)
-- [ ] A ház mögötti borostyános jegenye és a sűrű fenyősor (kb. 678…690, -100…-85); az ösvény kavicson át a lépcső felé
-- [ ] Borostyános törzscsonk (kb. 700,-103); uszadék és kidőlt törzsek a parti bozótban
 - [ ] A gyep hátsó kerítése betonoszlopokkal és a piros napernyő (z -130…-118)
 - [ ] A sólya sínei és törésvonalai, a stég korlátja és a kikötött tárgyak
-- [ ] A sólya lejtése a víz felé (700…728, -62…-46): a fotón a sétányról végig látszik a betonrámpa a stégig, a játékban a part éle takarja
 - [ ] A kaputól északra lévő transzparens rajza (688, -38): csak a felirat van meg, az is hozzávetőleges
+- [ ] Uszadék és kidőlt törzsek a parti bozótban (z -115…-80)
+
+### z -30 … 80 (2026-12-26)
+- [ ] A kerítésen túli rét (x 640…682, z -5…70): a távoli fák és cserjék, a fűben heverő tárgyak; csak a kapufutball-keret és a borostyános oszlop van meg
+- [ ] Az Aelia Sabina köz sarkától nyugatra (x < 690, z -30…-13): parkoló autó, jegenyesor, borostyánfal, a betonfal grafitijei (a későbbi szakasz utcája)
+- [ ] SZITTYA PITA bódé (686,4): a menütábla szövege, a fehér kis tábla felirata, a redőny és a papírok, a tetőn az antenna
+- [ ] A bódé mögötti nádkerítés (682,-6…0) a fotón tömör és 1,8 m, a játékban ritka léckerítés
+- [ ] Zöld-fehér elektromos rollerek a bódé mellett (10-13-i panoráma, kb. 687,-1): ideiglenes, nem került be
+- [ ] Törött betonfal rozsdás vasalata és a borostyán rajta (680,-9)
+- [ ] A hosszú fehér ház (636…673, 87…99): a kapun a fényképes tábla, a légkondicionáló, a kémények, a mögötte álló házak (kb. 625,85)
+- [ ] A kerítés (B, 674…685, z 28…92) betonoszlopai és a rajta átnövő szeder; a kapu graffitije
+- [ ] A partra vezető ösvény (696…705, -2…1) csak kavicsfolt; a lejtőn a fák gyökerei
+- [ ] Gallyak, gyökércsomó a 33-as kukánál (697,33); a folyami táblák víz felőli (olvasható) oldala
+
 - [ ] Kadosa utca kelet, Nánási út keleti oldala (részletek: docs/utcak/kadosa-kelet.md): fekete kerékpártároló (482,-243); zöld kukák (478,-272); a sarki tértől keletre autók és táblák (x > 485, z -235…-260, a játékban gyep); vékony oszlop és megállító tábla (483,-327); ponyvakerítés (549,-224); autók x 619…642 (a terep 9 %-ot lejt); a büfé melletti virágágy gömbökből áll (480,-236); a mozgássérült-parkoló sraffozása (590,-211); a narancs kerítés az utca végén (697,-199) a fotón keletebbre kezdődik; két WC egymás mellett áll, nálunk egymás mögött (part.js); őszi bozót túl egyszínű sárga
+
+### Római part, nyugati oldal, z -45 … 90 (2026-12-29)
+- [ ] Az Aelia Sabina köz déli oldalán magas, sötét, borostyános fák és nyárfák (682…684, -14 … -10; a nagy borostyános törzs 684,-13 három irányból metszve) — a köz 12 m-es sávja
+- [ ] A villás, sötét lombos fa a bódé mögötti kerítés mögött (kb. 680…686, -8…0): csak egy irány biztos
+- [ ] Vörösbarna bokor és magas nyárfák a fal mögötti udvarban (690…660, -40 … -30, a (697,-30)-ról nyugatra)
+- [ ] A távoli nyársnyársor (kb. 655…670, -30 … 30) többi törzse: csak kettő keresztezhető
+- [ ] A rét barna fűzfáinak többi koronája (672…680, 5…20); vékony törzsek a bozótban (670…685, 0…45), amelyek nem azonosíthatók két képen
+- [ ] Sárga lombú bokorfa a rozsdás kapunál (690,52-től nyugatra, 2026-11-04)
+
 - [ ] Aelia Sabina köz, Nánási út keleti oldala z -130…90 (részletek: docs/utcak/aelia-sabina-koz.md): kis fehér tábla és falfirka (684,-21); fekete autó a kocsibehajtóban (619.5,-35.5; a terep ott 8 %-ot lejt); a 218-as térképi ház (512…526, -69…-52) egy fotón sem látszik, doboz maradt; olvashatatlan táblák (559,-31; 466,-2; 466,23); a kontyolt tetős ház homlokzata egyszerűbb a valódinál; a Nánásin a sétáló feletti lomb ősszel sűrűbb és sárgább, mint a (nyári) fotón
 - [ ] Marcus Aurelius köz: a 178-as ház teteje (494…525, 240…255); a közből takart házak térképi dobozok (576…628, 242…258 és 484…594, 116…182); falfirkák pontos rajza (603…655, 210…213); tuskó (466, 199); piros zászló a büfénél (480, 196)
 - [ ] Nánási köz: 378-as ház (550…616, 260…286); sportpálya belseje és falfirkái (605…642, 311); vékony oszlop (513, 317); játszótér a parkolónál (500…530, 285); kaputáblák szövege (525, 320); kapu a sportpálya falán (609, 310; 621, 311)
 - [ ] Nánási út kelet: óriásplakátok képe (478…480, 346…362); hirdetőtáblák szövege (462, 338; 470, 106); gépház ablakrendje (482…506, 340…366); az 1/B kapu mögötti ház homlokzata (490…505, 232…250)
 - [ ] Nánási köz: sötét borostyános sövény a parti úttól nyugatra (641, 318…338); rácsos oszlop (478, 313); kis fehér tábla (643, 313); fedlap (476, 207); azonosítatlan kuka (538, 217)
+
+- Part, a víz felőli oldal: a vékony, leveles fiatal fa a három törzs mellett (kb. 701, 20; 14428849 az 78) – egy irányból látszik, nincs megépítve.
+- Part z 100–135 nyugat: a kerti betonutak, a nyírott sövény, a gömbbokrok és sziklák a ház előtt, a kis fekete oszlopka (kb. 676, 115).
+- Part z 84–100: a fehér kapun a fényképes tábla, a betonbehajtó; a réten a hosszú vesszős fiatal fűz (kb. 675, 85).
+- Part z 148: a narancs tábla felirata; z 150–180: a rét mögötti oszlopos fehér kerítés, a félhengeres sátortető (messze nyugaton).
+- Part z 156–162: a szekrényeken a matricák; a korlát pontos vonala.
+- Part z 143 (662, 143): borostyános oszlop – a három irány 12°-ot téved, nincs megépítve.
+- Part, a víz felőli oldal z 86–105: a víz fölé hajló ágak és a kidőlt rönkök a homokon; z 100-nál a homokos lejáró.
+
+### Római part, z 180 … 282 (2026-12-29)
+- [ ] MOLO előtti kockakő tér és a garázsokhoz vezető út (kb. 628–652, 243–262); a kerítés menti járda a kapuig (16966722, 17427549).
+- [ ] MOLO előtt a nyírott sötét díszcserje-foltok (kb. 645–652, 252–266); a nagy platán a tér szélén.
+- [ ] MOLO felső emeletei: erkélyek, sárga napellenző, „ELADÓ” tábla; az északi oldal.
+- [ ] Sárga ház (603–648, 196–209): rózsaszín térkő út lépcsővel, borókák, sárga kapuoszlopok, felső üveges emelet (sávban: 657, 205).
+- [ ] Nagy nyár a pavilon mellett (649,6, 217,9; 2 irány) – a Marcus Aurelius köz sávjában.
+- [ ] A kerítés mögötti pavilon teteje, fehér állvány (kb. 640, 228), a nagy fák a kerítés mögött.
+- [ ] Víz felől z 185–195: fehér törzsű nyár és sötét leveles fa; z 255–275: a sűrű fiatalos.
+- [ ] Fiatal facsemeték karóval a part szélén (z 232–262); a zöld kuka (kb. 657, 283); a betontuskó az oszlop mellett (669, 213).
+- [ ] A ferde betonpad a lejárónál (670, 177).
+- [ ] A kerti fák z 200–225 nyugaton (sárgászöld bokorfa, 23830013 az 300).
