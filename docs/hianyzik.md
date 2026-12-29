@@ -404,9 +404,9 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Ellenőrzés hiányzik: fák lombja a parkoló autók fölött túl alacsonyan (a Nánásin kézzel javítva, a telepre nincs megszámolva)
 
 ### Váci Mihály tér, a felhasználó jelzése (2026-12-29)
-- [ ] Zöld léckerítés betonlábazaton az óvoda körül: a 90. út északi oldalán (kb. 325…375, 22…36), a 91. út nyugati oldalán (kb. 374…384, -45…32) és a 39. út keleti oldalán (kb. 325…333, -45…20) – nálunk sehol
-- [ ] 90/91. csatlakozás (375, 34): aszfaltos tér a ház előtt, íves szegély, betonlapos parkoló az autókkal, vízakna és rács – nálunk két keskeny ösvény T-ben
-- [ ] 90. út: déli oldalán 0,5 m széles betonkő sor; a garázsok behajtója (361, 33) ebbe köt be; a 90. és 39. út találkozása (323, 27) betonlapos járdával
-- [ ] 39. út: a ház hátsó bejáratainál 12 fokos lépcsők zöld korláttal, gyephézagos beállók a garázsok előtt, parkoló autók a kerítésnél, a 122. ház hátsó homlokzata – nálunk aszfalt a falig, lépcső nélkül
-- [ ] 91. út: zöld kutyaürülékes kuka (383, -13), padok, karós facsemeték; az északi torkolat (385, -61) sövényekkel és kiszélesedő aszfalttal
-- [ ] A 95. út déli vége (294, 18) és északi torkolata (304, -70): íves szegély, a sövény a sarkon; a játékban sötét sáv keresztben az úton (305, -70)
+- [ ] 90/39. találkozás (323, 27): betonlapos járda
+- [ ] 91. út: karós facsemeték (kb. x 379…385, z -45…0); az északi torkolat (385, -61) sövényekkel és kiszélesedő aszfalttal
+- [ ] A 95. út két vége (294, 18) és (304, -70): íves szegély, sövény a sarkon
+- [ ] Óvoda: keleti és déli homlokzat, kerti házikó, játszótér, belső fekete korlát (kb. 340…375, -40…20); a kerítés északi oldala (kb. z -50)
+- [ ] 78. ház keleti homlokzata: üzletek, „VECTRA INGATLAN” felirat, narancs keretes erkélyek zöld korláttal (kb. x 385, z 45…75)
+- [ ] Fenyő a 122. ház déli végénél (kb. 319, 12)
