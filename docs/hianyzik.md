@@ -421,3 +421,7 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] 39. út déli vége: tűzcsap a gyepen (kb. 327, 60, ±5 m); karós facsemeték a járdától délnyugatra (kb. 310…318, 30…40)
 - [ ] Part (648, 308): a lucfenyő lombja lebeg, törzse nem látszik; a térkő út melletti fasziget (z 296), falfirkák a falon (z 404), gomba alakú esőbeálló (z 396)
 - [ ] Part z 148…200 nyugat: a rét mögötti fasor és a kerek tetejű csarnok távolabb és alacsonyabb a valóságban, nálunk a lakótelep házai látszanak mögötte
+- [ ] Útcsatlakozás burkolat nélkül (`tests/joins.mjs`): (-16,95), (223,-55), (278,2), (-154,-64), (6,-398), (-130,-303), (-144,-324)
+- [ ] Kősáv az úttesten keresztben, fotóval egyeztetni: (-131,-347) a sáv déli vége belóg, (-231,238) teljes szélességű kősáv, (71,-72) két sávvég összegabalyodik
+- [ ] Váci Mihály tér, a 95. út déli vége, nyugati sarok (290,17): az íves kőszegély a fű szélén fut a fotón; nálunk a fű széle van rossz helyen, mérni kell
+- [ ] Váci Mihály tér: két tuja (376,43) lapos sötét kúp; az óvoda belső fekete korlátja, déli ajtói, ablakai, gumiabroncsai és hintái; oszlop (380,40), tűzcsap (327,60), facsemeték (310…318, 30…40)

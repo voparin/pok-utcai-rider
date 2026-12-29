@@ -29,15 +29,15 @@ export default () => {
       [330.5, -69.5, 337.5, -68.8, 335, -64.5, 332.8, -62, 330.8, -64.5],
     ],
     gutters: [
-      strip(west(-66, 24).map(z => [z < -46 ? E(z) + .02 : E(z), z]), 0, .52),   // west side of way 39
-      strip([[E(-66) + 3.3, -66], [E(-56) + 3.3, -56], [E(-45) + 3.3, -45]], -.5, .5), // and the east side as far as the hatched apron
+      strip(west(-60, 24).map(z => [z < -46 ? E(z) + .02 : E(z), z]), 0, .52),   // west side of way 39
+      strip([[E(-53) + 3.3, -53], [E(-45) + 3.3, -45]], -.5, .5), // and the east side as far as the hatched apron
       strip([[331, 32.3], [334, 33.2], [344, 35.4], [352, 37.1], [362, 38.6]], 0),     // south side of walk 90
       strip([[376.6, 37.9], [389, 38.2]], -.2, .4),                                    // edge of the slab bay
       // curved kerbs of pale set stones round the corners, read on the straightened ground
       strip([[333.7, -53], [333.8, -59.5], [335, -62], [337, -63.6], [340, -64.4], [345, -64.9]], -.2, .4),          // way 39 into Vitorla, east corner
       strip([[324.5, 37], [325.5, 34], [327, 32.4], [329, 31.7], [334, 32.6]], -.2, .4),                              // the slab walk into walk 90
       strip([[308.9, -61], [309, -66.2], [310, -67.7], [312, -68.7], [315, -69.1]], -.2, .4), strip([[301.6, -63], [301.3, -68], [300, -70], [297.5, -71]], -.2, .4),  // north mouth of way 95
-      strip([[297.3, 16.5], [298.2, 20], [299.6, 22], [301.6, 23.8], [304, 25.6]], -.2, .4), strip([[288, 15.3], [290, 16.8], [291, 19], [290.6, 23], [290.3, 27]], -.2, .4), // south end of way 95
+      strip([[297.3, 16.5], [298.2, 20], [299.6, 22], [301.6, 23.8], [304, 25.6]], -.2, .4), // south end of way 95
     ],
     pavers: [paver(-58.4, -49.3), paver(-45.4, -33.4), paver(-24.5, -15), paver(-10.8, .6), paver(5, 15.5), [356, 43.4, 362.9, 43.6, 362.8, 53, 355.6, 52.6]],
     walks: [...STAIRS.map(z => [2.2, wx(z) + 4.6, z + .5, E(z) - .2, z + .5]),
