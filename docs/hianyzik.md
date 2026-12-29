@@ -374,3 +374,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Sárga lombú bokorfa a rozsdás kapunál (690,52-től nyugatra, 2026-11-04)
 - [ ] A kapufutball-keret helye bizonytalan: a z 37…39-ről készült képek 4…6 m-rel északabbra látják (687,28 körül), a z 23-as a beépített helyen
 
+- [ ] Aelia Sabina köz, Nánási út keleti oldala z -130…90 (részletek: docs/utcak/aelia-sabina-koz.md): kis fehér tábla és falfirka (684,-21); fekete autó a kocsibehajtóban (619.5,-35.5; a terep ott 8 %-ot lejt); a 218-as térképi ház (512…526, -69…-52) egy fotón sem látszik, doboz maradt; olvashatatlan táblák (559,-31; 466,-2; 466,23); a kontyolt tetős ház homlokzata egyszerűbb a valódinál; a Nánásin a sétáló feletti lomb ősszel sűrűbb és sárgább, mint a (nyári) fotón
