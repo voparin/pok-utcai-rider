@@ -255,6 +255,8 @@ for l in lines:
 lines = [l for l in lines if not (l['k'] == 'G' and -62 < l['p'][0][1] < -50 and 685 < l['p'][0][0] < 690)]
 for l in [l for l in lines if l['k'] == 'W' and l.get('from') == '14482440']:
     lines.remove(l); lines += [{'k': 'W', 'p': [[688.6, -49.6], [688.9, -51.6]]}, {'k': 'G', 'p': [[688.9, -51.6], [689.6, -58.8]]}, {'k': 'W', 'p': [[689.6, -58.8]] + l['p'][2:]}]
+# the hedge west of the paved path z 325..372: drawn in src/west.js from the 4 November panoramas; the earlier two lines ran across the path
+lines = [l for l in lines if not (l['k'] == 'H' and all(628 < q[0] < 648 and 320 < q[1] < 375 for q in l['p']))]
 for l in lines:   # the yacht yard's wall is lower than the one south of the stream: top at 1.35 m (702.8,-72.4 az 268)
     if l['k'] == 'W' and all(-90 < q[1] < -20 for q in l['p']): l['k'] = 'Y'
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))
