@@ -44,7 +44,7 @@ export default () => {
       [1.6, 388, 53, 383.9, 52.7], [1.6, 388.4, 60.5, 385.6, 63.2], // to the door 8b and the stairs on the east side of house 78
       [1.3, 369.5, 41, 369.3, 43.2], [2, 375, 40, 374.9, 43.4], [2, 380.6, 40, 380.7, 44.5]], // to the doors on the north wall of house 78
     bays: [[376.7, 29.6, 389.5, 29.8, 389.5, 37.8, 376.7, 37.8]], // the parking bay of square concrete slabs; the slabs are laid in build
-    plaza: [[324.4, 26.5, 326.3, 27, 327.5, 29.5, 330, 30.4, 334, 31.2, 334, 32.6, 329, 31.7, 327, 32.4, 325.5, 34, 324.5, 37], // slab walk at the corner of walk 90
+    plaza: [[323.6, 26.5, 326.3, 27, 327.5, 29.5, 330, 30.4, 334, 31.2, 334, 32.6, 329, 31.7, 327, 32.4, 325.5, 34, 324.5, 37.5, 323.6, 37.5], // slab walk at the corner of walk 90
       [369.2, 40.6, 385.2, 40.9, 384.3, 45, 368.7, 43.2]], // concrete slabs: the forecourt
     earth: [],
     nobays: [[312, -62, 392, -62, 392, 70, 312, 70]],

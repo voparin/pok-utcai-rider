@@ -39,7 +39,9 @@ Forrás: 2025–2026-os 360 fokos képek, a kamera helye a 122., 78. ház és az
 - **90. út:** a valódi vonal a térképitől x 330–370 között 4–5 m-rel délebbre fut; 1,8–2,4 m aszfalt, déli oldalán betonkő sor.
 - **90/91. csatlakozás:** széles aszfaltos tér, betonlapos parkoló két autóval, akna, rács; az 557. behajtó a garázsokhoz.
 - **Óvodakerítés:** zöld léckerítés betonlábazaton a 39. út keleti, a 90. út északi és a 91. út nyugati oldalán; a biciklit megállítja.
-- **Óvoda:** fehér falak, sötét ferde peremtető, a nyugati fal ajtói és ablakai, fedett terasz a déli végén.
+- **Óvoda:** fehér falak, sötét ferde peremtető; nyugaton ajtók, ablakok; a keleti fal x≈369–370-nél (a térképi alaprajz itt téved), redőnyös ablakpárral; délen zöld oszlopos, áttetőtetős terasz; udvaron két játszóház, zöld napvitorla, homokdomb, virágládák, lemezbódé, faház (helyük ±3 m).
+- **78. ház kelete:** VECTRA INGATLAN felirat, fehér üzletfrontok, 8b ajtó, lépcső.
+- **Korlátkeresés:** a 95. út virágládáinál 26, a 39. út déli végén 26, a 90. út keleti végén 12 képen (5 nem olvasható) korlát, lánc, oszlopsor, kapu nincs.
 - **122. ház hátulja:** 4 lépcső zöld korláttal, ajtó, előtető; 16 garázs egyenként színezve; ablaksorok; a két végfal garázsai és ablakai; bokrok a lépcsők között.
 - **78. ház:** 4 nyugati garázs, az északi fal kirakata, ajtói, kék kétszárnyú ajtó, két tuja.
 - **91. út mellett:** három zöld pad, kutyaürülékes kuka (383,-13). A 90. út végén a kétszer felvett trafóházból egy maradt (455.1,42.7).
@@ -54,20 +56,14 @@ A képeken sorompót, oszlopsort, láncot vagy kaput egyik torkolatnál sem lát
 - `tests/joins.mjs` (új): 507 útcsatlakozásból 7-nél nem ér össze a burkolat (a szám csak csökkenhet). A térnél egy valódi hibát talált és javítottam (dupla trafóház a 90. út végén); a (385,-61) jelzés a szabály hibája volt. Marad: (-16,95), (223,-55), (278,2), (-154,-64), (6,-398), (-130,-303), (-144,-324). A járdaszegélyt nem méri.
 
 ## Hiányzik
-- Karós facsemeték a 91. út keleti oldalán (kb. x 379–385, z -45…0); a 91. északi torkolatának kiszélesedése.
-- Fenyő a 122. ház déli vége mellett (kb. 319,12).
-- A 39/90. találkozás betonlapos járdája (323,27); íves szegélyek a 95. út két végén.
-- Óvoda: keleti és déli homlokzat, kerti házikó, játszótér, a belső fekete korlát; a kerítés északi oldala.
-- 78. ház keleti homlokzata (üzletek, „VECTRA INGATLAN” felirat, narancs keretes erkélyek, kb. x 385, z 45–75).
-- 558. út és a (386,36)–(392,60) járda: csak a vonal és a csatlakozás, a felület nincs kimérve.
+- A belső fekete korlát, a kerítés északi oldala, a homokdomb gumiabroncsai, hinták, a kúszónövényes lugas.
+- Betonoszlop (kb. 380,40), tűzcsap (kb. 327,60), karós csemeték (kb. 310–318, 30–40), kövek és ívkerítés a 90. út keleti végén.
 
 ## Bizonytalan
-- A lépcsők hossza és szélessége ±0,5 m; az északi lépcső egy képen a fal mentén futni látszik, merőlegesen építettem.
-- A 39. útnál gépi fatörzsek közül hetet töröltem (járdán, beállón álltak), egyenként nem ellenőriztem, áll-e a közelben valódi fa.
-- A 122. ház fala a képeken világosabb, sárgásabb, mint a játék közös panelszíne.
-- A 39/Vitorla (334,-67) csatlakozást csak a játékban és egy képen néztem meg.
+- A lépcsők hossza és szélessége ±0,5 m; az északi lépcső egy képen a fal mentén futni látszik.
+- A 39. és 90. út fáit egyenként nem olvastam le; a törölt gépi törzsek közül (332,-32), (330,-25), (330,-17), (390,59) tisztázatlan.
+- A kerítés rúdszíne: a mérés szerint a játéké kissé sötétebb a fotókénál, ezért csak a rudak vastagságát csökkentettem.
 
 ## A szomszéd utcákra tartozik
 - Silvanus sétány: a déli sarkon rézszínű szilvafa(k) kb. 304–309, 17–20 között; a játékban zöld bokrok állnak ott.
-- Északi torkolat (kb. 304,-68): a sarkok íves, fakó betonkő szegélye hiányzik.
 - 146. ház ajtaja (348,-149): nem ehhez az utcához van a legközelebb, a Csónakház utcára (23. út) tartozik. Nem nyúltam hozzá.
