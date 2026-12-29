@@ -51,9 +51,16 @@ export default () => {
       [381, 32, 1, '#b7bbc0'], [385.4, 34, 0, '#101113'], [359.3, 46, 5, '#5f656c'], [359.1, 48.7, 0, '#b6babf'], [358.9, 51.4, 1, '#3b3f46']],
     fences: [['ovi', ...FENCE], ['ovi', ...FENCE91]],
     // machine-placed trunks that fell on the walks, the paver bays or among the parked cars, where the photos show none
-    clear: [[335.8, 31.8, .8], [390.2, 58.8, .8], [382.5, -47.5, .8], [318.8, 3.8, .8], [332, -32, .8], [330.5, -24.5, .8], [330.5, -17, .8]],
+    clear: [[388.5, -47, 3], [388.5, -41.3, 3], [387.5, -34, 3], [387.2, -25, 3], [386.4, -17.1, 3], [386, -10.8, 3], [384.8, -2.2, 3], [383.8, 5.4, 3], [381.3, 16.9, 3], [381.8, 24.6, 3], [380.7, -40.6, 3], [381.1, 13.8, 3], [380.7, -54.9, 3], [375.1, -5.4, 3], [375.5, -9.2, 3], [376, 2.6, 3], [367.7, 0.2, 3], [365.7, 9.5, 3], // the machine's trunks there gave way to the ones read
+      [335.8, 31.8, .8], [390.2, 58.8, .8], [382.5, -47.5, .8], [318.8, 3.8, .8], [332, -32, .8], [330.5, -24.5, .8], [330.5, -17, .8]],
     // the shrubs between the flights, from the photos taken straight down the sides (dark conifers about 3 m, a leaf bush by the second flight)
-    plants: [['thuja', 319.6, -27.6, .9, [1.3, 3.6, .1]], ['thuja', 321.9, -26.6, .9, [1.1, 3, .1]], ['thuja', 320.2, -9.6, .6, [.9, 2, .1]]],
+    plants: [['broad', 388.5, -47, 0.78, [3.3, 10.5, 2.8]], ['broad', 388.5, -41.3, 0.78, [3.3, 10.5, 2.8]], ['broad', 387.5, -34, 0.78, [3.3, 10.5, 2.8]], ['broad', 387.2, -25, 0.78, [3.3, 10.5, 2.8]], ['broad', 386.4, -17.1, 0.78, [3.3, 10.5, 2.8]], ['broad', 386, -10.8, 0.78, [3.3, 10.5, 2.8]], ['broad', 384.8, -2.2, 0.78, [3.3, 10.5, 2.8]], ['broad', 383.8, 5.4, 0.78, [3.3, 10.5, 2.8]], ['broad', 381.3, 16.9, 0.78, [3.3, 10.5, 2.8]], ['broad', 381.8, 24.6, 0.78, [3.3, 10.5, 2.8]],
+      ['broad', 375.1, -5.4, 0.85, [3, 11, 3]], ['broad', 375.5, -9.2, 0.85, [3, 11, 3]], ['broad', 376, 2.6, 0.85, [3, 11, 3]], ['broad', 367.7, 0.2, 0.85, [3, 11, 3]], ['broad', 365.7, 9.5, 0.85, [3, 11, 3]],
+      ['plane', 380.7, -40.6, 1.05, [4.6, 14, 3.2]], ['plane', 381.1, 13.8, .9, [4, 12.5, 3]], ['willow', 380.7, -54.9, 1, [3.8, 10, 2.2]], ['birch', 383.2, -5.1, .32, [.8, 3.4, 1.6]], ['birch', 386.6, -48.1, .32, [.8, 3.4, 1.6]], ['birch', 389.3, -51.9, .32, [.8, 3.4, 1.6]],
+      ['thuja', 319.6, -27.6, .9, [1.3, 3.6, .1]], ['thuja', 321.9, -26.6, .9, [1.1, 3, .1]], ['thuja', 320.2, -9.6, .6, [.9, 2, .1]]],
+    // trees of the walk 91 and of the kindergarten: on the photos single trunks with the crown from about 3 m and clear sight below, no shrubs between them
+    noshrub: [[386, -40, 14], [386, -14, 14], [386, 14, 14], [352, -10, 30], [368, 10, 12], [362, -30, 18]],
+    nodice: [[326, -44, 377, 22], [377, -56, 394, 28]],
     ownhouses: [120],
     footprints: [[340.4, -54.4, 356.9, -52.6, 356.1, -45.4, 375.8, -43.2, 373.9, -25.5, 337.7, -29.4]],
 
@@ -130,7 +137,9 @@ export default () => {
         for (let i = 0; i < P.count; i++) { const k = Math.abs(Math.sin(P.getX(i) * 91.7 + P.getY(i) * 47.3 + P.getZ(i) * 63.1)), f = 1 + (k - .5) * .5; P.setXYZ(i, P.getX(i) * f, P.getY(i), P.getZ(i) * f); } g.computeVertexNormals();
         put(tint(g, '#2b4a2a'), x, z, r() * 6, h); addObstacle(x, z, R * .7, 'tree'); }
       // ---- the green dog waste bin beside walk 91
-      { const h = height(383, -13); post(383, -13, 0, .55, .07, '#3a5a44', h); post(383, -13, .5, 1.0, .34, '#2f8f4a', h); post(383, -13, .84, .9, .36, '#17512a', h); addObstacle(383, -13, .25, 'post'); }
+      { const x = 382.6, z = -11.3, h = height(x, z); post(x, z, 0, .55, .07, '#3a5a44', h); post(x, z, .5, 1.0, .34, '#2f8f4a', h); post(x, z, .84, .9, .36, '#17512a', h); addObstacle(x, z, .25, 'post'); }
+      // ---- the young trees held by three stakes each
+      for (const [x, z] of [[383.2, -5.1], [386.6, -48.1], [389.3, -51.9]]) { const h = height(x, z); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .4; bar([x + Math.cos(a) * .6, z + Math.sin(a) * .6], [x + Math.cos(a) * .12, z + Math.sin(a) * .12], 0, 1.55, .055, '#4a3d30', h); } addObstacle(x, z, .35, 'post'); }
       // ---- the grey 1100 l waste container by the kindergarten's doors
       { const x = 338.5, z = -44.3, h = height(x, z); put(tint(box(1, 1.05, 1.35, 0, .72, 0), '#6d7274'), x, z, -.11, h); put(tint(box(1.04, .1, 1.4, 0, 1.3, 0), '#54585a'), x, z, -.11, h); for (const [i, k] of [[-.4, -.55], [.4, -.55], [-.4, .55], [.4, .55]]) put(tint(box(.12, .2, .12, i, .1, k), '#222'), x, z, -.11, h); addObstacle(x, z, .7, 'bin'); }
     },
