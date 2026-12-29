@@ -387,11 +387,22 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - Part z 143 (662, 143): borostyános oszlop – a három irány 12°-ot téved, nincs megépítve.
 - Part, a víz felőli oldal z 86–105: a víz fölé hajló ágak és a kidőlt rönkök a homokon; z 100-nál a homokos lejáró.
 
+### Római part: nyugati oldal és z 298 … 410 (2026-12-29)
+- [ ] Az árvízi töltés koronája a földösvénnyel (kb. 647–655, z 298–399) nem járható, a feljáró rámpák hiányoznak (11996007, 23583806, 10133091).
+- [ ] A töltés és a víz közti lejtő bozótja és a fehér nyarak egyenként nincsenek kimérve, z 300–400 (16372818, 22379062, 12142560 kelet felé).
+- [ ] A csomópont z 298–312: térkő tér, a fenyő dombja és az ösvényei, a falfirkák, a kert belseje a kapu mögött (18369922, 11900065: konténerek, bokrok).
+- [ ] A töltés déli végénél kavicsos feljáró és gomba alakú tábla/esőbeálló (kb. 625, 396; 18163830, 28754688 kelet felé).
+- [ ] Zöld szemetes (kb. 655, 300; 11996007), villanyoszlopok a töltés mellett, betonlábas faoszlopok (631, 388), (616, 407).
+- [ ] A sövények mögötti nagy fák és csonkolt, borostyános törzsek, z 325–375 (12142560, 98034427 nyugat felé).
+- [ ] MOLO teraszházai: téglaburkolatú lábazat feletti emeletek erkélyekkel, a tér lépcsői (16988876, 17427549 nyugat felé).
+- [ ] A ritka, egyenletes szélű vízparti bozót helyenként még kerítésnek hat (z 180–200, 668–676).
+- [ ] A vízhez vivő kavicsos út z 97-nél: a fotón (682,92) kelet felé látszik, nálunk z 90–95 között a bozót sűrűbb, mint a képen (11465679).
+- [ ] A csomópont z 296: burkolt sziget egy csupasz fával és talajtakaróval (kb. 640, 296; 14839657 nyugat felé).
+- [ ] (661,224)–(656,221): a Marcus Aurelius köz fájljának sötét bokorgömbjei helyett a fotón sárgászöld lombú fák (11-17).
+- [ ] A víz felőli vékony fehér nyár-csokor z 164-nél (671,164 kelet felé, 12-08); a szemetes z 140-nél; a tábla z 152-nél.
+
 ### Római part, z 180 … 282 (2026-12-29)
-- [ ] MOLO előtti kockakő tér és a garázsokhoz vezető út (kb. 628–652, 243–262); a kerítés menti járda a kapuig (16966722, 17427549).
-- [ ] MOLO előtt a nyírott sötét díszcserje-foltok (kb. 645–652, 252–266); a nagy platán a tér szélén.
 - [ ] MOLO felső emeletei: erkélyek, sárga napellenző, „ELADÓ” tábla; az északi oldal.
-- [ ] Sárga ház (603–648, 196–209): rózsaszín térkő út lépcsővel, borókák, sárga kapuoszlopok, felső üveges emelet (sávban: 657, 205).
 - [ ] Nagy nyár a pavilon mellett (649,6, 217,9; 2 irány) – a Marcus Aurelius köz sávjában.
 - [ ] A kerítés mögötti pavilon teteje, fehér állvány (kb. 640, 228), a nagy fák a kerítés mögött.
 - [ ] Víz felől z 185–195: fehér törzsű nyár és sötét leveles fa; z 255–275: a sűrű fiatalos.
@@ -410,3 +421,5 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Óvoda: keleti és déli homlokzat, kerti házikó, játszótér, belső fekete korlát (kb. 340…375, -40…20); a kerítés északi oldala (kb. z -50)
 - [ ] 78. ház keleti homlokzata: üzletek, „VECTRA INGATLAN” felirat, narancs keretes erkélyek zöld korláttal (kb. x 385, z 45…75)
 - [ ] Fenyő a 122. ház déli végénél (kb. 319, 12)
+- [ ] Part (648, 308): a lucfenyő lombja lebeg, törzse nem látszik; a térkő út melletti fasziget (z 296), falfirkák a falon (z 404), gomba alakú esőbeálló (z 396)
+- [ ] Part z 148…200 nyugat: a rét mögötti fasor és a kerek tetejű csarnok távolabb és alacsonyabb a valóságban, nálunk a lakótelep házai látszanak mögötte

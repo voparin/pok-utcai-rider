@@ -1,0 +1,37 @@
+{"note": "West of the walk, read off the 8 December panoramas (ground seen from above: docs/naplo.md 61). k: pop = columnar poplar, plane = pollarded plane, bare = bare broadleaf, con = conifer, brown = plane with its brown leaves, stems = many-stemmed bush. e: crossed (two or more bearings) | one photo | stretch",
+"trees": [
+{"k":"pop","x":658.0,"z":150.6,"h":23,"e":"crossed","src":"22132822 227.5, 22018272, 11815254 343"},
+{"k":"pop","x":658.8,"z":153.6,"h":21,"e":"crossed","src":"22132822, 22018272, 11815254"},
+{"k":"plane","x":637.3,"z":259.4,"h":15,"e":"crossed","src":"16988876 307, 17427549 254"},
+{"k":"plane","x":638.3,"z":283.6,"h":12,"e":"one photo","src":"16988876"},
+{"k":"plane","x":634.0,"z":283.9,"h":11,"e":"one photo","src":"16988876"},
+{"k":"stems","x":662.1,"z":190.9,"h":6,"e":"crossed","src":"three panoramas (z 180 round), 11815254"},
+{"k":"stems","x":657.3,"z":196.8,"h":6,"e":"one photo","src":"23830013 az 295"},
+{"k":"bush","x":670.8,"z":130.1,"h":4.5,"e":"one photo","src":"11146518 (13 November)"},
+{"k":"con","x":634.0,"z":304.5,"h":11,"e":"crossed","src":"18369922 and 11900065 az 53, 67"},
+{"k":"bare","x":636.3,"z":332.0,"h":10,"e":"one photo","src":"16070447 (4 November) az 270"},
+{"k":"leaf","x":635.6,"z":343.0,"h":9,"e":"one photo","src":"14762093 az 270: the big leaning trunk"},
+{"k":"leaf","x":629.5,"z":349.5,"h":13,"e":"one photo","src":"14762093, 18387105 az 270"},
+{"k":"ivy","x":629.0,"z":358.0,"h":11,"e":"one photo","src":"98034427, 12142560 az 270: ivy-covered stump columns"},
+{"k":"leaf","x":627.5,"z":366.0,"h":13,"e":"one photo","src":"45774518 az 270"},
+{"k":"willow","x":631.2,"z":376.8,"h":9,"e":"one photo","src":"13900816 (4 November) az 270, 95776189"},
+{"k":"brown","x":597.2,"z":168.7,"h":17,"e":"crossed","src":"22018272 258.7, 21448078 269.4, 11815254 277"},
+{"k":"con","x":596.5,"z":178.1,"h":11,"e":"crossed","src":"22018272 254.6, 21448078 262, 11815254 266.8"}
+],
+"tent": {"x":605.8,"z":177.6,"e":"crossed","src":"22018272, 21448078, 11815254"},
+"screens": {
+"wall": [[621.5,311.2],[636,311.4],[641,312.6],[640.2,318.5]],
+"fence": [[640.2,318.5],[640,326]],
+"hedge": {"z": [327,372], "west": 4.6},
+"cypress": [[631.4,377],[627,385],[621.5,392.5],[615.5,398],[608,400.2],[600.5,399.8]]
+},
+"shorepaths": [
+{"p": [[682.5,97.9],[686,97.5],[690,97.0],[694.5,96.4]], "w": 1.6, "draw": 1, "src": "19325413, 11465679 seen from above"},
+{"p": [[669.8,176.2],[676,176.8],[682,178.6],[689,179.4]], "w": 0.9, "src": "11468749, 21448078 (drawn in src/part.js)"},
+{"p": [[657.6,255.0],[663,256.0],[669,257.2]], "w": 2.3, "src": "the paved ramp (drawn in src/part.js)"}
+],
+"lines": [
+{"a":[608,96],"b":[606,134],"h":11,"e":"stretch","src":"dark trees beyond the four-storey house: 11587660, 20540013 az 250..290"},
+{"a":[600,135],"b":[598,163],"h":13,"e":"stretch","src":"the closed tree line behind the meadow: 22018272, 21448078, 11815254 az 250..285"},
+{"a":[598,183],"b":[600,196],"h":12,"e":"stretch","src":"the same line south of the tent"}
+]}

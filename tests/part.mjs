@@ -60,7 +60,7 @@ say(!blades.n, `grass blades on the strip's paving: ${blades.n} of ${blades.all}
 // the stream channel: ride at it from the north bank, 24 places, straight and aslant; nobody may get down into it, and from where one stops one must be able to leave
 // the walk is level: at its middle and 1.5 m to either side the ground stands at the promenade's level (the slipway, z -485 .. -425, falls from the walk's edge on purpose)
 const level = await p.evaluate(async () => { const { height, PART_LEVEL } = await import('/src/terrain.js'), P = (await (await fetch('/src/part.json?import')).text(), (await import('/src/part.json?import')).default).prom; let n = 0, bad = 0, worst = 0, at = '';
-  for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (b[1] < a[1]) continue; for (let t = 0; t < L; t += 2) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (z < -420 || z > 280) continue;   // the range where src/terrain.js levels it (SQ)
+  for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (b[1] < a[1]) continue; for (let t = 0; t < L; t += 2) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (z < -420 || z > 405) continue;   // the range where src/terrain.js levels it (SQ)
     for (const d of [-1.5, 0, 1.5]) { const e = Math.abs(height(x + d, z) - PART_LEVEL); n++; if (e > .15) bad++; if (e > worst) { worst = e; at = `${Math.round(x)},${Math.round(z)}`; } } } }
   return { n, bad, worst: +worst.toFixed(2), at }; });
 say(!level.bad, `the walk is level: ${level.bad} of ${level.n} points more than 15 cm off, worst ${level.worst} m at ${level.at}`);
@@ -80,10 +80,28 @@ say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got
     if (!all.some(t => x - t.x > 2 && x - t.x < 30 && Math.abs(t.z - z) <= x - t.x)) open.push(z); }
   for (const [z, x] of [[-30, 697], [-26, 697]]) if (!J('src/part-things.json').lines.some(l => l.k === 'Y' && l.p.some(q => x - q[0] > 2 && x - q[0] < 15))) open.push(z);
   for (const z of [-12, -8]) if (!all.some(t => 697 - t.x > 2 && 697 - t.x < 30 && Math.abs(t.z - z) <= 6)) open.push(z);
-  say(!open.length, `the west side of the walk z -30..-24 and -12..84: ${open.length} places open to the west ${open.join(' ')}`); }
+  say(!open.length, `the west side of the walk z -30..-24 and -12..84: ${open.length} places open to the west ${open.join(' ')}`);
+  // on to z 404: a tree, a thicket, a house or a fence within 30 m to the west, except where a photograph really looks out far
+  const OPEN = [[148, 200, 'the meadow to the closed tree line 70 m off: 21448078, 11815254 az 270'], [401, 404, 'the stream path leads off west: 17274532, 11-17 az 270']];
+  const more = [...all, ...J('src/part-west.json').trees], houses = J('src/part.json').houses.flatMap(h => h.p.map((a, i) => [a, h.p[(i + 1) % h.p.length]])), far = [];
+  const W = J('src/part-west.json').screens, seg = L => L.slice(1).map((b, i) => [L[i], b]), screens = [...houses, ...seg(W.wall), ...seg(W.fence), ...seg(W.cypress)];
+  for (let z = 88; z <= 404; z += 4) { let i = 1; while (i < P.length - 1 && !(P[i - 1][1] <= z && P[i][1] >= z)) i++; const x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (z - P[i - 1][1]) / (P[i][1] - P[i - 1][1] || 1);
+    if (more.some(t => x - t.x > 2 && x - t.x < 30 && Math.abs(t.z - z) <= x - t.x) || z >= W.hedge.z[0] && z <= W.hedge.z[1] || screens.some(([a, b]) => { const u = (z - a[1]) / (b[1] - a[1] || 1e9), X = a[0] + (b[0] - a[0]) * u; return u >= 0 && u <= 1 && x - X > 2 && x - X < 30; })) continue;
+    if (!OPEN.some(([a, b]) => z >= a && z <= b)) far.push(z); }
+  say(!far.length, `the west side z 88..404: ${far.length} places open to the west that no photograph shows open ${far.join(' ')}; open as photographed: ${OPEN.map(q => `z ${q[0]}..${q[1]} (${q[2]})`).join('; ')}`); }
 // the mouth of Aelia Sabina koz was once built twice (the street's file and the bank's): two wooden poles and the sign post south, the tap and one pole north, nothing more
 const twice = await p.evaluate(async () => { const { map } = await import('/src/geo.js'), PART = (await import('/src/part.json?import')).default; const own = v => PART.houses.some(h => h.p.some(q => Math.hypot(q[0] - v[0], q[1] - v[1]) < .8)); const L = map.b.filter(b => b.poly.filter(own).length > b.poly.length / 2); return [L.length, L.filter(b => b.H !== 3).length]; });
 say(!twice[1], `houses of the map that the part draws itself: ${twice[0]}, drawn a second time by src/buildings.js ${twice[1]}`);
+// every path down to the water read on the photographs is open: nothing solid and no thicket on it (the path at z 97 stood closed by the brush read along the walk)
+const shut = await p.evaluate(async () => { const { obstacles } = await import('/src/geo.js'), W = (await import('/src/part-west.json?import')).default.shorepaths, S = (await import('/src/part-shrubs.json?import')).default, out = []; let n = 0;
+  for (const [i, q] of W.entries()) for (let k = 1; k < q.p.length; k++) { const [a, b] = [q.p[k - 1], q.p[k]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let t = 0; t < L; t += .5) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; n++;
+    const o = obstacles(x, z).find(o => Math.hypot(o.x - x, o.z - z) < o.r + .1), s = S.find(s => Math.hypot(s.x - x, s.z - z) < Math.min(s.w, 2) * .42); if (o || s) out.push(`path ${i} at ${x.toFixed(1)},${z.toFixed(1)}: ${o ? o.kind || 'thing' : 'thicket'}`); } }
+  return [n, out]; });
+say(!shut[1].length, `paths down to the water: ${shut[0]} points every half metre, closed at ${shut[1].length}; ${shut[1].slice(0, 8).join('; ')}`);
+// nor does a street's file build a house the part draws: the yellow block at Marcus Aurelius koz stood twice, walls through walls
+const both = await p.evaluate(async () => { const { all } = await import('/src/streets/index.js'), PART = (await import('/src/part.json?import')).default, inside = (P, x, z) => P.reduce((c, a, i) => { const b = P[(i + 1) % P.length]; return (a[1] > z) !== (b[1] > z) && x < a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) ? !c : c; }, false);
+  const F = all('footprints').map(f => { const n = f.length / 2; return [f.filter((_, i) => !(i % 2)).reduce((a, b) => a + b) / n, f.filter((_, i) => i % 2).reduce((a, b) => a + b) / n]; }); return [F.length, F.filter(([x, z]) => PART.houses.some(h => inside(h.p, x, z))).map(q => q.map(Math.round).join(','))]; });
+say(!both[1].length, `houses of the street files: ${both[0]}, standing where the part draws one ${both[1].length} ${both[1].join(' ')}`);
 const mouth = await p.evaluate(async () => { const { obstacles } = await import('/src/geo.js'); return obstacles(686, -18).filter(o => o.x > 683 && o.x < 689.5 && o.z > -23 && o.z < -13.4 && o.r < .19 && (o.kind === 'post' || o.r > .075 && o.r < .175)).map(o => `${o.x.toFixed(1)},${o.z.toFixed(1)}`); });
 say(new Set(mouth).size === 5, `posts at the mouth of Aelia Sabina koz: ${new Set(mouth).size} (5 stand there) ${[...new Set(mouth)].join(' ')}`);
 // no bush between the walk and the water without a source: every bush there stands on a shrub read on a photograph (src/part-shrubs.json), on a sighting with evidence, on a hedge line or

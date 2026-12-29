@@ -669,3 +669,20 @@ A vízszintes sétány z 282-ig tart (280-ig mérve: előtte 1128 pontból 20 t�
 A z 202–226, x < 660 sávot (Marcus Aurelius köz) nem építettem: a sárga ház rózsaszín útja, lépcsője, borókái, a nagy nyár (649,6, 217,9).
 
 **Ami a lapokon még eltér:** z 188 és 255–275 a víz felől ritkább a fotónál (z 188-nál csak vessző, a fehér törzsű és a leveles fa hiányzik); a lombkorona tömörebb, mint a csupasz ágak; a MOLO előtti burkolt tér, a díszcserjék és a sétány menti utak hiányoznak; a sétány z 240–280 burkolata nem nézve.
+
+### 61. folytatás 6: a nyugati oldal, a bozót szakaszonként, a decemberi lombok, z 280 … 410 (2026-12-29)
+**Nyugati oldal (z 80–280, új fájlok: `src/west.js`, `src/part-west.json`):** a fehér ház oromfala előtti repedt betonudvar és fehér rácskapuk, kétajtós földszint; a négyemeletes ház kertje (két burkolt út, nyírt cserjék, sövények); MOLO előtti kockakő tér, utak, szegélyek, kúszócserjék; a sárga ház rózsaszín útja, borókái, kapuoszlopai, visszaugró felső emelete pergolával, az északi oldal galériái; a két oszlopos nyár; a rét mögötti zárt fasor, a lucfenyő és a barna platán (három panorámáról keresztezve), a félhengeres sátor; a sok törzsű csupasz bokor.
+
+**Bozót (B):** `tools/part-brush.py` a 219-ből 217 szakaszcsomót mér a legközelebbi panorámán (magasság 2,0–5,0 m, medián 4,2; 154-nél magányos magas szálak; sűrűség, szín). Két csomó a vízhez vivő útról lekerült. A (668,188) fehér törzsű nyár és sötét leveles fa, valamint a (654,260)–(651,272) vékony törzsei egy-egy képről.
+
+**Decemberi lombok (C):** a parti fák levéllapjai 2,05 → 1,15 m (oszlopos nyár 1,7 → 1,1), őszi ritkítás 0,76 → 0,84, több gally. Képidő a `tests/part.mjs` nyolc pontján előtte és utána 16,7 ms (a képernyő órajele, ennél finomabban nem mérhető). Háromszög a (660,230) pontnál a kör előtt 11,47 M, utána kb. 14,2 M: a nyugati oldal új növényzete drágább lett, nem olcsóbb.
+
+**z 280–410:** az árvízi töltés az ösvény mellett (kb. 2 m, z 298–399), rajta fehér nyarak; a csomópont fala és zöld kerítése; a nyírott sövény z 327–372 és mögötte a nagy fák; a fűz; a tujasövény betonszegélyen z 377–400; a lucfenyő; a borostyános öreg fa a végén.
+
+**Fajtahibák és szabályuk (`tests/part.mjs`):** (1) a sétánytól nyugatra nyílt kilátás, ahol a fotó zárt (z -30 … 404; két szakasz igazoltan nyitott); (2) a vízhez vivő, fotón látott út nem lehet elzárva (3 út, 92 pont; előtte 2 pont zárva, a z 97-es kavicsos útat a bozót zárta); (3) utcafájl nem építhet házat oda, ahová a part rajzol (8-ból 1 volt: a sárga ház a Marcus Aurelius köznél kétszer állt, a köz fájljából a ház, a téglaút, a kapu és a borókák törölve); (4) a sétány vízszintes z 405-ig. Télen a nyugati oldal lombhullató lombja eltűnik.
+
+**Ami a lapokon még eltér (z 80–410, ősz és tél, 12 m-enként, mindkét oldal):** (661,224) a köz fájljának nagy sötét bokorgömbje a fotón nincs; z 92 és 116–164 a víz felől a vesszős sáv tömörebb és egyenletesebb a fotónál; z 248–260 MOLO felé a terasz emeletei, a téglalábazat mintája és a díszcserjék formája egyszerű; z 296 a csomópont szigete a fával hiányzik; z 308 a fenyő durva, alacsonyan lombos; z 320–374 a nyírott sövény egyöntetű és sötét; a ciprussövény csúcsai kúpok; a töltés oldala sima, kevés rajta a növény; a fűz leveles télen is eltűnik, de a törzse vaskos; a falfirkák nincsenek.
+
+### Rajzolási teher (2026-12-29)
+- A parti bozót egyetlen, 715 m hosszú, 2,1 millió háromszöges tömb volt, a telep bármely pontján rajzolódott, az árnyékkal kétszer. `src/chunks.js` 64 m-es cellákra vágja a hosszú tömböket; a bozót 240 m-en (telefonon 150 m-en) túl nem rajzolódik.
+- Mérés: `tests/load.mjs` (tíz hely, asztali és telefonos beállítás). Telefonos beállítás: előző kiadás 6,1–10,1 M, ez az ág előtte 7,4–12,2 M, utána 4,0–7,5 M háromszög. Betöltés kb. 1 s-mal lassabb. Hat nézet ősszel és télen: legfeljebb 0,1 % eltérő képpont. Valódi telefonon nem mérte senki.

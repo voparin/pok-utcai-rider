@@ -8,6 +8,7 @@ import { height, standalone, WATER, PART_LEVEL, shoreDist, STREAM, streamZ, BED,
 import { canvas, tex } from './textures.js';
 import { rng, addObstacle, path, dirt } from './geo.js';
 import { BANKS } from './bank.js';
+import { westSide } from './west.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { wind } from './nature.js';
 
@@ -278,16 +279,16 @@ function terraces(scene) {
 // z -230 .. -130 (docs/naplo.md 61), read on the panoramas of 17 November, 4 and 8 December, both sides of the walk
 // A clump of small leaves: flat diamonds turned every way through an ellipsoid (middle x, y, z; half width rx, half height ry), ragged at the rim so it reads as foliage.
 // `leaf` is the leaf's length, at most 11 cm; `twig` draws thin dry stalks instead (a heap of cut or dead growth).
-function foliage(G, x, y, z, rx, ry, cols, leaf = .1, twig = false) {
-  const dice = rng(Math.round(x * 37 - z * 11 + y * 5)), L = Math.max(.05, Math.min(.11, leaf)), n = Math.round((rx * rx + 2 * rx * ry + .05) * (twig ? 650 : 7 / (L * L))), P = [];
+function foliage(G, x, y, z, rx, ry, cols, leaf = .1, twig = false, few = 1) { // few < 1: that share of the leaves, each as much larger
+  const dice = rng(Math.round(x * 37 - z * 11 + y * 5)), L = Math.max(.05, Math.min(.11, leaf)), n = Math.round((rx * rx + 2 * rx * ry + .05) * (twig ? 650 : 7 / (L * L)) * few), P = [];
   const tris = cols.map(() => []);
   for (let i = 0; i < n; i++) { const t = dice() * Math.PI * 2, u = dice() * 2 - 1, w = Math.sqrt(1 - u * u), k = .45 + .65 * Math.sqrt(dice()), c = [x + Math.cos(t) * w * rx * k, y + u * ry * k, z + Math.sin(t) * w * rx * k];
-    const a = new T.Vector3(dice() - .5, dice() - (twig ? .2 : .5), dice() - .5).normalize(), b = new T.Vector3(dice() - .5, dice() - .5, dice() - .5).cross(a).normalize(), l = (twig ? .34 : L) * (.7 + dice() * .6), h = twig ? .006 : l * .32;
+    const a = new T.Vector3(dice() - .5, dice() - (twig ? .2 : .5), dice() - .5).normalize(), b = new T.Vector3(dice() - .5, dice() - .5, dice() - .5).cross(a).normalize(), l = (twig ? .34 : L / Math.sqrt(few)) * (.7 + dice() * .6), h = twig ? .006 : l * .32;
     const q = (s, v) => [c[0] + a.x * s + b.x * v, c[1] + a.y * s + b.y * v, c[2] + a.z * s + b.z * v], A = q(-l / 2, 0), B = q(0, h), C = q(l / 2, 0), D = q(0, -h); tris[i % cols.length].push(...A, ...B, ...C, ...A, ...C, ...D); }
   tris.forEach((v, i) => { if (!v.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); G.push(paint(g, cols[i])); });
 }
 function lane(scene) {
-  const G = [], at = (x, z, y = 0) => height(x, z) + y;
+  const G = [], D = [] /* leaves that are gone in winter */, at = (x, z, y = 0) => height(x, z) + y;
   const sign = (w, h, lines, bg, fg, x, y, z, turn) => { const [c, g] = canvas(1024, Math.max(32, Math.round(1024 * h / w))); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
     const s = c.height / lines.length; lines.forEach((t, i) => { g.font = `700 ${s * .78}px Barlow Condensed, sans-serif`; g.fillText(t, 512, (i + .5) * s, 990); });
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex(c), roughness: .8 })); m.position.set(x, y, z); m.rotation.y = turn; m.userData.cls = 'other'; standalone(m); scene.add(m); };
@@ -518,6 +519,7 @@ function lane(scene) {
         const lp = [[651.8, 0, 243.1, .27], [652.5, 2.6, 243.0, .23], [653.4, 5.4, 242.7, .18], [654.2, 8.6, 242.2, .11], [654.7, 11.5, 242.0, .05]];
         for (let i = 1; i < lp.length; i++) stick(lp[i - 1], lp[i], lp[i - 1][3], lp[i][3], i % 2 ? '#a39a84' : '#948a72'); for (const [i, dx, dy, dz] of [[2, -1.6, 2.2, -1], [3, 1.5, 1.8, 1.2], [3, -1.1, 2.6, .9], [4, .9, 1.6, -1]]) stick(lp[i], [lp[i][0] + dx, lp[i][1] + dy, lp[i][2] + dz], lp[i][3] * .6, .015, '#8d836c'); addObstacle(651.8, 243.1, .3, 'wall');
         for (const [dx, dz, y, r, turn] of [[0, 0, 0, .25, .3], [.55, .2, 0, .22, 1.2], [-.5, .35, 0, .2, -.6], [.15, .65, 0, .24, 1.8], [.2, .1, .42, .2, .9], [-.3, -.4, 0, .21, 2.4]]) { const x = 657.6 + dx, z = 195.2 + dz, h = .9, c = Math.cos(turn) * h / 2, q = Math.sin(turn) * h / 2; stick([x - c, y + r, z - q], [x + c, y + r, z + q], r, r * .92, '#4a3a2b'); } addObstacle(657.6, 195.4, .8, 'wall'); }
+      westSide({ G, D, at, paint, box, cyl, stick, foliage, addObstacle });
       // the sawn posts along the walk's water side, and the paved way down to the water (17427549; the one at z 218 is the map's footway)
       for (const [x, z] of [[670.0, 197.6], [664.8, 223.9], [663.9, 229.5], [664.6, 232.8], [664.7, 236.9]]) { cyl(.13, .14, .42, x, 0, z, '#4a3b2c', 9); cyl(.125, .125, .02, x, .42, z, '#b3976e', 9); addObstacle(x, z, .14, 'wall'); }
       for (const [P, w, c] of [[[[657.6, 255.0], [663, 256.0], [669, 257.2]], 2.3, '#6f675c']]) for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L / .7); for (let k = 0; k < n; k++) { const x = a[0] + (b[0] - a[0]) * (k + .5) / n, z = a[1] + (b[1] - a[1]) * (k + .5) / n; box(L / n + .15, .03, w, x, .025, z, c, -Math.atan2(b[1] - a[1], b[0] - a[0])); } }
@@ -525,8 +527,8 @@ function lane(scene) {
       for (const [x, z, h, r] of [[670.8, 107.2, 11, 1.7], [673.4, 122.1, 8, 1.3], [658.3, 151.8, 7, 1.8]]) { stick([x, 0, z], [x, h - 1, z], .3, .18, '#4a3a2c', 8); for (let y = .8; y < h; y += .9) foliage(G, x, at(x, z, y), z, r * (1 - .4 * y / h), .8, ['#1e2c1c', '#26381f', '#1a2416'], .12); addObstacle(x, z, .45, 'wall'); }
       // the valve chambers: two grey cabinet posts (four panoramas), concrete lids between them and the tube rails round them (lids and rails +-1.5 m)
       for (const [x, z] of [[666.6, 160.5], [665.5, 155.9]]) { cyl(.09, .1, 1.35, x, 0, z, '#8d9092', 8); box(.34, .42, .26, x, 1.55, z, '#85888a'); addObstacle(x, z, .2, 'wall'); }
-      for (const [x, z] of [[665.2, 156.9], [665.9, 158.9], [663.9, 157.8], [664.6, 160.0]]) { box(1.3, .34, 1.3, x, .17, z, '#8b8a83'); box(1.0, .06, 1.0, x, .37, z, '#4d5254'); addObstacle(x, z, .65, 'wall'); }
-      for (const [a, b] of [[[663.0, 156.0], [665.0, 155.4]], [[663.0, 156.0], [663.6, 160.6]], [[665.0, 161.4], [666.2, 161.1]]]) { stick([a[0], .85, a[1]], [b[0], .85, b[1]], .035, .035, '#777b7d', 6); for (const q of [a, b]) cyl(.035, .035, .85, q[0], 0, q[1], '#777b7d', 6); solid(a, b, .1); }
+      for (const [x, z, w, d] of [[664.3, 157.9, 1.6, 1.4], [662.8, 161.9, 1.7, 2.2], [667.0, 161.8, 1.8, 2.3]]) { box(w, .34, d, x, .17, z, '#8b8a83'); box(w - .35, .06, d - .35, x, .37, z, '#4d5254'); addObstacle(x, z, Math.min(w, d) / 2, 'wall'); }
+      for (const [a, b] of [[[660.6, 157.0], [668.0, 156.8]], [[660.6, 157.0], [661.0, 164.0]], [[661.4, 164.2], [668.2, 163.9]]]) { stick([a[0], .85, a[1]], [b[0], .85, b[1]], .035, .035, '#777b7d', 6); for (const q of [a, b]) cyl(.035, .035, .85, q[0], 0, q[1], '#777b7d', 6); solid(a, b, .1); }
       // the meadow's wooden gate with its diagonal braces (two panoramas), and the sawn trunks lying beyond the fence (three)
       for (const z of [176.8, 180]) { box(.14, 1.5, .14, 658, .75, z, '#6b5944'); addObstacle(658, z, .12, 'wall'); }
       for (const y of [.55, 1.35]) stick([658, y, 176.8], [658, y, 180], .05, .05, '#6b5944', 5); for (const [a, b] of [[176.8, 178.4], [180, 178.4]]) stick([658, .2, a], [658, 1.35, b], .045, .045, '#6b5944', 5); stick([658, .2, 178.4], [658, 1.5, 178.4], .05, .05, '#6b5944', 5); solid([658, 176.8], [658, 180], .12);
@@ -556,6 +558,7 @@ function lane(scene) {
   // the two white cruisers on their stands behind the gate (699.9,-54.8 az 250; 702.8,-72.4 az 226)
   for (const [x, z, t] of [[683.8, -49.5, -.75], [685.6, -57.6, 1.35]]) { box(2.0, .8, 5.6, x, 1.75, z, '#e4e6e6', t); box(1.5, .6, 2.4, x, 2.45, z, '#d6dade', t); box(1.52, .22, 1.6, x, 2.6, z, '#3d4a58', t); box(.5, .3, 5.0, x, 1.25, z, '#c8cccc', t); for (const s of [-1.6, 1.6]) box(1.6, 1.1, .14, x + Math.sin(t) * s, .55, z + Math.cos(t) * s, '#3c4046', t); }
   const M = new T.Mesh(mergeGeometries(G), vc()); M.castShadow = M.receiveShadow = true; M.userData.cls = 'building'; standalone(M); scene.add(M);
+  if (D.length) { const m = new T.Mesh(mergeGeometries(D), vc()); m.castShadow = m.receiveShadow = true; m.userData.dropsLeaves = 1; standalone(m); scene.add(m); }
 }
 function hekk(scene) {
   const board = (w, h, lines, bg, fg) => { const [c, g] = canvas(512, Math.round(512 * h / w)); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.textAlign = 'center'; g.textBaseline = 'middle';
