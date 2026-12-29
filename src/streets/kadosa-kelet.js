@@ -37,12 +37,14 @@ const NORTH = [488.3, 492.5, 497, 500.8, 504.5, 507.5, 512, 516, 520.5];
 export default () => ({
   // way 515: a mapped footway that runs through the parking bays; on the photos there is no walk there, the walk is behind the bays
   roads: [[372, ...LINE.flatMap(p => [...p, 5.6])], [515, 597, -208, 0, 597, -202, 0, 562, -205, 0]],
+  // the paved drive into Római WellnessOtthon II with its barrier island: no walk, a forecourt
+  plaza: [[471, -184.1, 496, -183.8, 496, -178.8, 471, -179.1]],
   pavers: [strip(484, 545.5, -7.8, -2.8), strip(552, 578, -7.8, -2.8), strip(484.5, 588, 2.8, 7.8)],
   // the two marked disabled bays of the north side beyond x 579 are asphalt; the mouth of the barrier lane to the south
   asphalt: [strip(579, 590, -7.2, -2.8), strip(591.2, 596, 2.8, 9), strip(591.2, 596, -7, -2.8)],
   // the crushed-stone verges where cars stand, from the barriers to the bank
   bays: [[573, -215.5, 577.6, -215, 577.6, -231, 573, -231.5], strip(596, 663, -6.6, -2.8), strip(663, 700, -7.8, -2.8), strip(596, 635, 2.8, 8.5), [...row(635, 690, 2.8), 690, +(wz(690) - .2).toFixed(2), 635, +(wz(635) - .2).toFixed(2)]],
-  walks: [[1.4, ...row(484.5, 588, 8.6)], [3, 622.8, +zr(622.8).toFixed(2), 623.5, -196.8], [5, 471, -181.6, 496, -181.3]],
+  walks: [[1.4, ...row(484.5, 588, 8.6)], [3, 622.8, +zr(622.8).toFixed(2), 623.5, -196.8]],
   area: [strip(483, 590, -8.2, -2.8), strip(483, 590, 2.8, 8.2), strip(590, 701, -7, -2.8), strip(590, 701, 2.8, 14)],
   // Cars on the verges below the yellow house and by the toilets. Those seen around x 619…642 are left out: the terrain falls 9 % there and no car may stand on a slope.
   // neighbours get different bodies (hatchback, crossover, saloon, city car, estate, family van)

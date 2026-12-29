@@ -51,10 +51,15 @@ const PLANTS = [
 ];
 
 export default () => ({
-  roads: [[55, ...MID.flatMap(([x, z]) => [x, z, x < 525 ? 6.4 : 4.6])], [161, ...DIRT.flatMap(([x, z]) => [x, z, 2.8])]],
+  roads: [[55, ...MID.slice(0, -1).flatMap(([x, z]) => [x, z, x < 525 ? 6.4 : 4.6]), 537, 311, 4, 545.1, 310, 2.6], // narrow where it turns to earth, the no-entry sign at its edge
+     [161, ...DIRT.flatMap(([x, z]) => [x, z, 2.8])]],
   // the apron before the holiday house's gate, the pavers of the drive behind the white gate
   asphalt: [[533.2, 304.6, 540.4, 304.6, 540.4, 308.6, 533.2, 308.6], [516, 314, 526, 312.5, 529.3, 317.4, 522.6, 321.3], [534.6, 304.6, 539.2, 304.8, 540, 292, 533, 292]],
-  bays: [[470, 290, 529, 290, 529, 307, 470, 309.5]],
+  bays: [[470, 290, 529, 290, 529, 307, 470, 309.5],
+    // the cars along the north side stand on paving up to the lane, no grass between
+    [470, 309.5, 529, 306.8, 529, 310.2, 520, 311, 500, 312.8, 480, 314.2, 470, 315.2],
+    // the gravel corner north of the green fence, cars on it
+    [460.3, 324.4, 463.8, 324.4, 463.8, 329.8, 460.3, 329.8]],
   area: [[466, 289, 530, 289, 530, 314, 466, 319]],
   // along the north kerb as the ride of 2026-12-08 shows them, then behind the wire on the car park
   cars: [...[[472.5, 313.9], [478, 313.5], [483.7, 313], [489.6, 312.6], [495.4, 312.2], [503, 311.7], [509, 311.1], [515.5, 310.4], [521.5, 309.9]].map(([x, z]) => [x, z, 274, 0]),

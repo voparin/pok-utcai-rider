@@ -13,6 +13,7 @@ import { all, STREETS } from './streets/index.js';
 import PART from './part.json';
 export const map = raw;
 PART.houses = PART.houses.filter(h => !all('nopart').includes(h.id)).map(h => ({ ...h, ...all('repaint').find(q => q[0] === h.id)?.[1] })); // repaint: [id, fields] a street file corrects from its photos // nopart: houses of the Romai part's data that a street file draws itself
+for (const [i, p] of all('partroads')) PART.roads[i] = { ...PART.roads[i], p }; // [index, [x, z, ...]]: a way of that data redrawn where the photos show it
 for (const [i, ...p] of all('partfences')) PART.fences[i] = p; // [index, [x, z], ...]: a fence ring of that data redrawn where a street file has read the real line off its photos
 export const DRIVE = new Set(['primary', 'primary_link', 'secondary', 'tertiary', 'residential', 'living_street', 'service']);
 // grass pavers in front of the garages are parking places, though the ground treats them like paving

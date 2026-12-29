@@ -32,6 +32,9 @@ export default () => ({
     [471.6, 75.3, 504.2, 76.5, 503.7, 89.4, 491.2, 88.9, 491.4, 84.9, 471.3, 84.1], // the house with the hip roof
   ],
   // behind the east fences the autumn crowns turn green, olive and yellow-brown as on the bank, not the estate's red (src/nature.js)
+  // drives whose mapped line runs over things the photos show: the WellnessOtthon lane north of its island, the gravel mouth north of the green bench,
+  // the lane to Kadosa utca (narrow, bins east of it), the drive between the two striped posts
+  roads: [[152, 467.1, -184.1, 3.6, 483.2, -183.9, 3.6, 492.7, -183.8, 3.6, 506.1, -183.3, 4, 531.3, -180.7, 4, 552.3, -172.4, 4, 556, -170.9, 4, 557.8, -169.6, 4, 569.6, -161.6, 4, 575.9, -159.5, 4, 585, -161.7, 4, 596, -166.6, 4, 602.9, -165.9, 4, 615.2, -158.8, 4, 615.9, -157.7, 4, 619.9, -151.8, 4, 620.9, -144.2, 4, 618.5, -137.9, 4, 602.4, -133.4, 4, 575.4, -132.5, 4, 558.8, -132.3, 4, 552, -136.7, 4, 547.5, -143.5, 4, 537.6, -145.6, 4], [485, 471, -248.5, 4, 479.5, -251, 4, 491, -250.5, 4, 516.5, -244.1, 4, 524.8, -246.3, 4, 529.3, -250.9, 4, 534.5, -252.8, 4, 541.1, -251.9, 4, 546.6, -248.1, 4, 549.4, -241.5, 2.7, 547.5, -219.5, 2.7, 547.5, -212.9, 2.7], [486, 476.8, -308.2, 4.4, 481, -308, 4.4, 545, -304.6, 5.5]],
   turns: [[466, -125, 490, 95], [462, 95, 500, 420], [488, -412, 530, -346]],
   ownhouses: [386, 393, 483, 383, 392, 106],
   // the square at the corner is crushed stone, not grass
@@ -228,7 +231,7 @@ const older = ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, 
     // ================= south of z -130: the car park's barrier, the derelict house, the gates and the house before Kadosa… (panoramas of 2025 and 2026)
     { const solid = (a, b, r = .25) => { for (let t = 0, n = Math.ceil(len(a, b) / .5); t <= n; t++) addObstacle(...lerp(a, b, t / n), r, 'fence'); };
       // barrier: orange post with its white arm down across the set-stone drive
-      block(469.4, -121.6, 0, .4, 1.1, .4, '#d8561f'); rod([469.4, -121.8], [469.6, -127.4], .9, .98, .08, '#e8e6e0'); solid([469.4, -121.6], [469.6, -127.4]);
+      block(470.2, -121.8, 0, .4, 1.1, .4, '#d8561f'); rod([470.2, -122], [470.3, -127.4], .9, .98, .08, '#e8e6e0'); solid([470.2, -121.8], [470.3, -127.4]);
       // two verandahs' worth of derelict house: white render falling off the brick, one roof sloping down to the east, rusty balcony fronts towards the street
       { const g = height(485, -107), V = (x, y, z) => [x, g + y, z], P = [[478, -98.8], [479.4, -116.3], [492.1, -115.3], [490.7, -97.8]], H = [7.9, 7.9, 5.6, 5.6], W = '#cfccc2', BK = '#9a5c42';
         P.forEach((a, i) => { const j = (i + 1) % 4, b = P[j]; face([V(a[0], -.3, a[1]), V(b[0], -.3, b[1]), V(b[0], H[j], b[1]), V(a[0], H[i], a[1])], W); solid(a, b); });
@@ -305,16 +308,15 @@ const older = ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, 
         for (let x = 464.6; x < 469.9; x += .44) for (let z = 239; z < 245.4; z += .22) { const P = (x, z) => [x, height(x, z) + .025, z]; face([P(x, z), P(x + .42, z), P(x + .42, z + .2), P(x, z + .2)], (Math.round(x * 3 + z * 2) & 1) ? '#7d716b' : '#877a72'); } } }
     // the concrete base with the green wire fence, then the clipped hedge over it, down to the embankment
     { const G = '#3f6a4c'; rod([461.9, 322.5], [461.3, 345], -.2, .55, .25, '#a5a39b'); rod([461.3, 345], [461.9, 378], -.2, .55, .25, '#a5a39b');
-      for (let z = 323; z <= 340; z += 2.4) post(461.7, z, .5, 1.65, .06, G); for (const y of [.7, 1.15, 1.6]) rod([461.75, 323], [461.4, 340], y, y + .016, .016, G); for (let z = 323; z < 340; z += .22) post(461.85 - (z - 323) * .022, z, .55, 1.6, .008, '#5f7a68');
+      for (let z = 330; z <= 340; z += 2.4) post(461.7, z, .5, 1.65, .06, G); for (const y of [.7, 1.15, 1.6]) rod([461.6, 330], [461.4, 340], y, y + .016, .016, G); for (let z = 323; z < 340; z += .22) post(461.85 - (z - 323) * .022, z, .55, 1.6, .008, '#5f7a68');
       board(461.2, 337.6, 1.05, 1.5, .55, 270, words('#e8e8e2', '#3a4440', ['▬▬▬ ▬▬▬▬', '▬▬▬▬▬▬'], .4), 120);
       for (const [a, b] of [[[462.1, 340], [461.9, 345]], [[461.9, 345], [462.6, 378]]]) { rod(a, b, .4, 1.5, .7, '#1f3320');
         for (let i = 0; i < len(a, b) * 120; i++) { const p = lerp(a, b, hash(i + a[1])), x = p[0] + (hash(i + 3) - .5) * .9, z = p[1], y = .45 + hash(i + 5) * 1.2, s = .06 + hash(i + 7) * .05, t = hash(i + 9) * 6.3, g = height(x, z);
           face([[x, g + y - Math.sin(t) * s, z - Math.cos(t) * s], [x - s * .6, g + y - s * .5, z], [x, g + y + Math.sin(t) * s, z + Math.cos(t) * s], [x + s * .6, g + y + s * .5, z]], ['#24391f', '#2f4a26', '#3a552c', '#28401f'][i % 4]); } }
       for (let z = 322.5; z <= 378; z += .5) addObstacle(461.7, z, .25, 'fence'); }
     // the two billboards over the hedge
-    { const stand = (x, z0, z1, y0, y1, c) => { const g = height(x, (z0 + z1) / 2); for (const z of [z0 + .6, z1 - .6]) post(x + .15, z, 0, y0, .2, '#6a6c6e', g); rod([x, z0], [x, z1], y0, y1, .2, '#5a5c60', g); rod([x - .12, z0 + .2], [x - .12, z1 - .2], y0 + .2, y1 - .2, .04, c, g); addObstacle(x + .15, z0 + .6, .2, 'post'); addObstacle(x + .15, z1 - .6, .2, 'post'); };
-      stand(480, 346, 357, 3.6, 8.6, '#dfe6ea'); stand(478, 358.5, 362.5, 3, 7.4, '#3a5a9a');
-      board(479.82, 351.5, 4.25, 10.4, .8, 270, (g, W, H) => { for (let i = 0; i < 90; i++) { g.fillStyle = ['#7d8c6a', '#9aa68c', '#8f8578', '#b4b9a6', '#6f7f8a'][i % 5]; g.beginPath(); g.ellipse(hash(i) * W, H * (.55 + hash(i + 3) * .45), W * (.02 + hash(i + 5) * .03), H * (.12 + hash(i + 7) * .2), 0, 0, 7); g.fill(); } }, 80); }
+    { const stand = (a, b, c) => { const g = height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); for (const t of [.15, .85]) { const [x, z] = lerp(a, b, t); post(x, z, 0, 2.35, .18, '#6a6c6e', g); addObstacle(x, z, .2, 'post'); } rod(a, b, 2.35, 4.75, .12, '#5a5c60', g); rod(lerp(a, b, .03), lerp(a, b, .97), 2.45, 4.65, .16, c, g); };
+      stand([466.4, 342.9], [463.2, 347], '#dfe6ea'); stand([462.8, 349.3], [463.6, 353.5], '#9a9a92'); rod([463.45, 352.7], [463.61, 353.5], 2.45, 4.65, .2, '#3a5a9a'); }
     // the waterworks' pumping station in red brick (map 106), seen over the hedge
     { const P = [[484.6, 339.7], [496.9, 341.2], [496, 349], [505.8, 350.2], [504.8, 358], [494.1, 356.7], [493, 365.7], [481.6, 364.3]], g = height(493, 352), BK = '#9a5c4a';
       for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; rod(a, b, -.4, 6.6, .3, BK, g); rod(a, b, 6.6, 6.95, .5, '#6f6c66', g); }

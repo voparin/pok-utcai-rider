@@ -33,6 +33,7 @@ const PLANTS = [
   tree('spruce', 522.5, -565.5, 2.4, 11, 1.2, 'd'), tree('spruce', 524, -571.5, 2.6, 12, 1.2, 'd'), tree('broad', 520.3, -568, 2.4, 7, 2.2, 'g'), tree('thuja', 521.5, -561.8, .8, 5, .3, 'd'),
   ...[[519, -546], [520.8, -544.5], [519.4, -561.2]].map(([x, z], i) => bush(x, z, 1.1, 'd')),
 ];
+const SHOULDER = [...[-432, -450, -470, -490, -510, -531, -545].flatMap(z => [+(road(z) + 3.6).toFixed(2), z]), ...[-545, -531, -510, -490, -470, -450, -432].flatMap(z => [+(east(z) - 2.1).toFixed(2), z])];
 export default () => ({
   ownhouses: [402, 405],
   // houses the map does not have, and the flat pavilion of the Terrasse
@@ -41,16 +42,25 @@ export default () => ({
   turns: [[440, -600, 560, -412]],
   nodice: [[470, -580, 545, -412], [461, 397, 466, 403] /* one tree of the dice on the stream path: adding plants anywhere reshuffles the dice of src/nature.js (tests/part.mjs: the ride to the bank stuck on it) */],
   // the service way of the map along the west side is a strip of bare earth and fallen leaves on the photos, not asphalt
-  roads: [[411, 509.8, -587.8, 0, 509, -583.6, 0, 490.7, -485.4, 0, 480.5, -434.1, 0, 475.7, -416.8, 0, 474.7, -411.8, 0]],
-  // west verge: trodden earth; the Terrasse drive and its yard: paving
-  plaza: [[...[-427, -450, -470, -491, -510, -531, -551, -575].flatMap(z => [+(road(z) - 3.9).toFixed(2), z]), ...[-575, -551, -531, -510, -491, -470, -450, -427].flatMap(z => [+(west(z) + .2).toFixed(2), z])], [+(road(-555) + 3.6).toFixed(2), -554.5, +(road(-561) + 3.6).toFixed(2), -561.5, 540, -565, 540, -547, 522, -553.5]],
+  // the Terrasse drive and its yard: paving. The verges are earth (no walk, no paving): the planes stand in them, the cars park on them
+  plaza: [[+(road(-555) + 3.6).toFixed(2), -554.5, +(road(-561) + 3.6).toFixed(2), -561.5, 540, -565, 540, -544, 528, -545, 522, -553.5]],
+  bays: [[...[-442, -450, -470, -491, -510, -521].flatMap(z => [+(west(z) + .2).toFixed(2), z]), ...[-521, -510, -491, -470, -450, -442].flatMap(z => [+(west(z) + 5.9).toFixed(2), z])]],
   // the gravel shoulder where the cars stand, east, up to the green screen
-  asphalt: [[...[-432, -450, -470, -490, -510, -531, -545].flatMap(z => [+(road(z) + 3.6).toFixed(2), z]), ...[-545, -531, -510, -490, -470, -450, -432].flatMap(z => [+(east(z) - 2.1).toFixed(2), z])]],
-  walks: [[2, ...[-428, -450, -470, -490, -510, -531, -545].flatMap(z => [+(east(z) - 1.15).toFixed(2), z]), 515.6, -553, 516.6, -563, 519, -576]],
+  asphalt: [SHOULDER],
+  offroad: [SHOULDER],
+  // the Terrasse drive runs north of its sign and tree island (the map's line goes through it)
+  partroads: [[16, [513.1, -557, 521.1, -557, 538.8, -551, 560.9, -546.3, 564, -545.8]],
+    // the river cycle track turns north of the footbridge's end
+    [36, [630.3, 385.7, 621.9, 401.1, 613.7, 411.3, 606.3, 413.5, 575.9, 408.8, 573.1, 409]],
+    [37, [633.5, 385, 627.6, 391.5, 621.9, 401.1, 616.2, 409, 610, 412.8, 594, 410, 573.1, 409]]],
+  // older ways corrected (all estate fault round): the dike path clear of the footbridge and round the pylon, the Kadosa utca sidewalk before the fence,
+  // the Nanasi koz footway ending at its garden gate, the drive ending at the closed gate, three default widths narrowed where a measured trunk stands
+  roads: [[411, 509.8, -587.8, 0, 509, -583.6, 0, 490.7, -485.4, 0, 480.5, -434.1, 0, 475.7, -416.8, 0, 474.7, -411.8, 0], [7, 444, 398.5, 1.3, 448.6, 398, 1.3, 454.2, 397.2, 1.3, 459.3, 395.4, 1.3, 465.2, 394.2, 1.3, 470, 394.3, 1.3, 474.4, 394.7, 1.3, 477.9, 396.5, 1.3, 482.2, 399.1, 1.3, 487, 401.6, 1.3, 492.4, 403.8, 1.3, 499.7, 405.2, 1.3, 522.1, 407.3, 1.3, 551.6, 409.8, 1.3, 569, 408.8, 1.3, 573.1, 409, 1.3], [157, 444, 398.5, 1.3, 427.6, 393, 1.3, 346, 380.8, 1.3, 339, 383.2, 1.3, 331, 382, 1.3, 323, 377.3, 1.3, 181.7, 356.1, 1.3, 152.6, 331.1, 1.3, 116.8, 321.4, 1.3, 105.3, 305, 1.3], [154, 552.3, -172.4, 2.2, 554.5, -175.6, 2.2, 554.8, -180.5, 2.2, 554.8, -187.7, 2.2, 559, -194, 2.2, 565.3, -197.1, 1.8, 589.5, -197.2, 1.8, 603.1, -194.3, 2.2, 612, -192.2, 2.2, 614.1, -188.9, 2.2, 612.2, -183.3, 2.2, 613.2, -179.6, 2.2, 618.7, -177.5, 2.2, 620.9, -173, 2.2, 621.3, -164.9, 2.2, 617.9, -160.3, 2.2, 615.9, -157.7, 2.2], [125, 520.1, 314.8, 2.2, 523.6, 319.6, 2.2, 523.6, 319.6, 0, 525.6, 322.3, 0, 525.6, 322.3, 2.2, 527.9, 325.5, 2.2, 552.8, 331, 2.2], [312, 281.3, 335.2, 2.2, 281.5, 332, 2.2, 283.05, 323.6, 2.2, 283.4, 314.3, 2.2], [384, 26.7, -481.5, 2.2, 130, -470.6, 2.2, 137.5, -467.9, 2.2, 149, -468.4, 2.2], [458, -423.53, -352.81, 1.1, -424.34, -353.47, 1.1, -426.88, -354.35, 1.1, -427.89, -355.04, 1.1, -428.6, -357.15, 1.1, -428.47, -358.36, 1.1, -428.56, -359.42, 1.1, -428.22, -361.62, 1.1, -428.38, -363.72, 1.1, -428.87, -364.58, 1.1, -435.66, -373.32, 1.1, -443.54, -377.77, 1.1, -449.95, -380.69, 1.1, -450.66, -381.34, 1.1, -452.69, -384.82, 1.1, -453.42, -385.57, 1.1, -456.26, -392.07, 1.1, -456.53, -394.08, 1.1, -457.15, -395.02, 1.1, -457.81, -400.02, 1.1, -458.19, -400.99, 1.1, -460.3, -417.05, 1.1, -459.06, -434.26, 1.1, -459.41, -435.33, 1.1, -459.37, -437.39, 1.1, -458.79, -441.38, 1.1, -458.01, -443.3, 1.1, -456.49, -445.11, 1.1, -455.8, -450.1, 1.1], [510, 461.1, 98.9, 4, 468.3, 99.05, 4, 468.3, 99.05, 0, 473, 99.1, 0, 473, 99.1, 4, 578.6, 103.8, 4, 587.1, 106.1, 4, 600.5, 110.7, 4], [170, 573.1, 409, 2.4, 574.1, 409, 2.4, 575.9, 408.8, 2.4, 594, 412, 2.4, 606.3, 413.5, 2.4, 610.1, 412.8, 2.4, 613.7, 411.3, 2.4, 616.2, 409, 2.4, 618.2, 406.6, 2.4, 621.9, 401.1, 2.4, 627.6, 391.5, 2.4, 633.6, 379.7, 2.4, 639.3, 352.6, 2.4, 644.7, 312.4, 2.4], [397, 571.6, 414.6, 2.4, 572, 412.3, 2.4, 573.1, 409, 2.4]],
+  walks: [[1.6, ...[[-428, 1], [-439, 1.7], [-450, 1.4], [-470, 1.7], [-490, 1.75], [-510, 1.75], [-531, 1.75], [-545, 1.75]].flatMap(([z, o]) => [+(east(z) - o).toFixed(2), z]), 515.6, -553, 516.6, -563, 519, -576]],
   area: [[465, -576, 540, -576, 540, -430, 488, -430, 465, -436]],
-  cars: [[482.6, -449, 259, 1], [484.8, -470, 259, 1], [486, -476, 259, 1], [497, -508, 259, 1], [497.6, -514.4, 259, 1], [498.2, -517.4, 259, 1],
+  cars: [[485.6, -449, 259, 1], [488, -470, 259, 1], [489.2, -476, 259, 1], [497, -508, 259, 1], [497.6, -514.4, 259, 1], [498.2, -517.4, 259, 1],
     [+(road(-489) + 4.6).toFixed(2), -489, 169, 0], [+(road(-497) + 4.6).toFixed(2), -497, 169, 0], [+(road(-520) + 4.6).toFixed(2), -520, 169, 0], [+(road(-537) + 4.6).toFixed(2), -537, 169, 0], [524.5, -557.5, 80, 1], [529, -549.5, 0, 1]],
-  carmix: [[482.6, -449, 1, '#15171a'], [484.8, -470, 0, '#5a6270'], [486, -476, 5, '#c8741f'], [497, -508, 1, '#1c1e21'], [497.6, -514.4, 0, '#b4b8bb'], [498.2, -517.4, 1, '#1c1e21'],
+  carmix: [[485.6, -449, 1, '#15171a'], [488, -470, 0, '#5a6270'], [489.2, -476, 5, '#c8741f'], [497, -508, 1, '#1c1e21'], [497.6, -514.4, 0, '#b4b8bb'], [498.2, -517.4, 1, '#1c1e21'],
     [+(road(-489) + 4.6).toFixed(2), -489, 1, '#15171a'], [+(road(-497) + 4.6).toFixed(2), -497, 5, '#eeeeeb'], [+(road(-520) + 4.6).toFixed(2), -520, 0, '#1c1e21'], [+(road(-537) + 4.6).toFixed(2), -537, 5, '#b4b8bb'], [524.5, -557.5, 1, '#83888b'], [529, -549.5, 4, '#eeeeeb']],
   clear: [[520, -553, 2], [516, -557.5, 4], [524, -558, 4], [529, -551, 4], [483, -473, 3]],
   plants: PLANTS,
@@ -156,7 +166,7 @@ export default () => ({
     const cable = (a, b, sag = .35) => { let q = null; for (let i = 0; i <= 10; i++) { const t = i / 10, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; if (q) face([q, p, [p[0], p[1] + .025, p[2]], [q[0], q[1] + .025, q[2]]], '#26272a'); q = p; } };
     const L = [[487.6, -438], [490.4, -470.1], [496.6, -497.6], [501.2, -526.3], [506.2, -550.7], [510.6, -574]].map(([x, z]) => lattice(x, z, 9.4));
     for (let i = 1; i < L.length; i++) for (const dy of [0, -.5]) cable([L[i - 1][0], L[i - 1][1] + dy, L[i - 1][2]], [L[i][0], L[i][1] + dy, L[i][2]]);
-    const E = [[501.9, -451.3], [503.6, -478.4], [509.6, -516.8]].map(([x, z]) => wood(x, z)); for (let i = 1; i < E.length; i++) cable(E[i - 1], E[i], .5);
+    const E = [[501.9, -451.3], [503.6, -478.4], [513.2, -524.6]].map(([x, z]) => wood(x, z)); for (let i = 1; i < E.length; i++) cable(E[i - 1], E[i], .5);
     // the arms of the street lamps on the lattice poles
     for (const [x, y, z] of L.filter((_, i) => i > 0)) { rod([x, z], [x + 1.4, z - .25], y - .2 - height(x, z), y - .12 - height(x, z), .08, '#9aa0a4', height(x, z)); block(x + 1.55, z - .28, y - .32 - height(x, z), .6, .14, .28, '#c9ccce', .18, height(x, z)); }
     // the supermarket's arrow on the first pole
@@ -168,7 +178,7 @@ export default () => ({
     for (const [x, z] of [[515, -524.6], [478.3, -429.2]]) wood(x, z, 7.6);
     // the signs: the warning triangle before the crossing on the east pavement, the one on the corner lamp; on the pole no. 27 the overtaking ban, the pedestrian warning and the lane arrows
     const warn = (x, z, y, deg, mark) => board(x, z, y, .7, .62, deg, (g, W, H) => { const tri = (m, f) => { g.fillStyle = f; g.beginPath(); g.moveTo(W / 2, m); g.lineTo(W - m, H - m * .6); g.lineTo(m, H - m * .6); g.closePath(); g.fill(); }; tri(2, '#c0262b'); tri(W * .12, '#f4f3ee'); g.fillStyle = '#1b1b1d'; if (mark === '!') { g.fillRect(W * .47, H * .38, W * .06, H * .28); g.fillRect(W * .47, H * .72, W * .06, H * .07); } else { g.beginPath(); g.arc(W * .52, H * .42, W * .05, 0, 7); g.fill(); g.lineWidth = W * .05; g.strokeStyle = '#1b1b1d'; g.beginPath(); g.moveTo(W * .51, H * .48); g.lineTo(W * .48, H * .62); g.lineTo(W * .4, H * .76); g.moveTo(W * .48, H * .62); g.lineTo(W * .6, H * .76); g.moveTo(W * .42, H * .56); g.lineTo(W * .61, H * .57); g.stroke(); for (let k = 0; k < 4; k++) g.fillRect(W * (.28 + k * .12), H * .8, W * .07, H * .05); } });
-    post(514, -547, 0, 2.6, .07, '#8d9092'); warn(514, -546.95, 2.55, 180, 'p'); addObstacle(514, -547, .12, 'post');
+    post(516.3, -547, 0, 2.6, .07, '#8d9092'); warn(516.3, -546.95, 2.55, 180, 'p'); addObstacle(516.3, -547, .12, 'post');
     warn(482.3, -421.85, 2.8, 180, '!');
     { const x = 490.4, z = -470.25; roundSign(x, z - .02, 3.3, 0, 'o'); warn(x, z - .04, 2.65, 0, 'p'); board(x, z - .05, 2, .55, .6, 0, (g, W, H) => { g.fillStyle = '#eeede8'; g.fillRect(0, 0, W, H); g.strokeStyle = g.fillStyle = '#151517'; g.lineWidth = W * .07; g.strokeRect(2, 2, W - 4, H - 4); g.beginPath(); g.moveTo(W * .3, H * .15); g.lineTo(W * .3, H * .8); g.moveTo(W * .68, H * .85); g.lineTo(W * .68, H * .6); g.lineTo(W * .8, H * .45); g.lineTo(W * .7, H * .2); g.stroke(); g.beginPath(); g.moveTo(W * .2, H * .76); g.lineTo(W * .3, H * .9); g.lineTo(W * .4, H * .76); g.moveTo(W * .6, H * .24); g.lineTo(W * .7, H * .1); g.lineTo(W * .8, H * .24); g.fill(); }); }
     // the pollarded tree of several thin stems and the boulder by the Terrasse drive
@@ -181,7 +191,7 @@ export default () => ({
     // the thin mast behind the hotel's fence: white box on top, three struts
     { const x = 498.3, z = -439, g = height(x, z); post(x, z, 0, 6, .08, '#c4c6c4'); block(x, z, 5.6, .4, .55, .25, '#dddcd4'); for (const [dx, dz] of [[1.1, 0], [-.55, .95], [-.55, -.95]]) { const v = new T.Vector3(-dx, 2.6, -dz), l = v.length(), c = new T.CylinderGeometry(.025, .025, l, 6); c.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), v.normalize())); put(tint(c.translate(dx / 2, 1.3, dz / 2).toNonIndexed(), '#b4b6b4'), x, z, 0, g); } addObstacle(x, z, .3, 'post'); }
     // the wooden pole with its white box at the corner of Monostori út
-    { const x = 493.4, z = -420.1, g = height(x, z); put(tint(new T.CylinderGeometry(.11, .15, 7, 8).translate(0, 3.5, 0).toNonIndexed(), '#8a8478'), x, z, 0, g); block(x - .2, z, 3.9, .22, .65, .4, '#d8d7d0'); addObstacle(x, z, .2, 'post'); }
+    { const x = 495.3, z = -420.8, g = height(x, z); put(tint(new T.CylinderGeometry(.11, .15, 7, 8).translate(0, 3.5, 0).toNonIndexed(), '#8a8478'), x, z, 0, g); block(x - .2, z, 3.9, .22, .65, .4, '#d8d7d0'); addObstacle(x, z, .2, 'post'); }
     // the wheeled bins as they stood (dark body, coloured lid), the grey cabinet in the verge
     for (const [x, z, lid, body] of [[495.2, -527.3, '#2c78c4', '#1f3552'], [495.2, -528.2, '#2c78c4', '#1f3552'], [494.2, -518.9, '#2c78c4', '#1f3552'], [494.2, -519.7, '#d8bd22', '#1f3552'], [494.9, -520.5, '#d8bd22', '#1f3552'], [490.2, -494.3, '#2c78c4', '#1f3552'], [490.2, -495.2, '#2c78c4', '#1f3552'], [489.3, -487.1, '#3c8c3a', '#2f6a30']]) { block(x, z, 0, .6, .95, .65, body); block(x, z, .95, .66, .1, .72, lid); addObstacle(x, z, .38, 'bin'); }
     block(492.6, -483.6, 0, .8, 1.25, .45, '#b4b2aa', .2); addObstacle(492.6, -483.6, .45, 'bin');
