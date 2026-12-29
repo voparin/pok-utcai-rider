@@ -437,3 +437,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Nánási út észak: A 510,6; -574 oszlop kis fehér lapjainak felirata.
 - [ ] Nánási út észak: Házak oldalsó és hátsó homlokzata, ablakosztása: az utcáról nem látszik.
 - [ ] Nánási út észak: A nyugati mellékutca (x < 480) sarka a táblákkal, oszlopokkal, bokrokkal: nem ennek a szakasznak a része.
+- [ ] Gyaloghíd északi vége (572; 408): zöld fémoszlopka az ösvény és a híd csatlakozásánál (panoráma, 570; 406, délnek).

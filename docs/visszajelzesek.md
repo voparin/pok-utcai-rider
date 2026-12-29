@@ -73,3 +73,4 @@ Agenteknek a részletes munkarend: `docs/utca-agent.md`. Utcánként egy adatfá
 ## Ha a felhasználó hibát jelez
 
 Nem a megnevezett helyet javítjuk először: a hibafajtára írunk szabályt, megszámoljuk az egész telepen, mindet javítjuk, és új sort írunk ebbe a táblázatba.
+| A fizikai ellenőrzés nem nézte a telep szélét (x 460…590, z < -420, z > 310) | A vizsgált téglalap kisebb volt a telepnél | `tests/physical.mjs`: a téglalap x -500…800, z -640…430; 119 → 0. Kavicssáv és előtér: `offroad` |
