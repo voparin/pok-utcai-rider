@@ -217,14 +217,14 @@ export default () => ({
       rod([600.3, 303], [608, 304.2], -.2, .35, .2, '#a7a59c'); }
 
     // item 11: the thickets of bare stems as on the December rides (drawn bare in every season; the leafy shrubs among them follow the season)
-    for (const [ax, az, bx, bz, h] of [[596, 298.6, 630, 299.6, 3.6], [601, 301.6, 628, 302.6, 2.2], [626, 302.6, 638, 303.8, 3], [606, 315.4, 630, 316.6, 3.4], [578, 312.8, 600, 314.4, 2.6]]) { const L = len([ax, az], [bx, bz]);
+    for (const [ax, az, bx, bz, h] of [[596, 298.6, 630, 299.6, 3.6], [601, 301.6, 628, 302.6, 2.2], [626, 302.6, 638, 303.8, 3], [606, 318.3, 630, 319.3, 3.4], [578, 312.8, 600, 314.4, 2.6]]) { const L = len([ax, az], [bx, bz]);
       for (let i = 0; i < L * 9; i++) { const H = k => hash(i * 7.3 + k + ax), x = ax + (bx - ax) * H(1) + (H(2) - .5) * .8, z = az + (bz - az) * H(1) + (H(3) - .5) * .7, g = height(x, z), top = h * (.45 + H(4) * .55), ex = x + (H(5) - .5) * 1.4, ez = z + (H(6) - .5) * .8, C = ['#4a3a2c', '#5a4634', '#3a2e22', '#66503a'][i % 4];
         const limb = (x0, y0, z0, x1, y1, z1, w) => { face([[x0 - w, y0, z0], [x0 + w, y0, z0], [x1 + w * .3, y1, z1], [x1 - w * .3, y1, z1]], C); face([[x0, y0, z0 - w], [x0, y0, z0 + w], [x1, y1, z1 + w * .3], [x1, y1, z1 - w * .3]], C); };
         limb(x, g, z, ex, g + top, ez, .022);
         for (let k = 0; k < 6; k++) { const t = .25 + .12 * k, px = x + (ex - x) * t, py = g + top * t, pz = z + (ez - z) * t; limb(px, py, pz, px + (H(10 + k) - .5) * 1.1, py + .15 + H(20 + k) * .7, pz + (H(30 + k) - .5) * .8, .009); } } }
 
     // item 11: ivy on the old trunks either side of the dirt road
-    for (const [cx, cz, h, rr] of [[601, 317, 4.5, .45], [592, 314.5, 4, .4], [606.5, 300.2, 3.6, .5], [618.5, 298.5, 4.5, .4], [579, 313.5, 3.4, .4]]) { for (let i = 0; i < 520; i++) { const y = hash(i + cx) * h, q = rr * (1.2 - y / h * .5) * (.6 + hash(i + 5) * .7), t = hash(i + 9 + cz) * 6.3, x = cx + Math.cos(t) * q, z = cz + Math.sin(t) * q, g = height(x, z), k = .06 + hash(i) * .06; face([[x - k, g + y, z], [x, g + y - k * .6, z + k], [x + k, g + y, z], [x, g + y + k, z - k]], ['#2a3c1e', '#384e24', '#44552a'][i % 3]); } addObstacle(cx, cz, .35, 'post'); }
+    for (const [cx, cz, h, rr] of [[601, 318.6, 4.5, .45], [592, 314.5, 4, .4], [606.5, 300.2, 3.6, .5], [618.5, 298.5, 4.5, .4], [579, 313.5, 3.4, .4]]) { for (let i = 0; i < 520; i++) { const y = hash(i + cx) * h, q = rr * (1.2 - y / h * .5) * (.6 + hash(i + 5) * .7), t = hash(i + 9 + cz) * 6.3, x = cx + Math.cos(t) * q, z = cz + Math.sin(t) * q, g = height(x, z), k = .06 + hash(i) * .06; face([[x - k, g + y, z], [x, g + y - k * .6, z + k], [x + k, g + y, z], [x, g + y + k, z - k]], ['#2a3c1e', '#384e24', '#44552a'][i % 3]); } addObstacle(cx, cz, .35, 'post'); }
 
     // the trunk in its coat of ivy behind the wall (568,299)
     { for (let i = 0; i < 900; i++) { const y = hash(i + 3) * 4, r = .34 - y * .04, t = hash(i + 9) * 6.3, x = 567 + Math.cos(t) * r, z = 299.2 + Math.sin(t) * r, g = height(x, z), s = .07 + hash(i) * .06; face([[x - s, g + y, z], [x, g + y - s * .6, z + s], [x + s, g + y, z], [x, g + y + s, z - s]], ['#2f4420', '#3d5526', '#4a5e2a'][i % 3]); } addObstacle(567, 299.2, .45, 'post'); }
@@ -234,6 +234,8 @@ export default () => ({
       for (const [x, z, lamp] of POLES) { const g = height(x, z); cyl(x, z, 0, 9, .18, .11, '#a5a39b', g); for (let y = 1; y < 8.4; y += .7) block(x, z + .14 - y * .006, y, .09, .34, .04, '#5e5c56', 0, g); addObstacle(x, z, .24, 'post');
         if (lamp) { block(x, z + .55, 8.55, .07, .07, 1.1, '#8d9296', 0, g); block(x, z + 1.2, 8.4, .24, .18, .6, '#b9bdc0', 0, g); } }
       for (let i = 1; i < POLES.length; i++) { const [p, q] = [POLES[i - 1], POLES[i]]; for (const off of [0, -.5]) for (let k = 0; k < 8; k++) { const pt = t => { const [x, z] = lerp(p, q, t); return [x, height(p[0], p[1]) + 8.8 + off - Math.sin(t * Math.PI) * .35, z]; }, A = pt(k / 8), B = pt((k + 1) / 8); face([A, B, [B[0], B[1] + .022, B[2]], [A[0], A[1] + .022, A[2]]], '#26282a'); } }
+      // the wooden lamp pole by the bank path and the thin grey lamp post in the car park (December panoramas)
+      for (const [x, z, h, r, c] of [[642.3, 331, 8, .13, '#6a5138'], [488.2, 309.6, 6, .07, '#8d9296']]) { const g = height(x, z); cyl(x, z, 0, h, r, r * .75, c, g); block(x + .35, z, h - .08, .7, .06, .06, '#8d9296', 0, g); block(x + .75, z, h - .2, .45, .18, .24, '#b9bdc0', 0, g); addObstacle(x, z, r + .06, 'post'); }
       // "behajtani tilos, kivéve kerékpár" at the start of the dirt road
       cyl(541.4, 312.1, 0, 2.5, .035, .035, '#9aa0a4'); addObstacle(541.4, 312.1, .08, 'post');
       board(541.36, 312.06, 2.45, .62, .62, 284, (q, W, H) => { q.fillStyle = '#c8302a'; q.beginPath(); q.arc(W / 2, H / 2, W / 2, 0, 7); q.fill(); q.fillStyle = '#f2f0ea'; q.beginPath(); q.arc(W / 2, H / 2, W * .37, 0, 7); q.fill(); }, 200);

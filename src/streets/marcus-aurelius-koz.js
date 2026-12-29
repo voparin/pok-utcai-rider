@@ -42,7 +42,7 @@ const PLANTS = [
   ...mass(609, 208.4, 624, 208.8, 1.5, 480, 1.7),
   // item 7: the growth between the path, the wall's end and the grass slope
   // south of the path: ivy and shrubs before the fences, the two great poplars, the trees of the gardens
-  ...mass(628, 215, 638, 216.2, .9, 200), ...mass(649, 218, 658, 218, 2.4, 210), ...mass(652, 219.5, 660, 219.5, 3, 215), ...mass(483, 205.9, 506, 205.6, 1.1, 220, 2),
+  ...mass(628, 215, 638, 216.2, .9, 200), ...mass(649, 218, 658, 218, 2.4, 210), ...mass(652, 219.5, 657.5, 219.5, 3, 215), ...mass(483, 205.9, 506, 205.6, 1.1, 220, 2),
   ...mass(610, 220, 658, 222.5, 2.6, 230, 2.6),
   // the two great poplars: the planted tree's own barked trunk, at the width the photos show
   ['poplar', 623.6, 215.2, 1.9, [3.6, 19, 6], undefined, 'u'], ['poplar', 643, 218.2, 1.9, [3.8, 20, 6], undefined, 'y'], // (646,218 on the photos: the part's clearing begins there)
@@ -243,7 +243,9 @@ export default () => ({
       stucco([585.8, 198], [585.8, 204.6], 1.9, '#d9c98e', '#4a3226'); stucco([585.8, 206], [585.8, 208.6], 1.9, '#d9c98e', '#4a3226');
       for (let k = 0; k < 7; k++) rod([585.8, 204.75 + k * .18], [585.8, 204.77 + k * .18], .1, 1.75, .04, '#2b2d30'); for (const y of [.15, 1.6]) rod([585.8, 204.65], [585.8, 205.95], y, y + .05, .05, '#2b2d30'); solid([585.8, 204.6], [585.8, 206]);
       { const g = height(587, 202); face([[584.4, g + 2.45, 198], [588.4, g + 2.75, 198], [588.4, g + 2.75, 208.4], [584.4, g + 2.45, 208.4]], '#3e2a22'); rod([584.45, 198], [584.45, 208.4], 2.3, 2.47, .12, '#4a2e22', g); for (const z of [198.2, 203, 208.2]) post(584.5, z, 0, 2.4, .12, '#4a2e22', g); }
-      block(585.62, 207.3, 1.25, .05, .3, .2, '#c9ccca'); }
+      block(585.62, 207.3, 1.25, .05, .3, .2, '#c9ccca');
+      // the "no parking" sign on the wall (June panorama)
+      board(585.68, 199.6, 1.45, .36, .36, 270, (q, W, H) => { q.fillStyle = '#eeeeea'; q.fillRect(0, 0, W, H); q.strokeStyle = '#c8302a'; q.lineWidth = W * .09; q.beginPath(); q.arc(W / 2, H / 2, W * .36, 0, 7); q.stroke(); q.beginPath(); q.moveTo(W * .25, H * .25); q.lineTo(W * .75, H * .75); q.stroke(); }, 200); }
 
     // ================= the white house with the dark timber front (map 372)
     { const g = height(578, 218), W = '#e6e5df', PL = '#5a3c38', RF = '#473329', TB = '#3a2a1e';
@@ -265,7 +267,8 @@ export default () => ({
       // the long front on the lane: small deep windows, round-headed ones, a vent, the steel flue, the downpipe, the rafter ends
       { const a = [561.6, 213.06], b = [601.2, 213.06], n = [0, -1];
         for (const [x, y, w, h] of [[566, 3.9, .75, .65], [575, 2.2, .6, .7], [584.5, 3.9, .75, .65], [596.5, 2.6, .75, .7], [570, 5.7, .7, .55], [590, 5.7, .7, .55]]) win(a, b, n, g, x - 561.6, y, w, h, { fr: '#d8d7d0' });
-        for (const x of [580, 592.5, 598.8]) win(a, b, n, g, x - 561.6, 1.5, .8, .6, { arch: 1, fr: '#d8d7d0', bar: TB });
+        for (const x of [589.6]) win(a, b, n, g, x - 561.6, 1.15, 1.4, .72, { arch: 1, fr: '#d8d7d0', bar: TB, bars: 4, rows: 2 }); // the big half-round window by the walk
+        for (const x of [580, 598.8]) win(a, b, n, g, x - 561.6, 1.5, .8, .6, { arch: 1, fr: '#d8d7d0', bar: TB });
         win(a, b, n, g, 10.6, .05, .9, 2.05, { fr: '#d8d7d0', gl: '#6a6a66', bars: 1 }); door(572.2, 213, 0, -1);
         for (let k = 0; k < 6; k++) rod([571.6, 213.02], [572.4, 213.02], 4.6 + k * .09, 4.64 + k * .09, .05, '#8d9092', g);
         cyl(563.2, 212.8, 2.6, 8.3, .16, .16, '#b9bdbf', g); for (const y of [3.4, 5.2, 7]) cyl(563.2, 212.8, y, y + .08, .19, .19, '#8d9194', g);
@@ -306,7 +309,7 @@ export default () => ({
     for (const [x, z, rx] of [[646.8, 204.6, 1.5], [647.4, 206.9, 1.4], [646.4, 208.9, 1.2]]) mound(x, z, rx, 1.25, ['#33503e', '#41604a', '#2b4434', '#4c6c52'], x + z * 3, 1); // the spreading juniper at the foot of the block (662,215 az 290)
     block(648, 213.3, 0, .4, 2.3, .45, '#bdbbb0');
     // item 7: the tall growth either side of the path's east mouth; the planting is cleared there by the part, so it is drawn here (dark olive and brown, as in November and December)
-    for (const [x, z, rx, ry] of [[649.5, 219.8, 2, 4.2], [653, 220.6, 2.4, 5], [657.4, 221, 2.4, 4.4], [651, 210.4, 1.3, 2.6], [654.6, 210, 1.6, 3.2]]) mound(x, z, rx, ry, ['#33421f', '#4a5228', '#564a26', '#2c381c', '#41301e'], x * 5 + z, .8); for (let i = 0; i < 500; i++) { const x = 646.4 + hash(i + 71) * 1.9, y = .1 + hash(i + 73) * 2.3, z = 213.3 + .22 + hash(i + 5) * .06, r = .05 + hash(i + 3) * .04, g = height(x, z); if (Math.abs(x - 647.6) < .9 - y * .2 || hash(i) < .2) face([[x - r, g + y, z], [x, g + y - r, z], [x + r, g + y, z], [x, g + y + r, z]], ['#2f4420', '#3d5526', '#2a401e'][i % 3]); }
+    for (const [x, z, rx, ry] of [[649.5, 219.8, 2, 4.2], [653, 220.6, 2.4, 5], [655.8, 221, 2, 4.2], [651, 210.4, 1.3, 2.6], [654.6, 210, 1.6, 3.2]]) mound(x, z, rx, ry, ['#33421f', '#4a5228', '#564a26', '#2c381c', '#41301e'], x * 5 + z, .8); for (let i = 0; i < 500; i++) { const x = 646.4 + hash(i + 71) * 1.9, y = .1 + hash(i + 73) * 2.3, z = 213.3 + .22 + hash(i + 5) * .06, r = .05 + hash(i + 3) * .04, g = height(x, z); if (Math.abs(x - 647.6) < .9 - y * .2 || hash(i) < .2) face([[x - r, g + y, z], [x, g + y - r, z], [x + r, g + y, z], [x, g + y + r, z]], ['#2f4420', '#3d5526', '#2a401e'][i % 3]); }
     // the graffiti as seen: thin scribbled lines in green, blue and black (the letters cannot be read), only the blue "KÉK DUNA" is printed; a black net hung over the wall
     { const zw = interp([[602, 209.9], [625, 210.8], [645, 213.4], [648, 213.3]]);
       const scrawl = (x, col, w, h, y, seed) => board(x, zw(x) + .16, y, w, h, 180, (q, W, H) => { q.strokeStyle = col; q.lineWidth = 6; q.lineCap = 'round'; q.beginPath(); let px = 8, py = H / 2; q.moveTo(px, py); for (let i = 0; px < W - 16; i++) { const k = hash(seed + i), l = hash(seed + i + .5), nx = px + 4 + k * W / 11; q.bezierCurveTo(px + W / 9 * (l - .2), H * (.05 + k * .2), nx - W / 8 * k, H * (.95 - l * .3), nx, H * (.2 + l * .6)); px = nx; } q.stroke(); q.beginPath(); q.moveTo(W * .1, H * .8); q.quadraticCurveTo(W * .5, H * .55, W * .92, H * .3); q.stroke(); }, 110);

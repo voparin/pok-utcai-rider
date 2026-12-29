@@ -115,5 +115,195 @@
 "places": 5,
 "eredmeny": "megépült",
 "ok": "akna, a tárgylistában már szerepel"
+},
+{
+"n": 13,
+"k": "pole",
+"x": 474.7,
+"z": 216.12,
+"places": 5,
+"share": 0.0,
+"eredmeny": "megépült",
+"ok": "a kék keret oszlopa"
+},
+{
+"n": 14,
+"k": "pole",
+"x": 466.26,
+"z": 205.59,
+"places": 4,
+"share": 0.29,
+"eredmeny": "elvetve",
+"ok": "nincs ott oszlop, úttest és vezetékek"
+},
+{
+"n": 15,
+"k": "pole",
+"x": 525.31,
+"z": 211.28,
+"places": 3,
+"share": 0.25,
+"eredmeny": "elvetve",
+"ok": "borostyános fatörzs"
+},
+{
+"n": 16,
+"k": "pole",
+"x": 532.0,
+"z": 219.98,
+"places": 3,
+"share": 0.5,
+"eredmeny": "elvetve",
+"ok": "a megépült kerítés és kapu oszlopa"
+},
+{
+"n": 17,
+"k": "pole",
+"x": 572.79,
+"z": 203.25,
+"places": 3,
+"share": 0.0,
+"eredmeny": "elvetve",
+"ok": "drótkerítés oszlopai és sövény"
+},
+{
+"n": 18,
+"k": "pole",
+"x": 478.41,
+"z": 206.96,
+"places": 3,
+"share": 0.2,
+"eredmeny": "megépült",
+"ok": "vékony oszlop a köz torkolatánál (már a tárgyak közt)"
+},
+{
+"n": 19,
+"k": "pole",
+"x": 468.42,
+"z": 204.54,
+"places": 3,
+"share": 0.57,
+"eredmeny": "megépült",
+"ok": "a sarki faoszlop"
+},
+{
+"n": 20,
+"k": "pole",
+"x": 470.7,
+"z": 227.59,
+"places": 3,
+"share": 1.0,
+"eredmeny": "elvetve",
+"ok": "kerítés és törzs a trafónál, külön oszlop nincs"
+},
+{
+"n": 21,
+"k": "pole",
+"x": 512.93,
+"z": 206.75,
+"places": 3,
+"share": 0.5,
+"eredmeny": "elvetve",
+"ok": "fatörzs"
+},
+{
+"n": 22,
+"k": "pole",
+"x": 528.04,
+"z": 205.9,
+"places": 3,
+"share": 0.5,
+"eredmeny": "elvetve",
+"ok": "fatörzs"
+},
+{
+"n": 23,
+"k": "manhole",
+"x": 475.99,
+"z": 206.99,
+"places": 3,
+"share": 0.22,
+"eredmeny": "hiányzik",
+"ok": "négyszögletes fedlap az úton, mérete nem mérhető; helyette nincs külön elem"
+},
+{
+"n": 24,
+"k": "sign",
+"x": 582.27,
+"z": 195.66,
+"places": 4,
+"share": 0.0,
+"eredmeny": "megépült",
+"ok": "megállni tilos tábla a falon (585,7; 199,6), a hely ±3 m"
+},
+{
+"n": 25,
+"k": "bin",
+"x": 538.17,
+"z": 216.65,
+"places": 3,
+"share": 0.0,
+"eredmeny": "hiányzik",
+"ok": "a sötét képen nem azonosítható"
+},
+{
+"n": 26,
+"k": "bin",
+"x": 468.69,
+"z": 231.76,
+"places": 3,
+"share": 1.0,
+"eredmeny": "megépült",
+"ok": "a zöld kukák a trafónál"
+},
+{
+"n": 27,
+"k": "box",
+"x": 471.16,
+"z": 230.08,
+"places": 3,
+"share": 1.0,
+"eredmeny": "megépült",
+"ok": "a trafószekrény"
+},
+{
+"n": 28,
+"k": "hydrant",
+"x": 551.67,
+"z": 206.24,
+"places": 3,
+"share": 0.4,
+"eredmeny": "elvetve",
+"ok": "nem tűzcsap: lámpaoszlop áll ott, az megvan"
+},
+{
+"n": 29,
+"k": "block",
+"x": 585.62,
+"z": 215.23,
+"places": 3,
+"share": 0.33,
+"eredmeny": "megépült",
+"ok": "a ház északi fala; a nagy félköríves ablak most pótolva"
+},
+{
+"n": 30,
+"k": "block",
+"x": 589.69,
+"z": 215.95,
+"places": 3,
+"share": 0.33,
+"eredmeny": "megépült",
+"ok": "ugyanaz az ablak"
+},
+{
+"n": 31,
+"k": "block",
+"x": 588.96,
+"z": 212.61,
+"places": 3,
+"share": 0.4,
+"eredmeny": "megépült",
+"ok": "ugyanaz a fal a kis íves ablakkal"
 }
 ]
