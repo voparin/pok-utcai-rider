@@ -14,6 +14,9 @@ const T_ = ['d', 'g', 'd', 'g', 'd', 'g', 'u', 'd', 'g', 'u', 'y', 'b'], tone = 
 const h1 = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1;
 const PLANTS = [
   ...SOUTH.map(([x, z], i) => ['broad', x, z, .5, [2.8 + h1(i) * 1.2, 13 + h1(i + 7) * 4, 4.2 + h1(i + 3) * 1.5], undefined, tone(i + 1)]),
+  // the thin trunks of the corner south of Monostori út and along the lane (2026-07-08; trunk places to 1-2 m), the scrub under them
+  ...[[588.7, -407.9, 1.9, 8], [587.6, -406.6, 2.2, 9.5], [586.3, -406.3, 2, 8.5], [591.1, -406.6, 2.6, 10.5], [589.5, -402.8, 2.4, 10], [592.6, -403.6, 2.8, 11], [595.4, -402.6, 2.4, 9], [598.6, -403.8, 2.2, 9], [605.8, -404.5, 2.4, 9], [606.2, -400, 3, 11], [606, -395.5, 2.6, 10], [605.6, -391, 2.8, 10]].map(([x, z, R, H], i) => ['broad', x, z, 1, [R, H, 2.6], undefined, tone(i + 41)]),
+  ...[[590.2, -408.8], [593.4, -406.2], [590, -404.6], [596.8, -403], [599.6, -401.6], [604.9, -397.6], [604.7, -402.6], [585.6, -408.4]].map(([x, z], i) => ['bush', x, z, .9, undefined, undefined, tone(i + 77)]),
   ...NORTH.map(([k, x, z, R, H, B], i) => [k, x, z, 1, [R, H, B ?? .3], undefined, k === 'thuja' || k === 'spruce' ? 'd' : tone(i + 20)]),
   // the undergrowth of the strip (ferns of the tree of heaven, ivy): low, from the kerb of the bays to the screen
   ...Array.from({ length: 46 }, (_, i) => { const x = 507 + i * 1.6 + h1(i) * .7, z = centre(x) + 10.3 + h1(i + 5) * 1.1; return ['bush', +x.toFixed(2), +z.toFixed(2), +(.45 + h1(i + 9) * .4).toFixed(2), undefined, undefined, tone(i + 40)]; }),
@@ -142,6 +145,13 @@ export default () => ({
     const pole = (x, z, h, c = '#a9a69c') => { const g = height(x, z); put(tint(new T.CylinderGeometry(.11, .17, h, 8).translate(0, h / 2, 0).toNonIndexed(), c), x, z, 0, g); addObstacle(x, z, .18, 'post'); };
     pole(506.8, -418.8, 8.5); block(507.4, -419.3, 8.2, 1.3, .14, .22, '#6a6e72', .7);
     pole(542.8, -410.2, 8.5); pole(578.3, -411.5, 8.2);
+    // south of the corner, on the lane: the wooden pole by the green fence, the black bar gate of Monostori út 65 and the white gatehouse cabin behind it
+    pole(602.4, -405, 8, '#7a6a54');
+    { const a = [594.3, -399.6], b = [597.4, -399.6], K = '#1d1f21'; for (const y of [.2, 1.55]) rod(a, b, y, y + .06, .05, K); for (let t = 0; t <= 1.001; t += 1 / 20) post(...lerp(a, b, t), .2, 1.65, t < .01 || t > .99 || Math.abs(t - .5) < .03 ? .08 : .025, K); solid(a, b, .2);
+      const x = 592.8, z = -397.6, g = height(x, z); block(x, z, 0, 2.2, 2.5, 2, '#d9dad6', 0, g); block(x, z, 2.5, 2.4, .12, 2.2, '#8b8d8a', 0, g); for (const dx of [-.55, .55]) { block(x + dx, z - 1.02, 1.1, .8, 1, .04, '#3a454a', 0, g); } addObstacle(x, z, 1.3, 'wall'); }
+    // the yellow board on two posts in the trees of the south side (its text not legible in any photo: a plain yellow sheet with its two dark bands)
+    for (const z of [-410, -409.2]) { post(587, z, 0, 2.1, .05, '#3c4a3c'); addObstacle(587, z, .1, 'post'); }
+    board(587.05, -409.6, 1.75, 1, .65, 90, (g, W, H) => { g.fillStyle = '#d8b81c'; g.fillRect(0, 0, W, H); g.fillStyle = '#4a4420'; g.fillRect(W * .06, H * .14, W * .88, H * .1); g.fillRect(W * .06, H * .6, W * .88, H * .22); });
     board(578.1, -411.9, 2.3, .6, .6, 310, (g, W) => { g.fillStyle = '#c0262b'; g.beginPath(); g.arc(W / 2, W / 2, W / 2, 0, 7); g.fill(); g.fillStyle = '#1d4f9e'; g.beginPath(); g.arc(W / 2, W / 2, W * .39, 0, 7); g.fill(); g.strokeStyle = '#c0262b'; g.lineWidth = W * .09; for (const s of [1, -1]) { g.beginPath(); g.moveTo(W / 2 - W * .28, W / 2 - s * W * .28); g.lineTo(W / 2 + W * .28, W / 2 + s * W * .28); g.stroke(); } }, 200);
     for (const [x, z] of [[499.7, -429.1], [496.2, -419.6]]) { put(tint(new T.CylinderGeometry(.24, .19, .75, 10).translate(0, .8, 0).toNonIndexed(), '#4f9a3c'), x, z, 0, height(x, z)); post(x, z, 0, .45, .07, '#5a5c58'); addObstacle(x, z, .28, 'bin'); }
     for (const x of [588, 590.5, 593, 595.5]) { const z = centre(x) + 3.45; put(tint(new T.CylinderGeometry(.05, .06, .9, 8).translate(0, .45, 0).toNonIndexed(), '#1f5138'), x, z, 0, height(x, z)); put(tint(new T.SphereGeometry(.08, 8, 6).translate(0, .94, 0).toNonIndexed(), '#1f5138'), x, z, 0, height(x, z)); addObstacle(x, z, .1, 'post'); }
