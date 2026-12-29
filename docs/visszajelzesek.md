@@ -44,7 +44,7 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | (Átnézés) Majdnem fekete négyemeletes ház | Egy sötétbarna szín egy fehér, fatáblás házra (`tools/part-read.mjs`) | Nincs gépi szabály; a ház fotóit kell mellé tenni |
 | (Átnézés) Szürke „út” télen a víz mentén | A hó a földtől 20 cm-en belüli felületet letaposott latyaknak vette, a homok is annak számított | `SNOW_OPEN` a homokon és a talajon; téli lapok |
 | (Saját lelet) Lakótelepi ház állt a MOLO tömb fölött | A térkép körvonala kétszer épült: `src/buildings.js` és a part | `tests/part.mjs`: a part házait a `buildings.js` nem rajzolja |
-| Váci Mihály tér: az utak nem kötődnek be rendesen, a forgalomtól elzárt szakaszon nincs korlát | A tér négy útjából csak a 95. (a 122. ház előtti zsákutca) készült el; a 90. és 91. út „gazdátlanként” volt felírva, a 39. a 122. ház hátulján ellenőrzés nélkül maradt. A fotók megvoltak: 90. út 118, 91. 75, 39. 131 panoráma | Gazdátlan utak számlálása (legalább 88 a 326-ból, 2026-12-29; gépi szabály még nincs, az utcával együtt készül el); csatlakozásonként páros kép minden irányból; kerítés és korlát fotó szerint |
+| Váci Mihály tér: az utak nem kötődnek be rendesen, a forgalomtól elzárt szakaszon nincs korlát | A tér négy útjából csak a 95. (a 122. ház előtti zsákutca) készült el; a 90. és 91. út „gazdátlanként” volt felírva, a 39. a 122. ház hátulján ellenőrzés nélkül maradt. A fotók megvoltak: 90. út 118, 91. 75, 39. 131 panoráma | `tools/unowned.mjs` a kiadási kapuban: kézzel nem kidolgozott és gépileg sem mért utak, 2026-12-29-én 242 a 411-ből (15,9 km a 39,1-ből); a szám csak csökkenhet; csatlakozásonként páros kép minden irányból; kerítés és korlát fotó szerint |
 
 ## Egy utca feldolgozása (sorrend, nem hagyható ki lépés)
 
