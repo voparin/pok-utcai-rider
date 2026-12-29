@@ -60,8 +60,8 @@ export default () => ({
   bays: [strip(north, zn, 466, 553, -.1, .1), strip(north, zn, 571, 685, -.1, .1), strip(south, zs, 465.5, 685, .1, -.1)],
   area: [strip(zn, zs, 463, 690, -1, 1), [612, -40, 632, -40, 632, -26, 612, -26]],
   // parked where the ride of 2025-09-04 shows them (and the black car inside the drive); all along the lane
-  cars: [...[[482, 7], [545.5, 5], [551.5, 7], [578.2, 0], [583.8, 0], [649.3, 0], [654.8, 7], [662.8, 5], [682, 1]].map(([x]) => [x, +(south(x) + .25).toFixed(2), 96, 0]), [554.6, -32.4, 98, 0], [619.5, -35.5, 95, 0]],
-  carmix: [[482, 7], [545.5, 5], [551.5, 7], [578.2, 0], [583.8, 0], [649.3, 0], [654.8, 7], [662.8, 5], [682, 1]].map(([x, m]) => [x, +(south(x) + .25).toFixed(2), m]).concat([[554.6, -32.4, 2], [619.5, -35.5, 6]]),
+  cars: [...[[482, 7], [545.5, 5], [551.5, 7], [578.2, 0], [583.8, 0], [649.3, 0], [654.8, 7], [662.8, 5], [682, 1]].map(([x]) => [x, +(south(x) + .25).toFixed(2), 96, 0]), [554.6, -32.4, 98, 0]],
+  carmix: [[482, 7], [545.5, 5], [551.5, 7], [578.2, 0], [583.8, 0], [649.3, 0], [654.8, 7], [662.8, 5], [682, 1]].map(([x, m]) => [x, +(south(x) + .25).toFixed(2), m]).concat([[554.6, -32.4, 2]]),
   ownhouses: [217, 219, 220],
   footprints: [[472.8, -56.5, 480.8, -56.5, 480.8, -58, 489, -58, 489, -67, 472.8, -67]], // the white house: not on the map
   partfences: [[0, [695, -86.1], [635.5, -90.6], [634.9, -80], [629.3, -80.6], [628.1, -35.9], [628.25, -26.2]]], // its south side ran 3-5 m inside the yard; the real wall is below
@@ -209,10 +209,10 @@ export default () => ({
       for (const [x, d, R] of [[616.5, -.35, .34], [627.4, -.3, .13], [595.8, .25, .36]]) { const z = zs(x) + d, g = height(x, z); cyl(x, z, 0, 7, R, R * .7, '#5a4a3a', g); for (let i = 0; i < 240 * R + 40; i++) { const t = hash(i + x), an = hash(i + 50) * 6.3, rr = R * (1.05 + hash(i + 9) * .5), y = .2 + t * 5.6, X = x + Math.cos(an) * rr, Z = z + Math.sin(an) * rr, s = .1 + hash(i + 3) * .09; face([[X - s, g + y, Z], [X, g + y - s * .7, Z + s * .3], [X + s, g + y, Z], [X, g + y + s * .7, Z - s * .3]], ['#2f4a22', '#3d5a26', '#4a6a2c'][i % 3]); } addObstacle(x, z, R + .08, 'tree'); } }
 
     // ================= poles (wooden, with their short concrete feet) and wires, along the south side; signs
-    const POLES = [[473.4, -34.6, 8], [475, -34.7, 8], [529.6, -28.3, 7.5], [561.8, -25, 7.5], [568.4, -23.8, 7.5], [595.3, -21.5, 7.5], [604.7, -19.9, 7.5], [643.8, -16.2, 7.5], [659.5, -15.6, 7.5], [687, -14.3, 7.5], [687.7, -13.7, 7.5]];
+    const POLES = [[473.4, -34.6, 8], [475, -34.7, 8], [529.6, -28.3, 7.5], [561.8, -25, 7.5], [568.4, -23.8, 7.5], [595.3, -21.1, 7.5], [604.7, -19.9, 7.5], [643.8, -16.2, 7.5], [659.5, -15.6, 7.5], [687, -14.3, 7.5], [687.7, -13.7, 7.5]];
     for (const [x, z, h] of POLES) { cyl(x, z, 0, h, .14, .1, '#6e5a44'); block(x, z + .2, 0, .18, .75, .14, '#a9a79e'); block(x, z, h - .35, .1, .1, .7, '#4a4c4e'); addObstacle(x, z, .18, 'post'); }
     const wire = (a, b, sag) => { const n = Math.max(2, Math.round(len([a[0], a[2]], [b[0], b[2]]) / 2)); let q = null; for (let i = 0; i <= n; i++) { const t = i / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; if (q) face([q, p, [p[0], p[1] + .022, p[2]], [q[0], q[1] + .022, q[2]]], '#26282a'); q = p; } };
-    { const run = [POLES[1], POLES[2], POLES[3], POLES[4], POLES[5], POLES[6], POLES[7], POLES[8], [686.7, -21.2, 7.5]]; for (let i = 1; i < run.length; i++) for (const d of [-.3, .3]) { const [a, b] = [run[i - 1], run[i]]; wire([a[0], height(a[0], a[1]) + a[2] - .3, a[1] + d], [b[0], height(b[0], b[1]) + b[2] - .3, b[1] + d], .25); } }
+    { const run = [POLES[1], POLES[2], POLES[3], POLES[4], POLES[5], POLES[6], POLES[7], POLES[8], [686.7, -21.6, 7.5]]; for (let i = 1; i < run.length; i++) for (const d of [-.3, .3]) { const [a, b] = [run[i - 1], run[i]]; wire([a[0], height(a[0], a[1]) + a[2] - .3, a[1] + d], [b[0], height(b[0], b[1]) + b[2] - .3, b[1] + d], .25); } }
     const pole = (x, z, h = 2.6) => { post(x, z, 0, h, .065, '#8d9092'); addObstacle(x, z, .08, 'post'); };
     { // the blue fire-hydrant plate and the notice on the pole at x 644
       board(643.8, -16.34, 2.45, .28, .22, 0, words('#f0ede4', '#a8362c', ['TŰZCSAP'], .6), 220); board(643.8, -16.34, 2.15, .26, .3, 0, words('#1d4b9e', '#fff', ['H 80', '4,2'], .5), 220); }
@@ -229,9 +229,9 @@ export default () => ({
     // the street's name plate on the slat fence at the corner
     board(472, zn(472) + .07, 1.55, .85, .34, 180, words('#f2f0e8', '#1c1d20', ['III. kerület, Rómaifürdő', 'Aelia Sabina köz'], .5), 200);
     // at the far end: the blue public tap before the salmon wall; on the south the sign pole with "closed to vehicles", its plate and the green cycle-route board
-    { cyl(684.3, -20.4, 0, 1.05, .09, .075, '#3f78b8'); cyl(684.3, -20.4, 1.05, 1.2, .11, .06, '#3f78b8'); block(684.3, -20.25, .85, .07, .07, .22, '#2f5e94'); block(684.3, -20.2, -.02, .7, .06, .6, '#6d6a64'); addObstacle(684.3, -20.4, .15, 'post'); }
+    { cyl(684.3, -21, 0, 1.05, .09, .075, '#3f78b8'); cyl(684.3, -21, 1.05, 1.2, .11, .06, '#3f78b8'); block(684.3, -20.85, .85, .07, .07, .22, '#2f5e94'); block(684.3, -20.8, -.02, .7, .06, .6, '#6d6a64'); addObstacle(684.3, -21, .15, 'post'); }
     // the pole at the corner of the salmon wall with its cabinet, the lamp head on the pole across the lane
-    cyl(686.7, -21.2, 0, 7.5, .14, .1, '#6e5a44'); block(686.7, -21.05, 6.2, .3, .5, .18, '#c6c8c4'); addObstacle(686.7, -21.2, .18, 'post');
+    cyl(686.7, -21.6, 0, 7.5, .14, .1, '#6e5a44'); block(686.7, -21.45, 6.2, .3, .5, .18, '#c6c8c4'); addObstacle(686.7, -21.6, .18, 'post');
     block(687, -14.65, 7.25, .1, .08, .7, '#8d9092'); block(687, -15.05, 7.18, .26, .14, .45, '#c6c8c4');
     pole(686, -13.9, 2.9);
     board(685.95, -13.95, 2.7, .7, .7, 315, (g, W, H) => { g.fillStyle = '#c4271f'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 1, 0, 7); g.fill(); g.fillStyle = '#f4f2ec'; g.beginPath(); g.arc(W / 2, H / 2, W * .39, 0, 7); g.fill(); }, 160);

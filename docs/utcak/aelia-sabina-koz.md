@@ -16,6 +16,8 @@ Forrás: `photos/cross` panorámák (2025-09-04 sorozat a mérésre; 2026 júniu
 - A fehér hirdetőtábla (559) és a kis táblák szövege; a csónakok egyedi alakja, transzparensek.
 - Nánási út: a sárga táblák feliratai (466, −2; 466, 23); (460…505, −130) sövény melletti gömbjuhar koronája; a 488,1 −122,5 parkolótábla nem ellenőrzött.
 - A Nánási út régi döntött panorámái nyári képek; az őszi sárga/barna lomb ott nem igazolt, a kerítés mögötti koronákat a parti palettára állítottam (piros nélkül).
+- (619,5, −35,5) a behajtón belül álló fekete autó: ott a terep 8%-os, a parkolási szabály nem engedi; nem került be.
+- Az A rész házainak ajtói nincsenek bejárható kapuként felvéve.
 - A köz végén az e-rollerek (átmeneti), személyek.
 
 ## Bizonytalan
