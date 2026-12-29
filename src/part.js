@@ -493,8 +493,9 @@ function lane(scene) {
     for (const [a, b] of [[[687, 7.2, -14.3], [684.25, 8.3, -8.3]], [[684.25, 8.3, -8.3], [685.9, 5.1, 34.5]], [[685.9, 5.1, 34.5], [677.3, 7.4, 87.2]]]) { const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 6), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - .4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; for (let i = 0; i < n; i++) stick(P(i / n), P((i + 1) / n), .012, .012, '#1c1c1c', 4); }
     // the ivy-clad column in the meadow, the one evergreen mass of the belt (bearings from z 23, 39, 71 and 78 meet at 663.5,33)
     for (let k = 0; k < 9; k++) { const y = 1.2 + k; foliage(G, 663.5, at(663.5, 33, y), 33, 1.15 - .07 * k, .9, ['#1e2c1c', '#26381f', '#1a2416'], .11); }
-    // the green goal frame at the foot of the thicket, in front of the fence (tools/part-frame.py: both posts fitted to six panoramas with their feet; 1.4 m wide - it stood behind the fence, 3 m wide)
-    { const A = [686.17, 30.81], B = [686.48, 29.41]; for (const [x, z] of [A, B]) { cyl(.05, .05, 2.2, x, 0, z, '#2e6b3c', 8); addObstacle(x, z, .09, 'wall'); } stick([A[0], 2.18, A[1]], [B[0], 2.18, B[1]], .055, .055, '#2e6b3c', 8); }
+    // the dark green goal frame against the thicket: thin, about 2 m high and 1.8 m wide. Its distance from the walk is the feet's dip below the eye on six panoramas (8 m from
+    // 15724387), not the crossing of their bearings, whose positions disagree by 4 m: the crossing had it 2 m out on the verge
+    { const A = [684.5, 31.2], B = [684.5, 29.4]; for (const [x, z] of [A, B]) { cyl(.035, .035, 2.05, x, 0, z, '#1d3a28', 8); addObstacle(x, z, .09, 'wall'); } stick([A[0], 2.03, A[1]], [B[0], 2.03, B[1]], .04, .04, '#1d3a28', 8); }
     // the bank at z 22-31: a topped dead trunk, 4.5 m (14428849, 46103817, 15724387, 18731874); on the big trunk the bark is peeled off a long patch with holes in it, and beside it lies an uprooted stump (14428849, 15724387)
     { stick([700.8, 0, 21.8], [700.6, 4.5, 21.8], .24, .19, '#4d3f30', 8); addObstacle(700.8, 21.8, .26, 'wall');
       stick([699.5, 0, 28.96], [699.5, 4.2, 28.96], .57, .48, '#54483a', 10); box(.08, 1.9, .34, 698.93, 1.45, 28.96, '#b79a72'); for (const [y, dz] of [[1.2, .04], [1.7, -.07], [2.1, .06]]) box(.09, .13, .09, 698.92, y, 28.96 + dz, '#2a2018'); addObstacle(699.5, 28.96, .57, 'wall');
@@ -603,6 +604,7 @@ function river(scene, noise) {
   // the beach: pale sand from the foot of the grass bank into the water (photos 742,-339; 765,-598)
   // the bank as photographed (762,-618; 765,-598): trodden earth with leaves and tufts on the upper slope, warm sand below
   const sand = leafy(over(grain('#b89a70', ['#a2845c', '#c8ae84', '#8d7350', '#d6c098'], 2600, 11)), .3), soil = leafy(over(grain('#6d5a3e', ['#5a4a32', '#80694a', '#4a3c28', '#6b6b34', '#77702f', '#94764c'], 3600, 17, 3)), 1);
+  for (const m of [sand, soil]) m.defines = { ...m.defines, SNOW_OPEN: '' }; // nobody treads the beach and the bank's slope: the snow lies there, it is not the road's grey slush (season.js)
   const at = d => z => shoreX(z) - d; for (const [z0, z1] of [[-800, 429], [454, 520]]) { ribbon(scene, z0, z1, 1, Array.from({ length: 14 }, (_, i) => at(11.5 - i * .5)) /* half-metre columns and a centimetre higher: the squeezed profile bends anywhere between 5 and 11.5 */, soil, .069, 3); if (z0 < -450 && z1 > -450) ribbon(scene, -478, -432, 1, [17, 15, 13, 11.5, 9, 7, 5].map(at), sand, .05, 3); /* the sand reaches far up the bank by the slipway (panorama from 743.4,-466.7) */ ribbon(scene, z0, z1, 1, [5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, -.5, -2, -3.5, -5, -8].map(at), sand, .02, 3); } // not across the stream's mouth
   // water: a level sheet with two drifting ripple fields; the far bank is out of reach of the map
   const u = { tm: wind, nz: { value: noise } };
