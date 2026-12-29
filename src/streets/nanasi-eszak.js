@@ -191,7 +191,7 @@ export default () => ({
     for (const [x, z] of [[498.2, -485], [497.3, -476.2], [493, -451], [488.3, -428.8], [485.3, -418.4]]) put(tint(new T.CylinderGeometry(.36, .36, .012, 18).toNonIndexed(), '#4b4a47'), x, z, 0, height(x, z) + .012);
 
     // ================= the trodden earth and fallen leaves of the west verge
-    { const M = new T.MeshStandardMaterial({ map: photo.pebble, color: new T.Color(.62, .47, .3), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 }), V = [], U = [], I = [], Z = [-427, -438, -450, -460, -470, -480, -491, -500, -510, -520, -531, -541, -551, -560, -570, -575], n = 6;
+    { const M = new T.MeshStandardMaterial({ map: photo.pebble, color: new T.Color(.62, .47, .3), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 }); M.defines = { ...M.defines, SNOW_OPEN: '' }; const V = [], U = [], I = [], Z = [-427, -438, -450, -460, -470, -480, -491, -500, -510, -520, -531, -541, -551, -560, -570, -575], n = 6;
       for (const z of Z) for (let i = 0; i <= n; i++) { const a = west(z) + .15, b = road(z) - 3.85, x = a + (b - a) * i / n; V.push(x, .011, z); U.push(x / 2.2, z / 2.2); }
       for (let j = 0; j < Z.length - 1; j++) for (let i = 0; i < n; i++) { const q = j * (n + 1) + i; I.push(q, q + 1, q + n + 1, q + 1, q + n + 2, q + n + 1); }
       const Q = new T.BufferGeometry(); Q.setAttribute('position', new T.Float32BufferAttribute(V, 3)); Q.setAttribute('normal', new T.Float32BufferAttribute(V.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); Q.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); Q.setIndex(I); const m = new T.Mesh(Q, M); m.receiveShadow = true; scene.add(m); }

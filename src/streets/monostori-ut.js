@@ -16,6 +16,9 @@ const PLANTS = [
   ...SOUTH.map(([x, z], i) => ['broad', x, z, .5, [2.8 + h1(i) * 1.2, 13 + h1(i + 7) * 4, 4.2 + h1(i + 3) * 1.5], undefined, tone(i + 1)]),
   // the thin trunks of the corner south of Monostori út and along the lane (2026-07-08; trunk places to 1-2 m), the scrub under them
   ...[[588.7, -407.9, 1.9, 8], [587.6, -406.6, 2.2, 9.5], [586.3, -406.3, 2, 8.5], [591.1, -406.6, 2.6, 10.5], [589.5, -402.8, 2.4, 10], [592.6, -403.6, 2.8, 11], [595.4, -402.6, 2.4, 9], [598.6, -403.8, 2.2, 9], [605.8, -404.5, 2.4, 9], [606.2, -400, 3, 11], [606, -395.5, 2.6, 10], [605.6, -391, 2.8, 10]].map(([x, z, R, H], i) => ['broad', x, z, 1, [R, H, 2.6], undefined, tone(i + 41)]),
+  // the thicket in the corner behind the bowling pin (2025-11-04, 2026-07-08): scrub and two thin trees
+  ...[[497.8, -413.2, 1.3], [500.2, -412.6, 1.1], [497.6, -408.4, 1.7], [500.4, -408.8, 1.9], [504, -409.6, 1.5]].map(([x, z, h], i) => ['bush', x, z, h, undefined, undefined, tone(i + 91)]),
+  ...[[499, -407.4, 2.1, 7.5], [503.2, -408.2, 2.3, 8.5]].map(([x, z, R, H], i) => ['broad', x, z, 1, [R, H, 2.2], undefined, tone(i + 97)]),
   ...[[590.2, -408.8], [593.4, -406.2], [590, -404.6], [596.8, -403], [599.6, -401.6], [604.9, -397.6], [604.7, -402.6], [585.6, -408.4]].map(([x, z], i) => ['bush', x, z, .9, undefined, undefined, tone(i + 77)]),
   ...NORTH.map(([k, x, z, R, H, B], i) => [k, x, z, 1, [R, H, B ?? .3], undefined, k === 'thuja' || k === 'spruce' ? 'd' : tone(i + 20)]),
   // the undergrowth of the strip (ferns of the tree of heaven, ivy): low, from the kerb of the bays to the screen
