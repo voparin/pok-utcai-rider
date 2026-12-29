@@ -325,6 +325,8 @@ V 27682343 90 450
 T q37a 9
 P 105,525,55 125,420,40 150,250,30 190,130,22 215,20,12
 X 45040652 123.9
+# six panoramas with their positions and headings solved together (all within 1 deg): the foot is at 696.8,29.7, not 699.5,29.0
+M 696.8,29.7
 # q37b (the second stem on 27682343) is left out: its foot is behind the bin on that picture and no second panorama shows it
 S bare 300,570,170,100 8
 S bare 440,560,150,170 8

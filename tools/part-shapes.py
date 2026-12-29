@@ -29,6 +29,7 @@ for line in open(ROOT + '/tools/part-shapes.txt'):
         j = next(q for q in V.HAVE if q.startswith(s[1])); seen2 = (j, float(s[2]))
         if last == 'T': trees[-1]['X'] = seen2
         else: shrubs[-1] = shrubs[-1][:4] + (seen2,)
+    elif s[0] == 'M': trees[-1]['M'] = tuple(map(float, s[1].split(',')))   # the foot's place from more panoramas than two
     elif s[0] == 'H': hedges.append(([tuple(map(float, q.split(','))) for q in s[1:3]], float(s[3]), s[4:]))
     elif s[0] == 'T': last = 'T'; trees.append({'n': s[1], 'view': view, 'paths': [], 'D': float(s[2]) if len(s) > 2 else None})
     elif s[0] == 'S': last = 'S'; shrubs.append((s[1], view, tuple(map(float, s[2].split(','))), float(s[3]) if len(s) > 3 else None, None))
@@ -43,6 +44,7 @@ for t in trees:
         d += .05
     if t.get('X'): t['D'] = cross(cx, cz, baz, t['X'])
     if t['D']: d = t['D']; X, Z = cx + d * math.sin(math.radians(baz)), cz - d * math.cos(math.radians(baz))
+    foot = t.get('M', (X, Z))
     paths = []
     for base, pts in t['paths']:
         q = []
@@ -53,7 +55,7 @@ for t in trees:
             a, b = q[-2], q[-1]; l = math.dist(a[:3], b[:3]) or 1; q.append([round(b[i] + (b[i] - a[i]) / l * 3.5, 2) for i in range(3)] + [round(b[3] * .45, 2)])
         paths.append({'base': base, 'p': q} if base else {'p': q})
     tips = [p['p'][-1] for p in paths if not p.get('base')]; top = max(q[1] for q in tips); c = [sum(q[i] for q in tips) / len(tips) for i in (0, 2)]
-    out.append({'n': t['n'], 'h': round(top + 1.5, 1), 'r': round(max(2, min(6, sum(math.dist((q[0], q[2]), c) for q in tips) / len(tips) + 1.5)), 1), 'c': [round(c[0], 2), round(c[1], 2)], 'w': round(paths[0]['p'][0][3], 2), 'x': round(X, 2), 'z': round(Z, 2), 'd': round(d, 1), 'pano': pano, 'date': next(V.L[q]['date'] for q in V.HAVE if q.startswith(pano)), 'az': round(baz, 1), 'paths': paths, 'obs': [[pano, round(baz, 1)]] + ([[t['X'][0][:8], t['X'][1]]] if t.get('X') else [])})
+    out.append({'n': t['n'], 'h': round(top + 1.5, 1), 'r': round(max(2, min(6, sum(math.dist((q[0], q[2]), c) for q in tips) / len(tips) + 1.5)), 1), 'c': [round(c[0], 2), round(c[1], 2)], 'w': round(paths[0]['p'][0][3], 2), 'x': round(foot[0], 2), 'z': round(foot[1], 2), 'd': round(d, 1), 'pano': pano, 'date': next(V.L[q]['date'] for q in V.HAVE if q.startswith(pano)), 'az': round(baz, 1), 'paths': paths, 'obs': [[pano, round(baz, 1)]] + ([[t['X'][0][:8], t['X'][1]]] if t.get('X') else [])})
 json.dump(out, open(ROOT + '/src/part-shapes.json', 'w'), separators=(',', ':'))
 for t in out:
     print(t['n'], t['x'], t['z'], 'd', t['d'], 'az', t['az'], 'h', t['h'], 'r', t['r'], 'foot width', t['w'])
