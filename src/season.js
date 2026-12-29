@@ -11,6 +11,9 @@ const C = T.ShaderChunk;
 C.lights_physical_pars_fragment = 'uniform vec2 uSnow;\n' + C.lights_physical_pars_fragment;
 C.lights_physical_fragment = `#ifndef NO_SNOW
 if(uSnow.x>0.){ float up=dot(normal,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz)); float low=1.-step(.2,vLift);
+#ifdef SNOW_OPEN
+low=0.;
+#endif
 #ifdef SNOW_BOUGH
 float k=uSnow.x*smoothstep(.22,.6,up)*mix(.93,.55,low);
 #else

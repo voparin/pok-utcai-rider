@@ -7,6 +7,7 @@ import { lookFor, MARKET, OWN, GARAGE_DOORS } from './looks.js';
 import { bays, storeys, FLATS } from './layouts.js';
 import { height, standalone, LOW } from './terrain.js'; import { createFronts, front } from './southrow.js';
 import things from './things.json';
+import PART from './part.json';
 import { photo } from './photos.js';
 import { createPorches, Y as HALL } from './porches.js';
 import { all } from './streets/index.js';
@@ -71,7 +72,9 @@ export function createBuildings(scene, noise) {
   }
   const col = new T.Color(), quad = (B, a, b, c, d, n, k) => { const e = B.p.length / 3; B.p.push(...a, ...b, ...c, ...d); for (let i = 0; i < 4; i++) { B.n.push(...n); B.c.push(...k); } B.i.push(e, e + 1, e + 2, e, e + 2, e + 3); };
   const cap = (B, p, y, k) => { const e = B.p.length / 3, v = p.map(q => new T.Vector2(q[0], q[1])); for (const t of T.ShapeUtils.triangulateShape(v, [])) { const [a, b, c] = t, s = (v[b].x - v[a].x) * (v[c].y - v[a].y) - (v[c].x - v[a].x) * (v[b].y - v[a].y); B.i.push(...(s > 0 ? [a + e, c + e, b + e] : [a + e, b + e, c + e])); } for (const q of p) { B.p.push(q[0], y, q[1]); B.n.push(0, 1, 0); B.c.push(...k); } };
-  const GONE = new Set(all('ownhouses')); let id = 0; const inEstate = (x, z) => x > -500 && x < 460 && z > -465 && z < 310;
+  const GONE = new Set(all('ownhouses')); let id = 0;
+  // an outline of the map that the Romai part reads and draws itself (the MOLO block): drawn here as well, a hip-roofed estate house stood over the real one (tests/part.mjs)
+  map.b.forEach((b, i) => { const own = v => PART.houses.some(h => h.p.some(q => Math.hypot(q[0] - v[0], q[1] - v[1]) < .8)); if (b.poly.filter(own).length > b.poly.length / 2) GONE.add(i); }); const inEstate = (x, z) => x > -500 && x < 460 && z > -465 && z < 310;
   for (const b of map.b) {
     if (GONE.has(id)) { b.base = height(...b.poly[0]); b.H = 3; ++id; continue; } // drawn by a street file (ownhouses); geo.js still stops things at its footprint
     if (b.k === 'roof' || id === 90) { ++id; continue; } // 90: the family house in src/lopormalom.js; // open bus shelters: src/pylons.js

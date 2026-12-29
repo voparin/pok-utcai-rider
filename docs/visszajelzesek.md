@@ -40,6 +40,10 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | A parton „7–10 m kézzel” megadott törzs- és bokortávolságok | A meredek parton a talajmetszés 20–36 m-es fákat adott, ezért a távolság becslés lett; a becslés nem mérés | `tests/part.mjs`: minden alak-törzs és bokorcsomó vagy két irányból keresztezett, vagy „egy kép” / „szakasz” a megadott szakasszal |
 | A parttól nyugatra a fotókon sosem látni messzire, a játékban nyílt rét van és 200 m-re házak | Csak a sétány menti és vízparti törzsek készültek el; a kerítésen túli fákat senki nem olvasta le | `tests/part.mjs`: a sétány minden 4 m-éről (z -10…84) van fa vagy bozót 30 m-en belül nyugat felé |
 | (Saját lelet) Aelia Sabina köz torkolata: kétszer annyi oszlop, mint a fotón | Az utca fájlja és a part is megépítette ugyanazt (a ház kapujánál is volt egy ilyen oszlop) | `tests/part.mjs`: a torkolatban pontosan 5 oszlop. A többi találkozásnál nincs gépi szabály: szomszédos terület építése előtt meg kell nézni, mit rak oda a másik fájl |
+| (Átnézés) Sárga kerek bokrok a vízparton, egy fotón sincsenek | Egy távoli képről jelölt, bizonyíték nélküli `bs` és a véletlen bokrai | `tests/part.mjs`: a sétány és a víz között nincs forrás nélküli bokor (egész sétány) |
+| (Átnézés) Majdnem fekete négyemeletes ház | Egy sötétbarna szín egy fehér, fatáblás házra (`tools/part-read.mjs`) | Nincs gépi szabály; a ház fotóit kell mellé tenni |
+| (Átnézés) Szürke „út” télen a víz mentén | A hó a földtől 20 cm-en belüli felületet letaposott latyaknak vette, a homok is annak számított | `SNOW_OPEN` a homokon és a talajon; téli lapok |
+| (Saját lelet) Lakótelepi ház állt a MOLO tömb fölött | A térkép körvonala kétszer épült: `src/buildings.js` és a part | `tests/part.mjs`: a part házait a `buildings.js` nem rajzolja |
 
 ## Egy utca feldolgozása (sorrend, nem hagyható ki lépés)
 
