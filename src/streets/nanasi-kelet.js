@@ -1,21 +1,32 @@
 // The east side of Nánási út between z -330 and -130, from the panoramas of photos/cross (2025-09 … 2026-10), docs/utcak/kadosa-kelet.md:
 // the corner house of Kadosa utca, the Wellness II gate, the corner of the food court, the fruit stall, the Cziniel confectionery and the wires.
+// The wall of growth behind the east fences between z -122 and 63, a continuous mass on the photos: its stretches, height and make-up are read off them,
+// the single stems in it are not measured (good to 2-3 m). Between z -96 and -72 the lot is open.
+const hash = n => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); }, TONE = ['d', 'g', 'd', 'g', 'l', 'd', 'g', 'u', 'd', 'g'], tone = k => TONE[hash(k) * TONE.length | 0];
+const WALL = [];
+for (const [z0, z1, x0] of [[-121, -96, 471], [-33, 63, 469.2]]) {
+  for (let z = z0, i = 0; z < z1; z += 1.7, i++) { const k = i * 3.7 + z0; WALL.push(['bush', +(x0 + 1.3 + hash(k)).toFixed(2), +(z + hash(k + 1) - .5).toFixed(2), +(2 + hash(k + 2) * 1.3).toFixed(2), undefined, undefined, tone(k + 3)]); }
+  for (let z = z0 + 1, i = 0; z < z1; z += 3.6, i++) { const k = i * 7.3 + z0; WALL.push(['broad', +(x0 + 3.6 + hash(k) * 1.5).toFixed(2), +(z + hash(k + 1) - .5).toFixed(2), 1, [2.6 + hash(k + 2), 7 + hash(k + 3) * 3.5, .8], undefined, tone(k + 4)]); } }
+
 export default () => ({
   footprints: [
     [481.6, -283, 484.6, -283.4, 485, -277.4, 482, -277], // the fruit stall
+    [478, -98.8, 479.4, -116.3, 492.1, -115.3, 490.7, -97.8], // the derelict house
+    [470.1, 75.3, 504.2, 76.5, 503.7, 89.4, 491.2, 88.9, 491.4, 84.9, 469.8, 84.1], // the house with the hip roof
   ],
-  ownhouses: [386, 393, 483],
+  ownhouses: [386, 393, 483, 383, 392],
   // the square at the corner is crushed stone, not grass
   bays: [[475.6, -262, 481, -262, 481, -247.5, 486.5, -247.5, 486.5, -241, 484.6, -239, 484.6, -224, 478, -224, 475.8, -226]],
   // the car park behind the hedge: cars with their noses to it
   pavers: [[477.1, -176, 482.4, -176, 482.4, -140, 477.1, -140]],
-  carmix: [[478.6, -299, 1], [478.8, -293.4, 0], [479.8, -172, 7], [479.8, -167.3, 0], [479.8, -164.6, 5], [479.8, -161.8, 6]],
-  cars: [[478.6, -299, 180, 0], [478.8, -293.4, 180, 0], [479.8, -172, 270, 1], [479.8, -167.3, 270, 1], [479.8, -164.6, 270, 1], [479.8, -161.8, 270, 1]],
+  carmix: [[478.6, -299, 1], [478.8, -293.4, 0], [479.8, -172, 7], [479.8, -167.3, 0], [479.8, -164.6, 5], [479.8, -161.8, 6], [467.2, 3.5, 7], [467.1, 11, 0], [467, 35, 1], [466.6, 57, 1], [466.6, 62.5, 2]],
+  cars: [[478.6, -299, 180, 0], [478.8, -293.4, 180, 0], [479.8, -172, 270, 1], [479.8, -167.3, 270, 1], [479.8, -164.6, 270, 1], [479.8, -161.8, 270, 1], [467.2, 3.5, 0, 0], [467.1, 11, 0, 0], [467, 35, 0, 0], [466.6, 57, 0, 0], [466.6, 62.5, 0, 0]],
   // the hedge is clipped and nothing grows out of it towards the pavement; the lane by the fruit stall is open
-  noshrub: [[472.5, -135, 4], [472.5, -130, 4], [479, -295, 4], [479, -301, 4], [478, -287.5, 3.5], ...[-140, -145, -150, -155, -160, -165, -170, -175].map(z => [472.5, z, 4]), [480, -285.5, 5]],
-  clear: [[474.8, -135, 2.6], [474.8, -130.5, 2.6], [479, -295, 3], [479, -301, 3], [484.5, -190.5, 5], ...[-140, -145, -150, -155, -160, -165, -170, -175].flatMap(z => [[474.8, z, 2.6], [479.5, z, 2.8]]), [480, -285.5, 4.5], [479, -290, 3], [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4]],
+  noshrub: [...Array.from({ length: 66 }, (_, i) => { const z = -120 + i * 3; return [z < -50 ? 468.6 + Math.max(0, -z - 80) * .045 : 467.6, z, 1.8]; }).filter(q => q[1] < -46 || q[1] > -33), [472.5, -135, 4], [472.5, -130, 4], [479, -295, 4], [479, -301, 4], [478, -287.5, 3.5], ...[-140, -145, -150, -155, -160, -165, -170, -175].map(z => [472.5, z, 4]), [480, -285.5, 5]],
+  clear: [...Array.from({ length: 14 }, (_, i) => [467.6, -122 + i * 3.8, 2.2]), [475, -94.5, 3.6], [478, -89, 3], [465.8, -97, 1.6], [465.8, -84, 1.6], ...[65.5, 67.5, 69.5, 72, 76, 79, 82, 85, 87].map(z => [468.6, z, 1.9]), [467.8, -80, 2], [467.8, -76, 2], [474.8, -135, 2.6], [474.8, -130.5, 2.6], [479, -295, 3], [479, -301, 3], [484.5, -190.5, 5], ...[-140, -145, -150, -155, -160, -165, -170, -175].flatMap(z => [[474.8, z, 2.6], [479.5, z, 2.8]]), [480, -285.5, 4.5], [479, -290, 3], [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4]],
   // the trees behind the hedge and the big ones by the corner house
-  plants: [...[-173, -167, -161, -155, -149, -143].map(z => ['broad', 478.2, z, .35, [2.7, 4.8, 1.3]]), // the row of round maples behind the hedge
+  plants: [...WALL, ['spruce', 476.5, -106.5, 1, [2.8, 13, 1]], ['spruce', 475.5, -101.5, 1, [2.4, 11, 1]],
+    ...[[472.5, -92, 2], [473.5, -86, 1.6], [472.5, -77.5, 2.4], [471.8, -73.5, 2], [470.8, 72.5, 2.2]].map(([x, z, h]) => ['bush', x, z, h, undefined, undefined, 'g']), ...[-173, -167, -161, -155, -149, -143].map(z => ['broad', 478.2, z, .35, [2.7, 4.8, 1.3]]), // the row of round maples behind the hedge
     ['broad', 481, -172.2, .9, [4.5, 15, 3.5]], ['broad', 480.5, -212.8, .5, [1.7, 5.5, 1.3]], ['spruce', 493, -296.5, 1, [2.6, 17, 1.5]], ['spruce', 498.5, -290.3, 1, [2.4, 16, 1.5]], ['poplar', 496, -285, 1, [1.8, 18, 1]], // the tall trees behind the parking by the lane
     ['broad', 478.6, -190.5, .9, [3.8, 10, 2.6]], ['broad', 478.2, -205.5, .5, [1.8, 5, 1.6]]],
   clipped: [[1.3, 475.9, -133, 475.9, -167.2], [1.3, 475.9, -169, 475.9, -177.5], [1.2, 480.3, -263, 480.6, -276], [1.2, 481.6, -289.5, 482, -303]],
@@ -166,5 +177,44 @@ export default () => ({
     const Y = (x, z, y) => [x, height(x, z) + y, z];
     wire(Y(476.9, -231.2, 5), Y(481.2, -257.5, 4.7), .5, 1); wire(Y(481.2, -257.5, 4.7), Y(478.6, -282, 4.9), .5, 1); wire(Y(476.9, -231.2, 4.9), Y(486.6, -252.5, 4.4), .5, 1);
     for (const [a, b] of [[[476.9, -231.2], [478.6, -259.5]], [[478.6, -259.5], [480.4, -300.5]], [[476.9, -231.2], [477.2, -211.1]]]) for (const [dy, dx] of [[0, -.3], [0, .3], [.7, 0]]) wire(Y(a[0] + dx, a[1], 6.7 + dy), Y(b[0] + dx, b[1], 6.7 + dy), .3, 0);
+    // ================= south of z -130: the car park's barrier, the derelict house, the gates and the house before Kadosa… (panoramas of 2025 and 2026)
+    { const solid = (a, b, r = .25) => { for (let t = 0, n = Math.ceil(len(a, b) / .5); t <= n; t++) addObstacle(...lerp(a, b, t / n), r, 'fence'); };
+      // barrier: orange post with its white arm down across the set-stone drive
+      block(469.4, -121.6, 0, .4, 1.1, .4, '#d8561f'); rod([469.4, -121.8], [469.6, -127.4], .9, .98, .08, '#e8e6e0'); solid([469.4, -121.6], [469.6, -127.4]);
+      // two verandahs' worth of derelict house: white render falling off the brick, one roof sloping down to the east, rusty balcony fronts towards the street
+      { const g = height(485, -107), V = (x, y, z) => [x, g + y, z], P = [[478, -98.8], [479.4, -116.3], [492.1, -115.3], [490.7, -97.8]], H = [7.9, 7.9, 5.6, 5.6], W = '#cfccc2', BK = '#9a5c42';
+        P.forEach((a, i) => { const j = (i + 1) % 4, b = P[j]; face([V(a[0], -.3, a[1]), V(b[0], -.3, b[1]), V(b[0], H[j], b[1]), V(a[0], H[i], a[1])], W); solid(a, b); });
+        face(P.map((p, i) => V(p[0], H[i] + .05, p[1])), '#4a3f38');
+        // bare brick along the top of the south wall, the narrow window and the crack below it
+        face([V(478, 6.9, -98.72), V(490.7, 4.9, -97.72), V(490.7, 5.6, -97.72), V(478, 7.9, -98.72)], BK);
+        rod([486.4, -98.02], [486.9, -97.98], 3.3, 4.9, .08, '#3a2c22', g); rod([484.2, -98.2], [484.32, -98.19], 2.2, 4.6, .05, '#55483c', g);
+        // west front: the dark gallery of rusty sheet panels upstairs under its roof, openings below
+        for (let z = -100.5, i = 0; z > -115; z -= 1.2, i++) { const x = 477.95 + (-98.8 - z) * .08; rod([x - .5, z], [x - .5 - .09, z - 1.15], 3.2, 4.2, .05, ['#5a3a2c', '#4c3227', '#634330'][i % 3], g); post(x - .55, z - .55, 3.2, 5.6, .08, '#3a2a22', g); face([V(x + .02, 3.3, z), V(x - .07, 3.3, z - 1.1), V(x - .07, 5.5, z - 1.1), V(x + .02, 5.5, z)], '#2a2421'); face([V(x - .7, 5.6, z), V(x - .8, 5.6, z - 1.2), V(x + .05, 5.95, z - 1.2), V(x + .15, 5.95, z)], '#3d332d'); face([V(x - .6, 3.2, z), V(x - .7, 3.2, z - 1.2), V(x, 3.2, z - 1.2), V(x + .1, 3.2, z)], '#6d6a63'); } }
+      // wires along the fence, pole to pole
+      for (const [y, d] of [[6.2, 0], [5.6, .2], [5.1, -.2]]) { const a = [469.2 + d, -121.3], b = [466.2 + d, -71.8]; put(tint(box(len(a, b), .025, .025, 0, 0, 0), '#222'), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, rot(a, b), height(467.7, -96) + y); }
+      // signs: the plates under the no-parking sign, the pedestrian warning's direction board, the two plates under the cycle warning
+      board(466, -96.33, 1.55, .42, .5, 6, words('#eceae2', '#26282a', ['——', '———', '——'], .4), 120);
+      board(466.1, -1.73, 1.8, .9, .75, 6, (g, W, H) => { g.fillStyle = '#f2f1ea'; g.fillRect(0, 0, W, H); for (const [y, c] of [[.26, '#e8c021'], [.5, '#1c5fa8'], [.74, '#3f9b46']]) { g.fillStyle = c; g.fillRect(0, H * y, W, H * .22); g.fillStyle = c === '#e8c021' ? '#222' : '#fff'; g.fillRect(W * .08, H * (y + .09), W * .6, H * .04); g.beginPath(); g.arc(W * .86, H * (y + .11), H * .07, 0, 7); g.fill(); } g.fillStyle = '#333'; g.fillRect(W * .1, H * .09, W * .7, H * .05); }, 160);
+      board(466, 23.37, 1.85, .55, .25, 6, words('#f2f1ea', '#111', ['⟵⟶'], .8), 160); board(466, 23.37, 1.52, .55, .34, 6, words('#2f8a42', '#e8d22a', ['●  ▶'], .7), 160);
+      // the yellow marker, the small grey cabinet, the concrete marker post on the shoulder
+      block(468.3, 17.8, 0, .25, .85, .2, '#c9a21c'); block(468.3, 17.68, .25, .12, .4, .02, '#222'); block(468.4, 42, .5, .35, .8, .55, '#b9bbb4'); post(468.4, 42, 0, .5, .12, '#8d8f89'); block(467.9, 56, 0, .16, .9, .16, '#d8d6cc');
+      for (const [x, z] of [[468.3, 17.8], [468.4, 42], [467.9, 56]]) addObstacle(x, z, .2, 'post');
+      // the double gate at z 65-70: rusty frame hung with green netting, the letter box and the notices
+      { const a = [469.3, 65], b = [469.4, 70], R = '#8a5232'; rod(a, b, .15, 1.85, .03, '#4f6b52'); for (const y of [.12, 1.85]) rod(a, b, y, y + .07, .07, R); for (const t of [0, .5, 1]) post(...lerp(a, b, t), 0, 1.95, .1, R); for (let t = .05; t < 1; t += .07) post(...lerp(a, b, t), .15, 2.0, .025, R); solid(a, b);
+        for (const [z, y, w, h, c] of [[66, .85, .45, .32, '#e8e6de'], [67.3, .8, .35, .5, '#e8e6de'], [68.7, .9, .3, .22, '#e3c524'], [69.3, .85, .3, .45, '#e8e6de']]) block(469.26, z, y, .03, h, w, c); }
+      // between the gate and the house: the same height of dark bars
+      { const a = [469.4, 70], b = [468.6, 75.2]; for (const y of [.2, 1.5]) rod(a, b, y, y + .05, .05, '#2b2c2e'); for (let t = 0; t <= 1; t += .025) post(...lerp(a, b, t), .1, 1.65, .025, '#2b2c2e'); solid(a, b); }
+      // the single-storey house: pale render, red-brown tiled hip roof, brown windows
+      { const g = height(480, 80), V = (x, y, z) => [x, g + y, z], W = '#d3cdbd', TL = '#94503a';
+        const P = [[470.1, 75.3], [504.2, 76.5], [503.7, 89.4], [491.2, 88.9], [491.4, 84.9], [469.8, 84.1]];
+        P.forEach((a, i) => { const b = P[(i + 1) % P.length]; face([V(a[0], -.3, a[1]), V(b[0], -.3, b[1]), V(b[0], 3.1, b[1]), V(a[0], 3.1, a[1])], W); solid(a, b); });
+        const hip = (x0, x1, z0, z1, h0, h1) => { const m = (z0 + z1) / 2, d = (z1 - z0) / 2, A = V(x0, h0, z0), B = V(x1, h0, z0), C = V(x1, h0, z1), D = V(x0, h0, z1), E = V(x0 + d, h1, m), F = V(x1 - d, h1, m); face([A, B, F, E], TL); face([D, E, F, C], TL); tri(A, E, D, '#86462f'); tri(B, C, F, '#86462f'); rod([x0 + d, m], [x1 - d, m], h1 - .05, h1 + .12, .22, '#7a3c2a', g); };
+        hip(469.3, 504.7, 74.8, 84.8, 3.05, 6.1); hip(490.8, 504.4, 82, 89.9, 3.0, 5.4);
+        for (const z of [78, 81.6]) { rod([469.93, z - .55], [469.91, z + .55], .9, 2.35, .07, '#5a3420', g); rod([469.88, z - .45], [469.86, z + .45], 1, 2.25, .05, '#232a2e', g); }
+        for (const x of [473, 476.5, 480, 485]) { const z = 84.1 + (x - 469.8) * .037 + .05; rod([x - .5, z], [x + .5, z], x === 480 ? 0 : .9, 2.3, .06, '#5a3420', g); rod([x - .4, z + .04], [x + .4, z + .04], x === 480 ? .9 : 1, 2.2, .04, '#232a2e', g); }
+        put(tint(box(.3, .7, .3, 0, .35, 0), '#8a4a34'), 476, 78.5, 0, g + 5); }
+      // its pale picket fence with spear heads, the gate with the post box
+      { const WH = '#dcdcd6', a = [468.6, 75.4], b = [468.2, 88]; for (const y of [.2, 1.3]) rod(a, b, y, y + .05, .04, WH); for (let t = 0; t <= 1.001; t += .0105) { const q = lerp(a, b, t); post(...q, .08, 1.55, .025, WH); put(tint(new T.ConeGeometry(.04, .12, 4).toNonIndexed(), WH), q[0], q[1], 0, height(...q) + 1.6); } for (const t of [0, .33, .66, .74, 1]) post(...lerp(a, b, t), 0, 1.65, .09, WH); solid(a, b);
+        block(468.22, 85.6, 1, .08, .3, .45, '#e4e4de'); } }
   },
 });
