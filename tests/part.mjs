@@ -82,6 +82,8 @@ say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got
   for (const z of [-12, -8]) if (!all.some(t => 697 - t.x > 2 && 697 - t.x < 30 && Math.abs(t.z - z) <= 6)) open.push(z);
   say(!open.length, `the west side of the walk z -30..-24 and -12..84: ${open.length} places open to the west ${open.join(' ')}`); }
 // the mouth of Aelia Sabina koz was once built twice (the street's file and the bank's): two wooden poles and the sign post south, the tap and one pole north, nothing more
+const twice = await p.evaluate(async () => { const { map } = await import('/src/geo.js'), PART = (await import('/src/part.json?import')).default; const own = v => PART.houses.some(h => h.p.some(q => Math.hypot(q[0] - v[0], q[1] - v[1]) < .8)); const L = map.b.filter(b => b.poly.filter(own).length > b.poly.length / 2); return [L.length, L.filter(b => b.H !== 3).length]; });
+say(!twice[1], `houses of the map that the part draws itself: ${twice[0]}, drawn a second time by src/buildings.js ${twice[1]}`);
 const mouth = await p.evaluate(async () => { const { obstacles } = await import('/src/geo.js'); return obstacles(686, -18).filter(o => o.x > 683 && o.x < 689.5 && o.z > -23 && o.z < -13.4 && o.r < .19 && (o.kind === 'post' || o.r > .075 && o.r < .175)).map(o => `${o.x.toFixed(1)},${o.z.toFixed(1)}`); });
 say(new Set(mouth).size === 5, `posts at the mouth of Aelia Sabina koz: ${new Set(mouth).size} (5 stand there) ${[...new Set(mouth)].join(' ')}`);
 // no bush between the walk and the water without a source: every bush there stands on a shrub read on a photograph (src/part-shrubs.json), on a sighting with evidence, on a hedge line or

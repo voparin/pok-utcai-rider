@@ -14,8 +14,11 @@ export const HOUSES = [
   { id: 340892448, h: 2.8, roof: 'flat', wall: '#2f3a33', rc: '#2a2c2a' },                   // (666,-278)
   { id: 340892450, h: 3.1, roof: 'gable', top: 4.8, wall: '#e4e2dc', rc: '#45474c' },        // white house with a dark roof by the yacht yard (689,-79)
   ...[1050991154, 1050991155].map(id => ({ id, h: 3, roof: 'gable', top: 4.6, wall: '#c9c4b4', rc: '#dcd8c8' })),   // white boathouses (693,-379)
-  ...[333248200, 333248215, 253131442].map(id => ({ id, h: 12, roof: 'flat', wall: '#dcd9d0', rc: '#6e6a64',       // the MOLO block: wood cladding below, white above (590,250..295)
-    d: Array.from({ length: 24 }, (_, e) => [[e, 0, 100, 0, 3.4, '#8a5a3c'], [e, 0, 100, 6.2, 6.5, '#8a5a3c'], [e, 0, 100, 9.1, 9.4, '#8a5a3c']]).flat() })),
+  // the MOLO block's east end (its face 5, 17427549 and 16966722): red-brown brick below with two grey garage doors and the name on its south part, glazing, glass rails and timber above
+  ...[333248200, 333248215, 253131442].map(id => ({ id, h: 12, roof: 'flat', wall: '#dcd9d0', rc: '#6e6a64',
+    ...(id === 333248200 ? { sign: [[5, 1.6, 2.3, 2.2, .7, ['MOLO'], '#5a3424', '#f4f0e8']] } : {}),
+    d: Array.from({ length: 24 }, (_, e) => [[e, 0, 100, 0, 3.4, '#8a5a3c'], [e, 0, 100, 6.2, 6.5, '#8a5a3c'], [e, 0, 100, 9.1, 9.4, '#8a5a3c']]).flat()
+      .concat(id === 333248200 ? [[5, 3.4, 6.2, 0, 2.7, '#9a9c9c'], [5, 7.6, 10.4, 0, 2.7, '#9a9c9c'], ...[3.4, 6.4, 9.4].flatMap(y => [[5, .6, 11.2, y + .5, y + 2.4, '#2f3438'], [5, 4.2, 6.4, y + .1, y + 2.6, '#8a5a3c'], [5, .2, 11.7, y + .1, y + .2, '#55585a'], [5, .2, 11.7, y + 1.05, y + 1.12, '#55585a']])] : []) })),
   { id: 340892429, move: { 5: [756.8, -561.5], 6: [754, -561.5], 7: [752, -561.5], 8: [750, -561.5], 9: [748, -561.5], 10: [746.4, -561.5] }, /* the open terrace at the south-east corner (top view, photo 754,-546): the map outline covers it */ h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
     d: [// the kiosk wall north of the stair (photos from 763,-566 and 763,-579): stone base, arched timber doors, LANGOS and GIPSY KITCHEN hatches
       [0, 0, 3.6, 0, 1, '#b0946c'], [0, 3.6, 7.1, 0, 1, '#d9b96a'], [0, .6, 3.3, 1.1, 2.4, '#59585a'], [0, 3.9, 6.7, 1.1, 2.4, '#6a6a6c'],
