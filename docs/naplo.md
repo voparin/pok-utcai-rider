@@ -645,3 +645,5 @@ Tizenkét december 8-i panoráma „kiterített" képe; a helyeket és a panorá
 | lámpaoszlop 656,9, 184,0 | – | 3 | nincs megépítve (a szakaszon kívül) |
 
 A sétány z 180-ig vízszintes (`src/terrain.js` SQ; `tests/part.mjs` z -420…180: 960 pontból 0 tér el 15 cm-nél jobban).
+
+**Tesztek a végleges forráson** (z 80–180 után): part, physical, bank, startup, doors, steer, outside, tracks, orbit – mind 0-s kilépés. Őszi és téli lapok z -30…180, 12 méterenként, mindkét oldal (`tests/out/part/`), mind átnézve. **Ami a lapokon még eltér:** a víz felőli oldal z 84–120 és 160–175 ritkább a fotóknál, a parti füzek dőlt törzsei egyenesek, a két fehér nyár csak két szál (a fotón soktörzsű csokor); a nyugati oldal négyemeletes háza sötét tömb.
