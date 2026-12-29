@@ -376,3 +376,11 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Aelia Sabina köz, Nánási út keleti oldala z -130…90 (részletek: docs/utcak/aelia-sabina-koz.md): kis fehér tábla és falfirka (684,-21); fekete autó a kocsibehajtóban (619.5,-35.5; a terep ott 8 %-ot lejt); a 218-as térképi ház (512…526, -69…-52) egy fotón sem látszik, doboz maradt; olvashatatlan táblák (559,-31; 466,-2; 466,23); a kontyolt tetős ház homlokzata egyszerűbb a valódinál; a Nánásin a sétáló feletti lomb ősszel sűrűbb és sárgább, mint a (nyári) fotón
 - Part, a víz felőli oldal: a vékony, leveles fiatal fa a három törzs mellett (kb. 701, 20; 14428849 az 78) – egy irányból látszik, nincs megépítve.
 - Part: a nagy hántolt törzs (699,5, 29,0) helye bizonytalan: a 45040652/27682343 pár ide, a 14428849/15724387 pár 4–5 m-rel nyugatabbra teszi.
+- Part z 100–135 nyugat: a négyemeletes fehér ház (kb. x 640–650, z 110–135) a játékban majdnem fekete tömb; a homlokzata (fatáblák, erkélyek) hiányzik.
+- Part z 100–135 nyugat: a kerti betonutak, a nyírott sövény, a gömbbokrok és sziklák a ház előtt, a kis fekete oszlopka (kb. 676, 115).
+- Part z 84–100: a fehér kapun a fényképes tábla, a betonbehajtó; a réten a hosszú vesszős fiatal fűz (kb. 675, 85).
+- Part z 148: a narancs tábla felirata; z 150–180: a rét mögötti oszlopos fehér kerítés, a félhengeres sátortető (messze nyugaton).
+- Part z 156–162: a szekrényeken a matricák; a korlát pontos vonala.
+- Part z 143 (662, 143): borostyános oszlop – a három irány 12°-ot téved, nincs megépítve.
+- Part z 184 (657, 184): lámpás oszlop.
+- Part, a víz felőli oldal z 86–105: a víz fölé hajló ágak és a kidőlt rönkök a homokon; z 100-nál a homokos lejáró.

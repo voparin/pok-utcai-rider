@@ -201,7 +201,9 @@ NOT_THERE = [('um', 704.9, -211.3), ('t', 732.0, -208.9), ('fp', 733.5, -191.8),
              ('b', 700.8, -93.0), ('b', 700.2, -96.1), ('b', 701.0, -87.8), ('u', 717.3, -112.8), ('u', 707.5, -60.2), ('n', 707.0, -61.6), ('x', 712.3, -59.4), ('u', 691.9, -68.1), ('n', 691.0, -51.7), ('bs', 703.5, -89.5), ('bs', 703.3, -85.5), ('u', 703.6, -38.6),
              ('bt', 700.6, -29.7),   # a boat on its trailer stood here on 8 December only (17 November: none, nor on any other date)
              # the west side's one-picture trunks: each is now a tree of the belt, placed by crossed bearings
-             ('t', 678.4, 65.3), ('t', 677.4, 67.6), ('t', 676.5, 70.3), ('t', 683.4, 42.0), ('t', 688.4, 8.9), ('t', 684.0, 25.8), ('t', 703.1, 22.9)]   # a boat on its trailer stood here on 8 December only (17 November: none, nor on any other date)
+             ('t', 678.4, 65.3), ('t', 677.4, 67.6), ('t', 676.5, 70.3), ('t', 683.4, 42.0), ('t', 688.4, 8.9), ('t', 684.0, 25.8), ('t', 703.1, 22.9),
+             # z 80..180 (tools/part-walk.json): the grey concrete poles were wooden ones (src/part.js), one of them built twice; duplicates and displaced sightings of trees crossed there
+             ('u', 676.6, 88.1), ('u', 685.5, 121.5), ('u', 669.7, 142.8), ('u', 673.6, 172.8), ('p', 674.8, 161.8), ('p', 675.6, 164.8), ('t', 668.8, 127.1), ('t', 675.4, 123.3), ('c', 671.9, 118.8), ('t', 689.7, 138.5), ('t', 693.8, 107.4)]   # a boat on its trailer stood here on 8 December only (17 November: none, nor on any other date)
 out = [e for e in out if not any(near_(e, *g) for g in NOT_THERE) and not (e['k'] == 'l' and -232 < e['z'] < -200 and e['x'] > 725)]
 # the yard's board on the bank at the mouth of Aelia Sabina koz with its bin and the small white plate (14720086, 8 December: three rays agree at 701.6,-16; the earlier one-photo reading was 6 m too far out)
 for k, x, z, face, a in (('Smotor', 701.6, -15.6, 274, 92), ('n', 701.5, -16.9, 263, 101), ('i', 702.6, -18.6, 250, 112)): seen(k, x, z, face, [('14720086', a)])
@@ -228,6 +230,14 @@ BELT = [('t', 687.2, 6.2, 1.3, 27, 6.5, [('14428849', 346.0), ('14720086', 201.4
         ('tl', 679.4, 73.0, .52, 22, 2.3, [('19764586', 256.1), ('30534069', 311.3), ('23347905', 212.6)]),
         ('tl', 680.2, 75.3, .54, 22, 2.3, [('19764586', 238.3), ('30534069', 300.2), ('11829753', 201.4)])]
 for k, x, z, w, h, r, obs in BELT: seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None)
+# z 80..180: trunks crossed on the 8 December panoramas (tools/part-walk.json, part-cross.py): k x z width height crown, the panoramas
+W = json.load(open(ROOT + '/tools/part-walk.json'))
+for n, k, x, z, w, h, r, white in [('P1', 't', 689.7, 94.9, .4, 11, 3, 0), ('WL2', 'willow2', 690.3, 105.4, .45, 9, 3, 0), ('WIL', 'willow2', 693.6, 107.2, .7, 10, 3.6, 0), ('E1', 't', 689.3, 123.5, .25, 9, 2.5, 0),
+        ('E4', 't', 689.6, 136.2, .3, 9, 2.8, 0), ('E3', 't', 694.4, 133.5, .3, 8, 2.8, 0), ('E5', 't', 680.5, 144.4, .25, 8, 2.2, 0), ('WP1', 't', 676.2, 160.2, .28, 13, 2.6, 1), ('WP2', 't', 675.0, 162.0, .22, 12, 2.2, 1),
+        ('T1', 't', 667.7, 123.9, .4, 12, 4, 0), ('T2', 't', 668.3, 119.7, .4, 12, 4, 0), ('GW', 'willow2', 662.1, 190.9, .9, 9, 4.5, 0), ('IP', 'tl', 658.3, 151.8, .8, 20, 2.8, 0)]:
+    obs = [(q, v[n]) for q, v in W['obs'].items() if n in v]
+    seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None, **({'white': 1} if white else {}))
+out = [e for e in out if not (e['k'] == 'u' and 660 < e['x'] < 690 and 80 < e['z'] < 180)]   # every pole of this stretch is drawn in src/part.js, as the wooden pole it is
 for e in out:   # seen bare on the December panoramas (the colours are November's): drawn as a bare thicket (710,-125.8 az 270; 704.5,-82 az 90; 699.9,-54.8 az 90)
     if e['k'] == 'bs' and any(math.hypot(e['x'] - x, e['z'] - z) < .6 for x, z in [(703.8, -123.8), (706.3, -117.7), (711.6, -85.6), (717.4, -65.9)]): e['k'] = 'bw'
 lines = [l for l in lines if not (l['k'] == 'R' and all(-232 < q[1] < -205 and q[0] > 725 for q in l['p']))]

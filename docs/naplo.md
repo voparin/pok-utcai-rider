@@ -620,3 +620,28 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - **Kapufutball-keret**: a két oszlop hat panoráma irányából és a tövek távolságából illesztve (`tools/part-frame.py`): (686,2, 30,8) és (686,5, 29,4), 1,4 m széles, a kerítés előtt (eddig mögötte, 3 m szélesen, x 683-on). Nem 4–6 m-rel északabbra, ahogy egy iránypárból gondoltam: kb. 3 m-rel keletebbre és 1,4 m-rel északabbra. A z 37–39-es két panoráma iránya csak 10–20° tájolási hibával illeszkedik.
 - **Part z 18–45**: négy panorámából keresztezve (`tools/part-cross.py`, maradék < 1,3°): egy 4,5 m-es csonka holt törzs (700,8, 21,8), egy egyenes fa (700,0, 23,4; ez volt a q13c, 2,5 m-rel kijjebb) és a görbe törzsű (700,2, 26,2). A nagy törzsön (q37a) a hántolt folt lyukakkal, mellette a kidőlt tuskó (egy fotó). A sűrűség z 31–65 között megvolt (egy fotós csupasz bokrok); a fotók a z 37–39-es panorámákon nem egyeznek egymással (GPS ±4 m).
 - **Távoli sárga–piros fasor nyugat felé** (692,40 és 692,90 az 270): nem a part fái, hanem a lakótelep és a Nánási út közének fái x 150–500-on (240–490 m-re); őszi színüket a `src/nature.js` `FALL` palettája adja (minden `fall`/`col` nélküli, x ≤ 510 fa). A partról nem módosítva.
+
+### 61. folytatás 4: a part z 80–180, mindkét oldal (2026-12-29)
+Tizenkét december 8-i panoráma „kiterített" képe; a helyeket és a panorámák tájolását együtt illesztettem (`tools/part-walk.json`, `python tools/part-cross.py tools/part-walk.json`).
+
+| jelölt | hely (x, z) | panoráma | eredmény |
+|---|---|---|---|
+| nagy dőlt fekete nyár a nyugati szélen | 676,7, 120,5 | 9 | megvolt; két másolata (675,4, 123,3 és a `c` 671,9, 118,8) törölve |
+| borostyános oszlop a ház sarkánál | 670,8, 107,2 | 4 | megépítve |
+| borostyános oszlop a kertben | 673,4, 122,1 | 5 (maradék 9°-ig) | megépítve |
+| két csupasz törzs a kertben | 667,7, 123,9; 668,3, 119,7 | 4; 3 | megépítve; a régi 668,8, 127,1 törölve |
+| fa a vízparton | 689,7, 94,9 | 3 | megépítve |
+| füzek a parti homoknál | 693,6, 107,2; 690,3, 105,4 | 4; 2 | megépítve |
+| fiatal fák a víz felől | 689,3, 123,5; 694,4, 133,5; 689,6, 136,2; 680,5, 144,4 | 2–2 | megépítve |
+| két fehér nyár | 676,2, 160,2; 675,0, 162,0 | 3; 3 (4,7°) | megépítve |
+| borostyános nyárcsoport | 658,3, 151,8 | 6 | megépítve |
+| nagy fűz z 191-nél | 662,1, 190,9 | 3 | megépítve |
+| fa oszlopok lámpával | 684,5, 119,5; 669,8, 142,5; 678,8, 148,4; 673,9, 172,9 | 4; 3; 4; 2 | megépítve; a szürke betonoszlopok (`u`, 6 db, egy a 88-as ház oszlopának másolata) és két `p` törölve |
+| aknafedlapok, két szürke szekrény, csőkorlát | 663–667, 155–161 | 4 (szekrények) | megépítve; a fedlapok és a korlát ±1,5 m |
+| fakapu átlós merevítővel | 658, 176,8–180 | 2 | megépítve |
+| farönkök a réten | 654,6, 169,9 | 3 | megépítve |
+| bozót sávban (víz: 6, nyugat: 2) | `tools/part-shapes.txt` H | sáv | megépítve |
+| borostyános oszlop z 143 (661,9, 142,9) | – | 3, maradék 12° | **elvetve** |
+| lámpaoszlop 656,9, 184,0 | – | 3 | nincs megépítve (a szakaszon kívül) |
+
+A sétány z 180-ig vízszintes (`src/terrain.js` SQ; `tests/part.mjs` z -420…180: 960 pontból 0 tér el 15 cm-nél jobban).

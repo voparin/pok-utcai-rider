@@ -506,6 +506,19 @@ function lane(scene) {
     bin(696.0, 33.1); stub(696.2, 33.4); bin(695.8, 40.7);
     stick([692.0, 0, 61.6], [692.0, 5.9, 61.6], .13, .1, '#54392a'); stick([692.2, 0, 60.4], [692.0, 5.5, 61.5], .09, .07, '#54392a'); stick([692.0, 5.6, 61.6], [691.3, 5.95, 61.5], .03, .03, '#4a4d50', 5); box(.6, .14, .26, 691.1, 5.9, 61.5, '#55595c'); stub(691.8, 60.3); stub(692.0, 62.2); addObstacle(692, 61.6, .18, 'wall');
     for (const [a, b] of [[[696.05, 8.0, 5.8], [692.0, 5.7, 61.6]], [[699.3, 7.5, -12.3], [696.05, 8.0, 5.8]]]) for (let i = 0; i < 6; i++) { const P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - 1.0 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; stick(P(i / 6), P((i + 1) / 6), .02, .02, '#1c1c1c', 4); }
+    // z 80..180 (tools/part-walk.json: 8 December panoramas, headings solved with the positions): wooden lamp poles with concrete stubs - they were drawn as grey concrete ones
+    { const post = (x, z, h = 7.6) => { stick([x, 0, z], [x, h, z], .14, .1, '#5a4330'); stub(x + .22, z); box(.5, .12, .22, x - .3, h - .15, z, '#55595c'); addObstacle(x, z, .17, 'wall'); };
+      post(684.5, 119.5); bin(684.8, 119.7); post(669.8, 142.5); post(678.8, 148.4); box(.05, .34, .5, 678.6, .6, 148.9, '#c8701e'); post(673.9, 172.9);
+      // the ivy columns: by the house corner and in the garden (four and five panoramas), and the ivy up the foot of the poplars (six)
+      for (const [x, z, h, r] of [[670.8, 107.2, 11, 1.7], [673.4, 122.1, 8, 1.3], [658.3, 151.8, 7, 1.8]]) { stick([x, 0, z], [x, h - 1, z], .3, .18, '#4a3a2c', 8); for (let y = .8; y < h; y += .9) foliage(G, x, at(x, z, y), z, r * (1 - .4 * y / h), .8, ['#1e2c1c', '#26381f', '#1a2416'], .12); addObstacle(x, z, .45, 'wall'); }
+      // the valve chambers: two grey cabinet posts (four panoramas), concrete lids between them and the tube rails round them (lids and rails +-1.5 m)
+      for (const [x, z] of [[666.6, 160.5], [665.5, 155.9]]) { cyl(.09, .1, 1.35, x, 0, z, '#8d9092', 8); box(.34, .42, .26, x, 1.55, z, '#85888a'); addObstacle(x, z, .2, 'wall'); }
+      for (const [x, z] of [[665.2, 156.9], [665.9, 158.9], [663.9, 157.8], [664.6, 160.0]]) { box(1.3, .34, 1.3, x, .17, z, '#8b8a83'); box(1.0, .06, 1.0, x, .37, z, '#4d5254'); addObstacle(x, z, .65, 'wall'); }
+      for (const [a, b] of [[[663.0, 156.0], [665.0, 155.4]], [[663.0, 156.0], [663.6, 160.6]], [[665.0, 161.4], [666.2, 161.1]]]) { stick([a[0], .85, a[1]], [b[0], .85, b[1]], .035, .035, '#777b7d', 6); for (const q of [a, b]) cyl(.035, .035, .85, q[0], 0, q[1], '#777b7d', 6); solid(a, b, .1); }
+      // the meadow's wooden gate with its diagonal braces (two panoramas), and the sawn trunks lying beyond the fence (three)
+      for (const z of [176.8, 180]) { box(.14, 1.5, .14, 658, .75, z, '#6b5944'); addObstacle(658, z, .12, 'wall'); }
+      for (const y of [.55, 1.35]) stick([658, y, 176.8], [658, y, 180], .05, .05, '#6b5944', 5); for (const [a, b] of [[176.8, 178.4], [180, 178.4]]) stick([658, .2, a], [658, 1.35, b], .045, .045, '#6b5944', 5); stick([658, .2, 178.4], [658, 1.5, 178.4], .05, .05, '#6b5944', 5); solid([658, 176.8], [658, 180], .12);
+      for (const [dx, dz, y] of [[0, 0, .3], [.7, .5, .28], [.3, .2, .72]]) { stick([653.9 + dx, y, 169.2 + dz], [655.4 + dx, y, 170.4 + dz], .3, .28, '#6a5846', 8); solid([653.9 + dx, 169.2 + dz], [655.4 + dx, 170.4 + dz], .3); } }
     // the river signs on their frame, seen from behind (grey plates; the faces look to the water), and the small one beside it
     for (const [z, top] of [[40.8, 5.9], [41.8, 5.9]]) { cyl(.05, .05, 2.9, 697.7, 0, z, '#d8d8d2', 8); cyl(.045, .045, top - 2.9, 697.7, 2.9, z, '#26282a', 8); addObstacle(697.7, z, .1, 'wall'); }
     for (const y of [3.0, 3.9, 4.8, 5.85]) box(.06, .07, 1.1, 697.7, y, 41.3, '#26282a');
