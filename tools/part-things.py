@@ -159,7 +159,7 @@ for x, z, src in [(722.6, -290, W291), (717.8, -262.5, W256)]:
 SHAPES = json.load(open(ROOT + '/src/part-shapes.json'))
 out = [e for e in out if not (e['k'] in ('t', 'st') and any(math.hypot(e['x'] - t['x'], e['z'] - t['z']) < 1.3 for t in SHAPES))]
 out = [e for e in out if not (e['k'] in ('t', 'st') and math.hypot(e['x'] - 748.4, e['z'] + 377.4) < .5)]
-for t in SHAPES: seen('t', t['x'], t['z'], 0, [(t['pano'], t['az'])], w=t['w'], h=t['h'], r=t['r'], sh=t['n'])
+for t in SHAPES: seen('t', t['x'], t['z'], 0, t['obs'], w=t['w'], h=t['h'], r=t['r'], sh=t['n'])
 # the willow before the boathouse, the landmark of the place: one dark trunk leaning south under a wide hanging crown (crossed from 743.5,-358, 742,-348 and 745,-367); it replaces two sightings of it
 out = [e for e in out if not (e['k'] == 'v' and 725 < e['x'] < 736 and -367 < e['z'] < -356)]
 seen('vh', 732.6, -360.8, 0, [('18351605', 288.75), ('29240487', 318.75), ('31412811', 253.75)], w=.75, h=10.5, r=5.6, ls=15)
@@ -198,10 +198,33 @@ NOT_THERE = [('um', 704.9, -211.3), ('t', 732.0, -208.9), ('fp', 733.5, -191.8),
              ('t', 705.4, 6.0), ('t', 711.0, -23.8), ('t', 710.5, 26.2), ('t', 701.3, 57.0), ('t', 701.3, 73.2), ('p', 697.7, 2.3), ('u', 698.9, 7.0), ('u', 699.0, 57.2), ('t', 674.3, 76.1), ('n', 708.6, 24.3),
              ('v', 676.6, 83.5), ('Smotor', 707.0, -15.0), ('n', 707.9, -17.2), ('i', 707.9, -20.2), ('i', 708.9, 37.8), ('bs', 684.5, 31.1),   # no weeping tree there on 30534069: a bare bush and the long house's gate
              # replaced by what stands there (src/part.js lane()): the green park benches are beer sets; the pole, bin and hydrant at the slipway measured again
-             ('b', 700.8, -93.0), ('b', 700.2, -96.1), ('b', 701.0, -87.8), ('u', 717.3, -112.8), ('u', 707.5, -60.2), ('n', 707.0, -61.6), ('x', 712.3, -59.4), ('u', 691.9, -68.1), ('n', 691.0, -51.7), ('bs', 703.5, -89.5), ('bs', 703.3, -85.5), ('u', 703.6, -38.6)]
+             ('b', 700.8, -93.0), ('b', 700.2, -96.1), ('b', 701.0, -87.8), ('u', 717.3, -112.8), ('u', 707.5, -60.2), ('n', 707.0, -61.6), ('x', 712.3, -59.4), ('u', 691.9, -68.1), ('n', 691.0, -51.7), ('bs', 703.5, -89.5), ('bs', 703.3, -85.5), ('u', 703.6, -38.6),
+             ('bt', 700.6, -29.7),   # a boat on its trailer stood here on 8 December only (17 November: none, nor on any other date)
+             # the west side's one-picture trunks: each is now a tree of the belt, placed by crossed bearings
+             ('t', 678.4, 65.3), ('t', 677.4, 67.6), ('t', 676.5, 70.3), ('t', 683.4, 42.0), ('t', 688.4, 8.9), ('t', 684.0, 25.8)]   # a boat on its trailer stood here on 8 December only (17 November: none, nor on any other date)
 out = [e for e in out if not any(near_(e, *g) for g in NOT_THERE) and not (e['k'] == 'l' and -232 < e['z'] < -200 and e['x'] > 725)]
 # the yard's board on the bank at the mouth of Aelia Sabina koz with its bin and the small white plate (14720086, 8 December: three rays agree at 701.6,-16; the earlier one-photo reading was 6 m too far out)
 for k, x, z, face, a in (('Smotor', 701.6, -15.6, 274, 92), ('n', 701.5, -16.9, 263, 101), ('i', 702.6, -18.6, 250, 112)): seen(k, x, z, face, [('14720086', a)])
+# the west side's belt (tools/part-belt.py crosses the trunk readings; heights read off the panoramas): kind, place, trunk width, height, crown radius, the bearings
+BELT = [('t', 687.2, 6.2, 1.3, 27, 6.5, [('14428849', 346.0), ('14720086', 201.4), ('15724387', 351.6)]),
+        ('v', 677.0, 9.0, .5, 8.5, 4.5, [('46103817', 289.0), ('14428849', 315.0)]),
+        ('t', 686.0, 20.6, .55, 24, 6.0, [('46103817', 228.0), ('14428849', 292.0), ('26227836', 251.4)]),
+        ('t', 682.3, 42.6, 1.07, 27, 7.0, [('24111201', 307.6), ('27682343', 235.3), ('23347905', 340.8)]),
+        ('t', 663.5, 33.0, .7, 12, 2.5, [('14428849', 250.7), ('19764586', 328.6), ('30534069', 334.0), ('11829753', 280.4)]),
+        ('t', 683.5, 18.8, .15, 7, 1.8, [('14428849', 299.9), ('40732178', 304.1), ('26227836', 262.3)]),
+        ('t', 682.5, 27.1, .41, 9, 3.0, [('40732178', 252.6), ('14428849', 247.8), ('45040652', 265.1)]),
+        ('t', 680.1, 32.4, .33, 11, 3.2, [('15724387', 257.6), ('27682343', 290.3), ('14428849', 231.3)]),
+        ('t', 664.2, 21.6, .48, 18, 4.5, [('46103817', 255.7), ('30236652', 244.3), ('22223801', 239.7)]),
+        ('t', 670.4, 40.1, .6, 18, 4.5, [('11829753', 268.2), ('23347905', 318.4), ('26227836', 225.9)]),
+        ('tl', 670.8, 10.9, .7, 17, 2.0, [('11829753', 320.0), ('19764586', 345.0), ('30534069', 347.7)]),
+        ('tl', 669.5, 14.8, .7, 18, 2.0, [('11829753', 314.3), ('19764586', 343.0), ('30534069', 345.7)]),
+        ('tl', 677.9, 64.7, .58, 23, 2.3, [('19764586', 305.4), ('30534069', 331.6), ('14787347', 334.6)]),
+        ('tl', 678.3, 67.4, .58, 24, 2.3, [('19764586', 294.3), ('23347905', 232.3), ('30534069', 326.8)]),
+        ('tl', 677.8, 69.6, .69, 24, 2.3, [('19764586', 280.1), ('30534069', 319.1), ('23347905', 226.5)]),
+        ('tl', 678.9, 71.4, .55, 22, 2.3, [('19764586', 267.9), ('14787347', 324.3), ('23347905', 218.3)]),
+        ('tl', 679.4, 73.0, .52, 22, 2.3, [('19764586', 256.1), ('30534069', 311.3), ('23347905', 212.6)]),
+        ('tl', 680.2, 75.3, .54, 22, 2.3, [('19764586', 238.3), ('30534069', 300.2), ('11829753', 201.4)])]
+for k, x, z, w, h, r, obs in BELT: seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None)
 for e in out:   # seen bare on the December panoramas (the colours are November's): drawn as a bare thicket (710,-125.8 az 270; 704.5,-82 az 90; 699.9,-54.8 az 90)
     if e['k'] == 'bs' and any(math.hypot(e['x'] - x, e['z'] - z) < .6 for x, z in [(703.8, -123.8), (706.3, -117.7), (711.6, -85.6), (717.4, -65.9)]): e['k'] = 'bw'
 lines = [l for l in lines if not (l['k'] == 'R' and all(-232 < q[1] < -205 and q[0] > 725 for q in l['p']))]

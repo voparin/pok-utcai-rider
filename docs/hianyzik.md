@@ -362,6 +362,15 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] A kerítés (B, 674…685, z 28…92) betonoszlopai és a rajta átnövő szeder; a kapu graffitije
 - [ ] A partra vezető ösvény (696…705, -2…1) csak kavicsfolt; a lejtőn a fák gyökerei
 - [ ] Gallyak, gyökércsomó a 33-as kukánál (697,33); a folyami táblák víz felőli (olvasható) oldala
-- [ ] A motorcsónak utánfutón (700,-30) csak a 12-08-i képen áll; a formája egyszerű
 
 - [ ] Kadosa utca kelet, Nánási út keleti oldala (részletek: docs/utcak/kadosa-kelet.md): fekete kerékpártároló (482,-243); zöld kukák (478,-272); a sarki tértől keletre autók és táblák (x > 485, z -235…-260, a játékban gyep); vékony oszlop és megállító tábla (483,-327); ponyvakerítés (549,-224); autók x 619…642 (a terep 9 %-ot lejt); a büfé melletti virágágy gömbökből áll (480,-236); a mozgássérült-parkoló sraffozása (590,-211); a narancs kerítés az utca végén (697,-199) a fotón keletebbre kezdődik; két WC egymás mellett áll, nálunk egymás mögött (part.js); őszi bozót túl egyszínű sárga
+
+### Római part, nyugati oldal, z -45 … 90 (2026-12-29)
+- [ ] Az Aelia Sabina köz déli oldalán magas, sötét, borostyános fák és nyárfák (682…684, -14 … -10; a nagy borostyános törzs 684,-13 három irányból metszve) — a köz 12 m-es sávja
+- [ ] A villás, sötét lombos fa a bódé mögötti kerítés mögött (kb. 680…686, -8…0): csak egy irány biztos
+- [ ] Vörösbarna bokor és magas nyárfák a fal mögötti udvarban (690…660, -40 … -30, a (697,-30)-ról nyugatra)
+- [ ] A távoli nyársnyársor (kb. 655…670, -30 … 30) többi törzse: csak kettő keresztezhető
+- [ ] A rét barna fűzfáinak többi koronája (672…680, 5…20); vékony törzsek a bozótban (670…685, 0…45), amelyek nem azonosíthatók két képen
+- [ ] Sárga lombú bokorfa a rozsdás kapunál (690,52-től nyugatra, 2026-11-04)
+- [ ] A kapufutball-keret helye bizonytalan: a z 37…39-ről készült képek 4…6 m-rel északabbra látják (687,28 körül), a z 23-as a beépített helyen
+
