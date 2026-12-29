@@ -22,7 +22,9 @@ const PLANTS = [
   // east: the wild growth inside the old fence (tree of heaven, ivy), then the trees behind the fences one by one
   ...[[523.3, -563.6], [523.8, -563.2], [523.9, -564], [522.9, -564.1]].map(([x, z]) => tree('broad', x, z, 1, 6.5, 4.6, 'g')),
   ...[[488.3, -474.8], [488.5, -476.8], [488.9, -478.8], [489.4, -485.5]].map(([x, z]) => tree('broad', x, z, 1.3, 4.6, 1.9, 'g')),
-  ...mass(498.5, -433, 505.5, -466, 1.9, 61, 1.3), ...mass(501.5, -434, 508, -465, 2.3, 71, 1.8), ...mass(507.2, -466, 509.6, -484, 2, 81, 1.3), ...mass(510.5, -478, 512.5, -486, 2.2, 85),
+  ...mass(498.8, -433, 505.8, -466, 1.4, 61, 1.3), ...mass(502.5, -434, 509, -465, 2.1, 71, 1.8),
+  // the scrub island on the west corner and the thicket behind the iron bars by the pin
+  ...mass(478.6, -428.5, 481.6, -446, 1.9, 91, 1.4), ...mass(476.5, -430, 478.5, -444, 2.2, 101, 1.9), ...mass(497.2, -413.6, 500, -416.5, 1, 111, 1), ...mass(507.2, -466, 509.6, -484, 2, 81, 1.3), ...mass(510.5, -478, 512.5, -486, 2.2, 85),
   tree('broad', 505, -437, 4, 12, 2.5, 'g'), tree('broad', 508.5, -450, 4.5, 14, 3, 'd'), tree('broad', 511, -460, 4, 13, 3, 'g'), tree('broad', 508, -469, 3.8, 11, 2, 'd'), tree('broad', 509.5, -477, 3.5, 12, 2, 'g'), tree('broad', 513, -471, 4, 13, 2.5, 'u'),
   tree('spruce', 512.5, -492, 2.6, 11, 1, 'd'), tree('thuja', 515, -487, 1, 8, .3, 'd'), tree('broad', 514.5, -497.5, 3.6, 11, 2.5, 'y'), tree('broad', 511.8, -483.5, 3, 9, 2, 'b'),
   ...[[514.6, -505], [515.4, -508.2], [515, -511.5], [516.2, -514.6], [516.8, -518]].map(([x, z], i) => tree('thuja', x, z, 1.3, 7.5 + hash(i) * 2, .3, 'd')), tree('broad', 517, -503, 3.5, 12, 3, 'g'), tree('broad', 519, -516, 3.8, 13, 3, 'd'),
@@ -67,7 +69,7 @@ export default () => ({
 
     // ================= the old hotel fence from the corner north: brick base, two brick pillars, arched panels of rusted wire
     const wire = (col, sp) => { const [c, g] = canvas(256, 128); g.strokeStyle = col; g.lineWidth = 3; for (let x = 2; x <= 256; x += sp) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } for (let y = 4; y <= 128; y += sp) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); } const t = tex(c); t.anisotropy = 4; return t; };
-    const rusty = wire('#8f8470', 13), BR = '#c6c2b6';
+    const rusty = wire('#9a6844', 13), BR = '#c6c2b6';
     line(east, -430, -470, 2.8, (a, b, i) => { rod(a, b, -.15, .4, .22, BR); for (const y of [.13, .26]) rod(a, b, y, y + .012, .228, '#94908a'); rod(a, b, .4, .46, .3, '#8e8a80');
       const m = lerp(a, b, .5); sheet(...m, .95, len(a, b) - .1, 1, rot(a, b), rusty, .4);
       let q = null; for (let k = 0; k <= 8; k++) { const t = k / 8, p = lerp(a, b, t), y = 1.42 + .2 * Math.sin(Math.PI * t), g = height(...p); if (q) face([q, [p[0], g + y, p[1]], [p[0], g + y + .05, p[1]], [q[0], q[1] + .05, q[2]]], '#d2cdbb'); q = [p[0], g + y, p[1]]; }
@@ -87,10 +89,7 @@ export default () => ({
     for (const z of [-511.7, -513.5]) { post(east(z), z, 0, 2.2, .36, '#8d8a84'); addObstacle(east(z), z, .25, 'wall'); }
     rod([east(-511.7), -511.7], [east(-513.5), -513.5], 2.05, 2.22, .4, '#77746e'); rod([east(-511.9), -511.9], [east(-513.3), -513.3], .1, 2, .08, '#3a281e'); solid([east(-511.7), -511.7], [east(-513.5), -513.5]);
     // the dark green screen before the spruces, on a concrete sill
-    line(east, -520, -545, 2.5, (a, b) => { rod(a, b, -.1, .22, .2, '#9b978d'); rod(a, b, .22, 2.35, .04, '#24492f'); post(...a, .2, 2.5, .08, '#2c3a30'); rod(a, b, 2.3, 2.34, .07, '#2c3a30'); solid(a, b); });
-    // north of the drive: the plain wall at the back of the mulch, seen between the conifers
-    line(z => 525.5 + (-563 - z) * .12, -563, -575, 3, (a, b) => { rod(a, b, .1, 1.5, .04, '#2c3330'); for (let t = 0; t <= 1; t += .5) post(...lerp(a, b, t), 0, 1.6, .07, '#24282a'); solid(a, b, .2); });
-
+    line(east, -520, -548, 2.5, (a, b) => { rod(a, b, -.1, .22, .2, '#9b978d'); rod(a, b, .22, 2.35, .04, '#24492f'); post(...a, .2, 2.5, .08, '#2c3a30'); rod(a, b, 2.3, 2.34, .07, '#2c3a30'); solid(a, b); });
     // ================= the Római Terrasse: its sign, the capital on a stump of a column, the barrier post, the mulch bed edged with river stones
     { const x = 520.4, z = -553.3; for (const d of [-.6, .6]) { post(x, z + d, 0, .85, .07, '#8d9092'); addObstacle(x, z + d, .12, 'post'); } block(x, z, .82, .09, .98, 1.75, '#b5914e'); board(x - .06, z, 1.31, 1.65, .9, 270, (g, W, H) => { g.fillStyle = '#4a3324'; g.fillRect(0, 0, W, H); g.fillStyle = '#d9bd7c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${H * .17}px serif`; g.fillText('— NÁNÁSI ÚT 75-77 —', W / 2, H * .2, W * .92); g.font = `700 ${H * .2}px serif`; g.fillText('RÓMAI TERRASSE', W / 2, H * .45, W * .92); g.beginPath(); g.moveTo(W * .42, H * .76); g.lineTo(W * .48, H * .62); g.lineTo(W * .53, H * .72); g.lineTo(W * .56, H * .68); g.lineTo(W * .62, H * .76); g.fill(); g.font = `700 ${H * .09}px serif`; g.fillText('RÓMAI TERRASSE', W / 2, H * .86); }, 180);
       const cx = 525, cz = -550.3; put(tint(new T.CylinderGeometry(.22, .25, 1.1, 10).translate(0, .55, 0).toNonIndexed(), '#b9ae98'), cx, cz, 0, height(cx, cz)); block(cx, cz, 1.1, .7, .2, .55, '#c6bca6'); for (const d of [-.32, .32]) put(tint(new T.TorusGeometry(.12, .05, 6, 12).rotateY(Math.PI / 2).toNonIndexed(), '#c6bca6'), cx, cz + d, 0, height(cx, cz) + 1.2); addObstacle(cx, cz, .3, 'post');
