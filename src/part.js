@@ -484,15 +484,13 @@ function lane(scene) {
     for (const [x, z, a, b] of [[685.9, -5.1, .5, .35], [685.6, -5.7, .35, .3], [686.3, -5.5, .3, .25], [685.8, -4.6, .25, .2]]) box(a, .12, b, x, .07, z, '#d9d9d4', x * z);
     box(.3, 1.9, 2.3, 680.2, .9, -9.4, '#a19d92'); box(.34, .25, .7, 680.2, 1.1, -9.1, '#6a4a38'); solid([680.2, -10.5], [680.2, -8.3], .25);
     stick([684.4, 0, -6.9], [684.2, 8.6, -8.4], .15, .1, '#b4b1a8', 8); addObstacle(684.4, -6.9, .2, 'wall');
-    // the south corner of Aelia Sabina koz: two wooden poles with the no-entry disc and the street's name plate; at its north corner the concrete pole and the blue standpipe by the yard wall
-    for (const [x, z] of [[686.1, -14.3], [685.6, -13.6]]) { stick([x, 0, z], [x, 8.3, z], .14, .1, '#43342a'); addObstacle(x, z, .17, 'wall'); }
-    cyl(.035, .035, 2.6, 686.45, 0, -14.0, '#8b8f92', 6); { const disc = (r, c, dx) => G.push(paint(new T.CylinderGeometry(r, r, .02, 20).rotateZ(Math.PI / 2), c).translate(686.45 + dx, at(686.45, -14, 2.6), -14)); disc(.32, '#c22a22', .03); disc(.23, '#e8e6e0', .045); } sign(.95, .2, ['Aelia Sabina köz'], '#1f6b45', '#f2f2ec', 686.5, at(686.45, -14, 2.08), -14, Math.PI / 2); addObstacle(686.45, -14, .08, 'wall');
-    stick([687.6, 0, -21.1], [687.6, 6.6, -21.1], .14, .1, '#a5a299', 8); box(.3, .4, .22, 687.6, 4.6, -20.9, '#83878a'); addObstacle(687.6, -21.1, .16, 'wall');
-    cyl(.09, .11, .85, 684.3, 0, -20.4, '#4a6f98', 10); cyl(.12, .12, .1, 684.3, .85, -20.4, '#3b5a7e', 10); addObstacle(684.3, -20.4, .13, 'wall');
+    // the poles, the sign post, the blue tap and the north pole at the mouth of Aelia Sabina koz are the street's own (src/streets/aelia-sabina-koz.js); they stood here twice
+    // the two ivy-clad columns south of the mouth: the tall poplar (681.8,-12.3: 14720086, 22223801, 30236652) and the trunk beside it (684.2,-12.9: 14720086, 22223801, 14727361)
+    for (const [x, z, h, r] of [[681.8, -12.3, 10, 1.2], [684.2, -12.9, 7, .8]]) { stick([x, 0, z], [x, h - 1, z], .28, .16, '#4a3a2c', 8); for (let y = 1; y < h; y += .9) foliage(G, x, at(x, z, y), z, r * (1 - .45 * y / h), .8, ['#1e2c1c', '#26381f', '#1a2416'], .11); addObstacle(x, z, .35, 'wall'); }
     box(.75, .02, .55, 693.9, .065, -1.17, '#3d3c39');
     // the utility pole with its lamp by the long house's gate, and the cable along the west side
     stick([677.3, 0, 87.2], [677.3, 7.6, 87.2], .14, .1, '#54432f'); box(.5, .12, .22, 677.6, 7.45, 87.2, '#55595c'); addObstacle(677.3, 87.2, .17, 'wall');   // (30534069, 14787347 and 11465679 cross here; it stood 11 m too far north)
-    for (const [a, b] of [[[687.6, 6.5, -21.1], [685.9, 7.9, -14.0]], [[685.9, 7.9, -14.0], [684.25, 8.3, -8.3]], [[684.25, 8.3, -8.3], [685.9, 5.1, 34.5]], [[685.9, 5.1, 34.5], [677.3, 7.4, 87.2]]]) { const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 6), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - .4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; for (let i = 0; i < n; i++) stick(P(i / n), P((i + 1) / n), .012, .012, '#1c1c1c', 4); }
+    for (const [a, b] of [[[687, 7.2, -14.3], [684.25, 8.3, -8.3]], [[684.25, 8.3, -8.3], [685.9, 5.1, 34.5]], [[685.9, 5.1, 34.5], [677.3, 7.4, 87.2]]]) { const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 6), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - .4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; for (let i = 0; i < n; i++) stick(P(i / n), P((i + 1) / n), .012, .012, '#1c1c1c', 4); }
     // the ivy-clad column in the meadow, the one evergreen mass of the belt (bearings from z 23, 39, 71 and 78 meet at 663.5,33)
     for (let k = 0; k < 9; k++) { const y = 1.2 + k; foliage(G, 663.5, at(663.5, 33, y), 33, 1.15 - .07 * k, .9, ['#1e2c1c', '#26381f', '#1a2416'], .11); }
     // the green goal frame in the meadow beyond the fence

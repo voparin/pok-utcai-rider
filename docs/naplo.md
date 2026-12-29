@@ -614,3 +614,6 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - **Tesztek** a végső forráson: part, physical (0 hiba), bank, startup, doors, steer, outside, tracks, orbit rendben. Őszi és téli lapok z -30 … 78 között 12 m-enként, mindkét irány (`tools/part-sheet.mjs`), mind megnézve.
 - **Gyenge**: a köz déli oldalának magas, sötét fái (z -14 … -10, az Aelia Sabina köz 12 m-es sávja) és a fal mögötti udvar fái hiányoznak, ezért z -30 … -6 között nyugat felé még messze látni; a fasáv a fotónál ritkább, a távoli nyársor nagy része hiányzik; a koronák a decemberi képeknél tömöttebbek; a fák magassága ±3 m.
 
+
+### 61. folytatás 3: maradékok a köznél, a kapufutball-keret, a part és a távoli fasor (2026-12-29)
+- **A köz torkolata**: két borostyános oszlop (681,8,-12,3 nyárfa és 684,2,-12,9 törzs, három-három irányból). A torkolat oszlopai, táblája és kék kútja kétszer álltak (az utca fájlja és a part is megépítette); a parti példány törölve, `tests/part.mjs` számolja (5 oszlop). A nyugati zártság ellenőrzése z -30-tól (a köz -24 … -14 között nyitott, a fotókon is).

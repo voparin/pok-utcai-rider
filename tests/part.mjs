@@ -75,9 +75,15 @@ say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got
   const mute = S.filter(q => !(q.e === 'crossed' && q.obs.length > 1 || (q.e === 'one photo' || q.e === 'stretch') && q.stretch)).length + T.filter(q => !q.obs).length;
   say(!mute, `walk z -30..90: ${T.length} shaped trunks (${T.filter(q => q.obs?.length > 1).length} crossed) and ${S.length} thicket clumps (${S.filter(q => q.e === 'crossed').length} crossed, ${S.filter(q => q.e === 'stretch').length} of a stretch), ${mute} that do not say how they were placed`);
   const P = J('src/part.json').prom, all = [...J('src/part-things.json').things.filter(t => ['t', 'tl', 'v'].includes(t.k)), ...S], open = [];
+  // south of Aelia Sabina koz's mouth (z -24..-14 is the street, open on the photographs) the ivy columns close it; north of the mouth the yard's wall does
   for (let z = -10; z <= 84; z += 4) { let i = 1; while (i < P.length - 1 && !(P[i - 1][1] <= z && P[i][1] >= z)) i++; const x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (z - P[i - 1][1]) / (P[i][1] - P[i - 1][1] || 1);
     if (!all.some(t => x - t.x > 2 && x - t.x < 30 && Math.abs(t.z - z) <= x - t.x)) open.push(z); }
-  say(!open.length, `the west side of the walk z -10..84: ${open.length} places open to the west ${open.join(' ')}`); }
+  for (const [z, x] of [[-30, 697], [-26, 697]]) if (!J('src/part-things.json').lines.some(l => l.k === 'Y' && l.p.some(q => x - q[0] > 2 && x - q[0] < 15))) open.push(z);
+  for (const z of [-12, -8]) if (!all.some(t => 697 - t.x > 2 && 697 - t.x < 30 && Math.abs(t.z - z) <= 6)) open.push(z);
+  say(!open.length, `the west side of the walk z -30..-24 and -12..84: ${open.length} places open to the west ${open.join(' ')}`); }
+// the mouth of Aelia Sabina koz was once built twice (the street's file and the bank's): two wooden poles and the sign post south, the tap and one pole north, nothing more
+const mouth = await p.evaluate(async () => { const { obstacles } = await import('/src/geo.js'); return obstacles(686, -18).filter(o => o.x > 683 && o.x < 689.5 && o.z > -23 && o.z < -13.4 && o.r < .19 && (o.kind === 'post' || o.r > .075 && o.r < .175)).map(o => `${o.x.toFixed(1)},${o.z.toFixed(1)}`); });
+say(new Set(mouth).size === 5, `posts at the mouth of Aelia Sabina koz: ${new Set(mouth).size} (5 stand there) ${[...new Set(mouth)].join(' ')}`);
 // every thing on the bank has its evidence record (tools/part-evidence.py) and none stands in the water. Houses, piers, fences and lines have no records yet.
 // a tree of the walk stands where bearings from two places cross: none on a single sighting, none left over from the old marks
 { const fs = await import('node:fs'), J = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url))), S = J('tools/part-trunks.json').concat([{ x: 768.2, z: -594.4 }], J('tools/part-stems.json') /* stems read on one panorama with the distance from the foot's depression */, J('src/part-shapes.json') /* bent and forked trunks */, [[725.8, -319.7], [719.2, -330.4]].map(([x, z]) => ({ x, z })));
