@@ -20,7 +20,7 @@ A minta a Lőpormalom utca (`docs/naplo.md` 24-25.). Cél: az utca úgy nézzen 
 - `$PY tools/streetstrip.py ki.jpg "utcanév" s0 s1`: kiegyenesített talajkép (csak az azonos nevű első vonalra).
 - `PORT=<port> node tests/views.mjs ki.jpg x,z,irány …`: a játék ugyanonnan (irány: 0 észak, 90 kelet). Legfeljebb 9.
 - `bash tools/street-check.sh <port>`: fizikai szabályok, bejáratok, bejárhatóság.
-- `PY=/private/tmp/claude-501/s/813513973846/scratchpad/venv/bin/python`. A képeket a `tests/out/` alá mentsd, és a Read eszközzel nézd meg.
+- `PY=$HOME/.cache/pok-utcai-venv/bin/python` (numpy, scipy, opencv-python-headless, pillow; ha hiányzik: `python3 -m venv`, majd `pip install`). A képeket a `tests/out/` alá mentsd, és a Read eszközzel nézd meg.
 
 Koordináták: méter, x kelet, z dél. Vetítés: `d = 1,8·f/(y−horizont)`; a hálós képről s és v közvetlenül leolvasható.
 
