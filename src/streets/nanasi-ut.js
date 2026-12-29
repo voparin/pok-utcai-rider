@@ -90,8 +90,8 @@ export default ({ on }) => {
       for (let s = 138; s < 163; s += 2.5) rod(at(517, s, -5.9), at(517, s + 2.4, -5.9), .28, -.03, .22, '#d2cfc4');
 
       // ---- speed camera and the cabinet beside it, east side
-      { const [x, z] = at(198, 238.7, 4.4), y = height(x, z); put(tint(new T.CylinderGeometry(.06, .06, 2.2, 8).translate(0, 1.1, 0).toNonIndexed(), '#b9bbb8'), x, z, 0, y); put(tint(box(.42, .55, .4, 0, 2.45, 0), '#c6c8c4'), x, z, 0, y); put(tint(box(.22, .2, .02, 0, 2.45, .21), '#2a2d2f'), x, z, 0, y); addObstacle(x, z, .15, 'post'); }
-      { const [x, z] = at(198, 240.3, 5.5); put(tint(box(.45, 1.25, .35, 0, .62, 0), '#cfc9ba'), x, z, 0, height(x, z)); addObstacle(x, z, .25, 'post'); }
+      { const [x, z] = at(198, 238.7, 6.6), y = height(x, z); put(tint(new T.CylinderGeometry(.07, .07, 1.3, 8).translate(0, .65, 0).toNonIndexed(), '#b9bbb8'), x, z, 0, y); put(tint(box(.55, .95, .75, 0, 1.75, 0), '#c6c8c4'), x, z, 0, y); for (const h of [1.7, 1.86, 2.02]) put(tint(box(.02, .05, .5, -.29, h, 0), '#77797a'), x, z, 0, y); put(tint(box(.34, .06, .9, -.3, 2.2, 0), '#b9bbb8'), x, z, 0, y); addObstacle(x, z, .25, 'post'); }
+      { const [x, z] = at(198, 240.3, 8); put(tint(box(.45, 1.25, .35, 0, .62, 0), '#cfc9ba'), x, z, 0, height(x, z)); addObstacle(x, z, .25, 'post'); }
     },
   };
 };

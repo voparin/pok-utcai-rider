@@ -14,7 +14,7 @@ const strip = (f, g, a, b, df = 0, dg = 0) => [...line(f, a, b, df), ...line(g, 
 const south = x => zm(x) + W(x) / 2, north = x => zm(x) - W(x) / 2;
 
 // ---- plants. The autumn letters are the colours of the bank's palette in src/nature.js: d dark green, g green, l yellow-green, y yellow, o ochre, b brown, u yellow-brown.
-const TONE = ['d', 'g', 'd', 'g', 'l', 'd', 'u', 'd', 'g', 'y', 'd', 'b'];
+const TONE = ['d', 'g', 'd', 'g', 'l', 'd', 'u', 'd', 'g', 'd', 'd', 'b'];
 const tone = k => TONE[hash(k) * TONE.length | 0];
 const tree = (kind, x, z, R, H, B, col, dye) => [kind, +x.toFixed(2), +z.toFixed(2), 1, [R, H, B], dye, col];
 const bush = (x, z, s, col) => ['bush', +x.toFixed(2), +z.toFixed(2), +s.toFixed(2), undefined, undefined, col];
@@ -114,7 +114,7 @@ export default () => ({
       sheet(479.4, 481.1, zn, north, ground(.75, .5, .42, 2), .013, .7); for (const [a, b] of GATES.slice(1)) sheet(a, b, zn, north, new T.MeshStandardMaterial({ map: photo.concrete || photo.pebble, color: new T.Color(.82, .8, .75), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }), .014); }
     // the bamboo stand behind the fence (x 492-508): thin canes with narrow leaves, 5-6.5 m
     { const G = ['#46602a', '#597134', '#3d5426', '#6b7a36'];
-      for (let i = 0; i < 260; i++) { const x = 492 + hash(i + 1) * 15.8, z = zn(x) - .7 - hash(i + 301) * 2.6, g = height(x, z), H = 4.3 + hash(i + 601) * 2.2, lx = (hash(i + 5) - .5) * .7, lz = (hash(i + 6) - .5) * .7;
+      for (let i = 0; i < 520; i++) { const x = 492 + hash(i + 1) * 15.8, z = zn(x) - .7 - hash(i + 301) * 2.6, g = height(x, z), H = 4.3 + hash(i + 601) * 2.2, lx = (hash(i + 5) - .5) * .7, lz = (hash(i + 6) - .5) * .7;
         face([[x - .018, g, z], [x + .018, g, z], [x + lx + .008, g + H, z + lz], [x + lx - .008, g + H, z + lz]], ['#8a8c4e', '#6e7440', '#9a945a'][i % 3]);
         for (let k = 0; k < 34; k++) { const h = k2 => hash(i * 41 + k * 7 + k2), t = .22 + h(1) * .8, cx = x + lx * t + (h(2) - .5) * .9, cz = z + lz * t + (h(3) - .5) * .9, cy = g + H * t + (h(4) - .5) * .4, a = h(5) * 6.3, l = .17 + h(6) * .13, dx = Math.cos(a) * l, dz = Math.sin(a) * l;
           face([[cx - dx, cy + .06, cz - dz], [cx - dz * .16, cy, cz + dx * .16], [cx + dx, cy - .1, cz + dz], [cx + dz * .16, cy, cz - dx * .16]], G[(i + k) % 4]); } }
