@@ -288,7 +288,7 @@ export default () => ({
 
     // ================= south of the path: the yellow wall, the tall board fence, the picket fence in the ivy; the rough trunks of the two poplars
     stucco([602.5, 214.2], [620, 214.6], 2.4, '#d0ae52', '#5a3c2c', '#b89a50');
-    { for (let x = 620.2; x < 641; x += .15) { const z = 214.6 + (x - 620) * .1; post(x, z, 0, 1.85 + hash(x) * .03, .14, ['#6a3822', '#5f321e', '#72402a'][Math.round(x * 7) % 3]); } solid([620.2, 214.6], [641, 216.7]); picket([641, 216.9], [660, 217.3], 1.5, '#4a3222'); }
+    { for (let x = 620.2; x < 641; x += .15) { const z = 214.6 + (x - 620) * .1; post(x, z, 0, 1.85 + hash(x) * .03, .14, ['#6a3822', '#5f321e', '#72402a'][Math.round(x * 7) % 3]); } solid([620.2, 214.6], [641, 216.7]); picket([641, 216.9], [657, 217.2], 1.5, '#4a3222'); }
     for (const [x, z] of [[623.6, 215.2], [646.3, 218.4]]) { cyl(x, z, 0, 3.2, .55, .46, '#6e645a'); for (let i = 0; i < 40; i++) { const a = hash(i + x) * 6.283; block(x + Math.cos(a) * .5, z + Math.sin(a) * .5, hash(i + z) * 2.4, .09, .5 + hash(i) * .5, .09, ['#544a40', '#82786c'][i % 2], -a); } addObstacle(x, z, .55, 'tree'); }
   },
 });

@@ -21,7 +21,7 @@ const PLANTS = [
   // the corner: the firethorn hedge and the growth over it, the stretch along the lane's south mouth
   bush(468.8, 310.4, 1.5, 'o'), bush(470.4, 310, 1.3, 'o'), ...mass(469.5, 322.8, 473, 323.4, 2.4, 130), tree('broad', 468.6, 325.5, 3.6, 10, 2, 'd'),
   // south: the round shrub-tree and the ivy-clad trunk by the holiday house's gate, the birches, the ivy wall by the sign, the cedar
-  tree('broad', 532, 315.5, 2.6, 4.6, 1.2, 'b'), tree('spruce', 539, 337, 3, 13, 1),
+  tree('broad', 531, 318.8, 2.6, 4.6, 1.2, 'b'), tree('spruce', 539, 337, 3, 13, 1),
   ...mass(540.5, 312.6, 547.5, 310.8, 2.4, 150, 1.2), ...mass(542, 315, 548, 313.5, 3, 170, 1.8),
   tree('birch', 547.6, 314.5, 2.2, 11, 3, 'y'), tree('birch', 552.6, 316.5, 2, 10, 3, 'y'), tree('broad', 543, 317, 3.4, 9, 1.5, 'y'),
   // the cypress wall south of the dirt road on its low base
@@ -174,7 +174,8 @@ export default () => ({
     wire([470.5, zm(470.5) + 5], [515.8, 320.6], 1.5, '#4f6a50');
     { const P = [557, 566, 578, 590, 603].map(x => [x, zd(x) + 2.6]); for (let i = 1; i < P.length; i++) { rod(P[i - 1], P[i], -.2, .55, .22, '#8d8b84'); wire(P[i - 1], P[i], 1.6, '#3f5a48'); } }
     { const P = [[605, zd(605) + 3], [618, zd(618) + 2.6], [630, 311.8], [641, 313.6]];
-      for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; rod(a, b, -.3, 1.05, .25, '#8f8d86'); solid(a, b, .25, 'wall', .4); for (let s = 0; s <= len(a, b); s += 2.4) post(...lerp(a, b, s / len(a, b)), 1, 2.75, .09, '#1f6a55'); for (const y of [1.5, 2.1, 2.7]) rod(a, b, y, y + .015, .015, '#5f8a78'); for (let s = .1; s < len(a, b); s += .25) post(...lerp(a, b, s / len(a, b)), 1.05, 2.7, .007, '#6f8c80'); }
+      for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; if (i < 3) { const cut = i === 1 ? [608, 610.3] : [619.6, 622]; for (const [u, v] of [[a[0], cut[0]], [cut[1], b[0]]]) { const q = x => [x, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])]; if (v - u > .2) { rod(q(u), q(v), -.3, 1.05, .25, '#8f8d86'); solid(q(u), q(v), .25, 'wall', .4); for (let x = u; x <= v; x += 2.4) post(...q(x), 1, 2.75, .09, '#1f6a55'); for (const y of [1.5, 2.1, 2.7]) rod(q(u), q(v), y, y + .015, .015, '#5f8a78'); for (let x = u + .1; x < v; x += .25) post(...q(x), 1.05, 2.7, .007, '#6f8c80'); } } continue; } // open where the two mapped footways run through
+        rod(a, b, -.3, 1.05, .25, '#8f8d86'); solid(a, b, .25, 'wall', .4); for (let s = 0; s <= len(a, b); s += 2.4) post(...lerp(a, b, s / len(a, b)), 1, 2.75, .09, '#1f6a55'); for (const y of [1.5, 2.1, 2.7]) rod(a, b, y, y + .015, .015, '#5f8a78'); for (let s = .1; s < len(a, b); s += .25) post(...lerp(a, b, s / len(a, b)), 1.05, 2.7, .007, '#6f8c80'); }
       const tag = (x, z, a, t, c) => board(x, z, .6, 2.6, .7, a, (q, W, H) => { q.fillStyle = c; q.font = `italic 700 ${H * .8}px Arial`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, W / 2, H / 2); }, 90);
       tag(611.5, zd(611.5) + 2.78 - .15, 352, 'SOOK', '#2a4a8a'); tag(624, zd(624) + 2.6 - .2, 355, 'KRN', '#7a2a2a'); tag(636, 312.55, 345, 'W8OS', '#2a62b8'); }
 

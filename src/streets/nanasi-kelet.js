@@ -11,7 +11,7 @@ for (const [z0, z1, x0] of [[-121, -96, 471], [-33, 63, 469.2]]) {
 // ---- the same side further south, z 90 to 420 (docs/utcak/marcus-aurelius-koz.md and nanasi-koz.md): the green walls behind the fences,
 // [z0, z1, x of the front, crown height]
 const SOUTH = [];
-for (const [z0, z1, x0, top] of [[118, 197, 471, 11], [249, 303, 469.5, 9]]) {
+for (const [z0, z1, x0, top] of [[118, 197, 471, 11], [249, 303, 473.2, 9]]) {
   for (let z = z0, i = 0; z < z1; z += 1.8, i++) { const k = i * 4.3 + z0; SOUTH.push(['bush', +(x0 + 1.4 + hash(k)).toFixed(2), +(z + hash(k + 1) - .5).toFixed(2), +(2.2 + hash(k + 2) * 1.2).toFixed(2), undefined, undefined, tone(k + 3)]); }
   for (let z = z0 + 1, i = 0; z < z1; z += 4, i++) { const k = i * 6.1 + z0; SOUTH.push(['broad', +(x0 + 4 + hash(k) * 2).toFixed(2), +(z + hash(k + 1) - .5).toFixed(2), 1, [3 + hash(k + 2), top - 2 + hash(k + 3) * 4, 1], undefined, tone(k + 4)]); } }
 SOUTH.push(...[[470.5, 367.5], [472, 371.5], [470.8, 375.5]].map(([x, z], i) => ['spruce', x, z, 1, [2.4, 7.5 - i * .5, .2]]), ...[[466, 243.5, 1.2], [466.2, 246, 1.5], [469, 236.6, .7], [469.1, 238, .7]].map(([x, z, h]) => ['bush', x, z, h, undefined, undefined, 'g']));
