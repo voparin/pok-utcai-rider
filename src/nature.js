@@ -166,6 +166,9 @@ export function createNature(scene) {
   // East of the estate a tree the dice put on open ground has no source and is seen from the bank: taken out (mapped woodland stays). Nothing by rule on the stream's banks either.
   const inPart = t => t.loose || t.x > 520 && t.x < 650 && t.z > 385 && t.z < 480 && t.src === undefined || PART.clear.some(p => polySD(p, t.x, t.z) < 0) || isGrassOld(t.x, t.z, .6) && !isGrass(t.x, t.z, .6);
   const TURNS = all('turns'), NODICE = all('nodice'), diced = t => !t.own && t.src === undefined && NODICE.some(([x0, z0, x1, z1]) => t.x > x0 && t.x < x1 && t.z > z0 && t.z < z1); // nodice: [x0, z0, x1, z1] boxes of a street read on the photos: nothing the dice or the map's tree rows put there stays
+  // nor a bush of the dice between the walk and the water (tests/part.mjs): the bank's bushes are the ones read on the photographs
+  const atZ = (P, z) => { let i = 1; const Q = P.filter((q, j) => !j || q[1] > P[j - 1][1]); while (i < Q.length - 1 && z > Q[i][1]) i++; return Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * Math.max(0, Math.min(1, (z - Q[i - 1][1]) / (Q[i][1] - Q[i - 1][1] || 1))); };
+  T_.bush = T_.bush.filter(t => !(t.x > 600 && t.z > -750 && t.z < 411 && t.src === undefined && !t.own && t.x > atZ(PART.prom, t.z) && t.x < atZ(PART.shore, t.z) + 2) || void unplace(t.x, t.z));
   for (const k in T_) T_[k] = T_[k].filter(t => !(inPart(t) || diced(t)) || void unplace(t.x, t.z));
   const plant = (k, x, z, s) => { const wk = (x, z) => Math.min(path(x, z), road(x, z)), need = SPEC[k].h ? SPEC[k].trunk * s + .3 : SPEC[k].rx * s + .1; for (let i = 0; i < 14 && wk(x, z) < need; i++) { const gx = wk(x + .3, z) - wk(x - .3, z), gz = wk(x, z + .3) - wk(x, z - .3), l = Math.hypot(gx, gz) || 1; x += gx / l * .25; z += gz / l * .25; } if (wk(x, z) >= need - .15 && bld(x, z) > .5) put(k, x, z, s); };
   cur = 1;

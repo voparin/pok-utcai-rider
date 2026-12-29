@@ -66,6 +66,7 @@ def detected(e, use):
 def full(pre):
     return next(i for i in V.L if i.startswith(pre))
 SH = json.load(open(ROOT + '/src/part.json'))['shore']
+PROM = json.load(open(ROOT + '/src/part.json'))['prom']
 def V_shore(z):
     i = 1
     while i < len(SH) - 1 and z > SH[i][1]: i += 1
@@ -136,6 +137,9 @@ if __name__ == '__main__':
         E = evidence()
         json.dump([{k: v for k, v in q.items() if k != 'thing'} for q in E], open(ROOT + '/tools/part-evidence.json', 'w'), separators=(',', ':'))
         E2 = [q for q in E if not (-640 <= q["z"] < -430) or q['how'] == 'crossed']  # section read again: one sighting is not enough
+        # a bush one has not seen is not drawn on the bank: between the walk and the water a sighting from over 12 m ('none') is left out (they stood as round yellow bushes no photograph has)
+        def strip(q): P = [p for i, p in enumerate(PROM) if i == 0 or p[1] > PROM[i - 1][1]]; i = next((k for k in range(1, len(P)) if q['z'] <= P[k][1]), len(P) - 1); a, b = P[i - 1], P[i]; return a[0] + (b[0] - a[0]) * max(0, min(1, (q['z'] - a[1]) / ((b[1] - a[1]) or 1))) < q['x'] < V_shore(q['z']) + 1
+        E2 = [q for q in E2 if not (q['thing']['k'] in ('bs', 'bw') and q['how'] == 'none' and strip(q))]
         keep = [{**{k: v for k, v in q['thing'].items() if k not in ('from', 'az', 'also')}, 'x': q['x'], 'z': q['z'], 'e': q['how']} for q in E2 if q['how'] != 'not found']   # 'none': one photo from over 12 m, not yet looked for in others: stays until its section is audited
         json.dump({'things': keep, 'lines': RAW['lines']}, open(ROOT + '/src/part-things.json', 'w'), separators=(',', ':'))
         import collections

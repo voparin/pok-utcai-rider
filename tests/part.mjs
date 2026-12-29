@@ -84,6 +84,15 @@ say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got
 // the mouth of Aelia Sabina koz was once built twice (the street's file and the bank's): two wooden poles and the sign post south, the tap and one pole north, nothing more
 const mouth = await p.evaluate(async () => { const { obstacles } = await import('/src/geo.js'); return obstacles(686, -18).filter(o => o.x > 683 && o.x < 689.5 && o.z > -23 && o.z < -13.4 && o.r < .19 && (o.kind === 'post' || o.r > .075 && o.r < .175)).map(o => `${o.x.toFixed(1)},${o.z.toFixed(1)}`); });
 say(new Set(mouth).size === 5, `posts at the mouth of Aelia Sabina koz: ${new Set(mouth).size} (5 stand there) ${[...new Set(mouth)].join(' ')}`);
+// no bush between the walk and the water without a source: every bush there stands on a shrub read on a photograph (src/part-shrubs.json), on a sighting with evidence, on a hedge line or
+// on a street file's own plant (once 26 unverified sightings stood there as round yellow bushes)
+const loose = await p.evaluate(async () => { const { placed } = await import('/src/geo.js'), J = async f => (await import(`/src/${f}?import`)).default, PT = await J('part-things.json'), SH = await J('part-shrubs.json'), P = (await J('part.json'));
+  const at = (T, z) => { const Q = T.filter((q, i) => !i || q[1] > T[i - 1][1]); let i = 1; while (i < Q.length - 1 && z > Q[i][1]) i++; const [a, b] = [Q[i - 1], Q[i]]; return a[0] + (b[0] - a[0]) * Math.max(0, Math.min(1, (z - a[1]) / (b[1] - a[1] || 1))); };
+  const src = [...SH.map(q => [q.x, q.z, 1.2]), ...PT.things.filter(t => ['bs', 'bw', 'c', 'tc', 'tp'].includes(t.k) && t.e !== 'none').map(t => [t.x, t.z, 3.5] /* plant() nudges a bush off the walk */)];
+  for (const l of PT.lines) if (l.k === 'H') for (let i = 1; i < l.p.length; i++) { const [a, b] = [l.p[i - 1], l.p[i]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1])); for (let s = 0; s <= n; s++) src.push([a[0] + (b[0] - a[0]) * s / n, a[1] + (b[1] - a[1]) * s / n, 2.5]); }
+  const strip = placed.filter(([k, x, z]) => k === 'bush' && z > -750 && z < 411 && x > at(P.prom, z) && x < at(P.shore, z) + 2), bad = strip.filter(([, x, z]) => !src.some(s => Math.hypot(s[0] - x, s[1] - z) < s[2]));
+  return { n: strip.length, bad: bad.map(q => `${q[1].toFixed(0)},${q[2].toFixed(0)}`) }; });
+say(!loose.bad.length, `bushes between the walk and the water: ${loose.n}, without a source ${loose.bad.length} ${loose.bad.slice(0, 12).join(' ')}`);
 // every thing on the bank has its evidence record (tools/part-evidence.py) and none stands in the water. Houses, piers, fences and lines have no records yet.
 // a tree of the walk stands where bearings from two places cross: none on a single sighting, none left over from the old marks
 { const fs = await import('node:fs'), J = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url))), S = J('tools/part-trunks.json').concat([{ x: 768.2, z: -594.4 }], J('tools/part-stems.json') /* stems read on one panorama with the distance from the foot's depression */, J('src/part-shapes.json') /* bent and forked trunks */, [[725.8, -319.7], [719.2, -330.4]].map(([x, z]) => ({ x, z })));
