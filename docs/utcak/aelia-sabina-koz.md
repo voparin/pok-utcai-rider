@@ -27,3 +27,6 @@ Forrás: `photos/cross` panorámák (2025-09-04 sorozat a mérésre; 2026 júniu
 - Az útpálya melletti és a nyugati oldali fák őszi színe a gépi paletta (nem nyúltam hozzá).
 - Parkoló autók júniusi/szeptemberi állapot, ±1,5 m.
 - Fotó–játék pár: `tests/out/cmp_{autumn,winter}_{along,sides}{0,1}.jpg` (a köz 9 helyén, 4 irányban). Nánási út: `tests/out/cmp_nanasi_{autumn,winter}{0,1}.jpg` (9 hely, 3 irány).
+
+## Ellenőrzés
+Fizikai hiba 0; kapu 317, elzárt 0, burkolt út nélkül 88; `bank.mjs`, `startup.mjs`, `part.mjs` rendben. Valódi sorompó a közt nem zárja le, a végén csak „behajtani tilos, kivéve engedéllyel” tábla áll.

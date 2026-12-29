@@ -165,7 +165,7 @@ export default () => ({
       const netting = (a, b, y0, y1) => { const M = new T.Mesh(new T.PlaneGeometry(len(a, b), y1 - y0), net.clone()); M.material.map = net.map.clone(); M.material.map.repeat.set(len(a, b) / .32, (y1 - y0) / .32); const g = height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); M.position.set((a[0] + b[0]) / 2, g + (y0 + y1) / 2, (a[1] + b[1]) / 2); M.rotation.y = rot(a, b); own.add(M); };
       for (let x = 628.25, i = 0; x < 682; x += 1.5, i++) { const b = Math.min(682, x + 1.5), h = wh(x), g = height((x + b) / 2, zn(x)); rod(at(x), at(b), -.3, h, .26, ['#6f6d66', '#68665f', '#74726a'][i % 3], g); rod(at(x), at(b), h - .06, h + .04, .34, '#5f5d56', g); for (let y = .25; y < h - .1; y += .26) rod(at(x), at(b), y, y + .012, .264, '#53514b', g); post(x, zn(x) + .135, 0, h - .06, .014, '#53514b', g); netting(at(x), at(b), h, h + 1.6); }
       for (let x = 628.3; x <= 682; x += 3.4) post(x, zn(x), wh(x) - .1, wh(x) + 1.7, .07, '#2f4438'); solid(at(628.25), at(682), .3, 'wall');
-      sheet(628.4, 686, x => -46, x => zn(x) - .2, ground(.5, .5, .38), .008);
+      sheet(628.4, 686, x => -46, x => zn(x) - .2, ground(.5, .5, .38), .013);
       board(669.4, zn(669.4) + .15, .75, 1.2, .7, 180, words(null, '#8a3a6a', ['SÉ·RZ'], .7), 120); // the pink tag on the blocks
       board(656.2, zn(656.2) + .12, 1.75, .55, .7, 180, words('#e8c21e', '#1c1a12', ['KÉRJÜK', 'A KUTYÁT', 'NE', 'ETESSÉK'], .5), 200);
       board(683, -22 + .12, 3, 1.1, .7, 190, words('#eceae4', '#24262a', ['MOTORCSÓNAK', 'SZERVIZ'], .45), 140);
