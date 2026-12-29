@@ -398,3 +398,7 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Fiatal facsemeték karóval a part szélén (z 232–262); a zöld kuka (kb. 657, 283); a betontuskó az oszlop mellett (669, 213).
 - [ ] A ferde betonpad a lejárónál (670, 177).
 - [ ] A kerti fák z 200–225 nyugaton (sárgászöld bokorfa, 23830013 az 300).
+- [ ] Marcus Aurelius köz: az árkádos ház udvari bejárata (490…500, 214): széles vörös lépcső fakorláttal, piros üvegajtó, tetőablakok és a magas oszlopos tuja a fal előtt – nálunk sima fal (panoráma 490,208 az 90 és 180)
+- [ ] Mister Wega büfé (466…475, 196…204): piros napernyők a terasz előtt, cserepes előtető – nálunk sárga-fehér sátor (panoráma 467,212 az 0; 462,215 az 90)
+- [ ] Marcus Aurelius köz x 600…645: a valódi ösvény benőtt és árnyékos, nálunk nyitott; Nánási köz x 540…640: kevesebb lomb az út felett, mint a fotón; Nánási köz sarka: narancs bogyós bokor és emlékkő (463, 308)
+- [ ] Ellenőrzés hiányzik: fák lombja a parkoló autók fölött túl alacsonyan (a Nánásin kézzel javítva, a telepre nincs megszámolva)
