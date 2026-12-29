@@ -230,6 +230,9 @@ export default () => ({
     board(472, zn(472) + .07, 1.55, .85, .34, 180, words('#f2f0e8', '#1c1d20', ['III. kerület, Rómaifürdő', 'Aelia Sabina köz'], .5), 200);
     // at the far end: the blue public tap before the salmon wall; on the south the sign pole with "closed to vehicles", its plate and the green cycle-route board
     { cyl(684.3, -20.4, 0, 1.05, .09, .075, '#3f78b8'); cyl(684.3, -20.4, 1.05, 1.2, .11, .06, '#3f78b8'); block(684.3, -20.25, .85, .07, .07, .22, '#2f5e94'); block(684.3, -20.2, -.02, .7, .06, .6, '#6d6a64'); addObstacle(684.3, -20.4, .15, 'post'); }
+    // the pole at the corner of the salmon wall with its cabinet, the lamp head on the pole across the lane
+    cyl(686.7, -21.2, 0, 7.5, .14, .1, '#6e5a44'); block(686.7, -21.05, 6.2, .3, .5, .18, '#c6c8c4'); addObstacle(686.7, -21.2, .18, 'post');
+    block(687, -14.65, 7.25, .1, .08, .7, '#8d9092'); block(687, -15.05, 7.18, .26, .14, .45, '#c6c8c4');
     pole(686, -13.9, 2.9);
     board(685.95, -13.95, 2.7, .7, .7, 315, (g, W, H) => { g.fillStyle = '#c4271f'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 1, 0, 7); g.fill(); g.fillStyle = '#f4f2ec'; g.beginPath(); g.arc(W / 2, H / 2, W * .39, 0, 7); g.fill(); }, 160);
     board(685.95, -13.95, 2.2, .5, .26, 315, words('#f4f2ea', '#111', ['KIVÉVE', 'ENGEDÉLLYEL'], .55), 220);
