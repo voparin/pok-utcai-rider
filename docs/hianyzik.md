@@ -410,3 +410,17 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] 39. út: a ház hátsó bejáratainál 12 fokos lépcsők zöld korláttal, gyephézagos beállók a garázsok előtt, parkoló autók a kerítésnél, a 122. ház hátsó homlokzata – nálunk aszfalt a falig, lépcső nélkül
 - [ ] 91. út: zöld kutyaürülékes kuka (383, -13), padok, karós facsemeték; az északi torkolat (385, -61) sövényekkel és kiszélesedő aszfalttal
 - [ ] A 95. út déli vége (294, 18) és északi torkolata (304, -70): íves szegély, a sövény a sarkon; a játékban sötét sáv keresztben az úton (305, -70)
+
+### Monostori út és Nánási út északi vége (2026-12-29)
+- [ ] Monostori út: A kemping hátsó sorai (térképi 380, 381, 389, 413, 421, 422, 424, 425, 427–429, 431–433, 435, 441, 443, 445): az utcáról nem látszanak.
+- [ ] Monostori út: A szálló keleti része (x 612…632, z -465…-445) a fák mögött; a térkép szerinti négy szinttel.
+- [ ] Monostori út: A Dunakavics parkoló távoli autói (650; -392), a konténerrács (613; -404, csak 2024-es árvízi képen), a zöld ponyvás kerítés (650…655; -398…-385).
+- [ ] Monostori út: A sárga tábla felirata (587; -410): egyik képen sem olvasható.
+- [ ] Monostori út: A szálló udvarán álló piros autó (kb. 540; -432).
+- [ ] Nánási út észak: Sárga gázjelző oszlopka és fehér fal a keleti oldalon (508; -483).
+- [ ] Nánási út észak: Lámpaoszlop vagy tábla a kemping sarkán (488,7; -407,5): a mért hely az úttestre esik.
+- [ ] Nánási út észak: Narancs kompresszor a nyugati kerítés mögött (kb. 483; -494).
+- [ ] Nánási út észak: A Terrasse udvarának parkoló autói a fenyők mögött (528…545; -563…-578); alattuk a csupasz föld nálunk gyep.
+- [ ] Nánási út észak: A 510,6; -574 oszlop kis fehér lapjainak felirata.
+- [ ] Nánási út észak: Házak oldalsó és hátsó homlokzata, ablakosztása: az utcáról nem látszik.
+- [ ] Nánási út észak: A nyugati mellékutca (x < 480) sarka a táblákkal, oszlopokkal, bokrokkal: nem ennek a szakasznak a része.
