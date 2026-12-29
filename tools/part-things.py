@@ -234,10 +234,14 @@ for k, x, z, w, h, r, obs in BELT: seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None)
 W = json.load(open(ROOT + '/tools/part-walk.json'))
 for n, k, x, z, w, h, r, white in [('P1', 't', 689.7, 94.9, .4, 11, 3, 0), ('E1', 't', 689.3, 123.5, .25, 9, 2.5, 0),
         ('E4', 't', 689.6, 136.2, .3, 9, 2.8, 0), ('E3', 't', 694.4, 133.5, .3, 8, 2.8, 0), ('E5', 't', 680.5, 144.4, .25, 8, 2.2, 0), 
-        ('T1', 't', 667.7, 123.9, .4, 12, 4, 0), ('T2', 't', 668.3, 119.7, .4, 12, 4, 0), ('GW', 'willow2', 662.1, 190.9, .9, 9, 4.5, 0), ('IP', 'tl', 658.3, 151.8, .8, 20, 2.8, 0)]:
+        ('T1', 't', 667.7, 123.9, .4, 12, 4, 0), ('T2', 't', 668.3, 119.7, .4, 12, 4, 0), ('GW', 'vh', 662.1, 190.9, .9, 9, 4.5, 0), ('IP', 'tl', 658.3, 151.8, .8, 20, 2.8, 0)]:
     obs = [(q, v[n]) for q, v in W['obs'].items() if n in v]
     seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None, **({'white': 1} if white else {}))
 out = [e for e in out if not (e['k'] == 'u' and 660 < e['x'] < 690 and 80 < e['z'] < 180)]   # every pole of this stretch is drawn in src/part.js, as the wooden pole it is
+# z 180..282: the trees and poles of the water's side are outlined one by one (part-shapes.txt, src/part.js); the old marks there, half of them with no evidence, are gone
+W_WALK = [(180, 668.2), (200, 666.2), (225, 660.6), (240, 657.5), (255, 655.2), (270, 651.4), (282, 649.8)]
+def walk_x(z): return next(x0 + (x1 - x0) * (z - a) / (b - a) for (a, x0), (b, x1) in zip(W_WALK, W_WALK[1:]) if z <= b)
+out = [e for e in out if e.get('sh') or not (e['k'] in ('t', 'p', 'u', 'bs') and 180 < e['z'] <= 282 and e['x'] > walk_x(e['z']) + .5)]
 for e in out:   # seen bare on the December panoramas (the colours are November's): drawn as a bare thicket (710,-125.8 az 270; 704.5,-82 az 90; 699.9,-54.8 az 90)
     if e['k'] == 'bs' and any(math.hypot(e['x'] - x, e['z'] - z) < .6 for x, z in [(703.8, -123.8), (706.3, -117.7), (711.6, -85.6), (717.4, -65.9)]): e['k'] = 'bw'
 lines = [l for l in lines if not (l['k'] == 'R' and all(-232 < q[1] < -205 and q[0] > 725 for q in l['p']))]
