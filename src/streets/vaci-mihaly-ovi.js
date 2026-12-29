@@ -35,7 +35,7 @@ export default () => {
       strip([[376.6, 37.9], [389, 38.2]], -.2, .4),                                    // edge of the slab bay
     ],
     pavers: [paver(-58.4, -49.3), paver(-45.4, -33.4), paver(-29, -15), paver(-10.8, .6), paver(5, 15.5), [356, 43.4, 362.9, 43.6, 362.8, 53, 355.6, 52.6]],
-    walks: [...STAIRS.map(z => [2.2, wx(z) + 4, z + .5, E(z) - .2, z + .5]),
+    walks: [...STAIRS.map(z => [2.2, wx(z) + 4.6, z + .5, E(z) - .2, z + .5]),
       [1.3, 369.5, 41, 369.3, 43.2], [2, 375, 40, 374.9, 43.4], [2, 380.6, 40, 380.7, 44.5]], // to the doors on the north wall of house 78
     bays: [[376.7, 29.6, 389.5, 29.8, 389.5, 37.8, 376.7, 37.8]], // the parking bay of square concrete slabs; the slabs are laid in build
     plaza: [[369.2, 40.6, 385.2, 40.9, 384.3, 45, 368.7, 43.2]], // concrete slabs: the forecourt
@@ -50,6 +50,8 @@ export default () => {
       [328.6, -57.4, 0, '#8d9298'], [335.6, -50.6, 4, '#eeeeeb'], [335.6, -54.4, 5, '#1a1c20'], [320.6, -37.6, 6, '#d8d5c6'], [318.6, -17.6, 1, '#15161a'], [318.6, -4.4, 5, '#2b6f9e'], [319.3, -7.2, 0, '#c2c5c9'],
       [381, 32, 1, '#b7bbc0'], [385.4, 34, 0, '#101113'], [359.3, 46, 5, '#5f656c'], [359.1, 48.7, 0, '#b6babf'], [358.9, 51.4, 1, '#3b3f46']],
     fences: [['ovi', ...FENCE], ['ovi', ...FENCE91]],
+    // machine-placed trunks that fell on the walks, the paver bays or among the parked cars, where the photos show none
+    clear: [[335.8, 31.8, .8], [390.2, 58.8, .8], [382.5, -47.5, .8], [318.8, 3.8, .8], [332, -32, .8], [330.5, -24.5, .8], [330.5, -17, .8]],
     ownhouses: [120],
     footprints: [[340.4, -54.4, 356.9, -52.6, 356.1, -45.4, 375.8, -43.2, 373.9, -25.5, 337.7, -29.4]],
 
