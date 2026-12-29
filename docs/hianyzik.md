@@ -438,3 +438,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Nánási út észak: Házak oldalsó és hátsó homlokzata, ablakosztása: az utcáról nem látszik.
 - [ ] Nánási út észak: A nyugati mellékutca (x < 480) sarka a táblákkal, oszlopokkal, bokrokkal: nem ennek a szakasznak a része.
 - [ ] Gyaloghíd északi vége (572; 408): zöld fémoszlopka az ösvény és a híd csatlakozásánál (panoráma, 570; 406, délnek).
+- [ ] Árpád híd felőli csomópont sarka (-452; 313): a sziget körüli murvás-aszfaltos előtér (nálunk gyep) és a zöld sittes konténer (panoráma 2515187975641496).

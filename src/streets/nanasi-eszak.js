@@ -43,7 +43,9 @@ export default () => ({
   nodice: [[470, -580, 545, -412], [461, 397, 466, 403] /* one tree of the dice on the stream path: adding plants anywhere reshuffles the dice of src/nature.js (tests/part.mjs: the ride to the bank stuck on it) */],
   // the service way of the map along the west side is a strip of bare earth and fallen leaves on the photos, not asphalt
   // the Terrasse drive and its yard: paving. The verges are earth (no walk, no paving): the planes stand in them, the cars park on them
-  plaza: [[+(road(-555) + 3.6).toFixed(2), -554.5, +(road(-561) + 3.6).toFixed(2), -561.5, 540, -565, 540, -544, 528, -545, 522, -553.5]],
+  plaza: [[+(road(-555) + 3.6).toFixed(2), -554.5, +(road(-561) + 3.6).toFixed(2), -561.5, 540, -565, 540, -544, 528, -545, 522, -553.5],
+    // the paving under the closed gate at (470; 101), where the drivable way has its break
+    [468.3, 97.1, 473, 97.1, 473, 101.1, 468.3, 101.1]],
   bays: [[...[-442, -450, -470, -491, -510, -521].flatMap(z => [+(west(z) + .2).toFixed(2), z]), ...[-521, -510, -491, -470, -450, -442].flatMap(z => [+(west(z) + 5.9).toFixed(2), z])]],
   // the gravel shoulder where the cars stand, east, up to the green screen
   asphalt: [SHOULDER],
