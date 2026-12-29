@@ -11,6 +11,7 @@ import { createNature, createFluff, wind } from './nature.js';
 import { snow, noSnow, createClimbers } from './season.js';
 import { createProps } from './props.js';
 import { createPart } from './part.js';
+import { splitLong } from './chunks.js';
 import { createTraffic } from './traffic.js';
 import { createBike } from './bike.js';
 import { createCrash } from './crash.js';
@@ -28,7 +29,7 @@ async function boot() {
   const renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: true, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.toneMapping = T.ACESFilmicToneMapping;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(72, 1, .06, 1600); let pr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
   const size = () => { renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();
-  await tick(4); await loadPhotos(); await tick(12); buildFields(); await tick(30); const noise = noiseTex(); await tick(38); const cls = k => { for (const o of scene.children) o.userData.cls ??= k; }, sky = createSky(scene, renderer, mobile); cls('sky'); createGround(scene, noise); cls('ground'); createPart(scene, noise); cls('other'); await tick(48); const grass = createGrass(scene); cls('grass'); createBuildings(scene, noise); cls('building'); await tick(68); const lampsAt = createProps(scene); cls('other'); await tick(76); const traffic = createTraffic(scene); cls('car'); await tick(84); const trees = createNature(scene), fluff = createFluff(scene); cls('veg'); const climbers = createClimbers(scene); looseBounds(scene); await tick(92);
+  await tick(4); await loadPhotos(); await tick(12); buildFields(); await tick(30); const noise = noiseTex(); await tick(38); const cls = k => { for (const o of scene.children) o.userData.cls ??= k; }, sky = createSky(scene, renderer, mobile); cls('sky'); createGround(scene, noise); cls('ground'); createPart(scene, noise); cls('other'); await tick(48); const grass = createGrass(scene); cls('grass'); createBuildings(scene, noise); cls('building'); await tick(68); const lampsAt = createProps(scene); cls('other'); await tick(76); const traffic = createTraffic(scene); cls('car'); await tick(84); const trees = createNature(scene), fluff = createFluff(scene); cls('veg'); const climbers = createClimbers(scene); const brush = splitLong(scene, mobile); looseBounds(scene); await tick(92);
   const audio = createAudio(); audio.prepare(); const mirrors = createMirrors(renderer, scene); let edgeT = 0, bumped = 0;
   const riders = scene.children.length, bike = createBike(scene, camera, (k, s, nx, nz, at) => { if (k !== 'edge') crash.hit(k, s, nx, nz, at); if (k === 'edge') { if (performance.now() - edgeT > 5000) ui.toast(t('edge')); edgeT = performance.now(); } else if (performance.now() - bumped > 250) { bumped = performance.now(); audio.thud(s); shake = Math.min(.05, s * .01); } });
   const crash = createCrash(scene, bike); const tracks = createTracks(scene);
@@ -85,7 +86,7 @@ async function boot() {
     else if (state === 'fly') {
       if (!fly) { P1.copy(camera.position); Q0.copy(camera.quaternion); } fly = Math.min(1, fly + dt / 4.2); const e = fly < .5 ? 4 * fly ** 3 : 1 - (-2 * fly + 2) ** 3 / 2; bike.pose(dt, clock); const T1 = camera.position.clone(), QT = camera.quaternion.clone(); camera.position.lerpVectors(P1, T1, e); camera.position.y = P1.y + (T1.y - P1.y) * (1 - (1 - e) ** 1.0) + Math.sin(e * Math.PI) * 14; camera.quaternion.slerpQuaternions(Q0, QT, e ** 1.3); if (fly >= 1) set('ride');
     } else { bike.pose(dt, clock); if (shake > .001) { camera.position.y += (Math.random() - .5) * shake; shake *= .85; } }
-    camera.getWorldDirection(dir); bike.pets.hide(state !== 'intro' && !(state === 'fly' && fly < .8)); bike.show(state !== 'intro' && !(state === 'fly' && fly < .8)); sky.update(state === 'intro' ? look : camera.position, dt); trees(camera.position, dir); grass(camera.position, clock); fluff(camera.position, clock, renderer.domElement.height, seaI ? 0 : [1, .85, .3, .95][timeI]);
+    camera.getWorldDirection(dir); bike.pets.hide(state !== 'intro' && !(state === 'fly' && fly < .8)); bike.show(state !== 'intro' && !(state === 'fly' && fly < .8)); sky.update(state === 'intro' ? look : camera.position, dt); trees(camera.position, dir); brush(camera.position); grass(camera.position, clock); fluff(camera.position, clock, renderer.domElement.height, seaI ? 0 : [1, .85, .3, .95][timeI]);
     if (state === 'ride' || state === 'fly') ui.frame(clock * 1000, bike, jobs.goal(), bike.look);
   };
   await tick(96); step(.016);
@@ -95,6 +96,6 @@ async function boot() {
   let lt = performance.now(), slow = 0, frames = 0; renderer.setAnimationLoop(now => {
     const raw = Math.min(.25, (now - lt) / 1000); lt = now; let dt = Math.min(.1, raw); const n = Math.max(1, Math.ceil(dt / .034)); for (let i = 0; i < n - 1; i++) if (state === 'ride') { inp.movers.length = 0; bike.update(dt / n, inp); } step(dt / n * (state === 'ride' ? 1 : n)); mirrors.update(bike); renderer.render(scene, camera);
     if (++frames > 60) { slow = slow * .96 + raw * .04; if (frames % 90 === 0 && slow > 1 / 38 && pr > .75) { pr = Math.max(.75, pr - .25); size(); slow = 1 / 60; } } });
-  if (import.meta.env.DEV || location.hash === '#debug') window.__ride = { T, mirrors, crash, tracks, toy, toss, near: (x, z) => { trees({ x, z }, null); traffic.near({ x, z }); }, bike, go, setTime, setSeason, setMode, renderer, scene, camera, state: () => state, traffic, start, jobs, inp, K, set, info: () => ({ ...renderer.info.render, pr, ms: Math.round(slow * 1e4) / 10 }) };
+  if (import.meta.env.DEV || location.hash === '#debug') window.__ride = { T, mirrors, crash, tracks, toy, toss, near: (x, z) => { trees({ x, z }, null); brush({ x, z }); traffic.near({ x, z }); }, bike, go, setTime, setSeason, setMode, renderer, scene, camera, state: () => state, traffic, start, jobs, inp, K, set, info: () => ({ ...renderer.info.render, pr, ms: Math.round(slow * 1e4) / 10 }) };
 }
 boot().catch(e => { console.error(e); $('#sub').textContent = 'WebGL 2: ' + e.message; });

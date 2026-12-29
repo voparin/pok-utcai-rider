@@ -421,3 +421,5 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] 39. út: a ház hátsó bejáratainál 12 fokos lépcsők zöld korláttal, gyephézagos beállók a garázsok előtt, parkoló autók a kerítésnél, a 122. ház hátsó homlokzata – nálunk aszfalt a falig, lépcső nélkül
 - [ ] 91. út: zöld kutyaürülékes kuka (383, -13), padok, karós facsemeték; az északi torkolat (385, -61) sövényekkel és kiszélesedő aszfalttal
 - [ ] A 95. út déli vége (294, 18) és északi torkolata (304, -70): íves szegély, a sövény a sarkon; a játékban sötét sáv keresztben az úton (305, -70)
+- [ ] Part (648, 308): a lucfenyő lombja lebeg, törzse nem látszik; a térkő út melletti fasziget (z 296), falfirkák a falon (z 404), gomba alakú esőbeálló (z 396)
+- [ ] Part z 148…200 nyugat: a rét mögötti fasor és a kerek tetejű csarnok távolabb és alacsonyabb a valóságban, nálunk a lakótelep házai látszanak mögötte
