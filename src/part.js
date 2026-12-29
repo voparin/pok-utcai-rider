@@ -8,6 +8,7 @@ import { height, standalone, WATER, PART_LEVEL, shoreDist, STREAM, streamZ, BED,
 import { canvas, tex } from './textures.js';
 import { rng, addObstacle, path, dirt } from './geo.js';
 import { BANKS } from './bank.js';
+import { westSide } from './west.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { wind } from './nature.js';
 
@@ -518,6 +519,7 @@ function lane(scene) {
         const lp = [[651.8, 0, 243.1, .27], [652.5, 2.6, 243.0, .23], [653.4, 5.4, 242.7, .18], [654.2, 8.6, 242.2, .11], [654.7, 11.5, 242.0, .05]];
         for (let i = 1; i < lp.length; i++) stick(lp[i - 1], lp[i], lp[i - 1][3], lp[i][3], i % 2 ? '#a39a84' : '#948a72'); for (const [i, dx, dy, dz] of [[2, -1.6, 2.2, -1], [3, 1.5, 1.8, 1.2], [3, -1.1, 2.6, .9], [4, .9, 1.6, -1]]) stick(lp[i], [lp[i][0] + dx, lp[i][1] + dy, lp[i][2] + dz], lp[i][3] * .6, .015, '#8d836c'); addObstacle(651.8, 243.1, .3, 'wall');
         for (const [dx, dz, y, r, turn] of [[0, 0, 0, .25, .3], [.55, .2, 0, .22, 1.2], [-.5, .35, 0, .2, -.6], [.15, .65, 0, .24, 1.8], [.2, .1, .42, .2, .9], [-.3, -.4, 0, .21, 2.4]]) { const x = 657.6 + dx, z = 195.2 + dz, h = .9, c = Math.cos(turn) * h / 2, q = Math.sin(turn) * h / 2; stick([x - c, y + r, z - q], [x + c, y + r, z + q], r, r * .92, '#4a3a2b'); } addObstacle(657.6, 195.4, .8, 'wall'); }
+      westSide({ G, at, paint, box, cyl, stick, foliage, addObstacle });
       // the sawn posts along the walk's water side, and the paved way down to the water (17427549; the one at z 218 is the map's footway)
       for (const [x, z] of [[670.0, 197.6], [664.8, 223.9], [663.9, 229.5], [664.6, 232.8], [664.7, 236.9]]) { cyl(.13, .14, .42, x, 0, z, '#4a3b2c', 9); cyl(.125, .125, .02, x, .42, z, '#b3976e', 9); addObstacle(x, z, .14, 'wall'); }
       for (const [P, w, c] of [[[[657.6, 255.0], [663, 256.0], [669, 257.2]], 2.3, '#6f675c']]) for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L / .7); for (let k = 0; k < n; k++) { const x = a[0] + (b[0] - a[0]) * (k + .5) / n, z = a[1] + (b[1] - a[1]) * (k + .5) / n; box(L / n + .15, .03, w, x, .025, z, c, -Math.atan2(b[1] - a[1], b[0] - a[0])); } }
@@ -525,8 +527,8 @@ function lane(scene) {
       for (const [x, z, h, r] of [[670.8, 107.2, 11, 1.7], [673.4, 122.1, 8, 1.3], [658.3, 151.8, 7, 1.8]]) { stick([x, 0, z], [x, h - 1, z], .3, .18, '#4a3a2c', 8); for (let y = .8; y < h; y += .9) foliage(G, x, at(x, z, y), z, r * (1 - .4 * y / h), .8, ['#1e2c1c', '#26381f', '#1a2416'], .12); addObstacle(x, z, .45, 'wall'); }
       // the valve chambers: two grey cabinet posts (four panoramas), concrete lids between them and the tube rails round them (lids and rails +-1.5 m)
       for (const [x, z] of [[666.6, 160.5], [665.5, 155.9]]) { cyl(.09, .1, 1.35, x, 0, z, '#8d9092', 8); box(.34, .42, .26, x, 1.55, z, '#85888a'); addObstacle(x, z, .2, 'wall'); }
-      for (const [x, z] of [[665.2, 156.9], [665.9, 158.9], [663.9, 157.8], [664.6, 160.0]]) { box(1.3, .34, 1.3, x, .17, z, '#8b8a83'); box(1.0, .06, 1.0, x, .37, z, '#4d5254'); addObstacle(x, z, .65, 'wall'); }
-      for (const [a, b] of [[[663.0, 156.0], [665.0, 155.4]], [[663.0, 156.0], [663.6, 160.6]], [[665.0, 161.4], [666.2, 161.1]]]) { stick([a[0], .85, a[1]], [b[0], .85, b[1]], .035, .035, '#777b7d', 6); for (const q of [a, b]) cyl(.035, .035, .85, q[0], 0, q[1], '#777b7d', 6); solid(a, b, .1); }
+      for (const [x, z, w, d] of [[664.3, 157.9, 1.6, 1.4], [662.8, 161.9, 1.7, 2.2], [667.0, 161.8, 1.8, 2.3]]) { box(w, .34, d, x, .17, z, '#8b8a83'); box(w - .35, .06, d - .35, x, .37, z, '#4d5254'); addObstacle(x, z, Math.min(w, d) / 2, 'wall'); }
+      for (const [a, b] of [[[660.6, 157.0], [668.0, 156.8]], [[660.6, 157.0], [661.0, 164.0]], [[661.4, 164.2], [668.2, 163.9]]]) { stick([a[0], .85, a[1]], [b[0], .85, b[1]], .035, .035, '#777b7d', 6); for (const q of [a, b]) cyl(.035, .035, .85, q[0], 0, q[1], '#777b7d', 6); solid(a, b, .1); }
       // the meadow's wooden gate with its diagonal braces (two panoramas), and the sawn trunks lying beyond the fence (three)
       for (const z of [176.8, 180]) { box(.14, 1.5, .14, 658, .75, z, '#6b5944'); addObstacle(658, z, .12, 'wall'); }
       for (const y of [.55, 1.35]) stick([658, y, 176.8], [658, y, 180], .05, .05, '#6b5944', 5); for (const [a, b] of [[176.8, 178.4], [180, 178.4]]) stick([658, .2, a], [658, 1.35, b], .045, .045, '#6b5944', 5); stick([658, .2, 178.4], [658, 1.5, 178.4], .05, .05, '#6b5944', 5); solid([658, 176.8], [658, 180], .12);

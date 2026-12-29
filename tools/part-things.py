@@ -234,7 +234,7 @@ for k, x, z, w, h, r, obs in BELT: seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None)
 W = json.load(open(ROOT + '/tools/part-walk.json'))
 for n, k, x, z, w, h, r, white in [('P1', 't', 689.7, 94.9, .4, 11, 3, 0), ('E1', 't', 689.3, 123.5, .25, 9, 2.5, 0),
         ('E4', 't', 689.6, 136.2, .3, 9, 2.8, 0), ('E3', 't', 694.4, 133.5, .3, 8, 2.8, 0), ('E5', 't', 680.5, 144.4, .25, 8, 2.2, 0), 
-        ('T1', 't', 667.7, 123.9, .4, 12, 4, 0), ('T2', 't', 668.3, 119.7, .4, 12, 4, 0), ('GW', 'vh', 662.1, 190.9, .9, 9, 4.5, 0), ('IP', 'tl', 658.3, 151.8, .8, 20, 2.8, 0)]:
+        ('T1', 't', 667.7, 123.9, .4, 12, 4, 0), ('T2', 't', 668.3, 119.7, .4, 12, 4, 0)]:
     obs = [(q, v[n]) for q, v in W['obs'].items() if n in v]
     seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None, **({'white': 1} if white else {}))
 out = [e for e in out if not (e['k'] == 'u' and 660 < e['x'] < 690 and 80 < e['z'] < 180)]   # every pole of this stretch is drawn in src/part.js, as the wooden pole it is

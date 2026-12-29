@@ -80,7 +80,14 @@ say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got
     if (!all.some(t => x - t.x > 2 && x - t.x < 30 && Math.abs(t.z - z) <= x - t.x)) open.push(z); }
   for (const [z, x] of [[-30, 697], [-26, 697]]) if (!J('src/part-things.json').lines.some(l => l.k === 'Y' && l.p.some(q => x - q[0] > 2 && x - q[0] < 15))) open.push(z);
   for (const z of [-12, -8]) if (!all.some(t => 697 - t.x > 2 && 697 - t.x < 30 && Math.abs(t.z - z) <= 6)) open.push(z);
-  say(!open.length, `the west side of the walk z -30..-24 and -12..84: ${open.length} places open to the west ${open.join(' ')}`); }
+  say(!open.length, `the west side of the walk z -30..-24 and -12..84: ${open.length} places open to the west ${open.join(' ')}`);
+  // on to z 280: a tree, a thicket, a house or a fence within 30 m to the west, except where a photograph really looks out far
+  const OPEN = [[148, 200, 'the meadow to the closed tree line 70 m off: 21448078, 11815254 az 270']];
+  const more = [...all, ...J('src/part-west.json').trees], houses = J('src/part.json').houses.flatMap(h => h.p.map((a, i) => [a, h.p[(i + 1) % h.p.length]])), far = [];
+  for (let z = 88; z <= 280; z += 4) { let i = 1; while (i < P.length - 1 && !(P[i - 1][1] <= z && P[i][1] >= z)) i++; const x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (z - P[i - 1][1]) / (P[i][1] - P[i - 1][1] || 1);
+    if (more.some(t => x - t.x > 2 && x - t.x < 30 && Math.abs(t.z - z) <= x - t.x) || houses.some(([a, b]) => { const u = (z - a[1]) / (b[1] - a[1] || 1e9), X = a[0] + (b[0] - a[0]) * u; return u >= 0 && u <= 1 && x - X > 2 && x - X < 30; })) continue;
+    if (!OPEN.some(([a, b]) => z >= a && z <= b)) far.push(z); }
+  say(!far.length, `the west side z 88..280: ${far.length} places open to the west that no photograph shows open ${far.join(' ')}; open as photographed: ${OPEN.map(q => `z ${q[0]}..${q[1]} (${q[2]})`).join('; ')}`); }
 // the mouth of Aelia Sabina koz was once built twice (the street's file and the bank's): two wooden poles and the sign post south, the tap and one pole north, nothing more
 const twice = await p.evaluate(async () => { const { map } = await import('/src/geo.js'), PART = (await import('/src/part.json?import')).default; const own = v => PART.houses.some(h => h.p.some(q => Math.hypot(q[0] - v[0], q[1] - v[1]) < .8)); const L = map.b.filter(b => b.poly.filter(own).length > b.poly.length / 2); return [L.length, L.filter(b => b.H !== 3).length]; });
 say(!twice[1], `houses of the map that the part draws itself: ${twice[0]}, drawn a second time by src/buildings.js ${twice[1]}`);
