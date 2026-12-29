@@ -593,3 +593,57 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 - **Utolsó javítások**: a konténer a térkép 340892450 épületének alaprajzára került (a térképi nyeregtetős doboz helyett); a falnál a betonoszlop helyett faoszlop; a kaputól északra támasztott lámpás faoszlop és transzparens; a betonrámpa szélesebb; a tuják alja kitöltve.
 - **Tesztek** az utolsó forrásmódosítás után: part, physical (0 hiba), bank (minden utca nyitva, 48/48 hely a vízig), startup (100 ms fölött 0), doors (317 ajtó, 0 elzárt), steer, outside, tracks, orbit rendben. Az őszi és téli páros lapok (9 hely, mindkét irány) a végső forrásból készültek, mind megnézve.
 - **Gyenge**: a fal mögötti konténer és hajók helye egy-egy képről, ±3 m; a transzparensek rajza csak felirat; a feliratok egy része olvashatatlan, a tartalmuk rövidítve; a ház a fotón krémszínűbb; a gyep ősszel zöldebb a fotónál; a sólya lejtése a sétányról alig látszik (a part éle takarja); a parti bozót szabályos vesszőcsokrokból áll, ritkább a fotónál; a kapu a legfrissebb képek szerint zárva (10-27-én nyitva volt).
+
+
+### 61. folytatás: a PITA bódé és a köz torkolata, z -30 … 80 (2026-12-26)
+- **Maradékok**: a sólya egyetlen síkként fut a vízig, mért profillal (JS és shader egyezik), a stég a végén; a z -130 … -80 bozót sűrűbb, barna, száraz levelekkel; a büféház körüli borostyános fák és sötét fenyők beépítve.
+- **Épületek**: a SZITTYA PITA bódé a panorámákról (a térkép alaprajza 6 m-rel északabbra volt): gerendafal, ajtó, menütábla, oromfelirat, tornác piros oszlopon, fehér kemence, betonperem és járólapok. A hosszú fehér ház ablakai és erkélye.
+- **A köz torkolata**: betonoszlop, két faoszlop behajtani tilos táblával és utcanévvel, kék kútoszlop; az Aelia Sabina köz autóval nyitva.
+- **Egyebek**: kuka és oszlopcsonk, lámpaoszlop támasztékkal, folyami jelzőtáblák hátulról, villás holt törzs, kidőlt törzsek, rozsdás bak, fedlap, zöld kapufutball-keret, betonalap, borostyános oszlop, rozsdás és fehér kapu, vezetékek; a motorcsónaktelep táblája 6 m-rel közelebb, ahol három sugár metszi.
+- **Fák**: 16 törzs alakja és 58 bokor z -30 … 90 között (`tools/part-shapes.txt`), ±2 m; a bokrok és néhány törzs távolságát egy képről, kézzel adtam meg.
+- **Járhatóság**: a sétány keresztben vízszintes z -420 … 80 között (eddig -30-ig); bank.mjs: minden utca nyitva, 48/48 hely a vízig.
+- **Jelöltek** (z -30 … 80): 53; 28 beépített dologhoz esik, 25 elvetve, mind saját indokkal.
+- **Törölt tárgyak**: az egy képről olvasott parti bokrok és egyenes törzsek (helyettük mért bozót és alak), egy szomorúfűz, amely a decemberi képen nincs, két tábla, egy kuka.
+- **Sorszámlálás** (`lines3`): 64 sor két panorámáról; ebből derült ki a kettőzött kis tábla (törölve). Több sornál az egyik kép takart vagy messziről való.
+- **Gyenge**: a parti bozót ritkább és egyenesebb szálú a fotónál; a kerítésen túli rét fái hiányoznak, ezért a nyugati oldal a fotónál jóval üresebb; az őszi lombszín sárgább, mint a decemberi képeken; a bódé helye ±1 m; a bódé mögötti nádkerítés ritka léckerítés.
+
+### 61. folytatás 2: keresztezett távolságok és a nyugati fasáv, z -45 … 90 (2026-12-29)
+- **Kézzel megadott távolság helyett keresztezés** (`tools/part-match.py`, a második irány a `tools/part-shapes.txt` „X” soraiban; `tests/part.mjs` ellenőrzi, hogy minden törzs és bokor megmondja, hogyan került a helyére). z -30 … 90: 16 törzsből 11 keresztezett, 4 „egy kép” (p34d, q13a, q13b, w13a: a tövük látszik), 1 törölve (q37b: a töve a kuka mögött). 58 bokorból 7 keresztezett, 51 „egy kép”, a lehetséges szakaszával (a sűrű bozótban a második képen ugyanaz a tő nem azonosítható). A 18 keresztezett elmozdulása: medián 1,6 m, legnagyobb 3,9 m.
+- **Nyugati fasáv** (`tools/part-belt-look.py`, `tools/part-belt.txt`, `tools/part-belt.py`): 18 fa legalább két, a legtöbb három panoráma irányából: a nyársnyárak sora (x 678–680, z 65–75), két távoli nyárfa, a nagy fehér nyár a bódé mögött, egy borostyános magas fa (663,33), barna fűz, további törzsek. A kerítés menti folytonos bozót 4 szakasz (37 csomó, „szakasz” bizonyítékkal). Öt egy képről olvasott törzs helyére ezek kerültek, egy bizonyíték nélküli törölve.
+- **Egyéb**: az utánfutós hajó törölve (csak a 12-08-i képeken áll, 11-17-én nincs); a bódé mögött zárt, sötét deszka-/nádkerítés; a rozsdás kapu alsó lemeze szürke; a nyugati lombkoronák barnák és ritkák; az (675,76) lámpás faoszlop valójában (677,87) (három panoráma metszi).
+- **Tesztek** a végső forráson: part, physical (0 hiba), bank, startup, doors, steer, outside, tracks, orbit rendben. Őszi és téli lapok z -30 … 78 között 12 m-enként, mindkét irány (`tools/part-sheet.mjs`), mind megnézve.
+- **Gyenge**: a köz déli oldalának magas, sötét fái (z -14 … -10, az Aelia Sabina köz 12 m-es sávja) és a fal mögötti udvar fái hiányoznak, ezért z -30 … -6 között nyugat felé még messze látni; a fasáv a fotónál ritkább, a távoli nyársor nagy része hiányzik; a koronák a decemberi képeknél tömöttebbek; a fák magassága ±3 m.
+
+
+### 61. folytatás 3: maradékok a köznél, a kapufutball-keret, a part és a távoli fasor (2026-12-29)
+- **A köz torkolata**: két borostyános oszlop (681,8,-12,3 nyárfa és 684,2,-12,9 törzs, három-három irányból). A torkolat oszlopai, táblája és kék kútja kétszer álltak (az utca fájlja és a part is megépítette); a parti példány törölve, `tests/part.mjs` számolja (5 oszlop). A nyugati zártság ellenőrzése z -30-tól (a köz -24 … -14 között nyitott, a fotókon is).
+- **Kapufutball-keret**: a két oszlop hat panoráma irányából és a tövek távolságából illesztve (`tools/part-frame.py`): (686,2, 30,8) és (686,5, 29,4), 1,4 m széles, a kerítés előtt (eddig mögötte, 3 m szélesen, x 683-on). Nem 4–6 m-rel északabbra, ahogy egy iránypárból gondoltam: kb. 3 m-rel keletebbre és 1,4 m-rel északabbra. A z 37–39-es két panoráma iránya csak 10–20° tájolási hibával illeszkedik.
+- **Part z 18–45**: négy panorámából keresztezve (`tools/part-cross.py`, maradék < 1,3°): egy 4,5 m-es csonka holt törzs (700,8, 21,8), egy egyenes fa (700,0, 23,4; ez volt a q13c, 2,5 m-rel kijjebb) és a görbe törzsű (700,2, 26,2). A nagy törzsön (q37a) a hántolt folt lyukakkal, mellette a kidőlt tuskó (egy fotó). A sűrűség z 31–65 között megvolt (egy fotós csupasz bokrok); a fotók a z 37–39-es panorámákon nem egyeznek egymással (GPS ±4 m).
+- **Távoli sárga–piros fasor nyugat felé** (692,40 és 692,90 az 270): nem a part fái, hanem a lakótelep és a Nánási út közének fái x 150–500-on (240–490 m-re); őszi színüket a `src/nature.js` `FALL` palettája adja (minden `fall`/`col` nélküli, x ≤ 510 fa). A partról nem módosítva.
+
+### 61. folytatás 4: a part z 80–180, mindkét oldal (2026-12-29)
+Tizenkét december 8-i panoráma „kiterített" képe; a helyeket és a panorámák tájolását együtt illesztettem (`tools/part-walk.json`, `python tools/part-cross.py tools/part-walk.json`).
+
+| jelölt | hely (x, z) | panoráma | eredmény |
+|---|---|---|---|
+| nagy dőlt fekete nyár a nyugati szélen | 676,7, 120,5 | 9 | megvolt; két másolata (675,4, 123,3 és a `c` 671,9, 118,8) törölve |
+| borostyános oszlop a ház sarkánál | 670,8, 107,2 | 4 | megépítve |
+| borostyános oszlop a kertben | 673,4, 122,1 | 5 (maradék 9°-ig) | megépítve |
+| két csupasz törzs a kertben | 667,7, 123,9; 668,3, 119,7 | 4; 3 | megépítve; a régi 668,8, 127,1 törölve |
+| fa a vízparton | 689,7, 94,9 | 3 | megépítve |
+| füzek a parti homoknál | 693,6, 107,2; 690,3, 105,4 | 4; 2 | megépítve |
+| fiatal fák a víz felől | 689,3, 123,5; 694,4, 133,5; 689,6, 136,2; 680,5, 144,4 | 2–2 | megépítve |
+| két fehér nyár | 676,2, 160,2; 675,0, 162,0 | 3; 3 (4,7°) | megépítve |
+| borostyános nyárcsoport | 658,3, 151,8 | 6 | megépítve |
+| nagy fűz z 191-nél | 662,1, 190,9 | 3 | megépítve |
+| fa oszlopok lámpával | 684,5, 119,5; 669,8, 142,5; 678,8, 148,4; 673,9, 172,9 | 4; 3; 4; 2 | megépítve; a szürke betonoszlopok (`u`, 6 db, egy a 88-as ház oszlopának másolata) és két `p` törölve |
+| aknafedlapok, két szürke szekrény, csőkorlát | 663–667, 155–161 | 4 (szekrények) | megépítve; a fedlapok és a korlát ±1,5 m |
+| fakapu átlós merevítővel | 658, 176,8–180 | 2 | megépítve |
+| farönkök a réten | 654,6, 169,9 | 3 | megépítve |
+| bozót sávban (víz: 6, nyugat: 2) | `tools/part-shapes.txt` H | sáv | megépítve |
+| borostyános oszlop z 143 (661,9, 142,9) | – | 3, maradék 12° | **elvetve** |
+| lámpaoszlop 656,9, 184,0 | – | 3 | nincs megépítve (a szakaszon kívül) |
+
+A sétány z 180-ig vízszintes (`src/terrain.js` SQ; `tests/part.mjs` z -420…180: 960 pontból 0 tér el 15 cm-nél jobban).
+
+**Tesztek a végleges forráson** (z 80–180 után): part, physical, bank, startup, doors, steer, outside, tracks, orbit – mind 0-s kilépés. Őszi és téli lapok z -30…180, 12 méterenként, mindkét oldal (`tests/out/part/`), mind átnézve. **Ami a lapokon még eltér:** a víz felőli oldal z 84–120 és 160–175 ritkább a fotóknál, a parti füzek dőlt törzsei egyenesek, a két fehér nyár csak két szál (a fotón soktörzsű csokor); a nyugati oldal négyemeletes háza sötét tömb.

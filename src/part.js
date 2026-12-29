@@ -45,11 +45,11 @@ function pavers() {
   const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
 }
 // the Lido garden: gravel behind the brick kerb, paving slabs along the house (746,-406, 746,-396, 747,-417)
-const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks'], [726, 740.9, -431.5, -419.8, 'blocks'],
+const PATCHES = [[733.6, 741.1, -415, -392, 'gravel'], [695.5, 705, -2.4, .8, 'gravel'], [686.5, 689.8, 8, 11.5, 'gravel'], [729.6, 733.6, -415.5, -392.5, 'blocks'], [726, 740.9, -431.5, -419.8, 'blocks'],
   [741.3, 745, -431, -391, 'earth'],                                                   // leaf-covered bare ground under the planes (744,-424; 746,-406)
   [739, 744, -391, -371, 'gravel'], [733, 744, -371, -345, 'earth'],                   // gravel beside the way, trodden earth under the willow (746,-383; 743,-357); the grass between stays
   [720, 733, -345, -322, 'earth'], [722.6, 737, -302, -282, 'earth'], [722.4, 733, -275, -258, 'earth'], [731, 735.6, -261.5, -236, 'gravel'], [715, 730, -256, -228, 'gravel'], [720, 729.4, -228, -207, 'blocks'], [729.4, 732.4, -228, -207, 'earth'], [715, 725, -207, -196, 'gravel'], [700, 715, -227, -217.5, 'blocks'], [703, 706.5, -151.8, -148.4, 'blocks'], [683, 697, -138, -126, 'gravel'], [709.5, 717, -184, -175, 'blocks'], [724, 732, -325, -303, 'gravel'], [733, 741.4, -345, -312, 'gravel'],                                                    // the worn yard before the Csonakhaz and the boathouse (742,-339; 742,-348 az 260)
-  [722, 734, -376, -368, 'court'], [696, 702.8, -101, -81, 'pebble'], [690, 707, -112.4, -111, 'blocks'], [690, 697.5, -130, -119, 'court'], [694.5, 701.6, -80, -68, 'earth'], [689.3, 699, -58.7, -52, 'concrete'], [701.5, 718, -62.5, -46, 'concrete'], [711.5, 718, -115, -100, 'earth'], [727, 735, -381.5, -377, 'asphalt']];                // the sand court and the grey decking before the restaurant (743,-367 az 270; 745,-376)
+  [722, 734, -376, -368, 'court'], [696, 702.8, -101, -81, 'pebble'], [690, 707, -112.4, -111, 'blocks'], [690, 697.5, -130, -119, 'court'], [694.5, 701.6, -80, -68, 'earth'], [689.3, 699, -58.7, -52, 'concrete'], [711.5, 718, -115, -100, 'earth'], [727, 735, -381.5, -377, 'asphalt']];                // the sand court and the grey decking before the restaurant (743,-367 az 270; 745,-376)
 // the ways as measured, each in its own surface
 function ways(scene) {
   const M0 = { gravel: over(grain('#a39a8c', ['#8b8377', '#b9b1a3', '#6f685d', '#c8c1b4', '#8a6f48'], 3200, 23)), earth: over(grain('#76695a', ['#655849', '#857766', '#554a3e', '#94866f', '#8a6238', '#7a4f2e'], 2600, 31, 3)), blocks: over(pavers()), asphalt: over(grain('#6e6e6c', ['#5f5f5e', '#80807d', '#4f4f4f'], 1800, 41, 1)) };
@@ -439,6 +439,100 @@ function lane(scene) {
   // the wooden pole at the yard wall with its wires (702.8,-72.4 az 268), and the foot of the two conifers behind the wall
   cyl(.12, .09, 8.2, 691.9, 0, -68.1, '#54402e'); addObstacle(691.9, -68.1, .17, 'wall');
   for (const [x, z] of [[687, -41.3], [687, -46.7]]) foliage(G, x, at(x, z, 1.5), z, 1.2, 1.3, ['#2c3e28', '#364a2e', '#243420'], .11);
+  // the pontoon off the slipway's end with its plank and railing frame (699.9,-54.8 az 75: deck -9.5 degrees, 23 m)
+  { const y = WATER + .55, W2 = '#6a5a48'; G.push(paint(new T.BoxGeometry(3.2, .16, 5.6), W2).translate(722.9, y, -60), paint(new T.BoxGeometry(3.0, .5, 5.2), '#33363a').translate(722.9, y - .34, -60), paint(new T.BoxGeometry(2.6, .08, 1.1).rotateZ(-.14), '#7a6650').translate(720.3, y + .12, -58.4));
+    for (const z of [-59.2, -57.7]) G.push(post(724.2, y, y + .9, z, .07, '#8a3a30')); G.push(beam([724.2, -59.2], [724.2, -57.7], y + .84, .07, .07, '#8a3a30'), beam([724.2, -59.2], [724.2, -57.7], y + .45, .05, .05, '#8a3a30')); }
+  // round the bar house: the tall ivy-clad tree behind the container (704.5,-82 az 262; 705.6,-86.6 az 248), the dead trunk under its ivy on the lawn's edge (708.3,-103.5 az 270),
+  // and the dense dark conifers behind the house, 11 to 12 m, left of the apartment block (crossed from 704.5,-82, 705.6,-86.6 and 708.3,-103.5, +-2 m)
+  { const stick = (a, b, r0, r1, c) => { const A = new T.Vector3(a[0], at(a[0], a[2], a[1]), a[2]), B = new T.Vector3(b[0], at(b[0], b[2], b[1]), b[2]), d = B.clone().sub(A), L = d.length(), g = new T.CylinderGeometry(r1, r0, L, 5).translate(0, L / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(A.x, A.y, A.z); G.push(paint(g, c)); };
+    const IVY = ['#1e2c1c', '#26381f', '#1a2416'], bark = '#46382c';
+    { const x = 686.5, z = -80.6; stick([x, 0, z], [x, 11, z], .5, .32, bark); for (let k = 0; k < 7; k++) foliage(G, x, at(x, z, 2.2 + k * 1.45), z, 2.1 - (k % 2) * .3, 1.15, IVY, .11);
+      for (const [dx, y, dz] of [[-3.5, 16, 1], [3, 15.5, -2], [1, 18, 2.5], [-1.5, 17.5, -3], [3.5, 13, 2], [-3, 13.5, -1.5]]) { const m = [x + dx * .45, (11 + y) / 2 + .6, z + dz * .45], e = [x + dx, y, z + dz]; stick([x, 10.4, z], m, .16, .09, bark); stick(m, e, .09, .02, bark); for (const [u, v, w] of [[1.2, .9, -.6], [-.6, 1.1, 1.2], [.4, 1.4, .3]]) stick(m, [m[0] + u, m[1] + v, m[2] + w], .04, .008, bark); }
+      addObstacle(x, z, .55, 'wall'); }
+    { const x = 700.2, z = -103.3; stick([x, 0, z], [x + .15, 3.4, z], .42, .3, '#5a4a38'); stick([x + .15, 3.4, z], [x - .1, 5.2, z + .1], .3, .12, '#5a4a38'); for (const [y, r, o] of [[3.3, 1.0, -.3], [4.4, 1.35, 0], [5.3, 1.15, .25], [2.2, .75, .3]]) foliage(G, x + o, at(x, z, y), z, r, r * .9, IVY, .1); addObstacle(x, z, .5, 'wall'); }
+    for (const [x, z, h] of [[676.5, -83.5, 11], [675, -86.5, 12], [676, -89.5, 11.5], [674.5, -92.5, 12], [676.5, -95, 10.5], [675.5, -98, 11]]) { cyl(2.0, .2, h - 1.6, x, 1.0, z, '#1a271b', 8); for (let k = 0; k < 5; k++) { const y = 2 + k * (h - 2.6) / 4.4, r = 2.9 - k * .5; foliage(G, x, at(x, z, y), z, r, r * .62, ['#1e2e22', '#26382a', '#18241a'], .11); } addObstacle(x, z, 1, 'wall'); } }
+  // z -30..80 (panoramas of 17 November to 8 December).
+  { const y0 = at(688, 4.5, 0), V3 = (x, y, z) => [x, y0 + y, z], quad = (c, ...q) => G.push(shape(q.map(v => V3(...v)), c)), LOG = '#4a2c1e', ROOF = '#3e2620', DARK = '#1c1512', stick = (a, b, r0, r1, c, n = 6) => { const A = new T.Vector3(a[0], at(a[0], a[2], a[1]), a[2]), B = new T.Vector3(b[0], at(b[0], b[2], b[1]), b[2]), d = B.clone().sub(A), L = d.length(), g = new T.CylinderGeometry(r1, r0, L, n).translate(0, L / 2, 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate(A.x, A.y, A.z); G.push(paint(g, c)); };
+    // the SZITTYA PITA hut (measured on 22223801, 17467883 and 22514899: the map's outline is 6 m north of it): log walls, the east front with its door, menu board and notice, a north gable with the sign
+    // and the shuttered counter, a porch on a red post with the white oven beside it
+    const x0 = 684.4, x1 = 688, z0 = 2.2, z1 = 6.5, h = 2.4, mx = (x0 + x1) / 2;
+    quad(LOG, [x1, -.1, z0], [x1, -.1, z1], [x1, h, z1], [x1, h, z0]); quad(LOG, [x0, -.1, z0], [x0, -.1, z1], [x0, h, z1], [x0, h, z0]); quad(LOG, [x0, -.1, z0], [x1, -.1, z0], [x1, h, z0], [x0, h, z0]); quad(LOG, [x0, -.1, z1], [x1, -.1, z1], [x1, h, z1], [x0, h, z1]);
+    for (let y = .18; y < h; y += .19) { quad('#331d13', [x1 + .006, y, z0], [x1 + .006, y, z1], [x1 + .006, y + .025, z1], [x1 + .006, y + .025, z0]); quad('#331d13', [x0, y, z0 - .006], [x1, y, z0 - .006], [x1, y + .025, z0 - .006], [x0, y + .025, z0 - .006]); }
+    quad(LOG, [x0, h, z0], [x1, h, z0], [mx, 4.15, z0]);
+    for (const [s, e] of [[x0 - .45, 1], [x1 + .45, -1]]) { quad(ROOF, [s, h - .05, 1.6], [mx, 4.2, 1.6], [mx, 4.2, 5.3], [s, h - .05, 6.95]); }
+    quad(ROOF, [x0 - .45, h - .05, 6.95], [x1 + .45, h - .05, 6.95], [mx, 4.2, 5.3]);
+    for (const [s] of [[x0 - .45], [x1 + .45]]) G.push(beam([s, 1.6], [s, 6.95], y0 + h - .1, .09, .08, '#8d8578'));
+    quad(DARK, [x1 + .012, .2, 4.55], [x1 + .012, .2, 5.6], [x1 + .012, 2.25, 5.6], [x1 + .012, 2.25, 4.55]); for (let z = 4.65; z < 5.6; z += .16) quad('#3a2a20', [x1 + .02, .25, z], [x1 + .02, .25, z + .02], [x1 + .02, 2.2, z + .02], [x1 + .02, 2.2, z]);
+    quad('#5a4636', [x1 + .012, 1.14, 2.55], [x1 + .012, 1.14, 3.95], [x1 + .012, 2.34, 3.95], [x1 + .012, 2.34, 2.55]); quad('#1d2420', [x1 + .02, 1.2, 2.62], [x1 + .02, 1.2, 3.88], [x1 + .02, 2.28, 3.88], [x1 + .02, 2.28, 2.62]);
+    for (let k = 0; k < 7; k++) quad('#c9cdc4', [x1 + .026, 2.12 - k * .13, 2.75 + (k % 3) * .08], [x1 + .026, 2.12 - k * .13, 3.6 + (k % 2) * .18], [x1 + .026, 2.14 - k * .13, 3.6 + (k % 2) * .18], [x1 + .026, 2.14 - k * .13, 2.75 + (k % 3) * .08]);
+    sign(.34, .46, ['•'], '#e8e6df', '#5a5a5a', x1 + .025, y0 + 1.82, 6.0, Math.PI / 2);
+    quad(DARK, [685.0, 1.05, z0 - .012], [687.4, 1.05, z0 - .012], [687.4, 2.2, z0 - .012], [685.0, 2.2, z0 - .012]); for (const x of [685.02, 686.2, 687.38]) quad('#3a241a', [x - .03, 1.05, z0 - .02], [x + .03, 1.05, z0 - .02], [x + .03, 2.2, z0 - .02], [x - .03, 2.2, z0 - .02]);
+    box(2.6, .09, .34, 686.2, 1.0, z0 - .17, '#3a241a'); quad('#e4e2da', [684.55, 1.1, z0 - .02], [684.85, 1.1, z0 - .02], [684.85, 2.2, z0 - .02], [684.55, 2.2, z0 - .02]);
+    sign(1.6, .34, ['SZITTYA PITA'], '#b9a25a', '#1c1208', mx, y0 + 2.85, z0 - .03, Math.PI);
+    cyl(.05, .05, 2.4, 687.9, 0, 1.55, '#6e2a20', 8); quad(ROOF, [684.2, 2.32, z0], [688.4, 2.32, z0], [688.2, 2.12, .9], [684.4, 2.12, .9]);
+    // the oven on its iron stand
+    for (const [dx, dz] of [[-.35, -.3], [.35, -.3], [-.35, .3], [.35, .3]]) cyl(.03, .03, .75, 685.2 + dx, 0, 1.15 + dz, '#26221f', 5); box(.95, .08, .85, 685.2, .76, 1.15, '#2e2a26');
+    G.push(paint(new T.SphereGeometry(.55, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.25, .9), '#e4e2dc').translate(685.2, at(685.2, 1.15, .8), 1.15)); quad(DARK, [685.73, .85, .95], [685.73, .85, 1.35], [685.73, 1.25, 1.35], [685.73, 1.25, .95]); cyl(.07, .07, 1.1, 684.95, 1.3, 1.15, '#35302b', 8);
+    for (let z = .4; z < 7.4; z += .62) box(.6, .08, .58, 689.55, .03, z, ['#6f6c65', '#78756d'][Math.round(z / .62) % 2]); box(1.5, .2, 6.4, 688.45, .05, 4.1, '#77746c'); box(4.0, .12, 1.3, 686.3, .03, 1.2, '#706d66');
+    // the raised foundation slab north of it with its curb, the ivy-clad post by the fence, the concrete pole with the cable
+    box(3.0, .14, 6.0, 688.1, .05, 14.5, '#6f6d66'); box(.3, .1, 6.0, 689.45, .15, 14.5, '#7d7a72'); box(2.2, .06, .25, 688.0, .16, 13.2, '#57554f');
+    cyl(.22, .18, 1.5, 681, 0, 10.3, '#4a4438', 8); for (const [y, r] of [[.5, .42], [1.05, .5], [1.55, .36]]) foliage(G, 681, at(681, 10.3, y), 10.3, r, r * .9, ['#1e2c1c', '#26381f', '#1a2416'], .09); addObstacle(681, 10.3, .4, 'wall');
+    stick([686.0, 0, 34.4], [685.9, 5.2, 34.5], .14, .1, '#6a5543', 8); addObstacle(686, 34.4, .18, 'wall');
+    solid([x0, z0], [x1, z0]); solid([x1, z0], [x1, z1]); solid([x1, z1], [x0, z1]); solid([x0, z1], [x0, z0]); addObstacle(685.2, 1.15, .55, 'wall');
+    // the dark tarp, the white rubble, the broken slab of an old concrete wall, the leaning light pole
+    G.push(paint(new T.SphereGeometry(1, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(.55, .95, .9), '#26303a').translate(686.0, at(686.0, -3.8, 0), -3.8)); addObstacle(686.0, -3.8, .7, 'wall');
+    for (const [x, z, a, b] of [[685.9, -5.1, .5, .35], [685.6, -5.7, .35, .3], [686.3, -5.5, .3, .25], [685.8, -4.6, .25, .2]]) box(a, .12, b, x, .07, z, '#d9d9d4', x * z);
+    box(.3, 1.9, 2.3, 680.2, .9, -9.4, '#a19d92'); box(.34, .25, .7, 680.2, 1.1, -9.1, '#6a4a38'); solid([680.2, -10.5], [680.2, -8.3], .25);
+    stick([684.4, 0, -6.9], [684.2, 8.6, -8.4], .15, .1, '#b4b1a8', 8); addObstacle(684.4, -6.9, .2, 'wall');
+    // the poles, the sign post, the blue tap and the north pole at the mouth of Aelia Sabina koz are the street's own (src/streets/aelia-sabina-koz.js); they stood here twice
+    // the two ivy-clad columns south of the mouth: the tall poplar (681.8,-12.3: 14720086, 22223801, 30236652) and the trunk beside it (684.2,-12.9: 14720086, 22223801, 14727361)
+    for (const [x, z, h, r] of [[681.8, -12.3, 10, 1.2], [684.2, -12.9, 7, .8]]) { stick([x, 0, z], [x, h - 1, z], .28, .16, '#4a3a2c', 8); for (let y = 1; y < h; y += .9) foliage(G, x, at(x, z, y), z, r * (1 - .45 * y / h), .8, ['#1e2c1c', '#26381f', '#1a2416'], .11); addObstacle(x, z, .35, 'wall'); }
+    box(.75, .02, .55, 693.9, .065, -1.17, '#3d3c39');
+    // the utility pole with its lamp by the long house's gate, and the cable along the west side
+    stick([677.3, 0, 87.2], [677.3, 7.6, 87.2], .14, .1, '#54432f'); box(.5, .12, .22, 677.6, 7.45, 87.2, '#55595c'); addObstacle(677.3, 87.2, .17, 'wall');   // (30534069, 14787347 and 11465679 cross here; it stood 11 m too far north)
+    for (const [a, b] of [[[687, 7.2, -14.3], [684.25, 8.3, -8.3]], [[684.25, 8.3, -8.3], [685.9, 5.1, 34.5]], [[685.9, 5.1, 34.5], [677.3, 7.4, 87.2]]]) { const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 6), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - .4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; for (let i = 0; i < n; i++) stick(P(i / n), P((i + 1) / n), .012, .012, '#1c1c1c', 4); }
+    // the ivy-clad column in the meadow, the one evergreen mass of the belt (bearings from z 23, 39, 71 and 78 meet at 663.5,33)
+    for (let k = 0; k < 9; k++) { const y = 1.2 + k; foliage(G, 663.5, at(663.5, 33, y), 33, 1.15 - .07 * k, .9, ['#1e2c1c', '#26381f', '#1a2416'], .11); }
+    // the green goal frame at the foot of the thicket, in front of the fence (tools/part-frame.py: both posts fitted to six panoramas with their feet; 1.4 m wide - it stood behind the fence, 3 m wide)
+    { const A = [686.17, 30.81], B = [686.48, 29.41]; for (const [x, z] of [A, B]) { cyl(.05, .05, 2.2, x, 0, z, '#2e6b3c', 8); addObstacle(x, z, .09, 'wall'); } stick([A[0], 2.18, A[1]], [B[0], 2.18, B[1]], .055, .055, '#2e6b3c', 8); }
+    // the bank at z 22-31: a topped dead trunk, 4.5 m (14428849, 46103817, 15724387, 18731874); on the big trunk the bark is peeled off a long patch with holes in it, and beside it lies an uprooted stump (14428849, 15724387)
+    { stick([700.8, 0, 21.8], [700.6, 4.5, 21.8], .24, .19, '#4d3f30', 8); addObstacle(700.8, 21.8, .26, 'wall');
+      stick([699.5, 0, 28.96], [699.5, 4.2, 28.96], .57, .48, '#54483a', 10); box(.08, 1.9, .34, 698.93, 1.45, 28.96, '#b79a72'); for (const [y, dz] of [[1.2, .04], [1.7, -.07], [2.1, .06]]) box(.09, .13, .09, 698.92, y, 28.96 + dz, '#2a2018'); addObstacle(699.5, 28.96, .57, 'wall');
+      for (const [dx, y, dz, r] of [[0, .35, 0, .6], [-.45, .25, .3, .4], [.4, .2, -.25, .35]]) foliage(G, 699.4 + dx, at(699.4 + dx, 30.7 + dz, y), 30.7 + dz, r, .7, ['#3b2e1f', '#4a3a27', '#2c2318'], .13);
+      for (const [dx, dy, dz] of [[-.9, .5, .3], [.2, .95, -.5], [.8, .4, .6], [-.3, .9, .5]]) stick([699.4, .35, 30.7], [699.4 + dx, dy, 30.7 + dz], .07, .02, '#3b2e1f', 5); addObstacle(699.4, 30.7, .7, 'wall'); }
+    // bank side: the wooden poles with their green bins and concrete stubs, the lamp pole with its stay, the cable
+    const bin = (x, z) => { cyl(.16, .19, .48, x, .55, z, '#4ea32c', 10); cyl(.2, .2, .06, x, 1.03, z, '#3c8224', 10); cyl(.035, .035, .6, x - .05, 0, z, '#3a3d40', 6); addObstacle(x, z, .2, 'wall'); }, stub = (x, z) => { box(.2, .7, .2, x, .35, z, '#8b8a83'); addObstacle(x, z, .15, 'wall'); };
+    stick([696.0, 0, 5.8], [696.05, 8.2, 5.8], .14, .1, '#4a3526'); bin(696.3, 6.15); stub(695.8, 5.3); addObstacle(696, 5.8, .18, 'wall');
+    bin(696.0, 33.1); stub(696.2, 33.4); bin(695.8, 40.7);
+    stick([692.0, 0, 61.6], [692.0, 5.9, 61.6], .13, .1, '#54392a'); stick([692.2, 0, 60.4], [692.0, 5.5, 61.5], .09, .07, '#54392a'); stick([692.0, 5.6, 61.6], [691.3, 5.95, 61.5], .03, .03, '#4a4d50', 5); box(.6, .14, .26, 691.1, 5.9, 61.5, '#55595c'); stub(691.8, 60.3); stub(692.0, 62.2); addObstacle(692, 61.6, .18, 'wall');
+    for (const [a, b] of [[[696.05, 8.0, 5.8], [692.0, 5.7, 61.6]], [[699.3, 7.5, -12.3], [696.05, 8.0, 5.8]]]) for (let i = 0; i < 6; i++) { const P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - 1.0 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; stick(P(i / 6), P((i + 1) / 6), .02, .02, '#1c1c1c', 4); }
+    // z 80..180 (tools/part-walk.json: 8 December panoramas, headings solved with the positions): wooden lamp poles with concrete stubs - they were drawn as grey concrete ones
+    { const post = (x, z, h = 7.6) => { stick([x, 0, z], [x, h, z], .14, .1, '#5a4330'); stub(x + .22, z); box(.5, .12, .22, x - .3, h - .15, z, '#55595c'); addObstacle(x, z, .17, 'wall'); };
+      post(684.5, 119.5); bin(684.8, 119.7); post(669.8, 142.5); post(678.8, 148.4); box(.05, .34, .5, 678.6, .6, 148.9, '#c8701e'); post(673.9, 172.9);
+      // the ivy columns: by the house corner and in the garden (four and five panoramas), and the ivy up the foot of the poplars (six)
+      for (const [x, z, h, r] of [[670.8, 107.2, 11, 1.7], [673.4, 122.1, 8, 1.3], [658.3, 151.8, 7, 1.8]]) { stick([x, 0, z], [x, h - 1, z], .3, .18, '#4a3a2c', 8); for (let y = .8; y < h; y += .9) foliage(G, x, at(x, z, y), z, r * (1 - .4 * y / h), .8, ['#1e2c1c', '#26381f', '#1a2416'], .12); addObstacle(x, z, .45, 'wall'); }
+      // the valve chambers: two grey cabinet posts (four panoramas), concrete lids between them and the tube rails round them (lids and rails +-1.5 m)
+      for (const [x, z] of [[666.6, 160.5], [665.5, 155.9]]) { cyl(.09, .1, 1.35, x, 0, z, '#8d9092', 8); box(.34, .42, .26, x, 1.55, z, '#85888a'); addObstacle(x, z, .2, 'wall'); }
+      for (const [x, z] of [[665.2, 156.9], [665.9, 158.9], [663.9, 157.8], [664.6, 160.0]]) { box(1.3, .34, 1.3, x, .17, z, '#8b8a83'); box(1.0, .06, 1.0, x, .37, z, '#4d5254'); addObstacle(x, z, .65, 'wall'); }
+      for (const [a, b] of [[[663.0, 156.0], [665.0, 155.4]], [[663.0, 156.0], [663.6, 160.6]], [[665.0, 161.4], [666.2, 161.1]]]) { stick([a[0], .85, a[1]], [b[0], .85, b[1]], .035, .035, '#777b7d', 6); for (const q of [a, b]) cyl(.035, .035, .85, q[0], 0, q[1], '#777b7d', 6); solid(a, b, .1); }
+      // the meadow's wooden gate with its diagonal braces (two panoramas), and the sawn trunks lying beyond the fence (three)
+      for (const z of [176.8, 180]) { box(.14, 1.5, .14, 658, .75, z, '#6b5944'); addObstacle(658, z, .12, 'wall'); }
+      for (const y of [.55, 1.35]) stick([658, y, 176.8], [658, y, 180], .05, .05, '#6b5944', 5); for (const [a, b] of [[176.8, 178.4], [180, 178.4]]) stick([658, .2, a], [658, 1.35, b], .045, .045, '#6b5944', 5); stick([658, .2, 178.4], [658, 1.5, 178.4], .05, .05, '#6b5944', 5); solid([658, 176.8], [658, 180], .12);
+      for (const [dx, dz, y] of [[0, 0, .3], [.7, .5, .28], [.3, .2, .72]]) { stick([653.9 + dx, y, 169.2 + dz], [655.4 + dx, y, 170.4 + dz], .3, .28, '#6a5846', 8); solid([653.9 + dx, 169.2 + dz], [655.4 + dx, 170.4 + dz], .3); } }
+    // the river signs on their frame, seen from behind (grey plates; the faces look to the water), and the small one beside it
+    for (const [z, top] of [[40.8, 5.9], [41.8, 5.9]]) { cyl(.05, .05, 2.9, 697.7, 0, z, '#d8d8d2', 8); cyl(.045, .045, top - 2.9, 697.7, 2.9, z, '#26282a', 8); addObstacle(697.7, z, .1, 'wall'); }
+    for (const y of [3.0, 3.9, 4.8, 5.85]) box(.06, .07, 1.1, 697.7, y, 41.3, '#26282a');
+    for (const y of [3.45, 4.45, 5.4]) box(.05, .75, .7, 697.76, y, 41.75, '#8d9294');
+    for (const y of [3.6, 5.2]) { const p = (dz, dy) => [697.72, at(697.7, 40.6, y + dy), 40.6 + dz]; G.push(shape([p(.25, -.32), p(.25, .32), p(-.5, 0)], '#868b8d')); }
+    cyl(.05, .05, 2.4, 697.4, 0, 37.0, '#cfcfc8', 8); box(.05, .62, .42, 697.46, 2.05, 36.75, '#8d9294'); box(.05, .42, .38, 697.46, 1.9, 37.25, '#80868a'); addObstacle(697.4, 37, .1, 'wall');
+    // the forked dead stump, fallen and leaning trunks, the rusty bollard
+    stick([694.2, 0, 59.9], [694.2, 2.0, 59.9], .36, .28, '#4f4234', 8); stick([694.2, 1.8, 59.9], [694.15, 4.7, 59.15], .2, .13, '#5a4c3c'); stick([694.2, 1.8, 59.9], [694.2, 4.4, 60.55], .19, .14, '#5a4c3c'); addObstacle(694.2, 59.9, .4, 'wall');
+    stick([696.5, .1, 49.2], [699.4, 2.1, 52.0], .2, .13, '#4f4438'); stick([696.0, .2, 54.0], [695.2, 1.7, 56.6], .14, .08, '#4f4438'); stick([693.0, .12, 72.6], [695.6, .2, 75.2], .09, .03, '#b9b3a6');
+    cyl(.09, .11, .5, 689.6, 0, 78.0, '#4a2e22', 8); G.push(paint(new T.SphereGeometry(.16, 8, 6), '#4a2e22').translate(689.6, at(689.6, 78, .56), 78)); addObstacle(689.6, 78, .16, 'wall');
+    // the white mesh gate before the long white house, and that house's windows and balcony (map outline; openings read on 30534069)
+    for (let z = 70.4; z <= 74.6; z += .2) cyl(.015, .015, 1.7, 677 - (z - 70.4) * .6, .08, z, '#e2e3df', 4); for (const y of [.15, 1.0, 1.75]) G.push(beam([677, 70.4], [674.45, 74.65], at(676, 72, y), .05, .04, '#e2e3df')); solid([677, 70.4], [674.45, 74.65], .15);
+    { const win = (x, y, w, hh) => box(w, hh, .06, x, y, 86.95, '#4b5058'); for (const x of [670.6, 668, 665.3, 662.4, 660, 656.3, 652.6, 648.8, 645, 641.2]) win(x, 4.6, .7, .85); for (const x of [669.4, 665]) win(x, 1.6, .5, .5); box(6.5, 1.5, .05, 655, .95, 86.96, '#b9bec0');
+      for (const z of [89.4, 92.2, 95.6]) box(.06, 2.1, 1.1, 673.06, 4.45, z, '#3b424a'); box(1.2, .16, 12.4, 673.6, 3.25, 92.8, '#c9c6bd'); for (let z = 86.7; z <= 99; z += .3) cyl(.012, .012, .9, 674.15, 3.33, z, '#222426', 4); box(.05, .06, 12.4, 674.15, 4.25, 92.8, '#222426'); } }
   // the low clipped shrubs along the walk before the beer garden, and the one tall bare-topped bush among them (705.6,-86.6 az 270)
   for (const [x, z, r] of [[703.2, -84.4, .45], [703.1, -88.6, .5], [702.9, -90.4, .4], [703.3, -94.8, .45]]) { leaves(x, z, .3, r, .3, ['#6a5a2a', '#7c6428', '#4c4a26'], 0, .06); addObstacle(x, z, r * .8, 'wall'); }
   foliage(G, 703.1, at(703.1, -86.6, .75), -86.6, .5, .75, ['#4a3e30', '#5a4c3a', '#3c3228'], .1, true); leaves(703.1, -86.6, .4, .5, .4, ['#4c4a26', '#6a5a2a'], 0, .06); addObstacle(703.1, -86.6, .4, 'wall');
@@ -692,7 +786,7 @@ function houses(scene) {
   const G = [], signs = [];
   for (const H of PART.houses) {
     if (H.id === 340482628) { lido(G); continue; }
-    if ([340892431, 340892450, 340892435, 333248209, 333248206].includes(H.id)) continue;   // built from the panoramas (lane())
+    if ([340892431, 340892432, 340892450, 340892435, 333248209, 333248206].includes(H.id)) continue;   // built from the panoramas (lane())
     if (H.id === 333248211) boathouse(G);
     if (H.id === 333248205) csonakhaz(G, signs);
     const n = H.p.length; let A = 0; for (let i = 0; i < n; i++) { const a = H.p[i], b = H.p[(i + 1) % n]; A += a[0] * b[1] - b[0] * a[1]; }
@@ -798,22 +892,22 @@ function things(scene) {
       case 'um': cyl(.04, .04, 1.1, 0, 0, 0, '#777'); cyl(.3, .03, 1.5, 0, 1.0, 0, '#1f5c40'); solid = .3; break;
       case 'py': for (const X of [-.4, .4]) for (const Z of [-.4, .4]) box(.09, 11, .09, X, 5.5, Z, '#83878a'); for (let h = 1; h < 11; h += 1.4) { box(.9, .06, .06, 0, h, .4, '#83878a'); box(.9, .06, .06, 0, h, -.4, '#83878a'); box(.06, .06, .9, .4, h, 0, '#83878a'); box(.06, .06, .9, -.4, h, 0, '#83878a'); } solid = .6; break;
       case 'mh': box(1.5, .45, 1.2, 0, .22, 0, '#96928a'); box(1.35, .06, 1.05, 0, .48, 0, '#5d666b'); solid = .9; break;
-      case 'bt': for (const X of [-.8, .8]) add(new T.CylinderGeometry(.3, .3, .18, 10).rotateZ(Math.PI / 2).translate(X, .3, 0), '#222'); box(1.5, .1, 3.4, 0, .5, 0, '#555a5e'); box(1.8, .75, 4.2, 0, 1.0, 0, '#dfe2e2'); box(1.3, .45, 1.6, 0, 1.6, -.4, '#c9ced2'); solid = 1.4; break;
+      case 'bt': for (const X of [-.8, .8]) add(new T.CylinderGeometry(.3, .3, .18, 10).rotateZ(Math.PI / 2).translate(X, .3, 0), '#222'); box(1.5, .1, 3.4, 0, .5, 0, '#555a5e'); box(1.8, .75, 3.3, 0, 1.0, .45, '#dfe2e2'); add(new T.CylinderGeometry(0, 1.27, 1.3, 4).rotateY(Math.PI / 4).rotateX(-Math.PI / 2).scale(1, .42, 1).translate(0, 1.0, -1.85), '#dfe2e2'); box(1.82, .12, 3.3, 0, 1.25, .45, '#39495e'); box(1.5, .08, 3.2, 0, 1.4, .4, '#c9ced2'); box(1.2, .42, .9, 0, 1.6, -.2, '#3d4a58'); box(1.25, .18, 1.3, 0, 1.52, 1.3, '#2b5f9e'); box(.42, .62, .5, 0, 1.45, 2.35, '#22508a'); box(.14, .8, .16, 0, .75, 2.4, '#33383c'); solid = 1.4; break;
     }
     if (solid) addObstacle(x, z, solid, 'wall');
   }
   // jetties on the lines of the map: a timber deck just over the water on floats
-  for (const l of PART.piers) for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i]; G.push(beam(a, b, WATER + .25, .2, 2, '#7a6a55'), beam(a, b, WATER - .1, .35, 1.6, '#4b5256')); }
+  for (const l of PART.piers.filter(l => !(l[0][0] === 728.3 && l[0][1] === -55.9))) for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i]; G.push(beam(a, b, WATER + .25, .2, 2, '#7a6a55'), beam(a, b, WATER - .1, .35, 1.6, '#4b5256')); }
   // slipways: concrete down the bank into the water, two rails where the boat carriages run
-  for (const sl of PART.slips) for (let i = 1; i < sl.p.length; i++) { const a = sl.p[i - 1], b = sl.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L, n = Math.ceil(L);
+  for (const sl of [...PART.slips, { w: 9, p: [[701.5, -50], [722, -50]] }]) for (let i = 1; i < sl.p.length; i++) { const a = sl.p[i - 1], b = sl.p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L, n = Math.ceil(L);
     const Q = (k, v, lift) => { const x = a[0] + (b[0] - a[0]) * k / n + nx * v, z = a[1] + (b[1] - a[1]) * k / n + nz * v; return [x, Math.max(height(x, z), drawn(x, z), WATER - .25) + lift, z]; };
-    for (let k = 0; k < n; k++) { for (let m = 0, M = Math.ceil(sl.w); m < M; m++) { const u = -sl.w / 2 + sl.w * m / M, v = u + sl.w / M; G.push(shape([Q(k, u, .06), Q(k + 1, u, .06), Q(k + 1, v, .06), Q(k, v, .06)], '#bbb8b0')); }
+    for (let k = 0; k < n; k++) { for (let m = 0, M = Math.ceil(sl.w); m < M; m++) { const u = -sl.w / 2 + sl.w * m / M, v = u + sl.w / M; G.push(shape([Q(k, u, .1), Q(k + 1, u, .1), Q(k + 1, v, .1), Q(k, v, .1)], ['#a5a196', '#a7a398', '#a39f94', '#a8a499', '#a6a297'][Math.abs((Math.floor(k / 2) * 7 + m * 3 + (k % 3) * (m % 2)) % 5)])); }
       if (sl.rails) for (const v of [-.6, .6]) G.push(shape([Q(k, v - .05, .13), Q(k + 1, v - .05, .13), Q(k + 1, v + .05, .13), Q(k, v + .05, .13)], '#5a504a')); } }
   // fences and walls along the marked lines: [height, post spacing, post size, post colour, rails [y, h], rail colour, bars spacing]
   const F = { S: [.95, 1.3, .55, '#8f877a', [[0, .5]], '#9a9284'], F: [1.7, 2.8, .45, '#9c9180', [[0, .5], [1.45, .05], [.6, .05]], '#1d211f', .14], P: [1.1, 1.8, .1, '#5a3a26', [[.3, .08], [.8, .08]], '#5a3a26', .13], R: [1.05, 1.6, .07, '#20201f', [[.98, .05], [.12, .04]], '#20201f', .13], X: [1.0, 1.4, .13, '#5a3524', [[.85, .1], [.2, .1], [.5, .08]], '#5a3524'],
     Qb: [1.0, 1.2, .08, '#2f5f9c', [[.25, .07], [.72, .07]], '#2f5f9c', .14, .08], Qn: [1.0, 1.2, .08, '#9a7a66', [[.25, .07], [.72, .07]], '#9a7a66', .14, .08], // blue and weathered pickets
     Qr: [1.0, 1.2, .08, '#9c3d2c', [[.25, .07], [.72, .07]], '#9c3d2c', .14, .08], Qg: [1.0, 1.2, .08, '#3d7a42', [[.25, .07], [.72, .07]], '#3d7a42', .14, .08], Qy: [1.0, 1.2, .08, '#d9bc3e', [[.25, .07], [.72, .07]], '#d9bc3e', .14, .08],
-    O: [1.2, 1.6, .2, '#d8875c', [[.95, .13], [.25, .13]], '#d8875c'], W: [1.75, 3, .3, '#c57f5f', [[0, 1.7]], '#c98566'], Y: [1.36, 3, .3, '#c57f5f', [[0, 1.31]], '#c98566'], G: [1.6, 3, .12, '#27553f', [[1.5, .08], [0, .55]], '#27553f', .15], K: [2.6, 3, .12, '#2a2420', [[0, 2.6]], '#332a24'], B: [1.4, 2.6, .07, '#4c4a46', [[1.3, .015], [.9, .015], [.5, .015], [.15, .015]], '#6b6a66'], M: [1.8, 2.2, .07, '#e2e3df', [[1.72, .04], [1, .02], [.15, .04]], '#e2e3df', .2], H: [0, 0] };
+    O: [1.2, 1.6, .2, '#d8875c', [[.95, .13], [.25, .13]], '#d8875c'], W: [1.75, 3, .3, '#c57f5f', [[0, 1.7]], '#c98566'], Y: [1.36, 3, .3, '#c57f5f', [[0, 1.31]], '#c98566'], G: [1.6, 3, .12, '#27553f', [[1.5, .08], [0, .55]], '#27553f', .15], Gi: [1.7, 3, .1, '#3a332e', [[1.62, .06], [0, .55]], '#8d8b84', .14, .025], D: [1.85, 1.6, .1, '#241c16', [[0, 1.8]], '#34261c'], K: [2.6, 3, .12, '#2a2420', [[0, 2.6]], '#332a24'], B: [1.4, 2.6, .07, '#4c4a46', [[1.3, .015], [.9, .015], [.5, .015], [.15, .015]], '#6b6a66'], M: [1.8, 2.2, .07, '#e2e3df', [[1.72, .04], [1, .02], [.15, .04]], '#e2e3df', .2], H: [0, 0] };
   // (the map's fences only where no marked line runs beside them)
   const seen = (x, z) => THINGS.lines.some(l => l.p.some(q => Math.hypot(q[0] - x, q[1] - z) < 6));
   const mapped = PART.fences.flatMap(p => p.slice(1).flatMap((b, i) => { const a = p[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8), at = k => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]; return Array.from({ length: n }, (_, k) => ({ k: 'B', p: [at(k), at(k + 1)] })).filter(l => !l.p.some(q => seen(...q))); }));

@@ -60,7 +60,7 @@ say(!blades.n, `grass blades on the strip's paving: ${blades.n} of ${blades.all}
 // the stream channel: ride at it from the north bank, 24 places, straight and aslant; nobody may get down into it, and from where one stops one must be able to leave
 // the walk is level: at its middle and 1.5 m to either side the ground stands at the promenade's level (the slipway, z -485 .. -425, falls from the walk's edge on purpose)
 const level = await p.evaluate(async () => { const { height, PART_LEVEL } = await import('/src/terrain.js'), P = (await (await fetch('/src/part.json?import')).text(), (await import('/src/part.json?import')).default).prom; let n = 0, bad = 0, worst = 0, at = '';
-  for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (b[1] < a[1]) continue; for (let t = 0; t < L; t += 2) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (z < -420 || z > -30) continue;   // the range where src/terrain.js levels it (SQ)
+  for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (b[1] < a[1]) continue; for (let t = 0; t < L; t += 2) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (z < -420 || z > 180) continue;   // the range where src/terrain.js levels it (SQ)
     for (const d of [-1.5, 0, 1.5]) { const e = Math.abs(height(x + d, z) - PART_LEVEL); n++; if (e > .15) bad++; if (e > worst) { worst = e; at = `${Math.round(x)},${Math.round(z)}`; } } } }
   return { n, bad, worst: +worst.toFixed(2), at }; });
 say(!level.bad, `the walk is level: ${level.bad} of ${level.n} points more than 15 cm off, worst ${level.worst} m at ${level.at}`);
@@ -69,6 +69,21 @@ const stream = await p.evaluate(async () => { const { height, STREAM, streamZ } 
     runs++; const d = height(x, 405) - height(bike.x, bike.z); deep = Math.max(deep, d); }
   return { runs, deep }; });
 say(stream.deep < .3, `${stream.runs} runs at the stream: the deepest anyone got below the bank is ${stream.deep.toFixed(2)} m`);
+// the walk's shaped trunks and thickets say how they were placed: crossed (two bearings) or one picture, and then with the stretch they may stand on (no distance set by hand);
+// and the west side is closed: from every 4 m of the walk, z -10..84, a tree or a thicket stands within 30 m in the western quarter (the photographs never look far there)
+{ const fs = await import('node:fs'), J = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url))), S = J('src/part-shrubs.json').filter(q => q.z >= -30 && q.z < 90), T = J('src/part-shapes.json').filter(q => q.z >= -30 && q.z < 90);
+  const mute = S.filter(q => !(q.e === 'crossed' && q.obs.length > 1 || (q.e === 'one photo' || q.e === 'stretch') && q.stretch)).length + T.filter(q => !q.obs).length;
+  say(!mute, `walk z -30..90: ${T.length} shaped trunks (${T.filter(q => q.obs?.length > 1).length} crossed) and ${S.length} thicket clumps (${S.filter(q => q.e === 'crossed').length} crossed, ${S.filter(q => q.e === 'stretch').length} of a stretch), ${mute} that do not say how they were placed`);
+  const P = J('src/part.json').prom, all = [...J('src/part-things.json').things.filter(t => ['t', 'tl', 'v'].includes(t.k)), ...S], open = [];
+  // south of Aelia Sabina koz's mouth (z -24..-14 is the street, open on the photographs) the ivy columns close it; north of the mouth the yard's wall does
+  for (let z = -10; z <= 84; z += 4) { let i = 1; while (i < P.length - 1 && !(P[i - 1][1] <= z && P[i][1] >= z)) i++; const x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (z - P[i - 1][1]) / (P[i][1] - P[i - 1][1] || 1);
+    if (!all.some(t => x - t.x > 2 && x - t.x < 30 && Math.abs(t.z - z) <= x - t.x)) open.push(z); }
+  for (const [z, x] of [[-30, 697], [-26, 697]]) if (!J('src/part-things.json').lines.some(l => l.k === 'Y' && l.p.some(q => x - q[0] > 2 && x - q[0] < 15))) open.push(z);
+  for (const z of [-12, -8]) if (!all.some(t => 697 - t.x > 2 && 697 - t.x < 30 && Math.abs(t.z - z) <= 6)) open.push(z);
+  say(!open.length, `the west side of the walk z -30..-24 and -12..84: ${open.length} places open to the west ${open.join(' ')}`); }
+// the mouth of Aelia Sabina koz was once built twice (the street's file and the bank's): two wooden poles and the sign post south, the tap and one pole north, nothing more
+const mouth = await p.evaluate(async () => { const { obstacles } = await import('/src/geo.js'); return obstacles(686, -18).filter(o => o.x > 683 && o.x < 689.5 && o.z > -23 && o.z < -13.4 && o.r < .19 && (o.kind === 'post' || o.r > .075 && o.r < .175)).map(o => `${o.x.toFixed(1)},${o.z.toFixed(1)}`); });
+say(new Set(mouth).size === 5, `posts at the mouth of Aelia Sabina koz: ${new Set(mouth).size} (5 stand there) ${[...new Set(mouth)].join(' ')}`);
 // every thing on the bank has its evidence record (tools/part-evidence.py) and none stands in the water. Houses, piers, fences and lines have no records yet.
 // a tree of the walk stands where bearings from two places cross: none on a single sighting, none left over from the old marks
 { const fs = await import('node:fs'), J = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url))), S = J('tools/part-trunks.json').concat([{ x: 768.2, z: -594.4 }], J('tools/part-stems.json') /* stems read on one panorama with the distance from the foot's depression */, J('src/part-shapes.json') /* bent and forked trunks */, [[725.8, -319.7], [719.2, -330.4]].map(([x, z]) => ({ x, z })));
