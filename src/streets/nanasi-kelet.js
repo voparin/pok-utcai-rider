@@ -32,7 +32,7 @@ export default () => ({
     [471.6, 75.3, 504.2, 76.5, 503.7, 89.4, 491.2, 88.9, 491.4, 84.9, 471.3, 84.1], // the house with the hip roof
   ],
   // behind the east fences the autumn crowns turn green, olive and yellow-brown as on the bank, not the estate's red (src/nature.js)
-  turns: [[466, -125, 490, 95], [462, 95, 500, 420]],
+  turns: [[466, -125, 490, 95], [462, 95, 500, 420], [488, -412, 530, -346]],
   ownhouses: [386, 393, 483, 383, 392, 106],
   // the square at the corner is crushed stone, not grass
   bays: [[475.6, -262, 481, -262, 481, -247.5, 486.5, -247.5, 486.5, -241, 484.6, -239, 484.6, -224, 478, -224, 475.8, -226]],
@@ -46,7 +46,11 @@ export default () => ({
   noshrub: [...LOW.map(([x, z]) => [x, z, .3]), ...Array.from({ length: 66 }, (_, i) => { const z = -120 + i * 3; return [z < -50 ? 468.6 + Math.max(0, -z - 80) * .045 : 467.6, z, 1.8]; }).filter(q => q[1] < -46 || q[1] > -33), [472.5, -135, 4], [472.5, -130, 4], [479, -295, 4], [479, -301, 4], [478, -287.5, 3.5], ...[-140, -145, -150, -155, -160, -165, -170, -175].map(z => [472.5, z, 4]), [480, -285.5, 5]],
   clear: [...[...PAVE, ...MOUTH, ...NONE].map(([x, z]) => [x, z, .6]), [470, 336, 6], [473, 345, 7], [476, 356, 5], ...Array.from({ length: 14 }, (_, i) => [467.6, -122 + i * 3.8, 2.2]), [475, -94.5, 3.6], [478, -89, 3], [465.8, -97, 1.6], [465.8, -84, 1.6], ...[65.5, 67.5, 69.5, 72, 76, 79, 82, 85, 87].map(z => [468.6, z, 1.9]), [467.8, -80, 2], [467.8, -76, 2], [474.8, -135, 2.6], [474.8, -130.5, 2.6], [479, -295, 3], [479, -301, 3], [484.5, -190.5, 5], ...[-140, -145, -150, -155, -160, -165, -170, -175].flatMap(z => [[474.8, z, 2.6], [479.5, z, 2.8]]), [480, -285.5, 4.5], [479, -290, 3], [482, -146, 6], [482, -156, 6], [482, -166, 6], [482, -174, 4.5], [486, -181, 4], [481, -138, 5], [487, -150, 4], [487, -162, 4]],
   // the trees behind the hedge and the big ones by the corner house
-  plants: [...SOUTH, ...WALL, ...LOW.filter(([, z]) => z < 238.2 || z > 246).map(([x, z, h], i) => ['bush', x, z, z > 230 && z < 240 ? Math.min(h, .8) : h, undefined, undefined, z > 296 ? ['d', 'b', 'd', 'b', 'b'][i % 5] : ['d', 'd', 'g', 'd', 'b'][i % 5]]), ...PAVE.map(([x, z, R, H], i) => ['broad', x, z, 1, [R, H, H < 10 ? 3.2 : 4.4], undefined, deep(i * 3.1 + 7)]), ...MOUTH.map(([x, z, R, H]) => ['bankd', x, z, 1, [R, H, 2], undefined, 'b']), ['spruce', 476.5, -106.5, 1, [2.8, 13, 1]], ['spruce', 475.5, -101.5, 1, [2.4, 11, 1]],
+  walks: [[2, 486.7, -347, 488.3, -379, 491.4, -392, 492.7, -406, 493.2, -412, 494.2, -424]],
+  plants: [...SOUTH, ...WALL,
+    // the trunks seen through the camping's fence and the ivy over the iron bars
+    ...[[490.4, -375.2, 3.6, 13], [493.6, -391.6, 3.6, 12], [494.4, -383.8, 3, 12], [496.6, -389, 3.4, 13], [495, -386.8, 2.8, 11]].map(([x, z, R, H], i) => ['broad', x, z, 1, [R, H, 4], undefined, ['g', 'y', 'u', 'd', 'g'][i]]),
+    ...Array.from({ length: 12 }, (_, i) => { const z = -398 - i * 1.1; return ['bush', +(493.6 + Math.max(0, -398 - z) * .08 + hash(i) * .4).toFixed(2), z, +(1.2 + hash(i + 3) * .8).toFixed(2), undefined, undefined, ['d', 'g', 'u', 'g'][i % 4]]; }), ...LOW.filter(([, z]) => z < 238.2 || z > 246).map(([x, z, h], i) => ['bush', x, z, z > 230 && z < 240 ? Math.min(h, .8) : h, undefined, undefined, z > 296 ? ['d', 'b', 'd', 'b', 'b'][i % 5] : ['d', 'd', 'g', 'd', 'b'][i % 5]]), ...PAVE.map(([x, z, R, H], i) => ['broad', x, z, 1, [R, H, H < 10 ? 3.2 : 4.4], undefined, deep(i * 3.1 + 7)]), ...MOUTH.map(([x, z, R, H]) => ['bankd', x, z, 1, [R, H, 2], undefined, 'b']), ['spruce', 476.5, -106.5, 1, [2.8, 13, 1]], ['spruce', 475.5, -101.5, 1, [2.4, 11, 1]],
     ...[[472.5, -92, 2], [473.5, -86, 1.6], [472.5, -77.5, 2.4], [471.8, -73.5, 2], [470.8, 72.5, 2.2]].map(([x, z, h]) => ['bush', x, z, h, undefined, undefined, 'g']),
     // the growth before the house with the hip roof: it shows only between these on the photos
     ['broad', 470.2, 73.5, 1, [2.4, 6.5, 1], undefined, 'd'], ...[-173, -167, -161, -155, -149, -143].map(z => ['broad', 478.2, z, .35, [2.7, 4.8, 1.3]]), // the row of round maples behind the hedge
@@ -55,7 +59,28 @@ export default () => ({
   clipped: [[1.3, 475.9, -133, 475.9, -167.2], [1.3, 475.9, -169, 475.9, -177.5], [1.2, 480.3, -263, 480.6, -276], [1.2, 481.6, -289.5, 482, -303]],
   nolamps: [[479, -252.2], [478.7, -245.4], [476.4, -239.3], [477.5, -227.4], [480.5, -311.9], [468.5, -193.9]],
 
-  build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo }) => {
+  build: (kit) => { north(kit); older(kit); },
+});
+// z -411 to -346: the camping's welded wire fence on dark posts, its ivy-grown iron bars at the Monostori út corner, the signs and the wooden pole
+const NORTH = [[487.9, -349], [489.6, -379], [492.7, -392], [494, -406], [494.4, -411]];
+function north({ T, own, put, box, tint, canvas, tex, addObstacle, height }) {
+  const [c, g] = canvas(256, 256); g.strokeStyle = '#6e7a70'; g.lineWidth = 3; for (let x = 2; x <= 256; x += 21) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); } g.lineWidth = 2; for (let y = 3; y <= 256; y += 42) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); }
+  const mesh = new T.MeshStandardMaterial({ map: tex(c), alphaTest: .35, side: T.DoubleSide, roughness: .8 });
+  const post = (x, z, h, w, col) => put(tint(box(w, h, w, 0, h / 2, 0), col), x, z, 0, height(x, z));
+  for (let i = 1; i < NORTH.length; i++) { const [ax, az] = NORTH[i - 1], [bx, bz] = NORTH[i], L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 2.5)), a = Math.atan2(az - bz, bx - ax);
+    for (let k = 0; k < n; k++) { const t = (k + .5) / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t, M = new T.Mesh(new T.PlaneGeometry(L / n, 1.7), mesh); M.position.set(x, height(x, z) + .95, z); M.rotation.y = a; own.add(M);
+      post(ax + (bx - ax) * k / n, az + (bz - az) * k / n, 1.95, .07, '#2c3230');
+      if (az <= -379 && az > -350) continue; }
+    for (let t = 0; t <= L; t += .5) addObstacle(ax + (bx - ax) * t / L, az + (bz - az) * t / L, .2, 'fence'); }
+  // the iron bars under the ivy, z -397 to -411
+  for (let z = -397; z > -411; z -= .14) { const x = z > -406 ? 492.7 + (-392 - z) / 14 * 1.3 - .08 : 494 + (-406 - z) / 5 * .4 - .08; post(x, z, 1.85, .025, '#5a3a2e'); }
+  // no-stopping signs, the back of the sign by the crossing, the wooden pole
+  for (const [x, z, back] of [[488.9, -384.7, 0], [488.7, -389.9, 1]]) { post(x, z, 2.4, .07, '#8d9092'); addObstacle(x, z, .12, 'post');
+    const [c2, d] = canvas(128, 128); const o = (r, f) => { d.fillStyle = f; d.beginPath(); d.arc(64, 64, r, 0, 7); d.fill(); }; if (back) { o(63, '#8d9092'); } else { o(63, '#c0262b'); o(50, '#1d4f9e'); d.strokeStyle = '#c0262b'; d.lineWidth = 11; for (const s of [1, -1]) { d.beginPath(); d.moveTo(28, 64 - s * 36); d.lineTo(100, 64 + s * 36); d.stroke(); } }
+    const M = new T.Mesh(new T.CircleGeometry(.3, 24), new T.MeshStandardMaterial({ map: tex(c2), side: T.DoubleSide, roughness: .7 })); M.position.set(x - .05, height(x, z) + 2.55, z); M.rotation.y = -1.35; own.add(M); }
+  put(tint(new T.CylinderGeometry(.11, .16, 8.4, 8).translate(0, 4.2, 0).toNonIndexed(), '#5e4c3c'), 489.7, -376.6, 0, height(489.7, -376.6)); addObstacle(489.7, -376.6, .18, 'post');
+}
+const older = ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo }) => {
     const rot = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]), len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     // a slab along a -> b, from y0 to y1 above the ground g, t thick
     const rod = (a, b, y0, y1, t, c, g = height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) => put(tint(box(len(a, b), y1 - y0, t, 0, (y1 - y0) / 2, 0), c), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, rot(a, b), g + y0);
@@ -297,5 +322,4 @@ export default () => ({
       { const X = z => 481.6 + (364.3 - z) * .122 - .2; // the west face: two green doors under a slab and one tall narrow window
         for (const z of [343.5, 345.7]) rod([X(z - .5), z - .5], [X(z + .5), z + .5], 0, 2.2, .06, '#2f5c46', g);
         rod([X(342.6) - .35, 342.6], [X(346.6) - .35, 346.6], 2.5, 2.68, .8, '#8a8880', g); rod([X(343.9), 343.9], [X(345), 345], 3.3, 5.6, .06, '#35555a', g); } }
-  },
-});
+  };

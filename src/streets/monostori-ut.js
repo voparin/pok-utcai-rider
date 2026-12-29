@@ -2,7 +2,7 @@
 // floors with round windows, the stair tower, the white pavilions, the porch), the white camping bungalows behind the green screen, the car park under
 // the trees, the Dunakavics car park with its red brick restaurant. Read off the panoramas of photos/cross (2026-07-08; the lot east of x 603 also
 // off the flat photos of 2024-09-19), docs/utcak/monostori-ut.md. Places are good to 2 m, heights to about 1 m.
-const HUTS = [418, 415, 426, 417, 414, 416, 442, 439, 434, 438, 444, 419, 420, 436, 412, 447, 437, 430, 446, 440];
+const HUTS = [418, 415, 426, 417, 414, 416, 442, 439, 434, 438, 444, 419, 420, 436, 412, 423, 447, 437, 430, 446, 440];
 const centre = x => -421.8 + .0985 * (x - 526); // the middle of the carriageway; the fence stands 5.3 m north of it, the bays end 9.3 m south of it
 const fz = x => centre(x) - 5.3;
 // trunks in the strip between the car park and the screen (their bearings and distances off seven panoramas), crown radius, top
@@ -29,7 +29,7 @@ export default () => ({
   ],
   turns: [[494, -470, 660, -380]],
   nodice: [[495, -470, 660, -380]],
-  clear: [[498.5, -414.6, 2], [502.3, -413.5, 1.8], [602.5, -423, 5], [606.5, -416, 3], [620, -410, 9], [632, -412, 10], [648, -410, 9], [600, -432, 4], [628.7, -429.3, 3.5]],
+  clear: [[495, -411.8, 2], [502.3, -413.5, 1.8], [602.5, -423, 5], [606.5, -416, 3], [620, -410, 9], [632, -412, 10], [648, -410, 9], [600, -432, 4], [628.7, -429.3, 3.5]],
   roads: [[89, 602.5, -413.5, 6.2, 590, -415.5, 6.2, 570, -417.5, 6.2, 550, -419.4, 6.2, 530, -421.4, 6.2, 510, -423.4, 6.2, 499.7, -424.4, 6.2, 494.9, -424.8, 6.2, 489.4, -425.3, 6.2]],
   walks: [[2.2, ...[496, 515, 535, 551, 556, 575, 596].flatMap(x => [x, +(fz(x) + 1.1).toFixed(2)])], [1.6, 606, -424.5, 614, -424.6, 626, -425.6, 640, -424.5]],
   bays: [[507, +(centre(507) + 3.1).toFixed(2), 584, +(centre(584) + 3.1).toFixed(2), 584, +(centre(584) + 9.3).toFixed(2), 507, +(centre(507) + 9.3).toFixed(2)], [551.4, +(fz(551.4) + 1.2).toFixed(2), 554.2, +(fz(554.2) + 1.2).toFixed(2), 554.2, -434, 578, -432, 578, -428, 560, -428.5, 551.4, -434]],
@@ -133,7 +133,7 @@ export default () => ({
       for (let x = 537; x < 588; x += 2.6) { const a = [x, line(x)], b = [x + 2.6, line(x + 2.6)]; post(...a, 0, 1.8, .07, '#2a3030'); sheet(...lerp(a, b, .5), .95, len(a, b), 1.6, 5.6, net, .4); solid(a, b, .2); } }
     // by the corner: the painted cabinet and the yellow ice cream cone on its post
     { const x = 502.3, z = -413.5; block(x, z, 0, 2.3, 1.15, .6, '#d6d4cc', .1); for (const [dx, y, w, c] of [[-.7, .25, .5, '#8a5a9a'], [0, .45, .6, '#3f8a5a'], [.6, .2, .45, '#b04a40']]) block(x + dx, z - .33, y, w, .3, .02, c, .1); addObstacle(x - .6, z, .5, 'wall'); addObstacle(x + .6, z, .5, 'wall');
-      const X = 498.6, Z = -414.4, g = height(X, Z); put(tint(new T.ConeGeometry(.42, 1.5, 12).rotateX(Math.PI).translate(0, 1.65, 0).toNonIndexed(), '#b9813a'), X, Z, 0, g); put(tint(new T.SphereGeometry(.55, 14, 10).scale(1, 1.15, 1).translate(0, 2.75, 0).toNonIndexed(), '#e8c21e'), X, Z, 0, g); post(X, Z, 0, .9, .1, '#4a4a46', g); addObstacle(X, Z, .35, 'post'); }
+      const X = 494.8, Z = -411.8, g = height(X, Z); put(tint(new T.ConeGeometry(.42, 1.5, 12).rotateX(Math.PI).translate(0, 1.65, 0).toNonIndexed(), '#b9813a'), X, Z, 0, g); put(tint(new T.SphereGeometry(.55, 14, 10).scale(1, 1.15, 1).translate(0, 2.75, 0).toNonIndexed(), '#e8c21e'), X, Z, 0, g); post(X, Z, 0, .9, .1, '#4a4a46', g); addObstacle(X, Z, .35, 'post'); }
     // ================= poles, bins, bollards
     const pole = (x, z, h, c = '#a9a69c') => { const g = height(x, z); put(tint(new T.CylinderGeometry(.11, .17, h, 8).translate(0, h / 2, 0).toNonIndexed(), c), x, z, 0, g); addObstacle(x, z, .18, 'post'); };
     pole(506.8, -418.8, 8.5); block(507.4, -419.3, 8.2, 1.3, .14, .22, '#6a6e72', .7);
