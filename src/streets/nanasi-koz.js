@@ -175,7 +175,7 @@ export default () => ({
     { const P = [557, 566, 578, 590, 603].map(x => [x, zd(x) + 2.6]); for (let i = 1; i < P.length; i++) { rod(P[i - 1], P[i], -.2, .55, .22, '#8d8b84'); wire(P[i - 1], P[i], 1.6, '#3f5a48'); } }
     { const P = [[605, zd(605) + 3], [618, zd(618) + 2.6], [630, 311.8], [641, 313.6]];
       for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; rod(a, b, -.3, 1.05, .25, '#8f8d86'); solid(a, b, .25, 'wall', .4); for (let s = 0; s <= len(a, b); s += 2.4) post(...lerp(a, b, s / len(a, b)), 1, 2.75, .09, '#1f6a55'); for (const y of [1.5, 2.1, 2.7]) rod(a, b, y, y + .015, .015, '#5f8a78'); for (let s = .1; s < len(a, b); s += .25) post(...lerp(a, b, s / len(a, b)), 1.05, 2.7, .007, '#6f8c80'); }
-      const tag = (x, z, a, t, c) => board(x, z, .6, 2.2, .7, a, (q, W, H) => { q.fillStyle = c; q.font = `italic 700 ${H * .8}px Arial`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, W / 2, H / 2); }, 90);
+      const tag = (x, z, a, t, c) => board(x, z, .6, 2.6, .7, a, (q, W, H) => { q.fillStyle = c; q.font = `italic 700 ${H * .8}px Arial`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, W / 2, H / 2); }, 90);
       tag(611.5, zd(611.5) + 2.78 - .15, 352, 'SOOK', '#2a4a8a'); tag(624, zd(624) + 2.6 - .2, 355, 'KRN', '#7a2a2a'); tag(636, 312.55, 345, 'W8OS', '#2a62b8'); }
 
     // ================= north: the white base wall with wire along the car park, the hydrant, the white gate of the block with its wooden slats
@@ -191,7 +191,7 @@ export default () => ({
       rod([600.3, 303], [608, 304.2], -.2, .35, .2, '#a7a59c'); }
 
     // the trunk in its coat of ivy behind the wall (568,299)
-    { for (let i = 0; i < 900; i++) { const y = hash(i + 3) * 5, r = .5 - y * .05, t = hash(i + 9) * 6.3, x = 567 + Math.cos(t) * r, z = 299.2 + Math.sin(t) * r, g = height(x, z), s = .07 + hash(i) * .06; face([[x - s, g + y, z], [x, g + y - s * .6, z + s], [x + s, g + y, z], [x, g + y + s, z - s]], ['#2f4420', '#3d5526', '#4a5e2a'][i % 3]); } addObstacle(567, 299.2, .45, 'post'); }
+    { for (let i = 0; i < 900; i++) { const y = hash(i + 3) * 4, r = .34 - y * .04, t = hash(i + 9) * 6.3, x = 567 + Math.cos(t) * r, z = 299.2 + Math.sin(t) * r, g = height(x, z), s = .07 + hash(i) * .06; face([[x - s, g + y, z], [x, g + y - s * .6, z + s], [x + s, g + y, z], [x, g + y + s, z - s]], ['#2f4420', '#3d5526', '#4a5e2a'][i % 3]); } addObstacle(567, 299.2, .45, 'post'); }
 
     // ================= the concrete poles with their lamps, the wires, the corner's signs and the stone
     { const POLES = [[470.6, 311.9, 1], [497.5, 310.4, 0], [523.5, 306.8, 1], [538.6, 305.9, 1], [573, 299.9, 0], [596.6, 303.6, 0], [625, 305.6, 0]];
