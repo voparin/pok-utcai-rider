@@ -477,7 +477,7 @@ function lane(scene) {
     // the raised foundation slab north of it with its curb, the ivy-clad post by the fence, the concrete pole with the cable
     box(3.0, .14, 6.0, 688.1, .05, 14.5, '#6f6d66'); box(.3, .1, 6.0, 689.45, .15, 14.5, '#7d7a72'); box(2.2, .06, .25, 688.0, .16, 13.2, '#57554f');
     cyl(.22, .18, 1.5, 681, 0, 10.3, '#4a4438', 8); for (const [y, r] of [[.5, .42], [1.05, .5], [1.55, .36]]) foliage(G, 681, at(681, 10.3, y), 10.3, r, r * .9, ['#1e2c1c', '#26381f', '#1a2416'], .09); addObstacle(681, 10.3, .4, 'wall');
-    stick([686.0, 0, 34.4], [685.9, 5.2, 34.5], .14, .1, '#a9a69d', 8); addObstacle(686, 34.4, .18, 'wall');
+    stick([686.0, 0, 34.4], [685.9, 5.2, 34.5], .14, .1, '#6a5543', 8); addObstacle(686, 34.4, .18, 'wall');
     solid([x0, z0], [x1, z0]); solid([x1, z0], [x1, z1]); solid([x1, z1], [x0, z1]); solid([x0, z1], [x0, z0]); addObstacle(685.2, 1.15, .55, 'wall');
     // the dark tarp, the white rubble, the broken slab of an old concrete wall, the leaning light pole
     G.push(paint(new T.SphereGeometry(1, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(.55, .95, .9), '#26303a').translate(686.0, at(686.0, -3.8, 0), -3.8)); addObstacle(686.0, -3.8, .7, 'wall');
@@ -493,8 +493,8 @@ function lane(scene) {
     for (const [a, b] of [[[687, 7.2, -14.3], [684.25, 8.3, -8.3]], [[684.25, 8.3, -8.3], [685.9, 5.1, 34.5]], [[685.9, 5.1, 34.5], [677.3, 7.4, 87.2]]]) { const n = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 6), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - .4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; for (let i = 0; i < n; i++) stick(P(i / n), P((i + 1) / n), .012, .012, '#1c1c1c', 4); }
     // the ivy-clad column in the meadow, the one evergreen mass of the belt (bearings from z 23, 39, 71 and 78 meet at 663.5,33)
     for (let k = 0; k < 9; k++) { const y = 1.2 + k; foliage(G, 663.5, at(663.5, 33, y), 33, 1.15 - .07 * k, .9, ['#1e2c1c', '#26381f', '#1a2416'], .11); }
-    // the green goal frame in the meadow beyond the fence
-    for (const z of [30, 33]) { cyl(.06, .06, 2.2, 683, 0, z, '#2e6b3c', 8); addObstacle(683, z, .1, 'wall'); } box(.11, .11, 3.1, 683, 2.2, 31.5, '#2e6b3c');
+    // the green goal frame at the foot of the thicket, in front of the fence (tools/part-frame.py: both posts fitted to six panoramas with their feet; 1.4 m wide - it stood behind the fence, 3 m wide)
+    { const A = [686.17, 30.81], B = [686.48, 29.41]; for (const [x, z] of [A, B]) { cyl(.05, .05, 2.2, x, 0, z, '#2e6b3c', 8); addObstacle(x, z, .09, 'wall'); } stick([A[0], 2.18, A[1]], [B[0], 2.18, B[1]], .055, .055, '#2e6b3c', 8); }
     // bank side: the wooden poles with their green bins and concrete stubs, the lamp pole with its stay, the cable
     const bin = (x, z) => { cyl(.16, .19, .48, x, .55, z, '#4ea32c', 10); cyl(.2, .2, .06, x, 1.03, z, '#3c8224', 10); cyl(.035, .035, .6, x - .05, 0, z, '#3a3d40', 6); addObstacle(x, z, .2, 'wall'); }, stub = (x, z) => { box(.2, .7, .2, x, .35, z, '#8b8a83'); addObstacle(x, z, .15, 'wall'); };
     stick([696.0, 0, 5.8], [696.05, 8.2, 5.8], .14, .1, '#4a3526'); bin(696.3, 6.15); stub(695.8, 5.3); addObstacle(696, 5.8, .18, 'wall');

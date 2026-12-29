@@ -617,3 +617,4 @@ A Duna-part az Újpesti vasúti hídtól a Rozgonyi Piroska utcáig (kb. 960 m),
 
 ### 61. folytatás 3: maradékok a köznél, a kapufutball-keret, a part és a távoli fasor (2026-12-29)
 - **A köz torkolata**: két borostyános oszlop (681,8,-12,3 nyárfa és 684,2,-12,9 törzs, három-három irányból). A torkolat oszlopai, táblája és kék kútja kétszer álltak (az utca fájlja és a part is megépítette); a parti példány törölve, `tests/part.mjs` számolja (5 oszlop). A nyugati zártság ellenőrzése z -30-tól (a köz -24 … -14 között nyitott, a fotókon is).
+- **Kapufutball-keret**: a két oszlop hat panoráma irányából és a tövek távolságából illesztve (`tools/part-frame.py`): (686,2, 30,8) és (686,5, 29,4), 1,4 m széles, a kerítés előtt (eddig mögötte, 3 m szélesen, x 683-on). Nem 4–6 m-rel északabbra, ahogy egy iránypárból gondoltam: kb. 3 m-rel keletebbre és 1,4 m-rel északabbra. A z 37–39-es két panoráma iránya csak 10–20° tájolási hibával illeszkedik.
