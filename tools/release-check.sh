@@ -1,6 +1,7 @@
 #!/bin/bash
 # Gate before every release: impossible things must be gone and the likeness to the photos must not fall. Needs the dev server on 5199, photos/ and a Python with numpy, scipy and OpenCV ($PY).
 cd "$(dirname "$0")/.."; PY=${PY:-python3}; O=tests/out; mkdir -p $O; rm -f $O/physical.txt $O/photo.txt photos/gaps.json
+node tools/unowned.mjs > $O/unowned.txt || { tail -2 $O/unowned.txt; echo 'STOP: more ways that nobody measured than before'; exit 1; }; head -1 $O/unowned.txt
 node tests/physical.mjs > $O/physical.txt 2>&1 & A=$!
 (node tests/photo.mjs 1 && $PY tools/compare.py) > $O/photo.txt 2>&1 & B=$!
 wait $A; a=$?; wait $B; b=$?
