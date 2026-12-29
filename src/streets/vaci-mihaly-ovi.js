@@ -20,7 +20,7 @@ export default () => {
   // paved ground before the garages: grass pavers between the stairs' beds and walks
   const paver = (z0, z1) => [wx(z0) + .1, z0, E(z0) - .55, z0, E(z1) - .55, z1, wx(z1) + .1, z1].map(v => +v.toFixed(2));
   return {
-    roads: [[39, ...R39], [90, ...R90], [91, ...R91], [557, ...D557], [365, 448.9, 220.3, 2.2, 446.5, 215.1, 2.2, 447.3, 170.7, 2.2, 447.4, 146.1, 2.2, 447.4, 132.4, 2.2, 446.1, 96.7, 2.2, 424.1, 93.5, 2.2, 414.5, 65.4, 2.2, 412.3, 63.2, 2.2, 392, 60.4, 2.2, 386, 40, 2.2], [558, 388.2, 113.1, 4, 392, 60.4, 4]],
+    roads: [[39, ...R39], [90, ...R90], [91, ...R91], [557, ...D557], [365, 448.9, 220.3, 2.2, 446.5, 215.1, 2.2, 447.3, 170.7, 2.2, 447.4, 146.1, 2.2, 447.4, 132.4, 2.2, 446.1, 96.7, 2.2, 424.1, 93.5, 2.2, 414.5, 65.4, 2.2, 412.3, 63.2, 2.2, 392, 60.4, 2.2, 388.3, 56, 2, 388, 48, 2, 388, 42, 2.2, 386, 40, 2.2], [558, 388.2, 113.1, 4, 392, 60.4, 4]],
     asphalt: [
       [364, 36.4, 371, 34.4, 373.8, 30, 376.4, 29.5, 376.7, 37.8, 386, 38.6, 386, 41.2, 371, 40.6, 364, 39.2], // the wide place where walks 90 and 91 and the drive meet
       [362.9, 39, 370.3, 39.2, 369.6, 41.5, 368.4, 44, 367.2, 52.5, 362.8, 52.5, 362.9, 41],                  // the drive before the garage doors
@@ -41,6 +41,7 @@ export default () => {
     ],
     pavers: [paver(-58.4, -49.3), paver(-45.4, -33.4), paver(-24.5, -15), paver(-10.8, .6), paver(5, 15.5), [356, 43.4, 362.9, 43.6, 362.8, 53, 355.6, 52.6]],
     walks: [...STAIRS.map(z => [2.2, wx(z) + 4.6, z + .5, E(z) - .2, z + .5]),
+      [1.6, 388, 53, 383.9, 52.7], [1.6, 388.4, 60.5, 385.6, 63.2], // to the door 8b and the stairs on the east side of house 78
       [1.3, 369.5, 41, 369.3, 43.2], [2, 375, 40, 374.9, 43.4], [2, 380.6, 40, 380.7, 44.5]], // to the doors on the north wall of house 78
     bays: [[376.7, 29.6, 389.5, 29.8, 389.5, 37.8, 376.7, 37.8]], // the parking bay of square concrete slabs; the slabs are laid in build
     plaza: [[324.4, 26.5, 326.3, 27, 327.5, 29.5, 330, 30.4, 334, 31.2, 334, 32.6, 329, 31.7, 327, 32.4, 325.5, 34, 324.5, 37], // slab walk at the corner of walk 90
@@ -57,10 +58,11 @@ export default () => {
       [381, 32, 1, '#b7bbc0'], [385.4, 34, 0, '#101113'], [359.3, 46, 5, '#5f656c'], [359.1, 48.7, 0, '#b6babf'], [358.9, 51.4, 1, '#3b3f46']],
     fences: [['ovi', ...FENCE], ['ovi', ...FENCE91]],
     // machine-placed trunks that fell on the walks, the paver bays or among the parked cars; the real ones near them are in plants below
-    clear: [[388.5, -47, 3], [388.5, -41.3, 3], [387.5, -34, 3], [387.2, -25, 3], [386.4, -17.1, 3], [386, -10.8, 3], [384.8, -2.2, 3], [383.8, 5.4, 3], [381.3, 16.9, 3], [381.8, 24.6, 3], [380.7, -40.6, 3], [381.1, 13.8, 3], [380.7, -54.9, 3], [375.1, -5.4, 3], [375.5, -9.2, 3], [376, 2.6, 3], [367.7, 0.2, 3], [365.7, 9.5, 3], // the machine's trunks there gave way to the ones read
+    clear: [[387, 55.8, 1], [388.5, -47, 3], [388.5, -41.3, 3], [387.5, -34, 3], [387.2, -25, 3], [386.4, -17.1, 3], [386, -10.8, 3], [384.8, -2.2, 3], [383.8, 5.4, 3], [381.3, 16.9, 3], [381.8, 24.6, 3], [380.7, -40.6, 3], [381.1, 13.8, 3], [380.7, -54.9, 3], [375.1, -5.4, 3], [375.5, -9.2, 3], [376, 2.6, 3], [367.7, 0.2, 3], [365.7, 9.5, 3], // the machine's trunks there gave way to the ones read
       [335.8, 31.8, .8], [390.2, 58.8, .8], [382.5, -47.5, .8], [332, -32, .8], [330.5, -24.5, .8], [330.5, -17, .8]],
     // the shrubs between the flights, from the photos taken straight down the sides (dark conifers about 3 m, a leaf bush by the second flight)
-    plants: [['plum', 337.4, -59.6, .7], ['plum', 340.5, -60.5, .6], // the sumacs inside the hedge
+    plants: [['bush', 385.8, 47.5, 1.2], ['bush', 385.4, 50.3, .7], ['pine', 385.2, 56, .35, [1.3, 4.2, .5]], // before the east side of house 78
+      ['plum', 337.4, -59.6, .7], ['plum', 340.5, -60.5, .6], // the sumacs inside the hedge
       ['spruce', 318.9, 5, .8, [1.2, 11, 4.4]], ['birch', 321.4, .4, .4, [1.1, 3.8, 1.1]], // the thin conifer and the sapling by the south flight
       ['broad', 380.4, -46.3, .8, [3.2, 11, 3]], ['broad', 336.2, 29.3, .9, [4.2, 12.5, 3]],
       ['broad', 388.5, -47, 0.78, [3.3, 10.5, 2.8]], ['broad', 388.5, -41.3, 0.78, [3.3, 10.5, 2.8]], ['broad', 387.5, -34, 0.78, [3.3, 10.5, 2.8]], ['broad', 387.2, -25, 0.78, [3.3, 10.5, 2.8]], ['broad', 386.4, -17.1, 0.78, [3.3, 10.5, 2.8]], ['broad', 386, -10.8, 0.78, [3.3, 10.5, 2.8]], ['broad', 384.8, -2.2, 0.78, [3.3, 10.5, 2.8]], ['broad', 383.8, 5.4, 0.78, [3.3, 10.5, 2.8]], ['broad', 381.3, 16.9, 0.78, [3.3, 10.5, 2.8]], ['broad', 381.8, 24.6, 0.78, [3.3, 10.5, 2.8]],
@@ -68,8 +70,8 @@ export default () => {
       ['plane', 380.7, -40.6, 1.05, [4.6, 14, 3.2]], ['plane', 381.1, 13.8, .9, [4, 12.5, 3]], ['willow', 380.7, -54.9, 1, [3.8, 10, 2.2]], ['birch', 383.2, -5.1, .32, [.8, 3.4, 1.6]], ['birch', 386.6, -48.1, .32, [.8, 3.4, 1.6]], ['birch', 389.3, -51.9, .32, [.8, 3.4, 1.6]],
       ['thuja', 319.6, -27.6, .9, [1.3, 3.6, .1]], ['thuja', 321.9, -26.6, .9, [1.1, 3, .1]], ['thuja', 320.2, -9.6, .6, [.9, 2, .1]]],
     // trees of the walk 91 and of the kindergarten: on the photos single trunks with the crown from about 3 m and clear sight below, no shrubs between them
-    noshrub: [[386, -40, 14], [386, -14, 14], [386, 14, 14], [352, -10, 30], [368, 10, 12], [362, -30, 18]],
-    nodice: [[326, -44, 377, 22], [377, -56, 394, 28]],
+    noshrub: [[383.8, 49, 3.2], [383.3, 55, 3.2], [382.8, 61, 3.2], [382.3, 67, 3.2], [386, -40, 14], [386, -14, 14], [386, 14, 14], [352, -10, 30], [368, 10, 12], [362, -30, 18]],
+    nodice: [[380, 44, 387, 72], [326, -44, 377, 22], [377, -56, 394, 28]],
     // clipped privet round the north-east corner of way 39 and beside the north mouth of walk 91
     hedges: [[1.1, 339, -55.8, 335, -56.4], [1.1, 334.8, -56.5, 334.8, -59.5, 336, -61.6, 338.2, -63, 343, -63.7], [.8, 379.2, -58, 382.4, -57.6], [.8, 380.4, -50.4, 382.6, -49.4]],
     ownhouses: [120],
@@ -118,6 +120,22 @@ export default () => {
         panel(4.85, 5.9, .1, 2.2, '#1f4535'); panel(9.2, 10.9, .1, 2.15, '#233f6e'); for (const t of [9.35, 10.15]) panel(t, t + .6, 1.75, .38, '#c9c07a', .08);
         panel(2.9, 6.3, 2.55, .58, '#c9d3da', .12); panel(8.1, 8.9, 2.5, .2, '#c8642c', .15); // canopy boards
         for (const t of [1.9, 4.2, 5.4, 10]) door(...at(t, .02), o[0], o[1]); }
+      // ---- the east side of house 78: the estate agent's sign and the white shop fronts at the north end, the door 8b, the steps to the raised door
+      { const a = [381.1, 72.2], c = [384.3, 45], L = len(a, c), u = [(c[0] - a[0]) / L, (c[1] - a[1]) / L], o = [.993, .117], at = (t, v = .05) => [a[0] + u[0] * t + o[0] * v, a[1] + u[1] * t + o[1] * v], g = map.b[78].base ?? height(384, 58);
+        const panel = (t0, t1, y, h, col, v = .04) => rod(at(t0, v), at(t1, v), y, y + h, .06, col, g);
+        for (const t of [21.2, 23.3, 25.4]) { panel(t, t + 1.8, .3, 2.2, '#e9eae5'); for (const q of [t + .12, t + .96]) { panel(q, q + .72, 1.5, .85, '#7d9698', .08); panel(q, q + .72, .55, .8, '#dfe1dc', .08); } }
+        const [sc, sg] = canvas(1024, 128); sg.fillStyle = '#e8e8e2'; sg.fillRect(0, 0, 1024, 128); sg.fillStyle = '#d9702a'; sg.fillRect(930, 0, 94, 128); sg.font = '600 92px Barlow'; sg.textBaseline = 'middle'; sg.fillStyle = '#2c2e30'; sg.fillText('VECTRA', 60, 68); sg.fillStyle = '#3c7a3c'; sg.fillText('INGATLAN', 450, 68);
+        const m = new T.Mesh(new T.PlaneGeometry(5.6, .7), new T.MeshStandardMaterial({ map: tex(sc), roughness: .7 })), p = at(24.5, .14); m.position.set(p[0], g + 2.92, p[1]); m.rotation.y = Math.atan2(o[0], o[1]); own.add(m);
+        // door 8b under a flat canopy, the green mail box beside it
+        panel(19, 20.2, .1, 2.2, '#eceee9'); for (const t of [19.12, 19.67]) panel(t, t + .42, 1.2, .85, '#56666a', .08); panel(18.7, 20.5, 2.45, .1, '#b9bdb8', .35); door(...at(19.6, .02), o[0], o[1]);
+        post(...at(18.3, .5), 0, 1.1, .08, '#2c6b45', g); post(...at(18.3, .5), .9, 1.35, .34, '#2f8f4a', g);
+        // eight steps rising southwards along the wall to the white door, green railing
+        const H = 1.35; panel(9, 10.2, H, 2.15, '#e9ebe6'); panel(9.35, 9.85, H + 1.1, .8, '#56666a', .08);
+        rod(at(8.9, .65), at(10.3, .65), -.3, H, 1.2, '#aaa398', g);
+        for (let i = 0; i < 8; i++) rod(at(8.9 - .3 * i - .3, .65), at(8.9 - .3 * i, .65), -.3, H - (i + 1) * .15, 1.2, i % 2 ? '#b4aea3' : '#a8a298', g);
+        for (const [t, h] of [[10.3, H], [8.9, H], [6.5, .15]]) post(...at(t, 1.22), h, h + .98, .05, '#1d6354', g);
+        for (const dy of [.55, .96]) { bar(at(10.3, 1.22), at(8.9, 1.22), H + dy, H + dy, .045, '#1d6354', g); bar(at(8.9, 1.22), at(6.5, 1.22), H + dy, .15 + dy, .045, '#1d6354', g); }
+        for (let t = 6.7; t < 10.3; t += .6) for (const v of [.4, 1.0]) addObstacle(...at(t, v), .4, 'wall'); }
       // ---- the kindergarten: one storey, white walls, a sloped dark fascia on a white eaves band
       { const P = [[340.4, -54.4], [356.9, -52.6], [356.1, -45.4], [375.8, -43.2], [373.9, -25.5], [337.7, -29.4]], g = Math.min(...P.map(q => height(...q))) + .05, WH = '#dfddd6';
         const out = (i, k) => { const a = P[i], c = P[(i + 1) % P.length], l = len(a, c); return [(c[1] - a[1]) / l * k, -(c[0] - a[0]) / l * k]; }; // P runs clockwise seen from above with north up

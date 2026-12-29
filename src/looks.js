@@ -28,6 +28,7 @@ export const GARAGE_DOORS = {
   // house 122, the end blocks and the back (photos of September 2025)
   '122_3': Array(4).fill('#1c5a4c'), '122_7': Array(4).fill('#23705c'),
   '122_5': ['#1e6655', '#1e6655', '#1e6655', '#2f8a46', '#23705c', '#1f7a3a', '#1d6b66', '#2f8a46', '#1d6b66', '#1f6f60', '#2b7388', '#1e6058', '#1e6058', '#1e6058', '#dddcd4', '#4fa091'],
+  '78_0': ['#20463a', '#2c6b55', '#23584a'],
   '78_6': ['#1d6b30', '#6b9455', '#1f6b34', '#2f7f78'],
   '82_1': ['#3b2620', '#3b2620', '#a5352a', '#3b2620', '#a5352a'], // Őrlő utca 7, north end
   // Ányos utca, the block east of the lane
