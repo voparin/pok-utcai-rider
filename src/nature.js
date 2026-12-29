@@ -25,8 +25,8 @@ export const SPEC = { // unit trees are built at real size, then scaled a little
   fork1: { h: 11, trunk: .2, y: 7.4, rx: 3.6, ry: 3.6, n: 165, s: 2.05, fork: 3, as: 'broad' }, fork2: { h: 11, trunk: .2, y: 7.4, rx: 3.6, ry: 3.6, n: 165, s: 2.05, fork: 2, as: 'broad' },
   cedar: { h: 14, trunk: .2, y: 8.6, rx: 3.1, ry: 5, n: 210, s: 1.6, cone: 1, flat: 1, lob: 24 }, // the Lido garden's dark conifers: bare to 4 m, then drooping boughs
   willow2: { h: 11, trunk: .3, y: 8.4, rx: 5, ry: 3.2, n: 200, s: 1.9, weep: 1, lob: 18, as: 'willow', hang: 330 }, // the one willow before the boathouse: a dome of hanging branches down to about 2 m, the dark trunk under it
-  bankp: { h: 14, trunk: .22, y: 9.5, rx: 1.6, ry: 6.2, n: 120, s: 1.7, as: 'poplar', late: 1 }, // the columnar poplars behind the fences, bare from November
-  bankd: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 2.05, as: 'broad', late: 1 }, // the bank's read trunks: a broadleaf that is nearly bare and brown in autumn (panoramas of November and December)
+  bankp: { h: 14, trunk: .22, y: 9.5, rx: 1.6, ry: 6.2, n: 120, s: 1.1, as: 'poplar', late: 1 }, // the columnar poplars behind the fences, bare from November
+  bankd: { h: 11, trunk: .2, y: 7.2, rx: 3.7, ry: 3.9, n: 165, s: 1.15, as: 'broad', late: 1 }, // the bank's read trunks: a broadleaf that is nearly bare and brown in autumn (panoramas of November and December)
   juniper: { h: 0, trunk: 0, y: .7, rx: 1.9, ry: .8, n: 40, s: 1.3, flat: 1 }, bush: { h: 0, trunk: 0, y: .75, rx: 1, ry: .8, n: 24, s: 1.1 },
 };
 // the hanging branches of a weeping willow: each starts on the upper dome of the crown and drops, the lowest to about 2 m; [start, middle, end] of every strand, the same for leaves and bare wood
@@ -82,20 +82,20 @@ function trunk(sp, r, near) {
   if (near > 1) { // bare in winter: boughs that bend upwards and fork into twigs
     const m = Math.round(near / 4), _ = 0; for (let i = 0; i < m; i++) { const t = .02 + i / m * .92, a = mid.clone().lerp(top, t), an = i * 2.4 + r(), l = Math.max(.5, sp.rx * 1.25 * Math.sqrt(Math.max(.05, 1 - (t * 1.5 - .45) ** 2 * .9)) * (.75 + r() * .4)), up = sp.rx < 2 ? 1.5 : .45 + t * .8, e = a.clone().add(new T.Vector3(Math.cos(an) * l * .6, l * up * .4, Math.sin(an) * l * .6)), f = e.clone().add(new T.Vector3(Math.cos(an) * l * .4, l * up * .6, Math.sin(an) * l * .4)), w = sp.trunk * .5 * (1 - t * .6); g.push(limb(a, e, w, w * .55, 5), limb(e, f, w * .55, .012, 4));
       for (let k = 0; k < (near > 30 ? 5 : 2); k++) { const q = e.clone().lerp(k % 2 ? f : a, r() * .8), b = an + (r() - .5) * 2.4, d = l * (.25 + r() * .3); g.push(limb(q, q.clone().add(new T.Vector3(Math.cos(b) * d, d * (sp.weep ? -.9 : .8), Math.sin(b) * d)), w * .28, .008, 3)); } }
-  } else if (near) for (let i = 0; i < 9; i++) { const t = r() * .75, a = mid.clone().lerp(top, t), an = r() * 6.28, l = sp.rx * (.5 + r() * .45); g.push(limb(a, a.clone().add(new T.Vector3(Math.cos(an) * l, l * (sp.rx < 2 ? 1.6 : .75), Math.sin(an) * l)), sp.trunk * .42 * (1 - t * .5), .02, 5)); }
+  } else if (near) for (let i = 0; i < 9; i++) { const t = r() * .75, a = mid.clone().lerp(top, t), an = r() * 6.28, l = sp.rx * (.5 + r() * .45); g.push(limb(a, a.clone().add(new T.Vector3(Math.cos(an) * l, l * (sp.rx < 2 ? 1.6 : .75), Math.sin(an) * l)), sp.trunk * .42 * (1 - t * .5), .02, 5)); if (sp.late) { const e = a.clone().add(new T.Vector3(Math.cos(an) * l, l * (sp.rx < 2 ? 1.6 : .75), Math.sin(an) * l)); for (let j = 0; j < 8; j++) { const q = a.clone().lerp(e, .3 + r() * .7), c = an + (r() - .5) * 3, d = l * (.25 + r() * .35); g.push(limb(q, q.clone().add(new T.Vector3(Math.cos(c) * d, d * (.3 + r() * 1.1), Math.sin(c) * d)), sp.trunk * .09, .006, 3)); } } }
   return mergeGeometries(g);
 }
 // A bank trunk drawn through the points read on its panorama: foot, bend, fork, top; the stems of one foot share a massive base. Twigs at the tips and along the upper wood are the bare crown.
 function shaped(sh, y) {
   const r = rng(sh.n.split('').reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0), V = q => new T.Vector3(sh.x + q[0], y + q[1], sh.z + q[2]), g = [];
-  const twig = (a, l, w) => { const an = r() * 6.283, e = a.clone().add(new T.Vector3(Math.cos(an) * l * .7, l * (.25 + r() * .7), Math.sin(an) * l * .7)); g.push(limb(a, e, w, .012, 4)); const m = a.clone().lerp(e, .35 + r() * .4), b = an + (r() - .5) * 2.6; g.push(limb(m, m.clone().add(new T.Vector3(Math.cos(b) * l * .4, l * (.1 + r() * .5), Math.sin(b) * l * .4)), w * .6, .008, 3)); };
+  const twig = (a, l, w) => { const an = r() * 6.283, e = a.clone().add(new T.Vector3(Math.cos(an) * l * .7, l * (.25 + r() * .7), Math.sin(an) * l * .7)); g.push(limb(a, e, w, .012, 4)); const m = a.clone().lerp(e, .35 + r() * .4), b = an + (r() - .5) * 2.6; g.push(limb(m, m.clone().add(new T.Vector3(Math.cos(b) * l * .4, l * (.1 + r() * .5), Math.sin(b) * l * .4)), w * .6, .008, 3)); for (const f of [.55, .95]) { const m2 = a.clone().lerp(e, f), c = an + (r() - .5) * 3.4; g.push(limb(m2, m2.clone().add(new T.Vector3(Math.cos(c) * l * .28, l * (.08 + r() * .35), Math.sin(c) * l * .28)), .011, .005, 3)); } };
   for (const p of sh.paths) {
     const q = p.p, n = q.length;
     g.push(limb(V([q[0][0], q[0][1] - .5, q[0][2]]), V(q[0]), q[0][3] * .66, q[0][3] * .55, 9));
     for (let i = 1; i < n; i++) g.push(limb(V(q[i - 1]).lerp(V(q[i]), -.04), V(q[i]).lerp(V(q[i - 1]), -.04), q[i - 1][3] / 2, q[i][3] / 2, p.base || q[i][3] > .3 ? 9 : 5));
     if (p.base) continue;
-    for (let i = 1; i < n; i++) if (i > n / 2) for (let k = 0; k < 3; k++) twig(V(q[i - 1]).lerp(V(q[i]), r()), .7 + r() * 1.1, Math.min(.05, q[i][3] * .3));
-    for (let k = 0; k < 6; k++) twig(V(q[n - 1]), .8 + r() * 1.2, Math.min(.05, q[n - 1][3] * .4));
+    for (let i = 1; i < n; i++) if (i > n / 2) for (let k = 0; k < 7; k++) twig(V(q[i - 1]).lerp(V(q[i]), r()), .7 + r() * 1.1, Math.min(.05, q[i][3] * .3));
+    for (let k = 0; k < 11; k++) twig(V(q[n - 1]), .8 + r() * 1.2, Math.min(.05, q[n - 1][3] * .4));
   }
   return mergeGeometries(g);
 }
@@ -108,13 +108,16 @@ function whips(sh, y, dry) {
   const leaf = q => { const a = r() * 6.283, l = .035 + r() * .03, u = [Math.cos(a) * l, (r() - .5) * l, Math.sin(a) * l], v = [(r() - .5) * l * .5, -l * 1.1, (r() - .5) * l * .5]; dry.push(q.x - u[0], q.y - u[1], q.z - u[2], q.x + v[0], q.y + v[1], q.z + v[2], q.x + u[0], q.y + u[1], q.z + u[2]); };
   // a twig rises in two bends from where it leaves the stem
   const twig = (q, l, w) => { const a = r() * 6.283, o = l * (.15 + r() * .35), B = q.clone().add(V3(Math.cos(a) * o, l * (.2 + r() * .45), Math.sin(a) * o)), C = jog(B, l, .15 + r() * .3, l * .5); g.push(limb(q, B, w, w * .6, 3), limb(B, C, w * .6, .0025, 3)); if (r() < .28) leaf(C); if (r() < .15) leaf(B); };
-  const n = Math.round(tall ? 20 : 20 + sh.w * 11);
+  const n = Math.round((tall ? 20 : 20 + sh.w * 11) * (sh.dens ?? 1));
   for (let i = 0; i < n; i++) { const A = at(sh.w * .44), top = sh.h * (.35 + r() * .65), side = sh.w * .22 + sh.h * .08, M = jog(A, top, .34, side), N = jog(M, top, .33, side), E = jog(N, top, .33, side * 1.3), w = .006 + r() * (tall ? .03 : .011);
     g.push(limb(A, M, w, w * .8, 3), limb(M, N, w * .8, w * .5, 3), limb(N, E, w * .5, .003, 3));
     for (let k = 0; k < 10; k++) { const t = .15 + r() * .85, q = t < .34 ? A.clone().lerp(M, t * 3) : t < .67 ? M.clone().lerp(N, (t - .34) * 3) : N.clone().lerp(E, (t - .67) * 3); twig(q, .14 + r() * Math.min(.55, sh.h * .18), w * .3 + .0025); } }
   // the dead growth at the foot: bent stalks and fallen brush
   for (let i = 0, m = Math.round(30 + sh.w * 22); i < m; i++) { const A = at(sh.w * .58), a = r() * 6.283, l = .12 + r() * .3, B = A.clone().add(V3(Math.cos(a) * l, .12 + r() * Math.min(.6, sh.h * .28), Math.sin(a) * l)), C = jog(B, .3, r() - .4, .45); g.push(limb(A, B, .005 + r() * .005, .004, 3), limb(B, C, .004, .002, 3)); if (r() < .5) leaf(B); }
-  return mergeGeometries(g);
+  // single tall stems over the clump, where the stretch has them (tools/part-brush.py)
+  if (sh.tall > sh.h + .8) for (let i = 0; i < 2; i++) { const A = at(sh.w * .4), top = sh.tall * (.8 + r() * .2), M = jog(A, top, .5, sh.w * .4), E = jog(M, top, .5, sh.w * .5); g.push(limb(A, M, .028, .018, 3), limb(M, E, .018, .004, 3)); for (let k = 0; k < 8; k++) twig((k < 4 ? A : M).clone().lerp(k < 4 ? M : E, .2 + r() * .8), .25 + r() * .4, .007); }
+  const m = mergeGeometries(g), t = sh.tint || [1, 1, 1], c = new Float32Array(m.attributes.position.count * 3); for (let i = 0; i < c.length; i++) c[i] = t[i % 3]; m.setAttribute('color', new T.BufferAttribute(c, 3));
+  return m;
 }
 const Q = new URLSearchParams(location.search), CROWN = +(Q.get('crown') || 1.5), TALL = +(Q.get('tall') || 1), BUSHY = +(Q.get('bushy') || 1.2); // sizes tried against the photos with tests/photo.mjs
 export function createNature(scene) {
@@ -182,8 +185,8 @@ export function createNature(scene) {
   for (let x = 545; x <= 600; x += 1.1) plant('thuja', x, 398.4 + (x - 545) * .02, 1.25); // the tall thuja hedge north of the stream path (panoramas 573,427 and 557,405)
   cur = 0;
   { const m = new T.MeshStandardMaterial({ map: photo.bark, color: '#a08c74', roughness: 1 }); m.defines = { ...m.defines, SNOW_BOUGH: '' };
-    for (const k in T_) for (const t of T_[k]) if (t.sh) { const g = new T.Mesh(shaped(t.sh, bankY(t.sh.x, t.sh.z, height(t.sh.x, t.sh.z))), m); g.userData.plant = 1; g.userData.tree = 'shaped'; g.castShadow = g.receiveShadow = true; scene.add(g); } }
-  { const m = new T.MeshStandardMaterial({ map: photo.bark, color: '#8f735c', roughness: 1 }), g = [...bare];
+    let pale; for (const k in T_) for (const t of T_[k]) if (t.sh) { const g = new T.Mesh(shaped(t.sh, bankY(t.sh.x, t.sh.z, height(t.sh.x, t.sh.z))), t.white ? pale ||= Object.assign(m.clone(), { color: new T.Color(1.7, 1.7, 1.62) }) : m); g.userData.plant = 1; g.userData.tree = 'shaped'; g.castShadow = g.receiveShadow = true; scene.add(g); } }
+  { const m = new T.MeshStandardMaterial({ map: photo.bark, color: '#8f735c', roughness: 1, vertexColors: true }), g = [...bare];
     for (const q of SHRUBS) if (track(q.x, q.z) > 1.62 + q.w * .3) { if (q.k === 'bare') { g.push(whips(q, bankY(q.x, q.z, height(q.x, q.z)), dry)); placed.push(['bush', q.x, q.z, q.w * .3]); } else { const n = T_.bush.length; put('bush', q.x, q.z, q.w / (2 * SPEC.bush.rx) /* width as read */); if (T_.bush.length > n) Object.assign(T_.bush.at(-1), { h: q.h / (SPEC.bush.y + SPEC.bush.ry) / BUSHY, fall: q.k === 'yellow' ? [.26, .19, .025] : [.11, .13, .03] }); } }
     if (g.length) { const M = new T.Mesh(mergeGeometries(g), m); M.userData.plant = 1; M.userData.tree = 'shrubs'; M.castShadow = true; scene.add(M); } if (dry.length) { const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(dry, 3)); G.computeVertexNormals(); const M = new T.Mesh(G, new T.MeshStandardMaterial({ color: '#7d5432', roughness: 1, side: T.DoubleSide })); M.userData.plant = 1; M.userData.tree = 'shrubs'; scene.add(M); } }
   const THIN = 'if(fract(sin(float(gl_VertexID/4)*12.9898+ph)*43758.5453)<uThin) transformed=vec3(0.);';   // drops whole sprigs: a sparser crown without another geometry
@@ -212,7 +215,7 @@ export function createNature(scene) {
     broad: [[.66, .19, .012], [.42, .045, .015], [.68, .4, .025], [.48, .24, .02], [.27, .25, .03]], bush: [[.2, .21, .035], [.24, .22, .035], [.45, .24, .02], [.34, .045, .02], [.55, .37, .03]] };
   // the bank (east of the estate): yellow, ochre and brown as photographed; what was not read is plain yellow-brown, nothing red
   const BANK = { y: [.68, .44, .035], o: [.55, .29, .025], b: [.3, .16, .03], l: [.4, .35, .05], g: [.24, .27, .04], u: [.5, .31, .035], d: [.11, .15, .028] /* still dark green (street files) */ };
-  const season = i => { sea = i; last.set(1e9, 0); for (const s of sets) { const u = s.lm.userData.season, own = s.ever || i === 1; u.uGrey.value = own ? 0 : 1; u.uThin.value = s.ever ? 0 : s.bush ? [.42, 0, .1, .68][i] : [s.k === 'plum' ? .2 : .66, 0, s.sp.late ? .76 : .18, 0][i]; if (own) s.lm.color.setRGB(...LEAF[s.k].slice(1)); else s.lm.color.setRGB(1, 1, 1);
+  const season = i => { sea = i; last.set(1e9, 0); for (const s of sets) { const u = s.lm.userData.season, own = s.ever || i === 1; u.uGrey.value = own ? 0 : 1; u.uThin.value = s.ever ? 0 : s.bush ? [.42, 0, .1, .68][i] : [s.k === 'plum' ? .2 : .66, 0, s.sp.late ? .84 : .18, 0][i]; if (own) s.lm.color.setRGB(...LEAF[s.k].slice(1)); else s.lm.color.setRGB(1, 1, 1);
     if (!s.sp.h || s.ever) continue; const twigs = i === 0 || i === 3; s.nL.visible = s.fL.visible = i !== 3; s.g0 ??= [s.nT.geometry, s.fT.geometry]; if (twigs) s.g1 ??= [trunk(s.sp, rng(8), 60), trunk(s.sp, rng(8), 28)]; const g = twigs ? s.g1 : s.g0; s.nT.geometry = g[0]; s.fT.geometry = g[1]; } };
   { // where the leaves fall: under the broadleaved crowns as they stand, and a little round the shrubs (1 m a texel, the ground's own frame)
     const [c, g] = canvas(1440, 1210); g.fillStyle = '#000'; g.fillRect(0, 0, 1440, 1210); g.globalCompositeOperation = 'lighter';

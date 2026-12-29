@@ -55,10 +55,14 @@ export function westSide({ G, at, paint, box, cyl, stick, foliage, addObstacle }
         for (let j = 0; j < 7; j++) { const f = j / 7, p = m.map((v, k) => v + (e[k] - v) * f), b = a + (j % 2 ? 1.3 : -1.3); stick(p, [p[0] + Math.cos(b) * 1.2, p[1] + .7 + rnd(j, i) * .8, p[2] + Math.sin(b) * 1.2], .045, .008, '#4f463b'); } } }
     else if (t.k === 'stems') { for (let i = 0; i < 9; i++) { const a = i * .7 + .3, out = .8 + 2.2 * rnd(n, i), m = [x + Math.cos(a) * out * .45, h * .45, z + Math.sin(a) * out * .45], e = [x + Math.cos(a) * out, h * (.7 + .3 * rnd(i, 2)), z + Math.sin(a) * out]; stick([x, 0, z], m, .085, .045, '#5c5348'); stick(m, e, .045, .008, '#5c5348'); for (const [j2, s2] of [[2, 1], [3, -1], [4, 1]]) { const p = [x + (m[0] - x) * j2 / 4, m[1] * j2 / 4, z + (m[2] - z) * j2 / 4]; stick(p, [p[0] + Math.cos(a + s2 * 2) * 1.1, p[1] + 1.1, p[2] + Math.sin(a + s2 * 2) * 1.1], .022, .004, '#6f665a'); }
         for (let j = 1; j < 6; j++) { const p = m.map((v, k) => v + (e[k] - v) * j / 6), b = a + (j % 2 ? 1.4 : -1.4); stick(p, [p[0] + Math.cos(b) * .8, p[1] + .6, p[2] + Math.sin(b) * .8], .025, .005, '#7a7064'); } } }
+    else if (t.k === 'bush') { for (let i = 0; i < 8; i++) { const b = i * .8, out = .5 + 1.4 * rnd(n, i); stick([x, 0, z], [x + Math.cos(b) * out, h * (.55 + .4 * rnd(i, n)), z + Math.sin(b) * out], .06, .01, '#4a4230'); }
+      for (const [dx, y, dz, r] of [[0, .45, 0, 1.9], [1.2, .62, .5, 1.3], [-.9, .35, -1, 1.2], [.2, .78, -.3, 1.1]]) foliage(G, x + dx, at(x + dx, z + dz, h * y), z + dz, r, r * .8, ['#6e7430', '#86823a', '#54602a'], .14); }
     else if (t.k === 'con') { cyl(.3, .2, 2, x, 0, z, '#3a2e22'); for (let k = 0; k < 7; k++) { const y = 1.4 + k * (h - 2) / 7; cyl((h / 4.2) * (1 - k / 8), .1, (h - 2) / 5, x, y, z, k % 2 ? '#23341f' : '#2b3d25', 10); } }
     else if (t.k === 'brown') { stick([x, 0, z], [x, h * .5, z], .5, .3, '#4f463a'); for (const [dx, y, dz, r] of [[0, .72, 0, 4.2], [2.4, .6, 1.4, 3], [-2.2, .62, -1.8, 3], [.6, .86, -.8, 2.6]]) foliage(G, x + dx, at(x + dx, z + dz, h * y), z + dz, r, r * .8, ['#7a5230', '#8a5f38', '#6a472c'], .5); }
-    addObstacle(x, z, t.k === 'stems' ? .5 : .55, 'wall');
+    addObstacle(x, z, t.k === 'stems' ? .5 : t.k === 'bush' ? 1.3 : .55, 'wall');
   }
+  // the dark leafy tree east of the walk at (668,188): it keeps its dry leaves (16411148); the trunk is in part-shapes
+  foliage(G, 675.6, at(675.6, 192.6, 4.3), 192.6, 1.5, 1.7, ['#2e241c', '#3a2c20', '#241e18'], .13);
   // the half-round tent behind the meadow
   { const g = new T.CylinderGeometry(3, 3, 10, 16, 1, false, -Math.PI / 2, Math.PI).rotateX(-Math.PI / 2), t = WEST.tent; G.push(paint(g, '#d8dad6').translate(t.x, at(t.x, t.z, 0), t.z)); addObstacle(t.x, t.z, 3, 'wall'); }
   // the dark closed tree line: seen only from far off, so bare trunks and limbs on its stretch, one every 2.4 m

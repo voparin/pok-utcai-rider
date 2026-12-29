@@ -7,11 +7,13 @@
 {"k":"plane","x":634.0,"z":283.9,"h":11,"e":"one photo","src":"16988876"},
 {"k":"stems","x":662.1,"z":190.9,"h":6,"e":"crossed","src":"three panoramas (z 180 round), 11815254"},
 {"k":"stems","x":657.3,"z":196.8,"h":6,"e":"one photo","src":"23830013 az 295"},
+{"k":"bush","x":670.8,"z":130.1,"h":4.5,"e":"one photo","src":"11146518 (13 November)"},
 {"k":"brown","x":597.2,"z":168.7,"h":17,"e":"crossed","src":"22018272 258.7, 21448078 269.4, 11815254 277"},
 {"k":"con","x":596.5,"z":178.1,"h":11,"e":"crossed","src":"22018272 254.6, 21448078 262, 11815254 266.8"}
 ],
 "tent": {"x":605.8,"z":177.6,"e":"crossed","src":"22018272, 21448078, 11815254"},
 "lines": [
+{"a":[608,96],"b":[606,134],"h":11,"e":"stretch","src":"dark trees beyond the four-storey house: 11587660, 20540013 az 250..290"},
 {"a":[600,135],"b":[598,163],"h":13,"e":"stretch","src":"the closed tree line behind the meadow: 22018272, 21448078, 11815254 az 250..285"},
 {"a":[598,183],"b":[600,196],"h":12,"e":"stretch","src":"the same line south of the tent"}
 ]}

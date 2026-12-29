@@ -159,7 +159,7 @@ for x, z, src in [(722.6, -290, W291), (717.8, -262.5, W256)]:
 SHAPES = json.load(open(ROOT + '/src/part-shapes.json'))
 out = [e for e in out if not (e['k'] in ('t', 'st') and any(math.hypot(e['x'] - t['x'], e['z'] - t['z']) < 1.3 for t in SHAPES))]
 out = [e for e in out if not (e['k'] in ('t', 'st') and math.hypot(e['x'] - 748.4, e['z'] + 377.4) < .5)]
-for t in SHAPES: seen('t', t['x'], t['z'], 0, t['obs'], w=t['w'], h=t['h'], r=t['r'], sh=t['n'])
+for t in SHAPES: seen('t', t['x'], t['z'], 0, t['obs'], w=t['w'], h=t['h'], r=t['r'], sh=t['n'], **({'white': 1} if t['n'] == 'b2pop' else {}))   # the white-stemmed poplar at (668,188)
 # the willow before the boathouse, the landmark of the place: one dark trunk leaning south under a wide hanging crown (crossed from 743.5,-358, 742,-348 and 745,-367); it replaces two sightings of it
 out = [e for e in out if not (e['k'] == 'v' and 725 < e['x'] < 736 and -367 < e['z'] < -356)]
 seen('vh', 732.6, -360.8, 0, [('18351605', 288.75), ('29240487', 318.75), ('31412811', 253.75)], w=.75, h=10.5, r=5.6, ls=15)
