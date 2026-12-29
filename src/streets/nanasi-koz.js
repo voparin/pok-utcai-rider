@@ -6,7 +6,8 @@ const MID = [[456.8, 319.4], [468, 317.6], [480, 316.2], [500, 314.8], [520, 313
 const DIRT = [[545.1, 310], [550, 306.5], [558, 303.6], [568, 302.2], [580, 303], [595, 305.2], [609, 307.4], [625, 308.8], [644.7, 312.4]];
 const zm = interp(MID), zd = interp(DIRT);
 const hash = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1; // the same leaves at every start
-const TONE = ['d', 'g', 'd', 'u', 'b', 'd', 'u', 'd', 'g', 'b', 'y', 'b'], tone = k => TONE[hash(k) * TONE.length | 0];
+// autumn colours as the December rides show them: brown and yellow-brown, a little dark green where something is evergreen
+const TONE = ['b', 'b', 'b', 'u', 'd', 'b', 'b', 'b'], tone = k => TONE[hash(k) * TONE.length | 0];
 const tree = (kind, x, z, R, H, B, col, dye) => [kind, +x.toFixed(2), +z.toFixed(2), 1, [R, H, B], dye, col];
 const bush = (x, z, s, col) => ['bush', +x.toFixed(2), +z.toFixed(2), +s.toFixed(2), undefined, undefined, col];
 const mass = (ax, az, bx, bz, size, seed, step = 1.6) => { const n = Math.ceil(Math.hypot(bx - ax, bz - az) / step); return Array.from({ length: n + 1 }, (_, i) => bush(ax + (bx - ax) * i / n + hash(seed + i) * .6 - .3, az + (bz - az) * i / n + hash(seed + i + .5) * .6 - .3, size + hash(seed + i * 3) * .8, tone(seed + i * 7))); };
@@ -14,32 +15,45 @@ const mass = (ax, az, bx, bz, size, seed, step = 1.6) => { const n = Math.ceil(M
 const PLANTS = [
   // south of the paved lane: the dense growth behind the chain link, tall crowns in it
   ...mass(473, 321.6, 515, 320.2, 2.2, 1), ...mass(472, 324.6, 516, 323.5, 3, 40, 2.2),
-  ...[[476, 326, 11], [483, 325, 12], [490, 327, 10], [497, 325, 13], [504, 326, 11], [511, 325, 12]].map(([x, z, h], i) => tree('broad', x, z, 3.6, h, 1.8, tone(i + 90))),
+  ...[[476, 326, 11], [483, 325, 12], [490, 327, 10], [497, 325, 13], [504, 326, 11], [511, 325, 12]].map(([x, z, h], i) => tree('bankd', x, z, 3.6, h, 1.8, tone(i + 90))),
   // north, at the car park's edge: the big pollarded trees behind the wire
-  ...[[479, 307.6, 11], [491.5, 306.6, 13], [505, 305.6, 14], [509.5, 306, 12], [517, 306.2, 13], [526, 304.6, 11]].map(([x, z, h], i) => tree('broad', x, z, 4, h, 4.2, tone(i + 110))),
-  tree('willow', 533, 282, 5, 11, 1.2, 'l'), tree('willow', 529, 290, 3.6, 8.5, 1.2, 'y'), tree('broad', 526, 278, 4, 12, 3, 'g'),
+  ...[[479, 307.6, 11], [491.5, 306.6, 13], [505, 305.6, 14], [509.5, 306, 12], [517, 306.2, 13], [526, 304.6, 11]].map(([x, z, h], i) => tree('bankd', x, z, 4, h, 4.2, tone(i + 110))),
+  tree('willow', 533, 282, 5, 11, 1.2, 'o'), tree('willow', 529, 290, 3.6, 8.5, 1.2, 'o'), tree('bankd', 526, 278, 4, 12, 3, 'b'),
   // the corner: the firethorn hedge and the growth over it, the stretch along the lane's south mouth
-  bush(468.8, 310.4, 1.5, 'o'), bush(470.4, 310, 1.3, 'o'), ...mass(469.5, 322.8, 473, 323.4, 2.4, 130), tree('broad', 468.6, 325.5, 3.6, 10, 2, 'd'),
+  bush(468.8, 310.4, 1.5, 'o'), bush(470.4, 310, 1.3, 'o'), ...mass(469.5, 322.8, 473, 323.4, 2.4, 130), tree('bankd', 468.6, 325.5, 3.6, 10, 2, 'b'),
   // south: the round shrub-tree and the ivy-clad trunk by the holiday house's gate, the birches, the ivy wall by the sign, the cedar
-  tree('broad', 531, 318.8, 2.6, 4.6, 1.2, 'b'), tree('spruce', 539, 337, 3, 13, 1),
+  tree('bankd', 531, 318.8, 2.6, 4.6, 1.2, 'b'), tree('spruce', 539, 337, 3, 13, 1),
   ...mass(540.5, 312.6, 547.5, 310.8, 2.4, 150, 1.2), ...mass(542, 315, 548, 313.5, 3, 170, 1.8),
-  tree('birch', 547.6, 314.5, 2.2, 11, 3, 'y'), tree('birch', 552.6, 316.5, 2, 10, 3, 'y'), tree('broad', 543, 317, 3.4, 9, 1.5, 'y'),
+  tree('birch', 547.6, 314.5, 2.2, 11, 3, 'o'), tree('birch', 552.6, 316.5, 2, 10, 3, 'o'), tree('bankd', 543, 317, 3.4, 9, 1.5, 'b'),
   // the cypress wall south of the dirt road on its low base
   ...Array.from({ length: 31 }, (_, i) => { const x = 558 + i * 1.55, z = zd(x) + 4 + hash(i + 5) * .7; return tree('thuja', x, z, 1.15, 5.4 + hash(i) * 1.6, .1, 'd'); }),
-  ...[[563, 312.5, 9], [586, 310.5, 12], [598, 312, 13]].map(([x, z, h], i) => tree(i ? 'broad' : 'birch', x, z, i ? 4.5 : 2.4, h, 3, ['g', 'b', 'u'][i])),
+  ...[[563, 312.5, 9], [586, 310.5, 12], [598, 312, 13]].map(([x, z, h], i) => tree(i ? 'bankd' : 'birch', x, z, i ? 4.5 : 2.4, h, 3, ['b', 'b', 'u'][i])),
   // on the dirt road's edge the low tree with the split trunk (bearings from 585 and 573)
-  tree('broad', 577, 306, 3, 6.5, 2.4, 'b'),
+  tree('bankd', 577, 306, 3, 6.5, 2.4, 'b'),
   // north of the dirt road: the clipped growth inside the wall, ivy column at the block's corner, bare shrubs of the gardens past it
   ...mass(557, 298.6, 578, 298.4, .45, 190, 1.2), ...mass(581, 299.6, 594, 301.4, .45, 200, 1.2),
-  ...mass(601, 301.5, 628, 302.5, 1.8, 210, 2.4), ...[[606, 298, 7], [614, 297, 8], [622, 299, 7]].map(([x, z, h], i) => tree('broad', x, z, 3, h, 1.5, ['b', 'u', 'b'][i])),
-  tree('spruce', 634, 301, 3, 14, 1, undefined, [.8, .95, 1.1]), tree('broad', 640, 297, 3.5, 10, 2, 'y'),
+  ...mass(601, 301.5, 628, 302.5, .9, 210, 3.4), ...[[606, 298, 7], [614, 297, 8], [622, 299, 7]].map(([x, z, h], i) => tree('bankd', x, z, 3, h, 1.5, ['b', 'u', 'b'][i])),
+  tree('spruce', 634, 301, 3, 14, 1, undefined, [.8, .95, 1.1]), tree('bankd', 640, 297, 3.5, 10, 2, 'b'),
   ...mass(609, 314.2, 626, 314.5, 1.6, 230, 2),
+  // measured trees of the lane, planted again as the December crowns show them (same places and sizes, src/plants.js)
+  ...[[509.5, 328.5, 7.5, 16.3, 3.4], [486.6, 312, 3.7, 8.2, 3.5], [478.5, 323.5, 3, 6.6, 2], [511.5, 308.5, 2.4, 5, 1.5], [505.5, 310.5, 2.3, 5.2, 3.4], [511.5, 323.5, 3.9, 8.2, 2.4], [495.5, 321.5, 3.6, 7, 2.1], [498.5, 328.5, 4, 7.4, 2.2], [501.5, 321.5, 3.1, 6.4, 1.9], [479.1, 312.2, 4, 7.9, 3.4], [471.5, 307.5, 4.4, 9.6, 2.8]]
+    .map(([x, z, R, H, B], i) => tree('bankd', x, z, R, H, B, tone(i + 300))),
+  // item 9: the dense tree right of the gate's pole
+  tree('bankd', 546.5, 303.2, 3.4, 7.5, .8, 'g'), bush(545.5, 302.6, 1.8, 'd'), bush(548.5, 301.8, 2, 'b'),
+  // item 10, the view to the holiday house's gate: the round dark evergreen, the bare round bush, the weeping birch by the gate, the growth behind it
+  ['thuja', 536.2, 316.9, 1, [2.2, 6, .2]], bush(531.5, 317.4, 2.4, 'b'), tree('birch', 528.4, 323.2, 3, 12, 4.5, 'b'),
+  // item 11: the thick bare growth and the big old trunks either side of the dirt road, the conifer at its east end
+  ...[[579, 313.5, 11], [592, 314.5, 12], [601, 317, 11], [612, 317, 12]].map(([x, z, h], i) => tree('bankd', x, z, 4.2, h, 2.6, tone(i + 340))),
+  ...mass(606, 315.6, 630, 316.6, 1.4, 360, 4), ...mass(596, 298.4, 630, 299.4, 1.4, 380, 4), ...mass(626, 303, 638, 303.8, 1.2, 390, 3),
+  ...[[600.5, 299, 9], [610, 300.5, 8], [618.5, 298.5, 10], [627, 301, 8], [634, 305, 7]].map(([x, z, h], i) => tree('bankd', x, z, 3.2, h, 1.6, tone(i + 400))),
+  ...[[563, 316, 10], [571, 317.5, 9], [586, 316.5, 11]].map(([x, z, h], i) => tree('bankd', x, z, 3.8, h, 4, tone(i + 420))), // bare crowns over the cypresses
+  ['thuja', 603.5, 314.3, 1, [2.4, 9, .4]], tree('spruce', 628.5, 303.8, 2.6, 11, 1.6),
 ];
 
 export default () => ({
   roads: [[55, ...MID.flatMap(([x, z]) => [x, z, x < 525 ? 6.4 : 4.6])], [161, ...DIRT.flatMap(([x, z]) => [x, z, 2.8])]],
   // the apron before the holiday house's gate, the pavers of the drive behind the white gate
-  asphalt: [[516, 314, 526, 312.5, 529.3, 317.4, 522.6, 321.3], [534.6, 304.6, 539.2, 304.8, 540, 292, 533, 292]],
+  asphalt: [[533.2, 304.6, 540.4, 304.6, 540.4, 308.6, 533.2, 308.6], [516, 314, 526, 312.5, 529.3, 317.4, 522.6, 321.3], [534.6, 304.6, 539.2, 304.8, 540, 292, 533, 292]],
   bays: [[470, 290, 529, 290, 529, 307, 470, 309.5]],
   area: [[466, 289, 530, 289, 530, 314, 466, 319]],
   // along the north kerb as the ride of 2026-12-08 shows them, then behind the wire on the car park
@@ -50,11 +64,11 @@ export default () => ({
   footprints: [[539, 294, 549.3, 294, 549.3, 299.8, 539, 299.8]],
   nodice: [[465, 270, 660, 345]],
   turns: [[462, 270, 665, 345]],
-  clear: [[500, 296, 14], [479, 297, 9], [520, 296, 9], [524, 317, 3.5], [537, 298, 4], [640, 311, 3]],
+  clear: [[509.5, 328.5, .6], [486.6, 312, .6], [478.5, 323.5, .6], [511.5, 308.5, .6], [505.5, 310.5, .6], [511.5, 323.5, .6], [495.5, 321.5, .6], [498.5, 328.5, .6], [501.5, 321.5, .6], [479.1, 312.2, .6], [471.5, 307.5, .6], [500, 296, 14], [479, 297, 9], [520, 296, 9], [524, 317, 3.5], [537, 298, 4], [640, 311, 3]],
   noshrub: [[490, 316, 20], [520, 314, 10], [560, 302, 8], [590, 305, 14], [622, 308, 14]],
   plants: PLANTS,
 
-  build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo, door, gridStone }) => {
+  build: ({ T, scene, own, put, box, tint, quad, canvas, tex, addObstacle, height, photo, door }) => {
     const rot = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]), len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     // a slab along a -> b from y0 to y1 above the ground, t thick
     const rod = (a, b, y0, y1, t, c, g) => { const n = g === undefined ? Math.max(1, Math.ceil(len(a, b) / 2)) : 1; for (let i = 0; i < n; i++) { const p = lerp(a, b, i / n), q = lerp(a, b, (i + 1) / n), h = g ?? height((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); put(tint(box(len(p, q) + .002, y1 - y0, t, 0, (y1 - y0) / 2, 0), c), (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, rot(p, q), h + y0); } };
@@ -102,10 +116,17 @@ export default () => ({
     const ribbon = (pts, a, b, mat, y = .012) => { const P = [], U = [], I = []; for (let i = 0; i < pts.length - 1; i++) { const n = Math.ceil(len(pts[i], pts[i + 1]) / 2); for (let k = i ? 1 : 0; k <= n; k++) { const [x, z] = lerp(pts[i], pts[i + 1], k / n); for (const d of [a, b]) { P.push(x, y, z + d); U.push(x / 1.11, (z + d) / 1.11); } } }
       for (let e = 3; e < P.length / 3; e += 2) I.push(e - 3, e - 2, e, e - 3, e, e - 1); const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I); const m = new T.Mesh(G, mat); m.receiveShadow = true; m.userData.cls = 'ground'; scene.add(m); };
     ribbon(DIRT, -2, 2, ground(.6, .42, .27, 3), .016);
-    const PAVER = new T.MeshStandardMaterial({ map: gridStone(.15), color: new T.Color(.66, .58, .48), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -12 });
-    ribbon(DIRT, -1.05, -.45, PAVER, .02); ribbon(DIRT, .45, 1.05, PAVER, .02);
+    // fine grass pavers (about 11 cm cells) in the ground's own colour, more than half of them under trodden soil and dead leaves
+    const paverMap = (() => { const [c, q] = canvas(512, 512), H = hash; q.fillStyle = '#8f8270'; q.fillRect(0, 0, 512, 512);
+      const n = 10, S = 512 / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = (i + (j % 2) * .5) * S, y = (j + .5) * S; for (const X of [x, x - 512]) { q.fillStyle = H(i * 13 + j) < .2 ? '#66684a' : '#6f6354'; q.beginPath(); q.ellipse(X + S / 2, y, S * .24, S * .3, 0, 0, 7); q.fill(); q.strokeStyle = 'rgba(190,180,162,.35)'; q.lineWidth = 3; q.beginPath(); q.ellipse(X + S / 2, y, S * .4, S * .46, 0, 0, 7); q.stroke(); } }
+      for (let k = 0; k < 90; k++) { const x = H(k + 1) * 512, y = H(k + 2.5) * 512, rr = 12 + H(k + 3.7) * 38; for (const dx of [-512, 0, 512]) for (const dy of [-512, 0, 512]) { const g = q.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rr); g.addColorStop(0, 'rgba(133,112,86,.9)'); g.addColorStop(1, 'rgba(133,112,86,0)'); q.fillStyle = g; q.fillRect(x + dx - rr, y + dy - rr, rr * 2, rr * 2); } }
+      for (let k = 0; k < 260; k++) { q.fillStyle = ['#8a5e34', '#7a5a30', '#9a7440', '#5f4a30'][k % 4]; q.beginPath(); q.ellipse(H(k * 3 + 1) * 500 + 6, H(k * 3 + 2) * 500 + 6, 3 + H(k) * 6, 2 + H(k + 9) * 3, H(k + 4) * 6.3, 0, 7); q.fill(); }
+      const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; })();
+    const PAVER = new T.MeshStandardMaterial({ map: paverMap, color: new T.Color(.82, .72, .6), roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -12 });
+    ribbon(DIRT, -1.02, -.42, PAVER, .02); ribbon(DIRT, .42, 1.02, PAVER, .02);
     ribbon([[470, zm(470) + 3.2], [500, zm(500) + 3.2], [516, zm(516) + 3.2]], 0, 2, ground(.56, .46, .36, 2));
-    sheet(534, 539.6, flat(284), flat(304.6), ground(.86, .83, .78, 4), .016, .6);
+    { const pave = (x0, x1, z0, z1) => { for (let j = 0, z = z0; z < z1 - .01; j++, z += .22) for (let x = x0 - (j % 2) * .22; x < x1 - .01; x += .44) { const a = Math.max(x0, x + .008), b = Math.min(x1, x + .432), c = Math.min(z1, z + .208); if (b - a < .05) continue; const P = (u, v) => [u, height(u, v) + .05, v]; face([P(a, z), P(b, z), P(b, c), P(a, c)], ['#b9b4a8', '#aeaa9e', '#c2bcae', '#a8a296'][Math.floor(hash(x * 3 + z * 7) * 4)]); } };
+      pave(533.2, 540.4, 304.6, 308.6); pave(534.8, 539, 288, 304.6); }
 
     // a flat-roofed wall box along a polygon
     const shell = (P, y0, y1, c, g, t = .3) => { for (let i = 0; i < P.length; i++) rod(P[i], P[(i + 1) % P.length], y0, y1, t, c, g); };
@@ -171,6 +192,8 @@ export default () => ({
       // the ivy column on the fence post
       for (let i = 0; i < 420; i++) { const y = hash(i + 3) * 2.6, r = .32 - y * .04, t = hash(i + 9) * 6.3, x = 549.8 + Math.cos(t) * r, z = 311.4 + Math.sin(t) * r, g = height(x, z), s = .06 + hash(i) * .05; face([[x - s, g + y, z], [x, g + y - s * .6, z + s], [x + s, g + y, z], [x, g + y + s, z - s]], ['#2f4420', '#3d5526', '#4a5e2a'][i % 3]); } addObstacle(549.8, 311.4, .3, 'post'); }
 
+    cyl(520.6, 322.2, 0, .85, .42, .3, '#8a928c'); cyl(520.6, 322.2, .85, 1.15, .3, .06, '#7c847e'); addObstacle(520.6, 322.2, .45, 'post'); // the grey-green bin behind the holiday house's fence
+
     // ================= south: the chain link along the thicket, the low concrete base of the cypress wall, the sports ground's wall and green net
     wire([470.5, zm(470.5) + 5], [515.8, 320.6], 1.5, '#4f6a50');
     { const P = [557, 566, 578, 590, 603].map(x => [x, zd(x) + 2.6]); for (let i = 1; i < P.length; i++) { rod(P[i - 1], P[i], -.2, .55, .22, '#8d8b84'); wire(P[i - 1], P[i], 1.6, '#3f5a48'); } }
@@ -184,19 +207,30 @@ export default () => ({
     { const base = (a, b, h, f) => { rod(a, b, -.3, h, .26, '#d8d6ce'); wire(a, b, f, '#8a9290'); };
       const P = [[469, 311.6], [480, 311], [492, 310.3], [504, 309.4], [516, 308.2], [526, 307], [534.4, 304.4]]; for (let i = 1; i < P.length; i++) base(P[i - 1], P[i], .6, 1.5);
       { const x = 491.8, z = 310.9; cyl(x, z, 0, .72, .11, .1, '#a83428'); cyl(x, z, .72, .86, .14, .05, '#902c22'); block(x, z, .46, .34, .11, .11, '#902c22'); cyl(x, z, .5, .6, .115, .115, '#e8e4dc'); addObstacle(x, z, .16, 'post'); }
-      for (const [x, z] of [[534.5, 304.4], [539.3, 304.8]]) { block(x, z, 0, .55, 1.85, .4, '#e6e4de'); addObstacle(x, z, .3, 'wall'); }
+      block(534.5, 304.4, 0, .55, 1.85, .4, '#e6e4de'); addObstacle(534.5, 304.4, .3, 'wall'); block(539.7, 304.85, 0, 1.3, 2.05, .3, '#eae8e2'); solid([539.2, 304.82], [540.3, 304.9], .25, 'wall');
+      block(533.2, 306, 0, .62, 1.05, .72, '#5f6466'); block(533.2, 306, 1.05, .66, .1, .76, '#4e5355'); addObstacle(533.2, 306, .36, 'post'); // the grey bin left of the gate
       { const a = [534.8, 304.45], b = [539, 304.75]; for (const y of [.12, 1.5]) rod(a, b, y, y + .07, .06, '#b9bcbc'); for (let s = .1; s < len(a, b); s += .2) post(...lerp(a, b, s / len(a, b)), .15, 1.72, .07, '#6a4a34'); solid(a, b);
-        board(537.2, 304.72, 1.2, .55, .3, 184, words('#eeece4', '#222', ['KÉRLEK,', 'NE DUDÁLJ!'], .44), 220); board(539.3, 305.03, 1.45, .34, .2, 184, words('#e6e4de', '#222', ['1/B'], .6), 220); }
+        board(537.2, 304.72, 1.2, .55, .3, 184, words('#eeece4', '#222', ['KÉRLEK,', 'NE DUDÁLJ!'], .44), 220); board(539.3, 305.03, 1.45, .34, .2, 184, words('#e6e4de', '#222', ['1/B'], .6), 220); board(539.95, 305.03, 1.75, .3, .22, 184, words('#2a3a5a', '#eee', ['1/B'], .6), 220); }
       // the base wall with its mesh on east, along the block
       const R = [[540, 303.8], [546, 302.2], [556, 299.8], [566, 299.2], [580, 300.4], [595, 302.5], [597.4, 302.8]]; for (let i = 1; i < R.length; i++) base(R[i - 1], R[i], .5, 1.45);
       for (const x of [598, 599.9]) { block(x, 302.9, -.1, .4, 1.7, .4, '#d4d0c8'); addObstacle(x, 302.9, .24, 'wall'); }
       rod([600.3, 303], [608, 304.2], -.2, .35, .2, '#a7a59c'); }
 
+    // item 11: the thickets of bare stems as on the December rides (drawn bare in every season; the leafy shrubs among them follow the season)
+    for (const [ax, az, bx, bz, h] of [[596, 298.6, 630, 299.6, 3.6], [601, 301.6, 628, 302.6, 2.2], [626, 302.6, 638, 303.8, 3], [606, 315.4, 630, 316.6, 3.4], [578, 312.8, 600, 314.4, 2.6]]) { const L = len([ax, az], [bx, bz]);
+      for (let i = 0; i < L * 9; i++) { const H = k => hash(i * 7.3 + k + ax), x = ax + (bx - ax) * H(1) + (H(2) - .5) * .8, z = az + (bz - az) * H(1) + (H(3) - .5) * .7, g = height(x, z), top = h * (.45 + H(4) * .55), ex = x + (H(5) - .5) * 1.4, ez = z + (H(6) - .5) * .8, C = ['#4a3a2c', '#5a4634', '#3a2e22', '#66503a'][i % 4];
+        const limb = (x0, y0, z0, x1, y1, z1, w) => { face([[x0 - w, y0, z0], [x0 + w, y0, z0], [x1 + w * .3, y1, z1], [x1 - w * .3, y1, z1]], C); face([[x0, y0, z0 - w], [x0, y0, z0 + w], [x1, y1, z1 + w * .3], [x1, y1, z1 - w * .3]], C); };
+        limb(x, g, z, ex, g + top, ez, .022);
+        for (let k = 0; k < 6; k++) { const t = .25 + .12 * k, px = x + (ex - x) * t, py = g + top * t, pz = z + (ez - z) * t; limb(px, py, pz, px + (H(10 + k) - .5) * 1.1, py + .15 + H(20 + k) * .7, pz + (H(30 + k) - .5) * .8, .009); } } }
+
+    // item 11: ivy on the old trunks either side of the dirt road
+    for (const [cx, cz, h, rr] of [[601, 317, 4.5, .45], [592, 314.5, 4, .4], [606.5, 300.2, 3.6, .5], [618.5, 298.5, 4.5, .4], [579, 313.5, 3.4, .4]]) { for (let i = 0; i < 520; i++) { const y = hash(i + cx) * h, q = rr * (1.2 - y / h * .5) * (.6 + hash(i + 5) * .7), t = hash(i + 9 + cz) * 6.3, x = cx + Math.cos(t) * q, z = cz + Math.sin(t) * q, g = height(x, z), k = .06 + hash(i) * .06; face([[x - k, g + y, z], [x, g + y - k * .6, z + k], [x + k, g + y, z], [x, g + y + k, z - k]], ['#2a3c1e', '#384e24', '#44552a'][i % 3]); } addObstacle(cx, cz, .35, 'post'); }
+
     // the trunk in its coat of ivy behind the wall (568,299)
     { for (let i = 0; i < 900; i++) { const y = hash(i + 3) * 4, r = .34 - y * .04, t = hash(i + 9) * 6.3, x = 567 + Math.cos(t) * r, z = 299.2 + Math.sin(t) * r, g = height(x, z), s = .07 + hash(i) * .06; face([[x - s, g + y, z], [x, g + y - s * .6, z + s], [x + s, g + y, z], [x, g + y + s, z - s]], ['#2f4420', '#3d5526', '#4a5e2a'][i % 3]); } addObstacle(567, 299.2, .45, 'post'); }
 
     // ================= the concrete poles with their lamps, the wires, the corner's signs and the stone
-    { const POLES = [[470.6, 311.9, 1], [497.5, 310.4, 0], [523.5, 306.8, 1], [538.6, 305.9, 1], [573, 299.9, 0], [596.6, 303.6, 0], [625, 305.6, 0], [654, 309.2, 0]];
+    { const POLES = [[470.6, 311.9, 1], [497.5, 310.4, 0], [523.5, 306.8, 1], [542.3, 305.7, 1], [573, 299.9, 0], [596.6, 303.6, 0], [625, 305.6, 0], [654, 309.2, 0]];
       for (const [x, z, lamp] of POLES) { const g = height(x, z); cyl(x, z, 0, 9, .18, .11, '#a5a39b', g); for (let y = 1; y < 8.4; y += .7) block(x, z + .14 - y * .006, y, .09, .34, .04, '#5e5c56', 0, g); addObstacle(x, z, .24, 'post');
         if (lamp) { block(x, z + .55, 8.55, .07, .07, 1.1, '#8d9296', 0, g); block(x, z + 1.2, 8.4, .24, .18, .6, '#b9bdc0', 0, g); } }
       for (let i = 1; i < POLES.length; i++) { const [p, q] = [POLES[i - 1], POLES[i]]; for (const off of [0, -.5]) for (let k = 0; k < 8; k++) { const pt = t => { const [x, z] = lerp(p, q, t); return [x, height(p[0], p[1]) + 8.8 + off - Math.sin(t * Math.PI) * .35, z]; }, A = pt(k / 8), B = pt((k + 1) / 8); face([A, B, [B[0], B[1] + .022, B[2]], [A[0], A[1] + .022, A[2]]], '#26282a'); } }
