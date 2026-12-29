@@ -43,17 +43,20 @@ const PLANTS = [
 // parked cars where the photos show them most often: [s, d, model, colour]
 const SOUTHCARS = [[46, 0, '#b3421f'], [57.5, 5, '#c6c9ca'], [62, 6, '#1b2a46'], [68, 5, '#c6c9ca'], [74, 1, '#15171a'], [78.5, 0, '#8c8272'], [84, 5, '#eeeeeb'], [90.6, 2, '#15171a'], [111, 5, '#5a5f63'], [115, 0, '#15171a'],
   [123, 1, '#6f93b5'], [130, 5, '#eeeeeb'], [133.5, 1, '#15171a'], [139.5, 0, '#5a5f63'], [155, 1, '#1c1e21'], [161, 1, '#eeeeeb'], [166, 2, '#1c1e21'], [171, 1, '#1c1e21'], [174.5, 1, '#8c8272'], [179.8, 7, '#e2ab12'], [185, 2, '#eeeeeb'], [190, 1, '#1c1e21'], [198, 1, '#83888b'], [200.6, 0, '#15171a']];
-const NORTHCARS = [[20.5, 1, '#1c1e21'], [52, 1, '#5a5f63'], [68, 4, '#eeeeeb'], [73.8, 6, '#b3221f'], [79.6, 6, '#c2c234'], [155, 2, '#eeeeeb'], [177, 1, '#eeeeeb'], [182.5, 0, '#1c1e21'], [197, 6, '#2f7f86'], [209, 1, '#c6c9ca'], [214.5, 5, '#b3421f']];
+const NORTHCARS = [[20.5, 1, '#1c1e21'], [52, 1, '#5a5f63'], [68, 4, '#eeeeeb'], [73.8, 6, '#b3221f'], [79.6, 6, '#c2c234'], [155, 2, '#eeeeeb'], [177, 1, '#eeeeeb'], [182.5, 0, '#1c1e21'], [197, 6, '#2f7f86'], [209, 1, '#c6c9ca'], [214.5, 5, '#b3421f', -.8]];
 const YARD = [[50, 17.5, 1, '#c6c9ca'], [55, 17.5, 0, '#c6c9ca'], [60, 17.5, 6, '#eeeeeb'], [75, 21, 1, '#15171a']];
 
 export default () => ({
   // the mapped carriageway: asphalt 4.5 m, its south edge the sett strip; the ends stay where the neighbours meet it
-  partroads: [[3, [518.8, -586.8, ...at(12, -.45), ...at(205, -.45), 740.8, -546.7], 4.5]],
+  partroads: [[3, [518.8, -586.8, ...at(12, -.45), ...at(205, -.45), 740.8, -546.7], 4.5],
+    // the north footway ends at the mouth here: along the street it is the narrower one of `walks`; the two walks of the flats lie behind the hedge, not under it
+    [7, [344.8, -609.1, 509.1, -593.2, 520, -592.5, 526.4, -591.2]], [21, [...at(148.4, 12), ...at(148.4, 16), ...at(144.2, 33.8), ...at(142.5, 40.3), ...at(137.9, 60.5), ...at(134.1, 68.8), ...at(131, 70.1), ...at(117.5, 71.2), ...at(113.5, 67.2), ...at(104, 43.4)]],
+    [22, [...at(188.1, 14.6), ...at(166.5, 14.4), ...at(148.4, 16), ...at(121, 14.6), ...at(84.1, 16.5), ...at(74.3, 19.7)]]],
   // the bank corner's fence ring of the part's data: its south side is the stone wall built here
   partfences: [[1, [739.3, -580.2], [739.6, -585.2], [685.9, -597.7], [682.4, -564.9]]],
   asphalt: [
     // the flare of the mouth and Nánási út north of the corner (no way of the map runs there)
-    [515.6, -579, 517.5, -586, 515.2, -592, 517.5, -596, 519.5, -610, 526.5, -640, 533.5, -640, 527, -610, 524.6, -595.5, 525.6, -591.6, ...at(9, -2.7), ...at(9, 1.8), 525, -582.5, 523.4, -579],
+    [515.6, -579, 517.5, -586, 515.2, -592, 517.5, -596, 519.5, -610, 526.5, -640, 532.6, -640, 526.2, -610, 523.6, -595.6, 525.6, -591.6, ...at(9, -2.7), ...at(9, 1.8), 525, -582.5, 523.4, -579],
     // the private car park behind the chain-link fence
     rect(40, 11.3, 88, 33),
   ],
@@ -62,14 +65,15 @@ export default () => ({
     // the south sidewalk of the corner lot and the aprons before the gates
     [1.7, ...at(1, 3.7), ...at(12, 3.6), ...at(30, 3.5), ...at(45, 3.6)],
     [2.6, ...at(33.5, 3), ...at(33.5, 17)],
-    ...[[12.2, 4.8], [36.8, 2.4], [61.3, 1.4], [86.4, 2.6], [97.6, 1.4], [107.6, 2.8], [113.8, 3.4], [124.5, 1.3], [148, 3], [169.4, 2.8], [189.2, 3.6]].map(([s, w]) => [w, ...at(s, -2.6), ...at(s, -6.6)]),
-    [1.6, 525.4, -576, 526.4, -579.6, ...at(3, 3.7)],
-    [1.6, ...at(1, -5.7), 526.8, -592.8, 529.5, -600, 532.5, -615, 537, -640],
+    ...[[12.2, 4.8], [36.8, 2.4], [61.3, 1.4], [86.4, 2.6], [97.6, 1.4], [107.6, 2.8], [113.8, 3.4], [124.5, 1.3], [148, 3], [169.4, 2.8], [189.2, 3.6]].map(([s, w]) => [w, ...at(s, -2.6), ...at(s, Math.min(-2.8, w / 2 - 6.1))]), // (a walk ends round: half its width further on)
+    [1.4, 526.4, -591.2, ...at(12, -5.65), ...at(215, -5.65), 753.7, -551.6, 756.8, -549.8],
+    [1.6, 521.8, -575.5, 522.6, -580.6, ...at(3, 3.7)],
+    [1.4, 526.4, -591.2, 526.9, -600, 529.1, -615, 533.6, -640],
   ],
   offroad: [rect(8, -5, 215, -2.3), rect(8, 1.8, 215, 2.7), [523, -577, 527.5, -577, ...at(10, 2.8), ...at(3, 2.8)]],
   area: [[508, -640, ...at(10, -30), ...at(216, -30), ...at(216, 34), ...at(8, 34), 508, -576]],
-  cars: [...SOUTHCARS.map(([s]) => [...at(s, 7.9), 350, 0]), ...NORTHCARS.map(([s]) => [...at(s, -1.7), 80, 0]), ...YARD.map(([s, d]) => [...at(s, d), 350, 0])],
-  carmix: [...SOUTHCARS.map(([s, m, c]) => [...at(s, 7.9), m, c]), ...NORTHCARS.map(([s, m, c]) => [...at(s, -1.7), m, c]), ...YARD.map(([s, d, m, c]) => [...at(s, d), m, c])],
+  cars: [...SOUTHCARS.map(([s]) => [...at(s, 7.9), 350, 0]), ...NORTHCARS.map(([s, , , d = -1.7]) => [...at(s, d), 80, 0]), ...YARD.map(([s, d]) => [...at(s, d), 350, 0])],
+  carmix: [...SOUTHCARS.map(([s, m, c]) => [...at(s, 7.9), m, c]), ...NORTHCARS.map(([s, m, c, d = -1.7]) => [...at(s, d), m, c]), ...YARD.map(([s, d, m, c]) => [...at(s, d), m, c])],
   // houses the map does not have
   footprints: [rect(15, -20, 35.5, -12), rect(37, -25, 48, -16), rect(65, -44, 82, -34), rect(117.8, -21.5, 131.5, -12.5), rect(145, -40, 156, -31), rect(172, -30, 200, -18), rect(88, 18, 141, 31), rect(30.5, 18, 40, 24.5)],
   turns: [[505, -640, 740, -550]],
@@ -125,19 +129,19 @@ export default () => ({
     const wire = (col, sp, lw = 2) => { const [c, g] = canvas(128, 128); g.strokeStyle = col; g.lineWidth = lw; for (let x = 1; x <= 128; x += sp) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } for (let y = 2; y <= 128; y += sp * 2.5) { g.beginPath(); g.moveTo(0, y); g.lineTo(128, y); g.stroke(); } const t = tex(c); t.anisotropy = 4; return t; };
     // the green screen on a poured concrete base: the kayak club's fence
     const screen = (s0, s1) => run(s0, s1, -6.5, 2.5, (a, b, i) => { rod(a, b, -.15, .72, .24, i % 2 ? '#c3c0b6' : '#bab7ad'); rod(a, b, .76, 1.9, .03, '#1f4f38'); rod(a, b, 1.9, 1.93, .05, '#1a2e24'); post(a, .7, 2.1, .07, '#1c2620'); solid(a, b); });
-    screen(3, 9.6); screen(15.2, 32.4);
+    screen(15.2, 32.4);
     // the corner return of the same screen up Nánási út
-    { const P = [at(3, -6.5), [529.4, -600], [531.3, -610], [534, -625], [536.5, -638]]; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], n = Math.ceil(len(a, b) / 2.5); for (let k = 0; k < n; k++) { const p = lerp(a, b, k / n), q = lerp(a, b, (k + 1) / n); rod(p, q, -.15, .5, .24, '#bab7ad'); rod(p, q, .55, 1.95, .03, '#27573f'); post(p, .4, 2.1, .07, '#1c2620'); } solid(a, b); } }
+    { const P = [at(9.7, -6.5), [527.7, -594.4], [529.4, -600], [531.3, -610], [534, -625], [536.5, -638]]; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], n = Math.ceil(len(a, b) / 2.5); for (let k = 0; k < n; k++) { const p = lerp(a, b, k / n), q = lerp(a, b, (k + 1) / n); rod(p, q, -.15, .5, .24, '#bab7ad'); rod(p, q, .55, 1.95, .03, '#27573f'); post(p, .4, 2.1, .07, '#1c2620'); } solid(a, b); } }
     // the black welded-mesh vehicle gate with its diagonal braces
     { const a = at(9.8, -6.5), b = at(15, -6.5), m = lerp(a, b, .5); sheet(m, .98, 5.1, 1.8, A, wire('#17191b', 9, 3), .4); for (const y of [.08, 1.85]) rod(a, b, y, y + .07, .06, '#17191b'); for (const p of [a, m, b]) post(p, 0, 1.95, .09, '#17191b'); for (const [p, q] of [[a, m], [b, m]]) { const g = height(...p); face([[p[0], g + .12, p[1]], [p[0], g + .18, p[1]], [q[0], g + 1.86, q[1]], [q[0], g + 1.8, q[1]]], '#17191b'); } solid(a, b); }
     // the white boards and the summer-camp banner on the screen, the blue sign further on
     const text = (lines, bg, fg) => (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, i) => { g.font = `700 ${H / (lines.length + .6) * .8}px Arial`; g.fillText(l, W / 2, H * (i + .8) / (lines.length + .6), W * .92); }); };
-    board(at(7.4, -6.28), 1.36, 1.5, .8, 190, text(['NYÁRI TÁBOR', '39.000 FT-TÓL'], '#ecebe4', '#1c1c1e'));
-    board(at(4.8, -6.28), 1.3, 3, .85, 190, (g, W, H) => { g.fillStyle = '#e9eae8'; g.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { g.fillStyle = '#5a7590'; g.fillRect(W * (.04 + i * .19), H * .28, W * .15, H * .32); g.fillStyle = '#9aa4ad'; for (let k = 0; k < 3; k++) g.fillRect(W * (.04 + i * .19), H * (.68 + k * .08), W * .14, H * .03); } });
+    board([531.2, -611], 1.3, 2.6, .55, 260, text(['NYÁRI TÁBOR 39.000 FT-TÓL'], '#ecebe4', '#1c1c1e'));
+    board([528.5, -593.15], 1.3, 2.6, .85, 232, (g, W, H) => { g.fillStyle = '#e9eae8'; g.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { g.fillStyle = '#5a7590'; g.fillRect(W * (.04 + i * .19), H * .28, W * .15, H * .32); g.fillStyle = '#9aa4ad'; for (let k = 0; k < 3; k++) g.fillRect(W * (.04 + i * .19), H * (.68 + k * .08), W * .14, H * .03); } });
     board(at(22.4, -6.28), 1.3, 1.6, .9, 190, (g, W, H) => { g.fillStyle = '#2a8fb8'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.75)'; for (let k = 0; k < 5; k++) g.fillRect(W * .14, H * (.16 + k * .15), W * .72, H * .05); });
     // the red and white boats racked in the yard behind the gate
     for (let s = 8.5; s < 15; s += 3.2) for (let k = 0; k < 4; k++) { block(at(s + 1, -21), .5 + k * .42, 3, .24, .55, k % 2 ? '#c4262a' : '#b21f26'); if (k === 0) for (const e of [-.3, 2.3]) post(at(s + e, -21), 0, 2.2, .08, '#6a6e72'); }
-    for (let k = 0; k < 5; k++) block(at(6 + k * .2, -13 - k * 1.3), 0, 3.2, .35, .7, '#dfe1e2');
+    for (let k = 0; k < 5; k++) block(at(13 + k * .2, -13 - k * 1.3), 0, 3.2, .35, .7, '#dfe1e2');
     // green pedestrian gate
     { const a = at(32.5, -6.5), b = at(33.9, -6.5); rod(a, b, .05, 2.1, .06, '#22503a'); for (const p of [a, b]) post(p, 0, 2.2, .1, '#1c2620'); solid(a, b); }
     // brick wall with pillars and pale caps
@@ -207,7 +211,7 @@ export default () => ({
     // the concrete pillar with the builder's two boards beside the path at the end
     { const p = at(205.5, 9.6); post(p, 0, 3.4, .3, '#b4b2a8'); addObstacle(...p, .2, 'post'); for (const [s, w] of [[204.3, 1.5], [202.7, 1.6]]) board(at(s, 9.7), 1.75, w, .75, 10, (g, W, H) => { g.fillStyle = '#e8e7e1'; g.fillRect(0, 0, W, H); g.fillStyle = '#9a2a24'; g.fillRect(W * .06, H * .08, W * .88, H * .1); g.fillStyle = '#555a60'; for (let k = 0; k < 6; k++) g.fillRect(W * .08, H * (.28 + k * .1), W * (.55 + hash(k) * .3), H * .04); }); }
     // the stone troughs on the sidewalk before the lattice fence
-    for (const s of [89.4, 93.2, 100.8, 104.2]) { const p = at(s, -5.9); block(p, 0, 1.25, .26, .42, '#b0aa9b'); block(p, .26, 1.1, .03, .28, '#4f4a36'); addObstacle(...p, .35, 'post'); }
+    for (const s of [89.4, 93.2, 100.8, 104.2]) { const p = at(s, -6.1); block(p, 0, 1.25, .26, .42, '#b0aa9b'); block(p, .26, 1.1, .03, .28, '#4f4a36'); addObstacle(...p, .35, 'post'); }
     // the flower bed with its edging before the brick wall
     { for (let s = 44; s <= 47.6; s += .55) block(at(s, -3.35), 0, .5, .14, .16, '#b7b2a6'); for (let i = 0; i < 60; i++) { const p = at(44 + hash(i) * 3.6, -4.9 + hash(i + 31) * 1.4); cyl(p, .02, .07, 0, .2 + hash(i + 7) * .45, i % 9 ? '#3f6a30' : '#6a4a8a', 5); } }
     // the young trees' guards: three stakes and the small name board
@@ -217,7 +221,7 @@ export default () => ({
     for (const [s, d, c, cap] of [[160, -4.4, '#2f7fc4', '#2a6aa8'], [199.8, -4.3, '#c32a22', '#e8e6df']]) { const p = at(s, d), g = height(...p); cyl(p, .14, .12, 0, .75, c, 10, g); cyl(p, .15, .05, .75, .16, cap, 10, g); rod([p[0] - .2, p[1]], [p[0] + .2, p[1]], .45, .58, .11, c, g); addObstacle(...p, .22, 'post'); }
     const wood = (p, h = 8.2) => { const g = height(...p); cyl(p, .15, .1, 0, h, '#6b5844', 8, g); addObstacle(...p, .18, 'post'); return [p[0], g + h - .25, p[1]]; };
     const cable = (a, b, sag = .3) => { let q = null; for (let i = 0; i <= 8; i++) { const t = i / 8, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; if (q) face([q, p, [p[0], p[1] + .022, p[2]], [q[0], q[1] + .022, q[2]]], '#232426'); q = p; } };
-    const P = [33.9, 73.8, 90, 111, 140, 168.3, 197].map(s => wood(at(s, -5.1)));
+    const P = [33.9, 73.8, 90, 111, 140, 167.5, 197].map(s => wood(at(s, -5.1)));
     for (let i = 1; i < P.length; i++) for (const dy of [0, -.45]) cable([P[i - 1][0], P[i - 1][1] + dy, P[i - 1][2]], [P[i][0], P[i][1] + dy, P[i][2]]);
     // the drops across the gardens from the pole by the yellow gate
     for (const [s, d, y] of [[40, -16, 6], [30, -13, 3.6], [24, -10, 5]]) { const p = at(s, d); cable(P[0], [p[0], height(...p) + y, p[1]], .15); }
@@ -226,7 +230,7 @@ export default () => ({
     for (let i = 1; i < L.length; i++) cable(L[i - 1], L[i]);
     // the lamp pole with its signs at the north corner, its bin
     const lamp = (p, hx, hz, h = 9.4) => { const g = height(...p); for (const e of [-.11, .11]) block([p[0] + e, p[1]], 0, .09, h, .22, '#99968c', 0, g); for (let y = .6; y < h; y += .8) block(p, y, .28, .2, .16, '#99968c', 0, g); const q = [p[0] + hx, p[1] + hz]; rod(p, q, h - .1, h - .02, .08, '#9aa0a4', g); block([q[0] + hx * .15, q[1] + hz * .15], h - .22, .55, .15, .3, '#c9ccce', rot(p, q), g); addObstacle(...p, .25, 'post'); };
-    lamp([524.4, -597.8], -1.5, .2); lamp([527.6, -622], -1.5, .2);
+    lamp([524.4, -597.8], -1.5, .2); lamp([529.3, -622], -1.5, .2);
     const disc = (p, y, deg, kind, s = .62) => board(p, y, s, s, deg, (g, W) => { const c = (r, f) => { g.fillStyle = f; g.beginPath(); g.arc(W / 2, W / 2, W * r, 0, 7); g.fill(); }; if (kind === '40' || kind === '30' || kind === 'truck') { c(.5, '#c0262b'); c(.39, '#f4f3ee'); g.fillStyle = '#1b1b1d'; if (kind === 'truck') { g.fillRect(W * .26, W * .4, W * .34, W * .2); g.fillRect(W * .62, W * .45, W * .13, W * .15); for (const x of [.34, .66]) { g.beginPath(); g.arc(W * x, W * .63, W * .05, 0, 7); g.fill(); } } else { g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${W * .46}px Arial`; g.fillText(kind, W / 2, W * .53); } return; } c(.5, '#c0262b'); c(.41, '#1f4f9c'); g.strokeStyle = '#c0262b'; g.lineWidth = W * .09; for (const k of kind === 'X' ? [1, -1] : [1]) { g.beginPath(); g.moveTo(W * (.5 - .29 * k), W * .21); g.lineTo(W * (.5 + .29 * k), W * .79); g.stroke(); } });
     const cross = (p, y, deg) => board(p, y, .66, .66, deg, (g, W) => { g.fillStyle = '#c9d92f'; g.fillRect(0, 0, W, W); g.fillStyle = '#1f55a8'; g.fillRect(W * .09, W * .09, W * .82, W * .82); g.fillStyle = '#f4f3ee'; g.beginPath(); g.moveTo(W / 2, W * .17); g.lineTo(W * .84, W * .78); g.lineTo(W * .16, W * .78); g.closePath(); g.fill(); g.strokeStyle = g.fillStyle = '#151517'; g.lineWidth = W * .055; g.beginPath(); g.arc(W * .53, W * .4, W * .045, 0, 7); g.fill(); g.beginPath(); g.moveTo(W * .52, W * .46); g.lineTo(W * .48, W * .6); g.lineTo(W * .39, W * .72); g.moveTo(W * .48, W * .6); g.lineTo(W * .6, W * .72); g.stroke(); });
     { const p = [524.4, -598.1]; disc(p, 3.45, 180, '40'); disc(p, 2.8, 180, 'X'); cross(p, 2.1, 180); }
@@ -246,7 +250,7 @@ export default () => ({
     // yield, end of the 30 zone and no stopping on the splitter; the 30 zone sign at the crossing; hydrant and pole over the road
     { const p = [512, -581.3]; sign(p, 3.3); board([p[0], p[1] + .04], 3, .7, .62, 180, (g, W, H) => { const tri = (m, f) => { g.fillStyle = f; g.beginPath(); g.moveTo(m, m * .7); g.lineTo(W - m, m * .7); g.lineTo(W / 2, H - m); g.closePath(); g.fill(); }; tri(1, '#c0262b'); tri(W * .14, '#f4f3ee'); });
       board([p[0], p[1] + .045], 2.25, .6, .72, 180, (g, W, H) => { g.fillStyle = '#eeeee8'; g.fillRect(0, 0, W, H); g.strokeStyle = '#333'; g.lineWidth = W * .03; g.strokeRect(3, 3, W - 6, H - 6); g.beginPath(); g.arc(W / 2, H * .4, W * .34, 0, 7); g.stroke(); g.fillStyle = '#444'; g.textAlign = 'center'; g.font = `700 ${W * .34}px Arial`; g.fillText('30', W / 2, H * .47); g.font = `700 ${W * .2}px Arial`; g.fillText('ZÓNA', W / 2, H * .9); g.lineWidth = W * .09; g.beginPath(); g.moveTo(W * .1, H * .82); g.lineTo(W * .9, H * .08); g.stroke(); }); disc([p[0], p[1] + .045], 1.55, 180, 'X', .55); }
-    { const p = [514.8, -592.9]; sign(p, 2.6); board([p[0], p[1] - .04], 2.4, .6, .72, 10, (g, W, H) => { g.fillStyle = '#eeeee8'; g.fillRect(0, 0, W, H); g.fillStyle = '#c0262b'; g.beginPath(); g.arc(W / 2, H * .4, W * .38, 0, 7); g.fill(); g.fillStyle = '#f4f3ee'; g.beginPath(); g.arc(W / 2, H * .4, W * .29, 0, 7); g.fill(); g.fillStyle = '#222'; g.textAlign = 'center'; g.font = `700 ${W * .34}px Arial`; g.fillText('30', W / 2, H * .47); g.font = `700 ${W * .2}px Arial`; g.fillText('ZÓNA', W / 2, H * .9); }); }
+    { const p = [514.8, -591.3]; sign(p, 2.6); board([p[0], p[1] - .04], 2.4, .6, .72, 10, (g, W, H) => { g.fillStyle = '#eeeee8'; g.fillRect(0, 0, W, H); g.fillStyle = '#c0262b'; g.beginPath(); g.arc(W / 2, H * .4, W * .38, 0, 7); g.fill(); g.fillStyle = '#f4f3ee'; g.beginPath(); g.arc(W / 2, H * .4, W * .29, 0, 7); g.fill(); g.fillStyle = '#222'; g.textAlign = 'center'; g.font = `700 ${W * .34}px Arial`; g.fillText('30', W / 2, H * .47); g.font = `700 ${W * .2}px Arial`; g.fillText('ZÓNA', W / 2, H * .9); }); }
     cross([515, -595.6], 2.4, 10); sign([515, -595.55], 2.2);
     lamp([516.6, -611.5], 1.5, -.3);
     for (const [x, z] of [[502.5, -595.5]]) { cyl([x, z], .14, .12, 0, .75, '#c32a22'); cyl([x, z], .15, .05, .75, .16, '#e8e6df'); addObstacle(x, z, .22, 'post'); }
