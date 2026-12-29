@@ -1,0 +1,371 @@
+[
+{
+"n": 0,
+"k": "pole",
+"x": 465.98,
+"z": -32.89,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a déli sarok szervizes táblája és a szürke tábla (467,6, -34,9)"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 469.33,
+"z": -44.94,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "az Aelia Sabina köz névtáblája a kerítésen (472, északi oldal) és a sarok oszlopa"
+},
+{
+"n": 2,
+"k": "pole",
+"x": 472.88,
+"z": -43.33,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "névtábla a sarki kerítésen"
+},
+{
+"n": 3,
+"k": "sign",
+"x": 473.63,
+"z": -45.41,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "ugyanaz a névtábla"
+},
+{
+"n": 4,
+"k": "pole",
+"x": 474.4,
+"z": -33.61,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a két faoszlop (473,4 és 475, -34,6)"
+},
+{
+"n": 5,
+"k": "sign",
+"x": 477.48,
+"z": -36.62,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a sarki táblaoszlop (déli sarok)"
+},
+{
+"n": 6,
+"k": "sign",
+"x": 477.94,
+"z": -43.61,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "az elsőbbségadás tábla (477,6, -43,6)"
+},
+{
+"n": 7,
+"k": "pole",
+"x": 478.16,
+"z": -43.8,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "a nézeten a sarki nyárfa törzse, nem oszlop"
+},
+{
+"n": 8,
+"k": "pole",
+"x": 481.42,
+"z": -38.68,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a déli oldal kettős faoszlopa (473,4/475); a jelölt helye távolról mért"
+},
+{
+"n": 9,
+"k": "pole",
+"x": 483.08,
+"z": -37.18,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "ugyanaz a kettős oszlop"
+},
+{
+"n": 10,
+"k": "pole",
+"x": 484.32,
+"z": -35.78,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "ugyanaz a kettős oszlop, keresztfával (a keresztfa nincs)"
+},
+{
+"n": 11,
+"k": "pole",
+"x": 490.81,
+"z": -42.3,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "az elsőbbségadás tábla oszlopa"
+},
+{
+"n": 12,
+"k": "pole",
+"x": 492.85,
+"z": -33.1,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "lomb, oszlop nem látszik"
+},
+{
+"n": 13,
+"k": "pole",
+"x": 496.73,
+"z": -31.25,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "bálványfa törzse, nem oszlop"
+},
+{
+"n": 14,
+"k": "pole",
+"x": 506.21,
+"z": -39.41,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a gyalogátkelő figyelmeztető táblája (505,6, -40,9)"
+},
+{
+"n": 15,
+"k": "pole",
+"x": 512.25,
+"z": -40.26,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a kapu kerítésoszlopa (511)"
+},
+{
+"n": 16,
+"k": "pole",
+"x": 529.24,
+"z": -28.25,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "faoszlop 529,6"
+},
+{
+"n": 17,
+"k": "pole",
+"x": 557.87,
+"z": -23.93,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a magas fehér hirdetőtábla (559), szövege olvashatatlan"
+},
+{
+"n": 18,
+"k": "pole",
+"x": 559.52,
+"z": -24.53,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "ugyanannak a táblának a hátoldala"
+},
+{
+"n": 19,
+"k": "pole",
+"x": 561.93,
+"z": -25.57,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "faoszlop 561,8"
+},
+{
+"n": 20,
+"k": "pole",
+"x": 568.31,
+"z": -23.69,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "faoszlop 568,4"
+},
+{
+"n": 21,
+"k": "pole",
+"x": 594.26,
+"z": -24.82,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a kapu 5 t-s táblával (587-592)"
+},
+{
+"n": 22,
+"k": "pole",
+"x": 594.95,
+"z": -22.02,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "faoszlop 595,3 és vezeték"
+},
+{
+"n": 23,
+"k": "pole",
+"x": 604.74,
+"z": -20.02,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "faoszlop 604,7"
+},
+{
+"n": 24,
+"k": "pole",
+"x": 626.13,
+"z": -19.39,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "borostyános törzs 627,4 (nem oszlop)"
+},
+{
+"n": 25,
+"k": "pole",
+"x": 644.81,
+"z": -16.79,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "faoszlop 643,8 TŰZCSAP táblákkal"
+},
+{
+"n": 26,
+"k": "pole",
+"x": 654.09,
+"z": -27.99,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a csónaktelep kerítésoszlopa"
+},
+{
+"n": 27,
+"k": "pole",
+"x": 659.72,
+"z": -16.38,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "faoszlop 659,5"
+},
+{
+"n": 28,
+"k": "pole",
+"x": 681.98,
+"z": -8.33,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "borostyános fa a déli bozótban, nem oszlop"
+},
+{
+"n": 29,
+"k": "pole",
+"x": 684.15,
+"z": -20.22,
+"places": 9,
+"eredmeny": "hiányzik",
+"ok": "a csónaktelep hálóján kis fehér tábla (684, -21), szövege nem olvasható"
+},
+{
+"n": 30,
+"k": "sign",
+"x": 684.21,
+"z": -20.67,
+"places": 7,
+"eredmeny": "hiányzik",
+"ok": "falfirka a lazacszínű falon (a fal a part.js-é)"
+},
+{
+"n": 31,
+"k": "pole",
+"x": 684.24,
+"z": -14.1,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a két faoszlop (687, -14,3)"
+},
+{
+"n": 32,
+"k": "hydrant",
+"x": 684.29,
+"z": -20.38,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "kék nyomós kút (684,3, -20,4)"
+},
+{
+"n": 33,
+"k": "bin",
+"x": 685.98,
+"z": -14.18,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "a zöld kuka már megvolt (part.js); a tábla mellette most épült"
+},
+{
+"n": 34,
+"k": "pole",
+"x": 686.58,
+"z": -13.05,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "ugyanaz a kettős oszlop"
+},
+{
+"n": 35,
+"k": "pole",
+"x": 686.66,
+"z": -21.24,
+"places": 20,
+"eredmeny": "megépült",
+"ok": "faoszlop a fal sarkán (686,7, -21,2) a vezetékek végén"
+},
+{
+"n": 36,
+"k": "box",
+"x": 686.96,
+"z": -20.99,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "szekrény az oszlopon"
+},
+{
+"n": 37,
+"k": "pole",
+"x": 686.97,
+"z": -19.86,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "faoszlop dobozzal (686,7, -21,2)"
+},
+{
+"n": 38,
+"k": "pole",
+"x": 687.3,
+"z": -15.33,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "lámpafej a borostyános oszlopon (687, -14,3)"
+},
+{
+"n": 39,
+"k": "pole",
+"x": 687.85,
+"z": -14.05,
+"places": 21,
+"eredmeny": "megépült",
+"ok": "lámpafej a borostyános oszlopon (687, -14,3)"
+},
+{
+"n": 40,
+"k": "pole",
+"x": 688.88,
+"z": -15.59,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "lámpafej a borostyános oszlopon (687, -14,3)"
+}
+]

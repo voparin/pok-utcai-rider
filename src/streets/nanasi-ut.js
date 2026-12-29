@@ -23,7 +23,7 @@ export default ({ on }) => {
   const run = (w, a, b, v) => { const n = Math.max(1, Math.ceil((b - a) / 6)); return Array.from({ length: n + 1 }, (_, i) => at(w, a + (b - a) * i / n, v)).flat(); };
   const band = (w, a, b, f, g) => { const P = run(w, a, b, g), Q = []; for (let i = P.length - 2; i >= 0; i -= 2) Q.push(P[i], P[i + 1]); return [...run(w, a, b, f), ...Q]; };
   // beside the road: [way, s0, s1, v0, v1]; where cars pull off or the verge is worn to crushed stone
-  const GRAVEL = [[578, 33, 68, -6.6, -E], [578, 80, 130, E, 5.4], [198, 20, 100, E, 6.4], [198, 100, 255, E, 6.2]];
+  const GRAVEL = [[578, 33, 68, -6.6, -E], [578, 80, 130, E, 5.4], [198, 20, 100, E, 6.4], [198, 100, 129, E, 6.2], [198, 129, 255, E, 8.4]];
   // paved right up to the carriageway (aprons before the shops and gates, the worn east side north of Kadosa utca)
   const APRON = [[517, 0, 24, E, 5.8], [330, 0, 60, E, 6], [330, 60, 135, E, 5.6], [578, 136, 144, E, 7]];
 
@@ -32,8 +32,8 @@ export default ({ on }) => {
     asphalt: [...GRAVEL, ...APRON].map(([w, a, b, f, g]) => band(w, a, b, f === E ? E - .1 : f, g === -E ? -E + .1 : g)),
     // the concrete pavement east of the road north of Váci Mihály tér, behind a narrow strip of grass
     // the rust-brown iron railing behind the shoulder, east side south of the speed camera
-    fences: [['brownbars', ...run(198, 150, 232, 6.8)]],
-    walks: [[1.6, ...run(517, 22, 169, 5.3)], [1.6, ...run(578, 45, 72, 4.9)]],
+    fences: [['brownbars', ...run(198, 154, 251, 8.6)]], // from the tarpaulin gate at z 65 to the Aelia Sabina köz corner
+    walks: [[1.8, ...run(517, 20, 69, 6.6)], [1.6, ...run(517, 69, 169, 5.3)], [1.6, ...run(578, 45, 72, 4.9)]],
     build({ T, scene, put, box, tint, canvas, tex, addObstacle, height, photo, gridStone }) {
       const flat = o => new T.MeshStandardMaterial({ roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, ...o });
       // ---- the crushed-stone shoulder; sheets added to the scene are laid on the terrain by the shader, so their y is only the lift
@@ -79,8 +79,8 @@ export default ({ on }) => {
       // ---- fences: green bars and brown corrugated sheet on the east side north of Váci Mihály tér
       const rod = (a, b, h, y, t, c) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; put(tint(box(l, h, t, 0, h / 2, 0), c), x, z, Math.atan2(a[1] - b[1], b[0] - a[0]), height(x, z) + y); };
       const fence = (w, a, b, v, f) => { const n = Math.ceil((b - a) / 2.4); for (let i = 0; i < n; i++) { const p = at(w, a + (b - a) * i / n, v), q = at(w, a + (b - a) * (i + 1) / n, v); f(p, q); for (const t of [.2, .5, .8]) addObstacle(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, .4, 'fence'); } };
-      fence(517, 8, 24, 7, (p, q) => { rod(p, q, 2, 0, .06, '#6e3b2c'); for (let t = .05; t < 1; t += .12) { const m = k => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]; rod(m(t), m(t + .04), 2, 0, .09, '#5c3024'); } });
-      fence(517, 24, 62, 7, (p, q) => { for (const y of [.25, 1.55]) rod(p, q, .06, y, .05, '#2d5a3c'); const n = Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / .14); for (let i = 0; i < n; i++) { const x = p[0] + (q[0] - p[0]) * i / n, z = p[1] + (q[1] - p[1]) * i / n; put(tint(box(.035, 1.7, .035, 0, .85, 0), '#2d5a3c'), x, z, 0, height(x, z)); } rod(p, q, .14, -.02, .2, '#9b968b'); });
+      fence(517, 14, 20.5, 8.5, (p, q) => { rod(p, q, 2, 0, .06, '#6e3b2c'); for (let t = .05; t < 1; t += .12) { const m = k => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]; rod(m(t), m(t + .04), 2, 0, .09, '#5c3024'); } });
+      fence(517, 20.5, 69, 8.5, (p, q) => { for (const y of [.25, 1.55]) rod(p, q, .06, y, .05, '#2d5a3c'); const n = Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / .14); for (let i = 0; i < n; i++) { const x = p[0] + (q[0] - p[0]) * i / n, z = p[1] + (q[1] - p[1]) * i / n; put(tint(box(.035, 1.7, .035, 0, .85, 0), '#2d5a3c'), x, z, 0, height(x, z)); } rod(p, q, .14, -.02, .2, '#9b968b'); });
 
       // ---- the white boulders on the western verge
       for (const [s, v, r] of [[79.5, -4.5, .3], [84, -4.4, .26], [87, -4.4, .24]]) { const [x, z] = at(578, s, v); put(tint(new T.IcosahedronGeometry(r, 1).scale(1.3, .75, 1).translate(0, r * .5, 0), '#a9a598'), x, z, s, height(x, z)); addObstacle(x, z, r, 'post'); }
@@ -90,8 +90,8 @@ export default ({ on }) => {
       for (let s = 138; s < 163; s += 2.5) rod(at(517, s, -5.9), at(517, s + 2.4, -5.9), .28, -.03, .22, '#d2cfc4');
 
       // ---- speed camera and the cabinet beside it, east side
-      { const [x, z] = at(198, 238.7, 4.4), y = height(x, z); put(tint(new T.CylinderGeometry(.06, .06, 2.2, 8).translate(0, 1.1, 0).toNonIndexed(), '#b9bbb8'), x, z, 0, y); put(tint(box(.42, .55, .4, 0, 2.45, 0), '#c6c8c4'), x, z, 0, y); put(tint(box(.22, .2, .02, 0, 2.45, .21), '#2a2d2f'), x, z, 0, y); addObstacle(x, z, .15, 'post'); }
-      { const [x, z] = at(198, 240.3, 5.5); put(tint(box(.45, 1.25, .35, 0, .62, 0), '#cfc9ba'), x, z, 0, height(x, z)); addObstacle(x, z, .25, 'post'); }
+      { const [x, z] = at(198, 238.7, 6.6), y = height(x, z); put(tint(new T.CylinderGeometry(.07, .07, 1.3, 8).translate(0, .65, 0).toNonIndexed(), '#b9bbb8'), x, z, 0, y); put(tint(box(.55, .95, .75, 0, 1.75, 0), '#c6c8c4'), x, z, 0, y); for (const h of [1.7, 1.86, 2.02]) put(tint(box(.02, .05, .5, -.29, h, 0), '#77797a'), x, z, 0, y); put(tint(box(.34, .06, .9, -.3, 2.2, 0), '#b9bbb8'), x, z, 0, y); addObstacle(x, z, .25, 'post'); }
+      { const [x, z] = at(198, 240.3, 8); put(tint(box(.45, 1.25, .35, 0, .62, 0), '#cfc9ba'), x, z, 0, height(x, z)); addObstacle(x, z, .25, 'post'); }
     },
   };
 };
