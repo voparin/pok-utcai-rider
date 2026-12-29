@@ -37,7 +37,7 @@ export default () => ({
   nodice: [[495, -470, 660, -380]],
   clear: [[495, -411.8, 2], [502.3, -413.5, 1.8], [602.5, -423, 5], [606.5, -416, 3], [620, -410, 9], [632, -412, 10], [648, -410, 9], [600, -432, 4], [628.7, -429.3, 3.5]],
   roads: [[89, 602.5, -413.5, 6.2, 590, -415.5, 6.2, 570, -417.5, 6.2, 550, -419.4, 6.2, 530, -421.4, 6.2, 510, -423.4, 6.2, 499.7, -424.4, 6.2, 494.9, -424.8, 6.2, 489.4, -425.3, 6.2]],
-  walks: [[2.2, ...[496, 515, 535, 551, 556, 575, 596].flatMap(x => [x, +(fz(x) + 1.1).toFixed(2)])], [1.6, 606, -424.5, 614, -424.6, 626, -425.6, 640, -424.5]],
+  walks: [[2.2, ...[496, 515, 535, 551, 556, 575, 596].flatMap(x => [x, +(fz(x) + 1.1).toFixed(2)])], [1.6, 608.6, -424.55, 614, -424.6, 626, -425.6, 640, -424.5]],
   bays: [[507, +(centre(507) + 3.1).toFixed(2), 584, +(centre(584) + 3.1).toFixed(2), 584, +(centre(584) + 9.3).toFixed(2), 507, +(centre(507) + 9.3).toFixed(2)], [551.4, +(fz(551.4) + 1.2).toFixed(2), 554.2, +(fz(554.2) + 1.2).toFixed(2), 554.2, -434, 578, -432, 578, -428, 560, -428.5, 551.4, -434]],
   plaza: [[596, -417.2, 606.3, -416.4, 606.3, -426, 606, -435.6, 600, -435.6, 599.6, -428]],
   area: [[503, -431, 600, -421.5, 600, -404, 503, -413]],
@@ -149,7 +149,7 @@ export default () => ({
     pole(506.8, -418.8, 8.5); block(507.4, -419.3, 8.2, 1.3, .14, .22, '#6a6e72', .7);
     pole(542.8, -410.2, 8.5); pole(578.3, -411.5, 8.2);
     // south of the corner, on the lane: the wooden pole by the green fence, the black bar gate of Monostori út 65 and the white gatehouse cabin behind it
-    pole(602.4, -405, 8, '#7a6a54');
+    pole(605.3, -405, 8, '#7a6a54');
     { const a = [594.3, -399.6], b = [597.4, -399.6], K = '#1d1f21'; for (const y of [.2, 1.55]) rod(a, b, y, y + .06, .05, K); for (let t = 0; t <= 1.001; t += 1 / 20) post(...lerp(a, b, t), .2, 1.65, t < .01 || t > .99 || Math.abs(t - .5) < .03 ? .08 : .025, K); solid(a, b, .2);
       const x = 592.8, z = -397.6, g = height(x, z); block(x, z, 0, 2.2, 2.5, 2, '#d9dad6', 0, g); block(x, z, 2.5, 2.4, .12, 2.2, '#8b8d8a', 0, g); for (const dx of [-.55, .55]) { block(x + dx, z - 1.02, 1.1, .8, 1, .04, '#3a454a', 0, g); } addObstacle(x, z, 1.3, 'wall'); }
     // the yellow board on two posts in the trees of the south side (its text not legible in any photo: a plain yellow sheet with its two dark bands)
@@ -167,8 +167,8 @@ export default () => ({
     block(607.9, -418, 0, .9, 2.4, 1.2, '#b9b7b0'); block(607.9, -418, 2.4, .7, .5, .7, '#a7a59e'); addObstacle(607.9, -418, .7, 'wall');
     board(607.4, -418, 1.75, 1.7, 2.1, 270, words('#ece9e2', '#3a3c46', ['RENDEZVÉNY', 'Dunakavics', '· KLUB ·', 'ÉTTEREM · BOWLING'], .5), 110);
     board(607.42, -415.3, 1.55, 2.7, 1.25, 270, words('#ece9e2', '#6a3a3a', ['Dunakavics parkoló', 'NYITVA:', 'péntek–szombat–vasárnap'], .42), 100);
-    { block(607.7, -414, 0, .35, 1.15, .35, '#8d9296'); const a = [607.7, -413.8], b = [607.7, -408.2]; rod(a, b, .92, 1.02, .08, '#e8e6e0'); for (let t = .05; t < 1; t += .16) rod(lerp(a, b, t), lerp(a, b, t + .07), .915, 1.025, .09, '#b8322a'); solid(a, b, .15, 'post'); addObstacle(607.7, -414, .25, 'post'); }
-    for (const z of [-409.4, -406.6]) { post(605, z, 0, 2.6, .1, '#4a4c4e'); addObstacle(605, z, .12, 'post'); } board(604.9, -408, 3.2, 3.6, 1.8, 270, (g, W, H) => { g.fillStyle = '#eceae4'; g.fillRect(0, 0, W, H); g.fillStyle = '#2a356a'; g.textAlign = 'center'; g.font = `700 ${H * .17}px Arial`; g.fillText('Dunakavics étterem és', W / 2, H * .22, W * .95); g.fillText('rendezvényterem', W / 2, H * .42, W * .95); g.strokeStyle = '#6a7090'; g.lineWidth = H * .015; g.beginPath(); g.arc(W * .24, H * .72, H * .2, 0, 7); g.stroke(); g.font = `italic 700 ${H * .12}px Arial`; g.fillText('Dunakavics', W * .24, H * .72); g.fillStyle = '#8a8c92'; for (let i = 0; i < 4; i++) g.fillRect(W * .46, H * (.56 + i * .09), W * .46, H * .035); }, 90);
+    { block(607.7, -414, 0, .35, 1.15, .35, '#8d9296'); const a = [607.7, -413.8], b = [607.7, -408.2]; rod(a, b, .92, 1.02, .08, '#e8e6e0'); for (let t = .05; t < 1; t += .16) rod(lerp(a, b, t), lerp(a, b, t + .07), .915, 1.025, .09, '#b8322a'); solid(a, b, .15, 'fence'); addObstacle(607.7, -414, .25, 'wall'); }
+    for (const z of [-409.4, -406.6]) { post(605.6, z, 0, 2.6, .1, '#4a4c4e'); addObstacle(605.6, z, .12, 'post'); } board(605.5, -408, 3.2, 3.6, 1.8, 270, (g, W, H) => { g.fillStyle = '#eceae4'; g.fillRect(0, 0, W, H); g.fillStyle = '#2a356a'; g.textAlign = 'center'; g.font = `700 ${H * .17}px Arial`; g.fillText('Dunakavics étterem és', W / 2, H * .22, W * .95); g.fillText('rendezvényterem', W / 2, H * .42, W * .95); g.strokeStyle = '#6a7090'; g.lineWidth = H * .015; g.beginPath(); g.arc(W * .24, H * .72, H * .2, 0, 7); g.stroke(); g.font = `italic 700 ${H * .12}px Arial`; g.fillText('Dunakavics', W * .24, H * .72); g.fillStyle = '#8a8c92'; for (let i = 0; i < 4; i++) g.fillRect(W * .46, H * (.56 + i * .09), W * .46, H * .035); }, 90);
     // the green bar fence that runs on along the east side of the lane to the south
     { const a = [604.6, -406], b = [603.4, -392]; for (const y of [.25, 1.4]) rod(a, b, y, y + .05, .05, '#2f5c46'); for (let t = 0; t <= 1.001; t += .011) post(...lerp(a, b, Math.min(1, t)), .08, 1.6, .03, '#2f5c46'); solid(a, b, .2); }
 
