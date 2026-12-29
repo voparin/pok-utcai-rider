@@ -7,7 +7,7 @@ M.roads.forEach((r, i) => { if (!KIND.has(r.k)) return; const P = []; for (let k
   P.forEach((q, k) => { const key = Math.round(q[0]) + ',' + Math.round(q[1]), arms = [];
     for (const d of [-1, 1]) { let left = 6, a = q, j = k + d; while (P[j]) { const l = Math.hypot(P[j][0] - a[0], P[j][1] - a[1]); if (l >= left) { arms.push([a[0] + (P[j][0] - a[0]) * left / l, a[1] + (P[j][1] - a[1]) * left / l]); break; } left -= l; a = P[j]; j += d; } }
     const n = at.get(key) || { q, ways: new Set(), arms: [] }; n.ways.add(i); n.arms.push(...arms); at.set(key, n); }); });
-const nodes = [...at.values()].filter(n => n.ways.size > 1 && n.arms.length > 1 && n.q[0] > -500 && n.q[0] < 460 && n.q[1] > -420 && n.q[1] < 310);
+const nodes = [...at.values()].filter(n => n.ways.size > 1 && n.arms.length > 1 && n.q[0] > -500 && n.q[0] < 800 && n.q[1] > -640 && n.q[1] < 430) /* the whole estate, as in tests/physical.mjs */;
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 500, height: 320 } });
 await p.goto(`http://localhost:${process.env.PORT || 5199}/#debug`); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 40000 });
 const R = await p.evaluate(async nodes => {

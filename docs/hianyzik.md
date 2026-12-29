@@ -443,3 +443,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Árpád híd felőli csomópont sarka (-452; 313): a sziget körüli murvás-aszfaltos előtér (nálunk gyep) és a zöld sittes konténer (panoráma 2515187975641496).
 - [ ] Táblaoszlopok a telep északi szélén (z < -400) és a déli csomópontnál (z 310…375): 2026-12-29-én 0,5–2,6 m-rel a járda széléhez kerültek, fotó az új helyüket nem igazolja; a (335, 381) oszlop körüli ösvénykanyar és a (137, -468), (281, 323) járdavonal szintén fotó nélküli
 - [ ] Gyaloghíd (572, 409): a feljáró burkolata a híd tengelyétől odébb fut
+- [ ] Ajtók a parti utcákban (`tests/doors.mjs` 2026-12-30 óta az egész területet nézi): (480,221) elzárva, (508,220) és (566,312) burkolt út nélkül; fotón megnézni, zárt kapu-e vagy hiba

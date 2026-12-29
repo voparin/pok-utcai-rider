@@ -694,3 +694,6 @@ A vizsgált terület x -500…800, z -640…430 lett; 119 hiba jött elő, most 
 - **Burkolat alájuk:** kavicsos parkolósávok a Nánási köz és a Nánási út északi autói alatt.
 - **Fotó nélkül, a felismerés hibáján belül (kb. 0,5–2,6 m) járdaszélre tett táblaoszlopok** (`tools/things-hand.json`): a z < -400 északi sáv és a z 310…375 déli csomópont táblái. A hely nincs fotóval igazolva. A szélesség alapértékből igazított, fotó nélküli útpontok a 26,7…149; -481…-468 és a 281…283; 314…335 járdán: a mért törzs a térképi vonalon állt.
 - A Monostori útnál az első körben a szabály kedvéért eltolt oszlop, kapuoszlopok, tábla vissza a mért helyükre; helyettük az út és a járda javult. A sorompó végtömbjének ütközőfajtája maradt „wall/fence”.
+
+### Az ellenőrzések területe (2026-12-30)
+- A `physical`, a `joins` és a `doors` is csak a régi telepet nézte (x < 460). Mindhárom az egész területet nézi: csatlakozás 7 a 632-ből, ajtó 327, elzárt 1, burkolt út nélkül 88. Az ajtók korábbi 122-es határa 89-re szigorodott.
