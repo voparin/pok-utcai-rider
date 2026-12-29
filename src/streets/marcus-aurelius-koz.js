@@ -63,7 +63,7 @@ export default () => ({
     [514, 224, 135, 1], [512, 219, 135, 1], [541.5, 227.5, 90, 1], [551, 226, 180, 1], [547, 231, 90, 0]],
   carmix: [[479.2, 201.8, 4, '#2456a0'], [550, 199.6, 0], [555.6, 198.8, 0], [553.4, 203.6, 1], [563.6, 203.2, 7], [575.6, 203.2, 5], [514, 224, 6], [512, 219, 1], [541.5, 227.5, 3], [551, 226, 0], [547, 231, 1]],
   ownhouses: [180, 372, 178],
-  footprints: [[475.3, 192.2, 480, 199.8, 482.6, 198.2, 477.9, 190.6], [616, 194, 644, 194, 644, 209, 616, 209], [585.6, 198, 586, 198, 586, 207, 585.6, 207]],
+  footprints: [[475.3, 192.2, 480, 199.8, 482.6, 198.2, 477.9, 190.6], [585.6, 198, 586, 198, 586, 207, 585.6, 207]],
   // nothing placed by rule stays: what grows here is listed above, each from the photos
   nodice: [[465, 182, 662, 262]],
   // the crowns turn green, olive and yellow-brown as on the bank, not the red of the estate (no photo shows red here)
@@ -284,29 +284,10 @@ export default () => ({
       for (const s of [3, 7.5, 24, 28]) for (const y of [1, 4, 7]) win(a, b, n, g, s, y, 1.7, 1.5, { fr: WD, bars: 2, gl: '#5a6a70' });
       for (const y of [.6, 3.6, 6.6]) win(a, b, n, g, 15.5, y, 4.2, 2.4, { fr: WD, bars: 4, rows: 2, gl: '#3a4a50' }); }
 
-    // ================= the block with the glass balconies, not on the map: glazed ground floor, three balcony floors, a set-back glazed top
-    { const g = height(636, 198), W = '#d9c79c', x0 = 616, x1 = 643, z0 = 194, z1 = 209;
-      const R = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
-      for (let i = 0; i < 4; i++) rod(R[i], R[(i + 1) % 4], -.6, 12.1, .3, W, g);
-      face(R.map(p => V(p, g + 12.1)), '#6f6c66');
-      const FACES = [[[x1 + .17, z0], [x1 + .17, z1], [1, 0]], [[x0, z1 + .17], [x1, z1 + .17], [0, 1]], [[x0, z0 - .17], [x1, z0 - .17], [0, -1]]];
-      for (const [a, b, n] of FACES) { const L = len(a, b);
-        for (let s = 2.6; s < L - 1.5; s += 4.3) for (const y of [.5, 3.45, 6.45, 9.45]) win(a, b, n, g, s, y, s % 2 > 1 ? 2.6 : 1.5, y < 1 ? 1.9 : 2.2, { fr: '#cfd2d0', gl: '#56707a', bars: 2 });
-        for (const y of [3.1, 6.1, 9.1, 12.1]) { const P = (s, d) => { const p = lerp(a, b, s / L); return [p[0] + n[0] * d, p[1] + n[1] * d]; }, D = n[0] ? 1.7 : 1.2;
-          face([V(P(0, 0), g + y), V(P(L + .6, 0), g + y), V(P(L + .6, D), g + y), V(P(0, D), g + y)], '#cbb98e');
-          rod(P(0, D), P(L + .6, D), y - .22, y + .02, .12, '#b9a67c', g); if (y < 12) { rod(P(0, D), P(L + .6, D), y + 1, y + 1.06, .07, '#c7cacb', g); for (let s = 0; s <= L; s += 1.1) rod(P(s, D), P(s + .04, D), y, y + 1, .05, '#b9bec0', g);
-              for (let s = .08; s < L; s += 1.1) face([V(P(s, D - .02), g + y + .12), V(P(Math.min(L, s + .96), D - .02), g + y + .12), V(P(Math.min(L, s + .96), D - .02), g + y + .95), V(P(s, D - .02), g + y + .95)], '#8fb0b4'); } } }
-      // the set-back top floor, all glass under a flat roof
-      { const Q = [[x0 + 3, z0 + 2.5], [x1 - 2.5, z0 + 2.5], [x1 - 2.5, z1 - 2.5], [x0 + 3, z1 - 2.5]]; for (let i = 0; i < 4; i++) { rod(Q[i], Q[(i + 1) % 4], 12.1, 14.6, .15, '#62808a', g); rod(Q[i], Q[(i + 1) % 4], 14.6, 14.85, .7, '#c9c4b8', g); for (let t = 0; t < 1; t += 1.6 / len(Q[i], Q[(i + 1) % 4])) post(...lerp(Q[i], Q[(i + 1) % 4], t), 12.1, 14.6, .2, '#dcdeda', g); } face(Q.map(p => V(p, g + 14.85)), '#77736c'); }
-      win([x1 + .18, z0], [x1 + .18, z1], [1, 0], g, 8, .05, .9, 2.1, { fr: '#8a8a84', gl: '#4a2e24', bars: 1 }); }
-    // item 7: the brick path from the door down the grass to the promenade, and the gate beside it: cream pillars, brown iron leaves
-    { for (let x = 644; x < 660; x += .5) for (let k = 0; k < 8; k++) { const z = 201 + k * .25, P = (a, b) => [a, height(a, b) + .045, b]; face([P(x, z), P(x + .5, z), P(x + .5, z + .25), P(x, z + .25)], ['#96584a', '#8a5042', '#a06252'][(Math.round(x * 2) + k) % 3]); }
-      for (const z of [194.6, 197.6, 200.2]) { block(646, z, 0, .45, 1.7, .45, '#dccf9f'); block(646, z, 1.7, .55, .1, .55, '#b9a67c'); addObstacle(646, z, .28, 'post'); }
-      for (const [z0, z1] of [[194.85, 197.35], [197.85, 199.95]]) { for (const y of [.15, 1.35]) rod([646, z0], [646, z1], y, y + .06, .05, '#4a2a1c'); for (let z = z0; z <= z1; z += .16) post(646, z, .1, 1.5, .03, '#4a2a1c'); solid([646, z0], [646, z1]); } }
+    // the yellow block with the glass balconies, its brick path and its gate are the Romai part's (house 333248212, src/west.js): they stood here a second time
 
     // ================= north of the path: the white wall with its tile coping and graffiti, the bamboo behind it
     stucco([587, 209.6], [601, 209.8], 2.1, '#dddcd4', '#8a4a38', '#9a9890'); stucco([602.4, 209.9], [625, 210.6], 2.05, '#dddcd4', '#8a4a38', '#9a9890'); stucco([625, 210.8], [645, 213.4], 2.05, '#c9c7bd', '#8a4a38', '#9a9890'); stucco([645, 213.4], [648, 213.3], 2.05, '#c9c7bd', '#8a4a38', '#9a9890');
-    for (const [x, z, rx] of [[646.8, 204.6, 1.5], [647.4, 206.9, 1.4], [646.4, 208.9, 1.2]]) mound(x, z, rx, 1.25, ['#33503e', '#41604a', '#2b4434', '#4c6c52'], x + z * 3, 1); // the spreading juniper at the foot of the block (662,215 az 290)
     block(648, 213.3, 0, .4, 2.3, .45, '#bdbbb0');
     // item 7: the tall growth either side of the path's east mouth; the planting is cleared there by the part, so it is drawn here (dark olive and brown, as in November and December)
     for (const [x, z, rx, ry] of [[649.5, 219.8, 2, 4.2], [653, 220.6, 2.4, 5], [655.8, 221, 2, 4.2], [651, 210.4, 1.3, 2.6], [654.6, 210, 1.6, 3.2]]) mound(x, z, rx, ry, ['#33421f', '#4a5228', '#564a26', '#2c381c', '#41301e'], x * 5 + z, .8); for (let i = 0; i < 500; i++) { const x = 646.4 + hash(i + 71) * 1.9, y = .1 + hash(i + 73) * 2.3, z = 213.3 + .22 + hash(i + 5) * .06, r = .05 + hash(i + 3) * .04, g = height(x, z); if (Math.abs(x - 647.6) < .9 - y * .2 || hash(i) < .2) face([[x - r, g + y, z], [x, g + y - r, z], [x + r, g + y, z], [x, g + y + r, z]], ['#2f4420', '#3d5526', '#2a401e'][i % 3]); }

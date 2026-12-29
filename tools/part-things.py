@@ -159,7 +159,7 @@ for x, z, src in [(722.6, -290, W291), (717.8, -262.5, W256)]:
 SHAPES = json.load(open(ROOT + '/src/part-shapes.json'))
 out = [e for e in out if not (e['k'] in ('t', 'st') and any(math.hypot(e['x'] - t['x'], e['z'] - t['z']) < 1.3 for t in SHAPES))]
 out = [e for e in out if not (e['k'] in ('t', 'st') and math.hypot(e['x'] - 748.4, e['z'] + 377.4) < .5)]
-for t in SHAPES: seen('t', t['x'], t['z'], 0, t['obs'], w=t['w'], h=t['h'], r=t['r'], sh=t['n'])
+for t in SHAPES: seen('t', t['x'], t['z'], 0, t['obs'], w=t['w'], h=t['h'], r=t['r'], sh=t['n'], **({'white': 1} if t['n'] == 'b2pop' else {}))   # the white-stemmed poplar at (668,188)
 # the willow before the boathouse, the landmark of the place: one dark trunk leaning south under a wide hanging crown (crossed from 743.5,-358, 742,-348 and 745,-367); it replaces two sightings of it
 out = [e for e in out if not (e['k'] == 'v' and 725 < e['x'] < 736 and -367 < e['z'] < -356)]
 seen('vh', 732.6, -360.8, 0, [('18351605', 288.75), ('29240487', 318.75), ('31412811', 253.75)], w=.75, h=10.5, r=5.6, ls=15)
@@ -234,7 +234,7 @@ for k, x, z, w, h, r, obs in BELT: seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None)
 W = json.load(open(ROOT + '/tools/part-walk.json'))
 for n, k, x, z, w, h, r, white in [('P1', 't', 689.7, 94.9, .4, 11, 3, 0), ('E1', 't', 689.3, 123.5, .25, 9, 2.5, 0),
         ('E4', 't', 689.6, 136.2, .3, 9, 2.8, 0), ('E3', 't', 694.4, 133.5, .3, 8, 2.8, 0), ('E5', 't', 680.5, 144.4, .25, 8, 2.2, 0), 
-        ('T1', 't', 667.7, 123.9, .4, 12, 4, 0), ('T2', 't', 668.3, 119.7, .4, 12, 4, 0), ('GW', 'vh', 662.1, 190.9, .9, 9, 4.5, 0), ('IP', 'tl', 658.3, 151.8, .8, 20, 2.8, 0)]:
+        ('T1', 't', 667.7, 123.9, .4, 12, 4, 0), ('T2', 't', 668.3, 119.7, .4, 12, 4, 0)]:
     obs = [(q, v[n]) for q, v in W['obs'].items() if n in v]
     seen(k, x, z, 0, obs, w=w, h=h, r=r, sh=None, **({'white': 1} if white else {}))
 out = [e for e in out if not (e['k'] == 'u' and 660 < e['x'] < 690 and 80 < e['z'] < 180)]   # every pole of this stretch is drawn in src/part.js, as the wooden pole it is
@@ -255,6 +255,8 @@ for l in lines:
 lines = [l for l in lines if not (l['k'] == 'G' and -62 < l['p'][0][1] < -50 and 685 < l['p'][0][0] < 690)]
 for l in [l for l in lines if l['k'] == 'W' and l.get('from') == '14482440']:
     lines.remove(l); lines += [{'k': 'W', 'p': [[688.6, -49.6], [688.9, -51.6]]}, {'k': 'G', 'p': [[688.9, -51.6], [689.6, -58.8]]}, {'k': 'W', 'p': [[689.6, -58.8]] + l['p'][2:]}]
+# the hedge west of the paved path z 325..372: drawn in src/west.js from the 4 November panoramas; the earlier two lines ran across the path
+lines = [l for l in lines if not (l['k'] == 'H' and all(628 < q[0] < 648 and 320 < q[1] < 375 for q in l['p']))]
 for l in lines:   # the yacht yard's wall is lower than the one south of the stream: top at 1.35 m (702.8,-72.4 az 268)
     if l['k'] == 'W' and all(-90 < q[1] < -20 for q in l['p']): l['k'] = 'Y'
 json.dump({'things': out, 'lines': lines}, open(ROOT + '/tools/part-raw.json', 'w'))

@@ -16,7 +16,7 @@ export const HOUSES = [
   ...[1050991154, 1050991155].map(id => ({ id, h: 3, roof: 'gable', top: 4.6, wall: '#c9c4b4', rc: '#dcd8c8' })),   // white boathouses (693,-379)
   // the MOLO block's east end (its face 5, 17427549 and 16966722): red-brown brick below with two grey garage doors and the name on its south part, glazing, glass rails and timber above
   ...[333248200, 333248215, 253131442].map(id => ({ id, h: 12, roof: 'flat', wall: '#dcd9d0', rc: '#6e6a64',
-    ...(id === 333248200 ? { sign: [[5, 1.6, 2.3, 2.2, .7, ['MOLO'], '#5a3424', '#f4f0e8']] } : {}),
+    ...(id === 333248200 ? { balcony: [[5, 3.5], [5, 6.5], [5, 9.5]], sign: [[5, 1.6, 2.3, 2.2, .7, ['MOLO'], '#5a3424', '#f4f0e8']] } : {}),
     d: Array.from({ length: 24 }, (_, e) => [[e, 0, 100, 0, 3.4, '#8a5a3c'], [e, 0, 100, 6.2, 6.5, '#8a5a3c'], [e, 0, 100, 9.1, 9.4, '#8a5a3c']]).flat()
       .concat(id === 333248200 ? [[5, 3.4, 6.2, 0, 2.7, '#9a9c9c'], [5, 7.6, 10.4, 0, 2.7, '#9a9c9c'], ...[3.4, 6.4, 9.4].flatMap(y => [[5, .6, 11.2, y + .5, y + 2.4, '#2f3438'], [5, 4.2, 6.4, y + .1, y + 2.6, '#8a5a3c'], [5, .2, 11.7, y + .1, y + .2, '#55585a'], [5, .2, 11.7, y + 1.05, y + 1.12, '#55585a']])] : []) })),
   { id: 340892429, move: { 5: [756.8, -561.5], 6: [754, -561.5], 7: [752, -561.5], 8: [750, -561.5], 9: [748, -561.5], 10: [746.4, -561.5] }, /* the open terrace at the south-east corner (top view, photo 754,-546): the map outline covers it */ h: 3.05, roof: 'flat', wall: WHITE, rc: '#6e6a64', // Hekkmester (photos 758,-554; 760,-538): white kiosks under a red fascia; "Romai Gelato" at the south end
@@ -65,7 +65,7 @@ export const HOUSES = [
   { id: 340892449, h: 4.4, roof: 'flat', wall: '#cfd0cc', rc: '#8a8a86' },                    // the white site cabin behind the wall (705,-77)
   { id: 340892432, h: 2.5, roof: 'gable', top: 3.7, wall: '#3c2418', rc: '#33221c', d: [[1, .8, 3.8, 1, 2, '#1c1512']], sign: [[1, 2.4, 2.05, 2.8, .32, ['PALACSINTA · LÁNGOS'], '#2c1c12', '#d8b866']] }, // wooden stall (694,-5)
   { id: 333248222, h: 6.2, roof: 'hip', top: 7.4, wall: '#dbd9d2', rc: '#2d2e30', eave: '#242527', // white house with black eaves and a balcony (685,86)
-    d: [[1, 2, 3.2, 3.3, 5.6, '#2f3438'], [1, 4.2, 5.4, 3.3, 5.6, '#2f3438'], [1, 7.5, 9, 3.3, 5.6, '#2f3438']], balcony: [[1, 3.2]] },
+    d: [[1, 2, 3.2, 3.3, 5.6, '#2f3438'], [1, 4.2, 5.4, 3.3, 5.6, '#2f3438'], [1, 7.5, 9, 3.3, 5.6, '#2f3438'], [1, 1.6, 3, 0, 2.4, '#8d9294'], [1, 1.8, 2.8, .9, 2.1, '#4d5a60'], [1, 6.7, 8.2, 0, 2.4, '#8d9294'], [1, 6.95, 7.95, .9, 2.1, '#4d5a60'], [1, 3.4, 6.3, .7, 2.2, '#56656d'], [1, 4.82, 4.9, .7, 2.2, '#dbd9d2']], balcony: [[1, 3.2]] },
   // the four-storey house (11587660, 20540013, 40682936, 22132822, 47580724, 22018272): white plaster; the south half of the east end and the long south side hung with reddish-brown timber
   // screens and open loggias, two garage doors below; it was one dark brown block. The north side is seen on no picture: its window rows are as they were
   { id: 333248213, h: 12, roof: 'flat', wall: '#dcd9d0', rc: '#47423e', d: [13].flatMap(e => [3, 6, 9].flatMap(y => Array.from({ length: 7 }, (_, i) => [e, 1 + i * 4, 3 + i * 4, y + .3, y + 2.3, '#2f3840'])))
@@ -76,7 +76,7 @@ export const HOUSES = [
       [7, 8.0, 9.0, y + 1.0, y + 2.3, '#2c333a'], [7, 9.0, 10.2, y + 1.0, y + 2.3, '#8a523a'], [7, 10.2, 11.2, y + 1.0, y + 2.3, '#2c333a'], [7, 7.8, 11.4, y + 2.4, y + 2.55, '#b9b6ae']]))
     .concat([[7, .1, 4.5, 9.1, 11.6, '#3c3836'], [7, 4.5, 6.6, 9.1, 11.4, '#5a6870'], [7, 0, 6.7, 8.92, 9.12, '#4a423c'], [7, 9.2, 12.2, 9.2, 11.1, '#5a6870'], [7, .1, .22, 3, 11.8, '#453a33'], [7, 3.35, 3.47, 3, 11.8, '#453a33'], [7, 6.55, 6.67, 3, 11.8, '#453a33'],
       [7, 1.3, 4.2, 0, 2.7, '#7a4528'], [7, 7.5, 10.6, 0, 2.7, '#7a4528'], [7, 1.1, 4.4, 2.75, 2.9, '#b9b6ae'], [7, 7.3, 10.8, 2.75, 2.9, '#b9b6ae']]) },
-  { id: 333248212, h: 12.4, roof: 'flat', wall: '#cdbd8f', rc: '#8a867c', d: [0, 1, 2].flatMap(e => [3, 6, 9].map(y => [e, .6, 9, y + .15, y + 2.4, '#55606a'])), balcony: [[1, 3], [1, 6], [1, 9], [2, 3], [2, 6], [2, 9]] }, // yellow block with glass balconies (665,200)
+  { id: 333248212, h: 9.4, roof: 'flat', wall: '#cdbd8f', rc: '#8a867c', d: [0, 1, 2].flatMap(e => [3, 6].map(y => [e, .6, 9, y + .15, y + 2.4, '#55606a'])).concat([[1, 2.7, 3.7, 0, 2.3, '#5a2f28'], [1, 5.4, 8.6, .5, 2.3, '#67767e']]), balcony: [[1, 3], [1, 6], [1, 9], [2, 3], [2, 6], [2, 9]] }, // yellow block with glass balconies (665,200)
   { id: 333248229, h: 2.5, roof: 'hip', top: 3.6, wall: '#4a3428', rc: '#4e3a2e' },           // brown pavilion (657,223)
   // added when all the photos had arrived (298 panoramas)
   ...[576903942, 576903941].map(id => ({ id, h: 15, roof: 'flat', wall: '#d6d5d0', rc: '#6a6a68', // Romai Terrasse, the white apartment blocks behind the north kiosks (748,-529): five floors, glass balconies
