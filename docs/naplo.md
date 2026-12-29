@@ -686,3 +686,11 @@ A z 202–226, x < 660 sávot (Marcus Aurelius köz) nem építettem: a sárga h
 ### Rajzolási teher (2026-12-29)
 - A parti bozót egyetlen, 715 m hosszú, 2,1 millió háromszöges tömb volt, a telep bármely pontján rajzolódott, az árnyékkal kétszer. `src/chunks.js` 64 m-es cellákra vágja a hosszú tömböket; a bozót 240 m-en (telefonon 150 m-en) túl nem rajzolódik.
 - Mérés: `tests/load.mjs` (tíz hely, asztali és telefonos beállítás). Telefonos beállítás: előző kiadás 6,1–10,1 M, ez az ág előtte 7,4–12,2 M, utána 4,0–7,5 M háromszög. Betöltés kb. 1 s-mal lassabb. Hat nézet ősszel és télen: legfeljebb 0,1 % eltérő képpont. Valódi telefonon nem mérte senki.
+
+### A kibővített fizikai ellenőrzés nullázása (2026-12-30)
+A vizsgált terület x -500…800, z -640…430 lett; 119 hiba jött elő, most 0.
+- **Szabálymódosítás (`offroad`):** a kavicssávok és előterek aszfaltnak vannak rajzolva, de nem járja őket autó. Az utcafájlok `offroad` mezőben sorolják fel őket; rajtuk az „oszlop/pad/kuka az úton” szabály nem szól, de térképi úttest szélességén belül továbbra is szól. Érintett: Nánási út kavicssávjai, a Marcus Aurelius köz két előtere, a Nánási út észak keleti padkája. Határérték nem változott.
+- **Javított utak** (a tárgy a fotón a helyén van): a Terrasse, a Wellness, a Nánási köz és a Kadosa utcai behajtók vonala vagy szélessége; a töltésösvény a gyaloghíd vége előtt és a távvezeték-oszlop körül (az oszlopnál nincs fotó); a bicikliút a hídnál; a Kadosa utcai járda a kerítés elé; a Monostori út déli ága keskenyebb; a csukott kapunál (470; 101) a behajtó véget ér. Új mező: `partroads`.
+- **Burkolat alájuk:** kavicsos parkolósávok a Nánási köz és a Nánási út északi autói alatt.
+- **Fotó nélkül, a felismerés hibáján belül (kb. 0,5–2,6 m) járdaszélre tett táblaoszlopok** (`tools/things-hand.json`): a z < -400 északi sáv és a z 310…375 déli csomópont táblái. A hely nincs fotóval igazolva. A szélesség alapértékből igazított, fotó nélküli útpontok a 26,7…149; -481…-468 és a 281…283; 314…335 járdán: a mért törzs a térképi vonalon állt.
+- A Monostori útnál az első körben a szabály kedvéért eltolt oszlop, kapuoszlopok, tábla vissza a mért helyükre; helyettük az út és a járda javult. A sorompó végtömbjének ütközőfajtája maradt „wall/fence”.

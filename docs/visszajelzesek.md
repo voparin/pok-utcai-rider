@@ -51,6 +51,7 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | (Saját lelet) Ugyanaz a sárga ház kétszer állt (utcafájl és part) | Két külön menet építette | `tests/part.mjs`: utcafájl háza nem eshet a part házára |
 | Váci Mihály tér: az utak nem kötődnek be rendesen, a forgalomtól elzárt szakaszon nincs korlát | A tér négy útjából csak a 95. (a 122. ház előtti zsákutca) készült el; a 90. és 91. út „gazdátlanként” volt felírva, a 39. a 122. ház hátulján ellenőrzés nélkül maradt. A fotók megvoltak: 90. út 118, 91. 75, 39. 131 panoráma | `tools/unowned.mjs` a kiadási kapuban: kézzel nem kidolgozott és gépileg sem mért utak, 2026-12-29-én 242 a 411-ből (15,9 km a 39,1-ből); a szám csak csökkenhet; csatlakozásonként páros kép minden irányból; kerítés és korlát fotó szerint; `tests/joins.mjs` a kiadási kapuban (2026-12-29): két út találkozásánál a burkolatnak össze kell érnie, az egész lakótelepen 507 csatlakozásból 7 nem ér össze (`tools/joins.json`, csak csökkenhet; a járdaszegélyt nem méri) |
 | (saját lelet, 2026-12-30) A 39. út kősávjai keresztben feküdtek a Vitorla utca aszfaltján | A sávot a ház hosszában húztuk végig, a torkolatot nem néztük | `tests/joins.mjs`: kősáv nem mehet át úttest közepén (181-ből 4 volt a jogos torkolati sávok nélkül, most 3, csak csökkenhet) |
+| (saját lelet, 2026-12-29) A fizikai ellenőrzés „0 hibát" mondott az új parti utcákra | A `tests/physical.mjs` az x 460…590 sávot, valamint a z < -420 és z > 310 széleket kihagyta, és ezt a kiadások nem mondták ki; a kiterjesztés 119 hibát mutatott (46 oszlop úton, 33 + 1 tárgy gyalogúton, 14 autó füvön, 11 kerítés, 9 fa vagy törzs, 5 egyéb) | A szabály most az egész területet nézi (x -500…800, z -640…430); a rég nem nézett rész géppel mozgatott fái külön számlálóban (`…New`), a régi határok nem változtak |
 
 ## Egy utca feldolgozása (sorrend, nem hagyható ki lépés)
 
@@ -73,3 +74,4 @@ Agenteknek a részletes munkarend: `docs/utca-agent.md`. Utcánként egy adatfá
 ## Ha a felhasználó hibát jelez
 
 Nem a megnevezett helyet javítjuk először: a hibafajtára írunk szabályt, megszámoljuk az egész telepen, mindet javítjuk, és új sort írunk ebbe a táblázatba.
+| A fizikai ellenőrzés nem nézte a telep szélét (x 460…590, z < -420, z > 310) | A vizsgált téglalap kisebb volt a telepnél | `tests/physical.mjs`: a téglalap x -500…800, z -640…430; 119 → 0. Kavicssáv és előtér: `offroad` |

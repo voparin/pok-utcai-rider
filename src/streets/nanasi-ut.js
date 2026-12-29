@@ -23,17 +23,18 @@ export default ({ on }) => {
   const run = (w, a, b, v) => { const n = Math.max(1, Math.ceil((b - a) / 6)); return Array.from({ length: n + 1 }, (_, i) => at(w, a + (b - a) * i / n, v)).flat(); };
   const band = (w, a, b, f, g) => { const P = run(w, a, b, g), Q = []; for (let i = P.length - 2; i >= 0; i -= 2) Q.push(P[i], P[i + 1]); return [...run(w, a, b, f), ...Q]; };
   // beside the road: [way, s0, s1, v0, v1]; where cars pull off or the verge is worn to crushed stone
-  const GRAVEL = [[578, 33, 68, -6.6, -E], [578, 80, 130, E, 5.4], [198, 20, 100, E, 6.4], [198, 100, 129, E, 6.2], [198, 129, 255, E, 8.4]];
+  const GRAVEL = [[578, 33, 68, -6.6, -E], [578, 80, 130, E, 5.4], [198, 20, 100, E, 6.4], [198, 100, 129, E, 8.4], [198, 129, 255, E, 8.4]];
   // paved right up to the carriageway (aprons before the shops and gates, the worn east side north of Kadosa utca)
   const APRON = [[517, 0, 24, E, 5.8], [330, 0, 60, E, 6], [330, 60, 135, E, 5.6], [578, 136, 144, E, 7]];
 
   return {
     roads: Object.keys(CUTS).map(k => { const w = +k; return [w, ...CUTS[w].flatMap(s => [...at(w, s), W])]; }),
+    offroad: [...GRAVEL, ...APRON].map(([w, a, b, f, g]) => band(w, a, b, f, g)),
     asphalt: [...GRAVEL, ...APRON].map(([w, a, b, f, g]) => band(w, a, b, f === E ? E - .1 : f, g === -E ? -E + .1 : g)),
     // the concrete pavement east of the road north of Váci Mihály tér, behind a narrow strip of grass
     // the rust-brown iron railing behind the shoulder, east side south of the speed camera
     fences: [['brownbars', ...run(198, 154, 251, 8.6)]], // from the tarpaulin gate at z 65 to the Aelia Sabina köz corner
-    walks: [[1.8, ...run(517, 20, 69, 6.6)], [1.6, ...run(517, 69, 169, 5.3)], [1.6, ...run(578, 45, 72, 4.9)]],
+    walks: [[1.8, ...run(517, 20, 69, 6.6)], [1.6, ...run(517, 69, 100, 5.3), ...at(517, 108, 4.3), ...run(517, 122, 169, 5.3)], [1.6, 458.9, 338.9, 459.4, 333.6, 459.8, 328.3, 460.1, 322.9, 461.5, 318.2, 463.2, 312.3]],
     build({ T, scene, put, box, tint, canvas, tex, addObstacle, height, photo, gridStone }) {
       const flat = o => new T.MeshStandardMaterial({ roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, ...o });
       // ---- the crushed-stone shoulder; sheets added to the scene are laid on the terrain by the shader, so their y is only the lift

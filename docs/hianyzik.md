@@ -424,4 +424,22 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Útcsatlakozás burkolat nélkül (`tests/joins.mjs`): (-16,95), (223,-55), (278,2), (-154,-64), (6,-398), (-130,-303), (-144,-324)
 - [ ] Kősáv az úttesten keresztben, fotóval egyeztetni: (-131,-347) a sáv déli vége belóg, (-231,238) teljes szélességű kősáv, (71,-72) két sávvég összegabalyodik
 - [ ] Váci Mihály tér, a 95. út déli vége, nyugati sarok (290,17): az íves kőszegély a fű szélén fut a fotón; nálunk a fű széle van rossz helyen, mérni kell
-- [ ] Váci Mihály tér: két tuja (376,43) lapos sötét kúp; az óvoda belső fekete korlátja, déli ajtói, ablakai, gumiabroncsai és hintái; oszlop (380,40), tűzcsap (327,60), facsemeték (310…318, 30…40)
+- [ ] Váci Mihály tér: két tuja (376,43) lapos sötét kúp
+
+### Monostori út és Nánási út északi vége (2026-12-29)
+- [ ] Monostori út: A kemping hátsó sorai (térképi 380, 381, 389, 413, 421, 422, 424, 425, 427–429, 431–433, 435, 441, 443, 445): az utcáról nem látszanak.
+- [ ] Monostori út: A szálló keleti része (x 612…632, z -465…-445) a fák mögött; a térkép szerinti négy szinttel.
+- [ ] Monostori út: A Dunakavics parkoló távoli autói (650; -392), a konténerrács (613; -404, csak 2024-es árvízi képen), a zöld ponyvás kerítés (650…655; -398…-385).
+- [ ] Monostori út: A sárga tábla felirata (587; -410): egyik képen sem olvasható.
+- [ ] Monostori út: A szálló udvarán álló piros autó (kb. 540; -432).
+- [ ] Nánási út észak: Sárga gázjelző oszlopka és fehér fal a keleti oldalon (508; -483).
+- [ ] Nánási út észak: Lámpaoszlop vagy tábla a kemping sarkán (488,7; -407,5): a mért hely az úttestre esik.
+- [ ] Nánási út észak: Narancs kompresszor a nyugati kerítés mögött (kb. 483; -494).
+- [ ] Nánási út észak: A Terrasse udvarának parkoló autói a fenyők mögött (528…545; -563…-578); alattuk a csupasz föld nálunk gyep.
+- [ ] Nánási út észak: A 510,6; -574 oszlop kis fehér lapjainak felirata.
+- [ ] Nánási út észak: Házak oldalsó és hátsó homlokzata, ablakosztása: az utcáról nem látszik.
+- [ ] Nánási út észak: A nyugati mellékutca (x < 480) sarka a táblákkal, oszlopokkal, bokrokkal: nem ennek a szakasznak a része.
+- [ ] Gyaloghíd északi vége (572; 408): zöld fémoszlopka az ösvény és a híd csatlakozásánál (panoráma, 570; 406, délnek).
+- [ ] Árpád híd felőli csomópont sarka (-452; 313): a sziget körüli murvás-aszfaltos előtér (nálunk gyep) és a zöld sittes konténer (panoráma 2515187975641496).
+- [ ] Táblaoszlopok a telep északi szélén (z < -400) és a déli csomópontnál (z 310…375): 2026-12-29-én 0,5–2,6 m-rel a járda széléhez kerültek, fotó az új helyüket nem igazolja; a (335, 381) oszlop körüli ösvénykanyar és a (137, -468), (281, 323) járdavonal szintén fotó nélküli
+- [ ] Gyaloghíd (572, 409): a feljáró burkolata a híd tengelyétől odébb fut
