@@ -3,7 +3,9 @@ import * as T from 'three';
 import WEST from './part-west.json';
 import PART from './part.json';
 
-export function westSide({ G, at, paint, box, cyl, stick, foliage, addObstacle }) {
+export function westSide({ G, at, paint, box, cyl, stick, foliage: full, addObstacle }) {
+  // leaves in triangles as the eye needs them: near shrubs and hedges a third as many and larger, what is only seen far off a tenth
+  const foliage = (G, x, y, z, rx, ry, cols, leaf) => full(G, x, y, z, rx, ry, cols, leaf, false, .35), far = (G, x, y, z, rx, ry, cols, leaf) => full(G, x, y, z, rx, ry, cols, leaf, false, .08);
   // paving laid on the ground: a polygon, cut until every side is under 2 m so that it follows the slope
   const pave = (P, colour, lift = .03) => { const tri = T.ShapeUtils.triangulateShape(P.map(p => new T.Vector2(p[0], p[1])), []), pos = [];
     const cut = (a, b, c) => { const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), m = Math.max(d(a, b), d(b, c), d(c, a)); if (m > 2) { if (m === d(b, c)) [a, b, c] = [b, c, a]; else if (m === d(c, a)) [a, b, c] = [c, a, b]; const h = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; cut(a, h, c); cut(h, b, c); return; }
@@ -62,7 +64,7 @@ export function westSide({ G, at, paint, box, cyl, stick, foliage, addObstacle }
       for (let i = 0; i < 22; i++) { const a = i * 2.4, r = 1 + 2.4 * rnd(n, i), ex = x + Math.cos(a) * r, ez = z + Math.sin(a) * r, top = h * (.72 + .26 * (1 - r / 3.4)); stick([x - .4, h * .5, z + .3], [ex, top, ez], .07, .02, '#5a4f38');
         for (let k = 0; k < 5; k++) foliage(G, ex, at(ex, ez, top - .3 - k * (top - 1) / 5.4), ez, .42, .75, ['#8f8c3a', '#77813a', '#a39a44'], .07); } }
     else if (t.k === 'con') { cyl(.3, .2, 2, x, 0, z, '#3a2e22'); for (let k = 0; k < 7; k++) { const y = 1.4 + k * (h - 2) / 7; cyl((h / 4.2) * (1 - k / 8), .1, (h - 2) / 5, x, y, z, k % 2 ? '#23341f' : '#2b3d25', 10); } }
-    else if (t.k === 'brown') { stick([x, 0, z], [x, h * .5, z], .5, .3, '#4f463a'); for (const [dx, y, dz, r] of [[0, .72, 0, 4.2], [2.4, .6, 1.4, 3], [-2.2, .62, -1.8, 3], [.6, .86, -.8, 2.6]]) foliage(G, x + dx, at(x + dx, z + dz, h * y), z + dz, r, r * .8, ['#7a5230', '#8a5f38', '#6a472c'], .5); }
+    else if (t.k === 'brown') { stick([x, 0, z], [x, h * .5, z], .5, .3, '#4f463a'); for (const [dx, y, dz, r] of [[0, .72, 0, 4.2], [2.4, .6, 1.4, 3], [-2.2, .62, -1.8, 3], [.6, .86, -.8, 2.6]]) far(G, x + dx, at(x + dx, z + dz, h * y), z + dz, r, r * .8, ['#7a5230', '#8a5f38', '#6a472c'], .5); }
     addObstacle(x, z, t.k === 'stems' ? .5 : t.k === 'bush' ? 1.3 : .55, 'wall');
   }
   // the dark leafy tree east of the walk at (668,188): it keeps its dry leaves (16411148); the trunk is in part-shapes
@@ -108,5 +110,5 @@ export function westSide({ G, at, paint, box, cyl, stick, foliage, addObstacle }
   for (const [n, l] of WEST.lines.entries()) { const L = Math.hypot(l.b[0] - l.a[0], l.b[1] - l.a[1]);
     for (let s = 1; s < L; s += 1.5) { const x = l.a[0] + (l.b[0] - l.a[0]) * s / L + 1.5 * (rnd(n, s) - .5), z = l.a[1] + (l.b[1] - l.a[1]) * s / L, h = l.h * (.75 + .45 * rnd(s, n)); stick([x, 0, z], [x, h * .9, z], .28, .05, '#332d27');
       for (let i = 0; i < 16; i++) { const y = .8 + i / 16 * (h - 3), a = i * 2.4 + s; stick([x, y, z], [x + Math.cos(a) * 2.1, y + 2.2, z + Math.sin(a) * 2.1], .09, .02, i % 4 ? '#3a332c' : '#4a3a2c'); }
-      foliage(G, x, at(x, z, 2), z, 1.6, 1.9, ['#35291f', '#43342a', '#2a241c'], .3); foliage(G, x, at(x, z, h * .55), z, 1.7, h * .25, ['#4a3a2c', '#3a3028'], .2); addObstacle(x, z, .3, 'wall'); } }
+      far(G, x, at(x, z, 2), z, 1.6, 1.9, ['#35291f', '#43342a', '#2a241c'], .3); far(G, x, at(x, z, h * .55), z, 1.7, h * .25, ['#4a3a2c', '#3a3028'], .2); addObstacle(x, z, .3, 'wall'); } }
 }

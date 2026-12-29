@@ -279,11 +279,11 @@ function terraces(scene) {
 // z -230 .. -130 (docs/naplo.md 61), read on the panoramas of 17 November, 4 and 8 December, both sides of the walk
 // A clump of small leaves: flat diamonds turned every way through an ellipsoid (middle x, y, z; half width rx, half height ry), ragged at the rim so it reads as foliage.
 // `leaf` is the leaf's length, at most 11 cm; `twig` draws thin dry stalks instead (a heap of cut or dead growth).
-function foliage(G, x, y, z, rx, ry, cols, leaf = .1, twig = false) {
-  const dice = rng(Math.round(x * 37 - z * 11 + y * 5)), L = Math.max(.05, Math.min(.11, leaf)), n = Math.round((rx * rx + 2 * rx * ry + .05) * (twig ? 650 : 7 / (L * L))), P = [];
+function foliage(G, x, y, z, rx, ry, cols, leaf = .1, twig = false, few = 1) { // few < 1: that share of the leaves, each as much larger
+  const dice = rng(Math.round(x * 37 - z * 11 + y * 5)), L = Math.max(.05, Math.min(.11, leaf)), n = Math.round((rx * rx + 2 * rx * ry + .05) * (twig ? 650 : 7 / (L * L)) * few), P = [];
   const tris = cols.map(() => []);
   for (let i = 0; i < n; i++) { const t = dice() * Math.PI * 2, u = dice() * 2 - 1, w = Math.sqrt(1 - u * u), k = .45 + .65 * Math.sqrt(dice()), c = [x + Math.cos(t) * w * rx * k, y + u * ry * k, z + Math.sin(t) * w * rx * k];
-    const a = new T.Vector3(dice() - .5, dice() - (twig ? .2 : .5), dice() - .5).normalize(), b = new T.Vector3(dice() - .5, dice() - .5, dice() - .5).cross(a).normalize(), l = (twig ? .34 : L) * (.7 + dice() * .6), h = twig ? .006 : l * .32;
+    const a = new T.Vector3(dice() - .5, dice() - (twig ? .2 : .5), dice() - .5).normalize(), b = new T.Vector3(dice() - .5, dice() - .5, dice() - .5).cross(a).normalize(), l = (twig ? .34 : L / Math.sqrt(few)) * (.7 + dice() * .6), h = twig ? .006 : l * .32;
     const q = (s, v) => [c[0] + a.x * s + b.x * v, c[1] + a.y * s + b.y * v, c[2] + a.z * s + b.z * v], A = q(-l / 2, 0), B = q(0, h), C = q(l / 2, 0), D = q(0, -h); tris[i % cols.length].push(...A, ...B, ...C, ...A, ...C, ...D); }
   tris.forEach((v, i) => { if (!v.length) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); G.push(paint(g, cols[i])); });
 }

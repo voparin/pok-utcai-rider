@@ -44,6 +44,9 @@ Minden új utca, tér vagy domb előtt végig kell olvasni. Minden sor: mit jelz
 | (Átnézés) Majdnem fekete négyemeletes ház | Egy sötétbarna szín egy fehér, fatáblás házra (`tools/part-read.mjs`) | Nincs gépi szabály; a ház fotóit kell mellé tenni |
 | (Átnézés) Szürke „út” télen a víz mentén | A hó a földtől 20 cm-en belüli felületet letaposott latyaknak vette, a homok is annak számított | `SNOW_OPEN` a homokon és a talajon; téli lapok |
 | (Saját lelet) Lakótelepi ház állt a MOLO tömb fölött | A térkép körvonala kétszer épült: `src/buildings.js` és a part | `tests/part.mjs`: a part házait a `buildings.js` nem rajzolja |
+| (Átnézés) A nyugati oldal sík fű, messzi házakkal, ahol a fotókon kert, sövény, fasor van | A part csak a sétány és a víz között lett beolvasva | `tests/part.mjs`: a sétány minden 4 méteréről nyugatra 30 m-en belül fa, sövény, fal vagy ház, kivéve a fotón igazoltan nyitott szakaszt (z -30 … 404) |
+| (Átnézés) Egyforma magas, egyenletes bozótkerítés a parton; barna lemezszerű lombok decemberben | Egy magasság szakaszonként; 2 m-es levéllapok | `tools/part-brush.py` csomónként mér a panorámán; gépi szabály a lombra nincs |
+| (Saját lelet) A töltés az ösvény mellett hiányzott (z 298–399) | A két fotósorozat (ösvényről és koronáról) nem lett összevetve | Nincs gépi szabály; lásd `docs/naplo.md` 61. folytatás 6 |
 
 ## Egy utca feldolgozása (sorrend, nem hagyható ki lépés)
 
