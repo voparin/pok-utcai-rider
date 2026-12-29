@@ -1,0 +1,668 @@
+[
+{
+"n": 0,
+"k": "pole",
+"x": 496.23,
+"z": -455.51,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "a szállodakerítés faoszlopai (501,9; -451,3 és 503,6; -478,4); a jelölt helye a nézés irányában csúszott el"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 496.36,
+"z": -419.62,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "a sarki faoszlop a fehér dobozzal és a zsákutca-tábla (493,4; -420,1)"
+},
+{
+"n": 2,
+"k": "sign",
+"x": 496.46,
+"z": -427.15,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a fehér fal pillére, illetve lomb; önálló oszlop vagy tábla nincs a helyén"
+},
+{
+"n": 3,
+"k": "pole",
+"x": 496.63,
+"z": -451.83,
+"places": 9,
+"eredmeny": "megépült",
+"ok": "a szállodakerítés faoszlopai (501,9; -451,3 és 503,6; -478,4); a jelölt helye a nézés irányában csúszott el"
+},
+{
+"n": 4,
+"k": "sign",
+"x": 496.8,
+"z": -443.57,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "a fehér fal pillére, illetve lomb; önálló oszlop vagy tábla nincs a helyén"
+},
+{
+"n": 5,
+"k": "pole",
+"x": 496.86,
+"z": -417.79,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a sarki faoszlop a fehér dobozzal és a zsákutca-tábla (493,4; -420,1)"
+},
+{
+"n": 6,
+"k": "sign",
+"x": 496.89,
+"z": -416.67,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a sarki faoszlop a fehér dobozzal és a zsákutca-tábla (493,4; -420,1)"
+},
+{
+"n": 7,
+"k": "pole",
+"x": 497.89,
+"z": -429.97,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a fehér fal pillére, illetve lomb; önálló oszlop vagy tábla nincs a helyén"
+},
+{
+"n": 8,
+"k": "sign",
+"x": 498.01,
+"z": -432.51,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a Dunakavics tábla a sarki fehér falon (498; -429,65)"
+},
+{
+"n": 9,
+"k": "pole",
+"x": 498.06,
+"z": -469.93,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "a szállodakerítés faoszlopai (501,9; -451,3 és 503,6; -478,4); a jelölt helye a nézés irányában csúszott el"
+},
+{
+"n": 10,
+"k": "pole",
+"x": 498.3,
+"z": -438.98,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "vékony antennaoszlop fehér dobozzal, három támasszal (498,3; -439)"
+},
+{
+"n": 11,
+"k": "box",
+"x": 498.72,
+"z": -442.59,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "az antennaoszlop doboza (498,3; -439)"
+},
+{
+"n": 12,
+"k": "sign",
+"x": 499.11,
+"z": -455.06,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "a faoszlopon ülő apró doboz, felirata nem olvasható"
+},
+{
+"n": 13,
+"k": "pole",
+"x": 499.25,
+"z": -451.2,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "a szállodakerítés faoszlopai (501,9; -451,3 és 503,6; -478,4); a jelölt helye a nézés irányában csúszott el"
+},
+{
+"n": 14,
+"k": "pole",
+"x": 499.52,
+"z": -450.47,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a szállodakerítés faoszlopai (501,9; -451,3 és 503,6; -478,4); a jelölt helye a nézés irányában csúszott el"
+},
+{
+"n": 15,
+"k": "sign",
+"x": 499.6,
+"z": -428.82,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "Lido Fitness molinó / Monostori út tábla a kerítésen (499; -429)"
+},
+{
+"n": 16,
+"k": "bin",
+"x": 499.65,
+"z": -428.76,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "kerekes kuka (499,7; -429,1)"
+},
+{
+"n": 17,
+"k": "pole",
+"x": 499.71,
+"z": -428.87,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "zöld kukát tartó oszlop (499,7; -429,1)"
+},
+{
+"n": 18,
+"k": "pole",
+"x": 500.86,
+"z": -456.9,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a szállodakert törzse, oszlop nem látszik"
+},
+{
+"n": 19,
+"k": "pole",
+"x": 501.26,
+"z": -461.69,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a szállodakert törzse, oszlop nem látszik"
+},
+{
+"n": 20,
+"k": "sign",
+"x": 502.36,
+"z": -429.86,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "Lido Fitness molinó és Monostori út tábla a falon"
+},
+{
+"n": 21,
+"k": "pole",
+"x": 506.41,
+"z": -419.28,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "betonoszlop vezetékkel a Monostori úton (506,8; -418,8)"
+},
+{
+"n": 22,
+"k": "pole",
+"x": 509.5,
+"z": -419.71,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "betonoszlop a Monostori úton (506,8; -418,8)"
+},
+{
+"n": 23,
+"k": "pole",
+"x": 541.74,
+"z": -411.49,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "betonoszlop vezetékkel a Monostori úton (542,8; -410,2)"
+},
+{
+"n": 24,
+"k": "pole",
+"x": 572.18,
+"z": -397.68,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 25,
+"k": "pole",
+"x": 573.07,
+"z": -399.29,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 26,
+"k": "pole",
+"x": 574.31,
+"z": -396.31,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 27,
+"k": "sign",
+"x": 575.2,
+"z": -401.12,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 28,
+"k": "pole",
+"x": 575.43,
+"z": -404.46,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 29,
+"k": "pole",
+"x": 576.53,
+"z": -383.47,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 30,
+"k": "sign",
+"x": 577.78,
+"z": -400.02,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 31,
+"k": "pole",
+"x": 579.2,
+"z": -384.77,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 32,
+"k": "pole",
+"x": 580.3,
+"z": -410.51,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 33,
+"k": "manhole",
+"x": 581.05,
+"z": -412.67,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "aknafedél (581; -413)"
+},
+{
+"n": 34,
+"k": "sign",
+"x": 581.05,
+"z": -404.35,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 35,
+"k": "sign",
+"x": 581.26,
+"z": -407.58,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 36,
+"k": "pole",
+"x": 581.27,
+"z": -404.22,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 37,
+"k": "pole",
+"x": 581.92,
+"z": -389.12,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 38,
+"k": "sign",
+"x": 583.34,
+"z": -407.36,
+"places": 13,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 39,
+"k": "pole",
+"x": 583.64,
+"z": -390.45,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 40,
+"k": "sign",
+"x": 583.82,
+"z": -403.23,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 41,
+"k": "sign",
+"x": 584.41,
+"z": -402.03,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 42,
+"k": "pole",
+"x": 585.38,
+"z": -411.77,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "fatörzs a parkoló autók mellett"
+},
+{
+"n": 43,
+"k": "pole",
+"x": 586.65,
+"z": -393.7,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 44,
+"k": "pole",
+"x": 586.77,
+"z": -397.48,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a 2025-09-03-i sorozat képei a Duna-partot és a parti büfét mutatják, a helyük téves; ennek a szakasznak nem tárgya"
+},
+{
+"n": 45,
+"k": "sign",
+"x": 587.65,
+"z": -407.24,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 46,
+"k": "pole",
+"x": 588.29,
+"z": -404.38,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 47,
+"k": "sign",
+"x": 589.0,
+"z": -409.1,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 48,
+"k": "pole",
+"x": 589.91,
+"z": -411.05,
+"places": 14,
+"eredmeny": "megépült",
+"ok": "Dunakavics tábla, sárga tábla és a köz fái (587–605; -405…-412)"
+},
+{
+"n": 49,
+"k": "sign",
+"x": 590.26,
+"z": -412.27,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "Dunakavics tábla, sárga tábla és a köz fái (587–605; -405…-412)"
+},
+{
+"n": 50,
+"k": "sign",
+"x": 590.31,
+"z": -410.52,
+"places": 9,
+"eredmeny": "megépült",
+"ok": "Dunakavics tábla, sárga tábla és a köz fái (587–605; -405…-412)"
+},
+{
+"n": 51,
+"k": "sign",
+"x": 590.42,
+"z": -400.42,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 52,
+"k": "pole",
+"x": 591.0,
+"z": -408.97,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "sötét lombban a bungalók és törzsek látszanak, oszlop vagy tábla nincs; törzset vagy a fehér ház sarkát jelölte"
+},
+{
+"n": 53,
+"k": "pole",
+"x": 591.99,
+"z": -396.46,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "Monostori út 65: fekete rácskapu és fehér kapusfülke (593–597; -398…-400), 2-3 m pontosságú"
+},
+{
+"n": 54,
+"k": "pole",
+"x": 592.5,
+"z": -412.2,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "az úttest és parkoló autók, tárgy nincs"
+},
+{
+"n": 55,
+"k": "sign",
+"x": 592.77,
+"z": -413.53,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a szálloda ablaka látszik lombon át"
+},
+{
+"n": 56,
+"k": "pole",
+"x": 592.96,
+"z": -409.57,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "Dunakavics tábla, sárga tábla és a köz fái (587–605; -405…-412)"
+},
+{
+"n": 57,
+"k": "pole",
+"x": 594.42,
+"z": -398.94,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "Monostori út 65: fekete rácskapu és fehér kapusfülke (593–597; -398…-400), 2-3 m pontosságú"
+},
+{
+"n": 58,
+"k": "pole",
+"x": 595.49,
+"z": -405.07,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "Dunakavics tábla, sárga tábla és a köz fái (587–605; -405…-412)"
+},
+{
+"n": 59,
+"k": "box",
+"x": 595.86,
+"z": -398.72,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "Monostori út 65: fekete rácskapu és fehér kapusfülke (593–597; -398…-400), 2-3 m pontosságú"
+},
+{
+"n": 60,
+"k": "pole",
+"x": 599.1,
+"z": -407.34,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "Dunakavics tábla, sárga tábla és a köz fái (587–605; -405…-412)"
+},
+{
+"n": 61,
+"k": "pole",
+"x": 600.83,
+"z": -401.37,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "faoszlop a zöld kerítésnél (602,4; -405)"
+},
+{
+"n": 62,
+"k": "pole",
+"x": 602.86,
+"z": -408.9,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "Dunakavics táblák, sorompó és zászlórudak a parkoló bejáratánál"
+},
+{
+"n": 63,
+"k": "pole",
+"x": 603.59,
+"z": -416.38,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "betonoszlop/zászlórúd a bejáratnál"
+},
+{
+"n": 64,
+"k": "pole",
+"x": 603.65,
+"z": -401.69,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "faoszlop a zöld kerítésnél (602,4; -405)"
+},
+{
+"n": 65,
+"k": "pole",
+"x": 604.42,
+"z": -413.08,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "Dunakavics táblák, sorompó és zászlórudak a parkoló bejáratánál"
+},
+{
+"n": 66,
+"k": "sign",
+"x": 605.47,
+"z": -415.15,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "Dunakavics táblák, sorompó és zászlórudak a parkoló bejáratánál"
+},
+{
+"n": 67,
+"k": "pole",
+"x": 606.29,
+"z": -420.56,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "zászlórúd a bejáratnál"
+},
+{
+"n": 68,
+"k": "sign",
+"x": 606.54,
+"z": -418.47,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "Dunakavics táblák, sorompó és zászlórudak a parkoló bejáratánál"
+},
+{
+"n": 69,
+"k": "pole",
+"x": 607.27,
+"z": -425.74,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "Dunakavics táblák, sorompó és zászlórudak a parkoló bejáratánál"
+},
+{
+"n": 70,
+"k": "pole",
+"x": 608.9,
+"z": -415.49,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "Dunakavics táblák, sorompó és zászlórudak a parkoló bejáratánál"
+},
+{
+"n": 71,
+"k": "pole",
+"x": 609.99,
+"z": -417.65,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "Dunakavics táblák, sorompó és zászlórudak a parkoló bejáratánál"
+},
+{
+"n": 72,
+"k": "pole",
+"x": 612.61,
+"z": -425.2,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "borostyános fatörzs, nem oszlop"
+},
+{
+"n": 73,
+"k": "sign",
+"x": 613.35,
+"z": -410.66,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "Dunakavics táblák, sorompó és zászlórudak a parkoló bejáratánál"
+}
+]

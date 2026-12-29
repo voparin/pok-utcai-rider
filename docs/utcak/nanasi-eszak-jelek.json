@@ -1,0 +1,1748 @@
+[
+{
+"n": 0,
+"k": "pole",
+"x": 520.86,
+"z": -574.59,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "platánok és fenyők törzse az északi végen"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 517.08,
+"z": -573.83,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop lámpája"
+},
+{
+"n": 2,
+"k": "pole",
+"x": 511.73,
+"z": -571.81,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "platánok és fenyők törzse az északi végen"
+},
+{
+"n": 3,
+"k": "pole",
+"x": 521.09,
+"z": -570.89,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "platánok és fenyők törzse az északi végen"
+},
+{
+"n": 4,
+"k": "sign",
+"x": 513.85,
+"z": -568.79,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop és tábláinak iránya (a kis fehér lapok felirata nem olvasható)"
+},
+{
+"n": 5,
+"k": "pole",
+"x": 513.01,
+"z": -568.77,
+"places": 16,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop és tábláinak iránya (a kis fehér lapok felirata nem olvasható)"
+},
+{
+"n": 6,
+"k": "sign",
+"x": 512.76,
+"z": -568.29,
+"places": 14,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop és tábláinak iránya (a kis fehér lapok felirata nem olvasható)"
+},
+{
+"n": 7,
+"k": "pole",
+"x": 516.63,
+"z": -567.8,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop és tábláinak iránya (a kis fehér lapok felirata nem olvasható)"
+},
+{
+"n": 8,
+"k": "sign",
+"x": 511.19,
+"z": -567.77,
+"places": 9,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop és tábláinak iránya (a kis fehér lapok felirata nem olvasható)"
+},
+{
+"n": 9,
+"k": "sign",
+"x": 515.53,
+"z": -567.18,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop és tábláinak iránya (a kis fehér lapok felirata nem olvasható)"
+},
+{
+"n": 10,
+"k": "pole",
+"x": 513.94,
+"z": -564.66,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop és tábláinak iránya (a kis fehér lapok felirata nem olvasható)"
+},
+{
+"n": 11,
+"k": "pole",
+"x": 511.18,
+"z": -564.6,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a 510,6; -574 áttört betonoszlop és tábláinak iránya (a kis fehér lapok felirata nem olvasható)"
+},
+{
+"n": 12,
+"k": "pole",
+"x": 523.28,
+"z": -563.59,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a visszanyesett többtörzsű fa, a kő és a Római Terrasse táblája"
+},
+{
+"n": 13,
+"k": "pole",
+"x": 523.63,
+"z": -561.02,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a visszanyesett többtörzsű fa, a kő és a Római Terrasse táblája"
+},
+{
+"n": 14,
+"k": "pole",
+"x": 508.19,
+"z": -560.34,
+"places": 8,
+"eredmeny": "elvetve",
+"ok": "a túloldali platánsor törzse vagy távoli oszlop iránya; a helyén oszlop nincs"
+},
+{
+"n": 15,
+"k": "pole",
+"x": 506.03,
+"z": -559.05,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "a túloldali platánsor törzse vagy távoli oszlop iránya; a helyén oszlop nincs"
+},
+{
+"n": 16,
+"k": "pole",
+"x": 523.71,
+"z": -559.01,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "a visszanyesett többtörzsű fa, a kő és a Római Terrasse táblája"
+},
+{
+"n": 17,
+"k": "sign",
+"x": 515.04,
+"z": -558.34,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "Római Terrasse tábla"
+},
+{
+"n": 18,
+"k": "pole",
+"x": 509.88,
+"z": -556.65,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a túloldali platánsor törzse vagy távoli oszlop iránya; a helyén oszlop nincs"
+},
+{
+"n": 19,
+"k": "pole",
+"x": 510.15,
+"z": -555.3,
+"places": 10,
+"eredmeny": "elvetve",
+"ok": "a túloldali platánsor törzse vagy távoli oszlop iránya; a helyén oszlop nincs"
+},
+{
+"n": 20,
+"k": "pole",
+"x": 512.08,
+"z": -555.27,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a túloldali platánsor törzse vagy távoli oszlop iránya; a helyén oszlop nincs"
+},
+{
+"n": 21,
+"k": "pole",
+"x": 513.24,
+"z": -554.73,
+"places": 10,
+"eredmeny": "elvetve",
+"ok": "a túloldali platánsor törzse vagy távoli oszlop iránya; a helyén oszlop nincs"
+},
+{
+"n": 22,
+"k": "pole",
+"x": 519.6,
+"z": -553.72,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a visszanyesett többtörzsű fa, a kő és a Római Terrasse táblája"
+},
+{
+"n": 23,
+"k": "pole",
+"x": 513.87,
+"z": -553.46,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a visszanyesett többtörzsű fa, a kő és a Római Terrasse táblája"
+},
+{
+"n": 24,
+"k": "pole",
+"x": 519.61,
+"z": -552.53,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "a visszanyesett többtörzsű fa, a kő és a Római Terrasse táblája"
+},
+{
+"n": 25,
+"k": "pole",
+"x": 518.34,
+"z": -551.08,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a visszanyesett többtörzsű fa, a kő és a Római Terrasse táblája"
+},
+{
+"n": 26,
+"k": "pole",
+"x": 509.01,
+"z": -550.59,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a 506,2; -550,7 betonoszlop lámpakarral"
+},
+{
+"n": 27,
+"k": "pole",
+"x": 505.94,
+"z": -550.41,
+"places": 9,
+"eredmeny": "megépült",
+"ok": "a 506,2; -550,7 betonoszlop lámpakarral"
+},
+{
+"n": 28,
+"k": "pole",
+"x": 507.41,
+"z": -550.14,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "a 506,2; -550,7 betonoszlop lámpakarral"
+},
+{
+"n": 29,
+"k": "pole",
+"x": 513.98,
+"z": -546.52,
+"places": 13,
+"eredmeny": "megépült",
+"ok": "háromszög tábla a keleti járdán (514; -547)"
+},
+{
+"n": 30,
+"k": "pole",
+"x": 516.28,
+"z": -545.2,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "háromszög tábla a keleti járdán (514; -547)"
+},
+{
+"n": 31,
+"k": "pole",
+"x": 511.95,
+"z": -544.77,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "az 506,2; -550,7 betonoszlop vagy a járdai tábla"
+},
+{
+"n": 32,
+"k": "pole",
+"x": 519.19,
+"z": -542.63,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "az 506,2; -550,7 betonoszlop vagy a járdai tábla"
+},
+{
+"n": 33,
+"k": "pole",
+"x": 509.29,
+"z": -537.54,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "az úttest és a platánsor képe; a helyén külön oszlop vagy tábla nincs"
+},
+{
+"n": 34,
+"k": "sign",
+"x": 509.45,
+"z": -536.26,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "az úttest és a platánsor képe; a helyén külön oszlop vagy tábla nincs"
+},
+{
+"n": 35,
+"k": "pole",
+"x": 509.67,
+"z": -535.54,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "az úttest és a platánsor képe; a helyén külön oszlop vagy tábla nincs"
+},
+{
+"n": 36,
+"k": "sign",
+"x": 501.15,
+"z": -534.95,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "az úttest és a platánsor képe; a helyén külön oszlop vagy tábla nincs"
+},
+{
+"n": 37,
+"k": "bin",
+"x": 498.93,
+"z": -534.4,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "kerekes kukák a 495; -528 körül"
+},
+{
+"n": 38,
+"k": "pole",
+"x": 501.88,
+"z": -532.53,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "az úttest és a platánsor képe; a helyén külön oszlop vagy tábla nincs"
+},
+{
+"n": 39,
+"k": "pole",
+"x": 509.08,
+"z": -530.82,
+"places": 10,
+"eredmeny": "elvetve",
+"ok": "az úttest és a platánsor képe; a helyén külön oszlop vagy tábla nincs"
+},
+{
+"n": 40,
+"k": "pole",
+"x": 504.93,
+"z": -530.78,
+"places": 11,
+"eredmeny": "elvetve",
+"ok": "az úttest és a platánsor képe; a helyén külön oszlop vagy tábla nincs"
+},
+{
+"n": 41,
+"k": "pole",
+"x": 511.09,
+"z": -530.55,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "az úttest és a platánsor képe; a helyén külön oszlop vagy tábla nincs"
+},
+{
+"n": 42,
+"k": "bin",
+"x": 495.19,
+"z": -529.69,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "kerekes kuka (495,2; -527,7)"
+},
+{
+"n": 43,
+"k": "pole",
+"x": 499.51,
+"z": -528.25,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (501,2; -526,3)"
+},
+{
+"n": 44,
+"k": "pole",
+"x": 508.07,
+"z": -527.31,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "faoszlop a zöld háló mellett (515; -524,6)"
+},
+{
+"n": 45,
+"k": "bin",
+"x": 495.41,
+"z": -527.09,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "kerekes kuka (495,2; -527,7)"
+},
+{
+"n": 46,
+"k": "pole",
+"x": 513.48,
+"z": -527.07,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "faoszlop a zöld háló mellett (515; -524,6)"
+},
+{
+"n": 47,
+"k": "pole",
+"x": 511.37,
+"z": -526.9,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "faoszlop a zöld háló mellett (515; -524,6)"
+},
+{
+"n": 48,
+"k": "pole",
+"x": 500.7,
+"z": -526.12,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (501,2; -526,3)"
+},
+{
+"n": 49,
+"k": "pole",
+"x": 502.54,
+"z": -525.67,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (501,2; -526,3)"
+},
+{
+"n": 50,
+"k": "pole",
+"x": 509.2,
+"z": -525.41,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "faoszlop a zöld háló mellett (515; -524,6)"
+},
+{
+"n": 51,
+"k": "pole",
+"x": 513.15,
+"z": -524.01,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "faoszlop a zöld háló mellett (515; -524,6)"
+},
+{
+"n": 52,
+"k": "pole",
+"x": 503.36,
+"z": -521.58,
+"places": 8,
+"eredmeny": "elvetve",
+"ok": "ugyanannak a betonoszlopnak vagy egy platántörzsnek az iránya"
+},
+{
+"n": 53,
+"k": "pole",
+"x": 502.18,
+"z": -520.96,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "ugyanannak a betonoszlopnak vagy egy platántörzsnek az iránya"
+},
+{
+"n": 54,
+"k": "pole",
+"x": 509.37,
+"z": -520.67,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "ugyanannak a betonoszlopnak vagy egy platántörzsnek az iránya"
+},
+{
+"n": 55,
+"k": "bin",
+"x": 496.73,
+"z": -519.31,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "kerekes kuka (494,2; -519,6)"
+},
+{
+"n": 56,
+"k": "pole",
+"x": 506.43,
+"z": -516.53,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "a 509,6; -516,8 faoszlop"
+},
+{
+"n": 57,
+"k": "bin",
+"x": 509.74,
+"z": -516.17,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "sötét kerítés és árnyék, kuka nem látszik"
+},
+{
+"n": 58,
+"k": "sign",
+"x": 506.25,
+"z": -513.25,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a 509,6; -516,8 faoszlop"
+},
+{
+"n": 59,
+"k": "pole",
+"x": 505.94,
+"z": -512.86,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "a 509,6; -516,8 faoszlop"
+},
+{
+"n": 60,
+"k": "pole",
+"x": 509.34,
+"z": -507.72,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a 509,6; -516,8 faoszlop"
+},
+{
+"n": 61,
+"k": "pole",
+"x": 505.91,
+"z": -506.96,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "a 509,6; -516,8 faoszlop"
+},
+{
+"n": 62,
+"k": "pole",
+"x": 504.24,
+"z": -504.57,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "sötét bozót és kerítés, oszlop nem látszik"
+},
+{
+"n": 63,
+"k": "pole",
+"x": 503.14,
+"z": -503.87,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "sötét bozót és kerítés, oszlop nem látszik"
+},
+{
+"n": 64,
+"k": "pole",
+"x": 497.24,
+"z": -502.18,
+"places": 8,
+"eredmeny": "elvetve",
+"ok": "sötét bozót és kerítés, oszlop nem látszik"
+},
+{
+"n": 65,
+"k": "bin",
+"x": 495.41,
+"z": -500.48,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "zöld kukák a 29. oszlop mögött"
+},
+{
+"n": 66,
+"k": "pole",
+"x": 497.0,
+"z": -499.52,
+"places": 9,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (496,6; -497,6)"
+},
+{
+"n": 67,
+"k": "sign",
+"x": 484.06,
+"z": -497.39,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "megállni tilos táblák a fehér házak előtti kerítésen"
+},
+{
+"n": 68,
+"k": "sign",
+"x": 488.87,
+"z": -495.59,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "megállni tilos tábla a kerítésen (490,8; -494,8)"
+},
+{
+"n": 69,
+"k": "bin",
+"x": 489.64,
+"z": -494.76,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "kerekes kuka (490,2; -494,7)"
+},
+{
+"n": 70,
+"k": "sign",
+"x": 485.84,
+"z": -493.62,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "megállni tilos táblák a fehér házak előtti kerítésen"
+},
+{
+"n": 71,
+"k": "sign",
+"x": 482.12,
+"z": -491.17,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "megállni tilos táblák a fehér házak előtti kerítésen"
+},
+{
+"n": 72,
+"k": "pole",
+"x": 498.74,
+"z": -489.0,
+"places": 8,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 73,
+"k": "pole",
+"x": 486.34,
+"z": -487.74,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "a fehér garázsdoboz és kapuoszlopai"
+},
+{
+"n": 74,
+"k": "bin",
+"x": 491.35,
+"z": -487.64,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "kerekes kuka (489,3; -487,1)"
+},
+{
+"n": 75,
+"k": "pole",
+"x": 499.1,
+"z": -486.12,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 76,
+"k": "pole",
+"x": 500.21,
+"z": -486.06,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 77,
+"k": "box",
+"x": 494.12,
+"z": -485.93,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "szürke utcai szekrény (492,6; -483,6)"
+},
+{
+"n": 78,
+"k": "pole",
+"x": 503.88,
+"z": -485.11,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a 503,6; -478,4 faoszlop"
+},
+{
+"n": 79,
+"k": "pole",
+"x": 501.18,
+"z": -484.77,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "a 503,6; -478,4 faoszlop"
+},
+{
+"n": 80,
+"k": "manhole",
+"x": 497.84,
+"z": -484.66,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "aknafedél (498,2; -485)"
+},
+{
+"n": 81,
+"k": "bin",
+"x": 485.82,
+"z": -484.6,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "kerekes kukák / a garázsdoboz"
+},
+{
+"n": 82,
+"k": "sign",
+"x": 500.93,
+"z": -484.33,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 83,
+"k": "box",
+"x": 493.62,
+"z": -484.2,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "szürke utcai szekrény (492,6; -483,6)"
+},
+{
+"n": 84,
+"k": "pole",
+"x": 508.53,
+"z": -483.89,
+"places": 3,
+"eredmeny": "hiányzik",
+"ok": "sárga gázjelző oszlopka és fehér fal a keleti oldalon (508; -483)"
+},
+{
+"n": 85,
+"k": "sign",
+"x": 490.64,
+"z": -483.63,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "ház és nyárfa látszik, tábla nincs"
+},
+{
+"n": 86,
+"k": "pole",
+"x": 506.26,
+"z": -483.37,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "a 503,6; -478,4 faoszlop"
+},
+{
+"n": 87,
+"k": "pole",
+"x": 504.73,
+"z": -481.75,
+"places": 4,
+"eredmeny": "hiányzik",
+"ok": "sárga gázjelző oszlopka és fehér fal a keleti oldalon (508; -483)"
+},
+{
+"n": 88,
+"k": "pole",
+"x": 503.1,
+"z": -480.98,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "faoszlop vezetékkel (503,6; -478,4)"
+},
+{
+"n": 89,
+"k": "sign",
+"x": 494.29,
+"z": -480.59,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a játék meglévő táblája a nyugati sávban (494; -481)"
+},
+{
+"n": 90,
+"k": "pole",
+"x": 501.3,
+"z": -477.36,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "faoszlop vezetékkel (503,6; -478,4)"
+},
+{
+"n": 91,
+"k": "pole",
+"x": 498.18,
+"z": -475.97,
+"places": 12,
+"eredmeny": "elvetve",
+"ok": "platánsor és távoli lámpa iránya"
+},
+{
+"n": 92,
+"k": "manhole",
+"x": 496.8,
+"z": -475.69,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "aknafedél (497,3; -476,2)"
+},
+{
+"n": 93,
+"k": "pole",
+"x": 488.57,
+"z": -475.57,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 94,
+"k": "pole",
+"x": 498.18,
+"z": -472.4,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 95,
+"k": "pole",
+"x": 497.04,
+"z": -471.6,
+"places": 9,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 96,
+"k": "pole",
+"x": 491.72,
+"z": -471.53,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (490,4; -470,1)"
+},
+{
+"n": 97,
+"k": "pole",
+"x": 491.69,
+"z": -470.45,
+"places": 18,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (490,4; -470,1)"
+},
+{
+"n": 98,
+"k": "pole",
+"x": 487.47,
+"z": -470.0,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "a 27. betonoszlop három táblával"
+},
+{
+"n": 99,
+"k": "pole",
+"x": 492.92,
+"z": -469.44,
+"places": 20,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (490,4; -470,1)"
+},
+{
+"n": 100,
+"k": "pole",
+"x": 491.36,
+"z": -469.07,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (490,4; -470,1)"
+},
+{
+"n": 101,
+"k": "pole",
+"x": 493.79,
+"z": -468.93,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 102,
+"k": "pole",
+"x": 483.6,
+"z": -467.11,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 103,
+"k": "pole",
+"x": 487.18,
+"z": -465.28,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 104,
+"k": "pole",
+"x": 491.13,
+"z": -458.44,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "úttest, ház vagy lomb; a jelölt helyén nincs oszlop vagy tábla"
+},
+{
+"n": 105,
+"k": "manhole",
+"x": 493.01,
+"z": -450.9,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "aknafedél (493; -451)"
+},
+{
+"n": 106,
+"k": "pole",
+"x": 488.7,
+"z": -449.87,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a 487,6; -438 betonoszlop a SPAR táblával"
+},
+{
+"n": 107,
+"k": "pole",
+"x": 489.02,
+"z": -448.25,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a 487,6; -438 betonoszlop a SPAR táblával"
+},
+{
+"n": 108,
+"k": "pole",
+"x": 495.9,
+"z": -445.71,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "a szállodakert bozótja, oszlop nem azonosítható"
+},
+{
+"n": 109,
+"k": "pole",
+"x": 494.2,
+"z": -445.11,
+"places": 8,
+"eredmeny": "elvetve",
+"ok": "a szállodakert bozótja, oszlop nem azonosítható"
+},
+{
+"n": 110,
+"k": "sign",
+"x": 488.78,
+"z": -444.92,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "a sárga ház oromfala és autók, nem tábla"
+},
+{
+"n": 111,
+"k": "sign",
+"x": 488.37,
+"z": -443.66,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a sárga ház oromfala és autók, nem tábla"
+},
+{
+"n": 112,
+"k": "pole",
+"x": 486.39,
+"z": -442.88,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a sárga ház oromfala és autók, nem tábla"
+},
+{
+"n": 113,
+"k": "pole",
+"x": 487.93,
+"z": -441.34,
+"places": 16,
+"eredmeny": "megépült",
+"ok": "a 487,6; -438 betonoszlop lámpája"
+},
+{
+"n": 114,
+"k": "pole",
+"x": 489.0,
+"z": -441.08,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "a 487,6; -438 betonoszlop lámpája"
+},
+{
+"n": 115,
+"k": "sign",
+"x": 492.98,
+"z": -439.77,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "a sarki 40-es és várakozni tilos tábla"
+},
+{
+"n": 116,
+"k": "pole",
+"x": 491.65,
+"z": -439.69,
+"places": 14,
+"eredmeny": "megépült",
+"ok": "a 487,6; -438 betonoszlop a SPAR táblával"
+},
+{
+"n": 117,
+"k": "pole",
+"x": 495.62,
+"z": -438.87,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "vékony antennaoszlop fehér dobozzal, három támasszal (498,3; -439)"
+},
+{
+"n": 118,
+"k": "pole",
+"x": 482.33,
+"z": -437.72,
+"places": 8,
+"eredmeny": "elvetve",
+"ok": "a szállodakert bozótja, oszlop nem azonosítható"
+},
+{
+"n": 119,
+"k": "pole",
+"x": 485.7,
+"z": -437.67,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (487,6; -438)"
+},
+{
+"n": 120,
+"k": "box",
+"x": 495.42,
+"z": -437.3,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "az antennaoszlop doboza"
+},
+{
+"n": 121,
+"k": "pole",
+"x": 491.39,
+"z": -437.06,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "a 487,6; -438 betonoszlop a SPAR táblával"
+},
+{
+"n": 122,
+"k": "sign",
+"x": 488.31,
+"z": -436.64,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "SPAR útbaigazító tábla az oszlopon (487,6; -437,6)"
+},
+{
+"n": 123,
+"k": "sign",
+"x": 485.37,
+"z": -436.6,
+"places": 15,
+"eredmeny": "megépült",
+"ok": "SPAR útbaigazító tábla az oszlopon (487,6; -437,6)"
+},
+{
+"n": 124,
+"k": "pole",
+"x": 488.67,
+"z": -436.33,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "faragott betonoszlop (áttört) lámpakarral és vezetékkel (487,6; -438)"
+},
+{
+"n": 125,
+"k": "sign",
+"x": 489.29,
+"z": -436.2,
+"places": 10,
+"eredmeny": "megépült",
+"ok": "SPAR útbaigazító tábla az oszlopon (487,6; -437,6)"
+},
+{
+"n": 126,
+"k": "pole",
+"x": 485.21,
+"z": -435.83,
+"places": 9,
+"eredmeny": "megépült",
+"ok": "a 487,6; -438 betonoszlop a SPAR táblával"
+},
+{
+"n": 127,
+"k": "sign",
+"x": 486.15,
+"z": -435.44,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "SPAR útbaigazító tábla az oszlopon (487,6; -437,6)"
+},
+{
+"n": 128,
+"k": "pole",
+"x": 485.92,
+"z": -434.78,
+"places": 19,
+"eredmeny": "megépült",
+"ok": "a 487,6; -438 betonoszlop a SPAR táblával"
+},
+{
+"n": 129,
+"k": "sign",
+"x": 494.62,
+"z": -433.9,
+"places": 19,
+"eredmeny": "megépült",
+"ok": "40-es és várakozni tilos tábla a sarkon (495,3; -434,5)"
+},
+{
+"n": 130,
+"k": "pole",
+"x": 494.5,
+"z": -433.89,
+"places": 18,
+"eredmeny": "megépült",
+"ok": "a sarki táblaoszlop és faoszlop"
+},
+{
+"n": 131,
+"k": "pole",
+"x": 492.57,
+"z": -433.72,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "a sarki táblaoszlop és faoszlop"
+},
+{
+"n": 132,
+"k": "pole",
+"x": 476.45,
+"z": -432.83,
+"places": 11,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 133,
+"k": "pole",
+"x": 494.53,
+"z": -432.57,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a sarki táblaoszlop és faoszlop"
+},
+{
+"n": 134,
+"k": "bin",
+"x": 476.62,
+"z": -432.1,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 135,
+"k": "sign",
+"x": 493.69,
+"z": -431.43,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "a sarki 40-es és várakozni tilos tábla"
+},
+{
+"n": 136,
+"k": "pole",
+"x": 477.83,
+"z": -431.15,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 137,
+"k": "pole",
+"x": 481.34,
+"z": -430.53,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a nyugati bozót faoszlopa és kis táblája (478,3; -429,2)"
+},
+{
+"n": 138,
+"k": "sign",
+"x": 487.81,
+"z": -430.28,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a nyugati bozót faoszlopa és kis táblája (478,3; -429,2)"
+},
+{
+"n": 139,
+"k": "sign",
+"x": 492.68,
+"z": -429.9,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a sarki 40-es és várakozni tilos tábla"
+},
+{
+"n": 140,
+"k": "sign",
+"x": 486.59,
+"z": -429.46,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a nyugati bozót faoszlopa és kis táblája (478,3; -429,2)"
+},
+{
+"n": 141,
+"k": "pole",
+"x": 478.32,
+"z": -429.16,
+"places": 14,
+"eredmeny": "megépült",
+"ok": "faoszlop a nyugati bozótban"
+},
+{
+"n": 142,
+"k": "manhole",
+"x": 488.38,
+"z": -428.82,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "aknafedél (488,3; -428,8)"
+},
+{
+"n": 143,
+"k": "pole",
+"x": 492.74,
+"z": -428.69,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a sarki 40-es és várakozni tilos tábla"
+},
+{
+"n": 144,
+"k": "pole",
+"x": 481.46,
+"z": -426.93,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a sarkon (482,3; -422)"
+},
+{
+"n": 145,
+"k": "pole",
+"x": 495.43,
+"z": -426.15,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a sarki táblaoszlop és faoszlop"
+},
+{
+"n": 146,
+"k": "sign",
+"x": 492.46,
+"z": -425.9,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "a gyalogátkelő táblái és oszlopai a kereszteződésben (a játék meglévő táblái)"
+},
+{
+"n": 147,
+"k": "pole",
+"x": 488.49,
+"z": -424.91,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "a gyalogátkelő táblái és oszlopai a kereszteződésben (a játék meglévő táblái)"
+},
+{
+"n": 148,
+"k": "pole",
+"x": 481.47,
+"z": -424.83,
+"places": 14,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a sarkon (482,3; -422)"
+},
+{
+"n": 149,
+"k": "pole",
+"x": 478.52,
+"z": -424.55,
+"places": 13,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 150,
+"k": "sign",
+"x": 477.67,
+"z": -424.37,
+"places": 10,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 151,
+"k": "sign",
+"x": 494.87,
+"z": -424.3,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a sarki táblaoszlop és faoszlop"
+},
+{
+"n": 152,
+"k": "pole",
+"x": 489.78,
+"z": -423.56,
+"places": 13,
+"eredmeny": "megépült",
+"ok": "a gyalogátkelő táblái és oszlopai a kereszteződésben (a játék meglévő táblái)"
+},
+{
+"n": 153,
+"k": "sign",
+"x": 477.36,
+"z": -422.78,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 154,
+"k": "pole",
+"x": 470.76,
+"z": -422.43,
+"places": 9,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 155,
+"k": "pole",
+"x": 481.97,
+"z": -422.23,
+"places": 26,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a gyalogátkelőnél (482,3; -422)"
+},
+{
+"n": 156,
+"k": "pole",
+"x": 479.61,
+"z": -422.19,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a gyalogátkelőnél (482,3; -422)"
+},
+{
+"n": 157,
+"k": "pole",
+"x": 474.14,
+"z": -422.04,
+"places": 11,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 158,
+"k": "sign",
+"x": 477.88,
+"z": -421.79,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 159,
+"k": "pole",
+"x": 490.38,
+"z": -421.11,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "a gyalogátkelő táblái és oszlopai a kereszteződésben (a játék meglévő táblái)"
+},
+{
+"n": 160,
+"k": "sign",
+"x": 477.33,
+"z": -420.41,
+"places": 10,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 161,
+"k": "pole",
+"x": 481.73,
+"z": -420.19,
+"places": 14,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a gyalogátkelőnél (482,3; -422)"
+},
+{
+"n": 162,
+"k": "bin",
+"x": 495.89,
+"z": -419.79,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "kerekes kuka (496,2; -419,6)"
+},
+{
+"n": 163,
+"k": "pole",
+"x": 492.96,
+"z": -419.57,
+"places": 21,
+"eredmeny": "megépült",
+"ok": "faoszlop fehér dobozzal a Monostori út sarkán (493,4; -420,1)"
+},
+{
+"n": 164,
+"k": "sign",
+"x": 476.57,
+"z": -419.32,
+"places": 13,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 165,
+"k": "pole",
+"x": 480.18,
+"z": -419.18,
+"places": 3,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a gyalogátkelőnél (480,8; -417,3)"
+},
+{
+"n": 166,
+"k": "pole",
+"x": 494.62,
+"z": -418.9,
+"places": 17,
+"eredmeny": "megépült",
+"ok": "faoszlop fehér dobozzal a Monostori út sarkán (493,4; -420,1)"
+},
+{
+"n": 167,
+"k": "pole",
+"x": 490.99,
+"z": -418.53,
+"places": 12,
+"eredmeny": "megépült",
+"ok": "a gyalogátkelő táblái és oszlopai a kereszteződésben (a játék meglévő táblái)"
+},
+{
+"n": 168,
+"k": "pole",
+"x": 475.93,
+"z": -418.07,
+"places": 17,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 169,
+"k": "pole",
+"x": 483.03,
+"z": -417.98,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a gyalogátkelőnél (480,8; -417,3)"
+},
+{
+"n": 170,
+"k": "manhole",
+"x": 485.0,
+"z": -417.91,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "aknafedél (485,3; -418,4)"
+},
+{
+"n": 171,
+"k": "pole",
+"x": 471.06,
+"z": -417.81,
+"places": 16,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 172,
+"k": "sign",
+"x": 476.48,
+"z": -417.52,
+"places": 10,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 173,
+"k": "pole",
+"x": 479.29,
+"z": -417.42,
+"places": 27,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a gyalogátkelőnél (480,8; -417,3)"
+},
+{
+"n": 174,
+"k": "pole",
+"x": 483.95,
+"z": -416.98,
+"places": 19,
+"eredmeny": "megépült",
+"ok": "a sarki lámpaoszlop (480,8; -417,3)"
+},
+{
+"n": 175,
+"k": "pole",
+"x": 481.23,
+"z": -416.76,
+"places": 24,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a gyalogátkelőnél (480,8; -417,3)"
+},
+{
+"n": 176,
+"k": "sign",
+"x": 476.49,
+"z": -416.13,
+"places": 9,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 177,
+"k": "pole",
+"x": 470.7,
+"z": -416.05,
+"places": 8,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 178,
+"k": "pole",
+"x": 487.32,
+"z": -415.25,
+"places": 14,
+"eredmeny": "megépült",
+"ok": "gyalogátkelő-tábla (a játék meglévő táblája)"
+},
+{
+"n": 179,
+"k": "pole",
+"x": 494.19,
+"z": -415.25,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "gyalogátkelő-tábla (a játék meglévő táblája)"
+},
+{
+"n": 180,
+"k": "sign",
+"x": 476.56,
+"z": -415.25,
+"places": 13,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 181,
+"k": "pole",
+"x": 475.87,
+"z": -415.23,
+"places": 3,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 182,
+"k": "pole",
+"x": 472.53,
+"z": -415.11,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 183,
+"k": "pole",
+"x": 491.61,
+"z": -414.56,
+"places": 23,
+"eredmeny": "megépült",
+"ok": "lámpaoszlop a tekebábu mellett (491,6; -414,6)"
+},
+{
+"n": 184,
+"k": "pole",
+"x": 486.95,
+"z": -413.85,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "lámpaoszlop a tekebábu mellett (491,6; -414,6)"
+},
+{
+"n": 185,
+"k": "sign",
+"x": 476.3,
+"z": -413.73,
+"places": 14,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 186,
+"k": "pole",
+"x": 482.97,
+"z": -413.44,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "a sarki lámpaoszlop (480,8; -417,3)"
+},
+{
+"n": 187,
+"k": "pole",
+"x": 476.32,
+"z": -413.42,
+"places": 5,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 188,
+"k": "sign",
+"x": 494.72,
+"z": -413.3,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "Dunakavics nyíl a sárga tekebábun (494,8; -412,5)"
+},
+{
+"n": 189,
+"k": "pole",
+"x": 476.37,
+"z": -412.36,
+"places": 18,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 190,
+"k": "sign",
+"x": 476.04,
+"z": -412.33,
+"places": 18,
+"eredmeny": "elvetve",
+"ok": "a Nánási úttól nyugatra eső mellékutcában (x < 480), nem ennek a szakasznak a tárgya"
+},
+{
+"n": 0,
+"k": "pole",
+"x": 492.84,
+"z": -409.66,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a sarki tekebábu és táblája"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 488.71,
+"z": -407.49,
+"places": 10,
+"eredmeny": "hiányzik",
+"ok": "lámpaoszlop vagy tábla a camping sarkán (488,7; -407,5): a helye az úttestre esik, két irányból nem mérhető"
+},
+{
+"n": 2,
+"k": "pole",
+"x": 488.54,
+"z": -389.98,
+"places": 11,
+"eredmeny": "megépült",
+"ok": "jelzőtábla oszlopa a camping kerítésénél (saját) (488,7; -389,9)"
+}
+]
