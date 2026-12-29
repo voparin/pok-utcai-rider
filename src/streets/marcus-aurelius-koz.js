@@ -3,7 +3,7 @@
 // 2025-09-04 and, for the east end, the winter rides), docs/utcak/marcus-aurelius-koz.md. Places are good to 2-3 m, heights to about 1 m.
 const interp = L => x => { let i = 1; while (i < L.length - 1 && x > L[i][0]) i++; const [a, b] = L[i - 1], [c, d] = L[i]; return b + (d - b) * (x - a) / (c - a); };
 const MID = [[463.6, 209.5], [480, 208.8], [500, 208.7], [520, 208.3], [540, 208.9], [555, 209.8], [565.9, 211.2]];
-const PATH = [[565.9, 211.2], [590, 211.3], [602, 211.6], [612, 212], [626, 212.5], [644, 213.6], [660.4, 214.5]];
+const PATH = [[565.9, 211.2], [590, 211.3], [602, 211.6], [612, 212], [626, 212.6], [640, 214.8], [648, 215.5], [660.4, 214.5]];
 const zm = interp(MID), zp = interp(PATH);
 const hash = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1; // the same leaves at every start
 // autumn letters: the colours of the bank's palette in src/nature.js (d dark green, g green, l yellow-green, y yellow, o ochre, b brown, u yellow-brown)
@@ -29,11 +29,11 @@ const PLANTS = [
   tree('plane', 509.6, 214.4, 3.6, 12, 4, 'l'), ['thuja', 491.8, 212, 1, [.8, 6, .1]], ['thuja', 494, 212.2, 1, [.9, 6.5, .1]],
   tree('broad', 529, 230.5, 3.8, 11, 3, 'g'), tree('broad', 517, 233, 3.6, 10, 3, 'd'), tree('broad', 536, 234, 4, 12, 3, 'l'), tree('broad', 546, 236, 4, 11, 3, 'y'), tree('broad', 533, 215.5, 3.2, 9, 3.8, 'g'), tree('broad', 551.5, 236, 3, 12, 2.5, 'u'),
   // by the white house and the path: growth on the north, the bamboo is drawn below
-  ...mass(587, 208.6, 601, 208.8, 1.2, 130), ...mass(606, 207.4, 622, 208.2, 1.6, 150), ...mass(645, 208.4, 658, 209.2, 1.5, 170),
+  ...mass(587, 208.6, 601, 208.8, 1.2, 130), ...mass(606, 207.4, 622, 208.2, 1.6, 150), ...mass(646, 210.6, 658, 210.8, 1.5, 170),
   // south of the path: ivy and shrubs before the fences, the two great poplars, the trees of the gardens
-  ...mass(604, 213.8, 620, 214, .8, 190, 2), ...mass(627, 214.8, 643, 215.4, 1.4, 200), ...mass(648, 216, 660, 217, 2, 210),
-  ...mass(610, 219, 658, 221, 2.6, 230, 2.6),
-  tree('poplar', 623.6, 215.2, 3.6, 19, 6, 'u', undefined), tree('poplar', 646.3, 217.2, 3.8, 20, 6, 'y'),
+  ...mass(628, 215, 638, 216.2, .9, 200), ...mass(649, 217.6, 660, 217.4, 1.4, 210),
+  ...mass(610, 220, 658, 222.5, 2.6, 230, 2.6),
+  tree('poplar', 623.6, 215.2, 3.6, 19, 6, 'u', undefined), tree('poplar', 646.3, 218.4, 3.8, 20, 6, 'y'),
   ...[[608, 222, 11], [616, 224, 12], [632, 221, 12], [640, 224, 11], [654, 222, 12]].map(([x, z, h], i) => tree('broad', x, z, 4, h, 3, tone(i + 240))),
   ...[[608.5, 204, 12], [652, 200, 9], [656, 188, 10]].map(([x, z, h], i) => tree(i ? 'broad' : 'birch', x, z, 3, h, 3, tone(i + 260))),
   // the junipers before the block and the island at the corner with the empty sign frame
@@ -45,7 +45,7 @@ export default () => ({
   roads: [[158, ...MID.flatMap(([x, z]) => [x, z, 3.3])], [160, ...PATH.flatMap(([x, z]) => [x, z, 1.6])]],
   // the corner apron before the kiosk, the drive of the yard, the car park's mouth
   asphalt: [[466, 205, 470, 196, 475, 192.5, 481, 200.5, 481, 207.4, 470, 208], [524, 212, 549, 212, 556, 224, 556, 232.5, 524, 232.5], [468, 210.5, 477.5, 212, 477.5, 213, 476, 214, 476, 230, 470, 230]],
-  bays: [[551.5, 197, 584.5, 197, 584.5, 207.8, 551.5, 207.8], [510, 214, 524, 214, 524, 232.5, 510, 232.5]],
+  bays: [[551.5, 197, 584.5, 197, 584.5, 209.2, 551.5, 208.2]],
   pavers: [[510.2, 214.2, 524, 214.2, 524, 232.3, 510.2, 232.3]],
   area: [[468, 190, 482, 190, 482, 207, 468, 207], [469, 214, 477, 214, 477, 231, 469, 231], [508, 213, 557, 213, 557, 234, 508, 234], [540, 196, 586, 196, 586, 208, 540, 208]],
   // as the rides of 2026-07 show them; [x, z, bearing of the nose, 1 across]
@@ -108,11 +108,14 @@ export default () => ({
     const flat = v => () => v;
 
     // ================= ground: the red brick car park with its white bay lines, the slab strip along the white house, the earth of the path
-    sheet(551.5, 584.5, flat(197), flat(207.6), ground(.74, .46, .4, 2), .014, .7);
+    sheet(551.5, 584.5, flat(197), x => zm(x) - 1.6, ground(.74, .46, .4, 2), .014, .7);
     for (let x = 551.6; x <= 584.4; x += 2.75) { sheet(x - .05, x + .05, flat(197.2), flat(207.3), ground(1, 1, .98, 4), .02, 9); }
     for (let x = 558; x < 601; x += 1.05) block(x + .5, 212.45, -.02, 1, .06, .8, '#9d9a92');
     const EARTH = ground(.55, .45, .35);
-    sheet(586, 660, x => zp(x) - 1.5, x => zp(x) - .8, EARTH); sheet(601, 660, x => zp(x) + .8, x => zp(x) + 2.2, EARTH);
+    sheet(586, 660, x => zp(x) - 1.7, x => zp(x) - .8, EARTH); sheet(601, 660, x => zp(x) + .8, x => zp(x) + 1.9, EARTH);
+    // ivy over the ground along the path's south side
+    for (let i = 0; i < 2400; i++) { const x = 603 + hash(i + 21) * 56, z = zp(x) + .95 + hash(i + 77) * 1.1, g = height(x, z), s2 = .07 + hash(i + 5) * .06, t = hash(i + 9) * 6.3, y = .04 + hash(i + 13) * .22;
+      face([[x - Math.cos(t) * s2, g + y, z - Math.sin(t) * s2], [x + Math.sin(t) * s2 * .6, g + y + .04, z - Math.cos(t) * s2 * .6], [x + Math.cos(t) * s2, g + y, z + Math.sin(t) * s2], [x - Math.sin(t) * s2 * .6, g + y - .02, z + Math.cos(t) * s2 * .6]], ['#2f4420', '#3d5526', '#4a5e2a', '#58602a'][i % 4]); }
 
     // ================= the arcaded yellow house at the corner (map 180): the west block with its gable to the lane, three dormers over the arcade; the lower east wing
     { const g = height(490, 219), W = '#ddcf9f', WH = '#e9e6da', PL = '#8a4a3c', TL = '#a2553a', FR = '#6b3e22';
@@ -188,6 +191,8 @@ export default () => ({
     rod([536.7, 206.9], [540.3, 207], .08, 1.85, .06, '#dcdedc'); for (let x = 536.9; x < 540.3; x += .45) rod([x, 206.95], [x + .03, 206.95], .08, 1.86, .09, '#b9bcbc'); solid([536.7, 206.9], [540.3, 207]);
     cyl(551.4, 206.9, 0, 6, .09, .07, '#a7abad'); block(551.4, 207.3, 5.95, .3, .14, .75, '#8d9296'); addObstacle(551.4, 206.9, .12, 'post');
     { const x = 552.5, z = 206.9; cyl(x, z, 0, .72, .11, .1, '#a83428'); cyl(x, z, .72, .86, .14, .05, '#902c22'); block(x, z, .46, .34, .11, .11, '#902c22'); cyl(x, z, .5, .6, .115, .115, '#e8e4dc'); addObstacle(x, z, .16, 'post'); }
+    // the second hydrant beside the black car, as the panoramas 564,209 and 574,211 show it
+    { const x = 571.6, z = 207.2; cyl(x, z, 0, .72, .11, .1, '#a83428'); cyl(x, z, .72, .86, .14, .05, '#902c22'); block(x, z, .46, .34, .11, .11, '#902c22'); cyl(x, z, .5, .6, .115, .115, '#e8e4dc'); addObstacle(x, z, .16, 'post'); }
     for (const x of [541.4, 542.3]) { block(x, 205.9, 0, .58, 1, .72, '#2f5a3a'); block(x, 205.9, 1, .62, .08, .76, '#274c31'); addObstacle(x, 205.9, .34, 'post'); }
     // the poles of the lane and the wires
     { const P = [[498, 206.65, 8, '#5a4330', .13], [509.5, 206.75, 7.5, '#8d9396', .1], [528.5, 206.3, 7.5, '#8d9396', .1], [601.6, 209.3, 8, '#6a5138', .13]];
@@ -237,11 +242,11 @@ export default () => ({
       for (const [x, z] of [[586, 232.55], [589.5, 232.55]]) win([x - 1, z], [x + 1, z], [0, 1], g, 1, 1, 1, 1.3, {}); }
 
     // ================= the white house south of the yard (map 178), glazed stair bay and brown wooden windows; its roof is not seen
-    { const g = height(509, 247), W = '#e7e5dd', WD = '#8a5a30';
+    { const g = height(509, 247), W = '#e7e5dd', WD = '#b07a3c';
       for (const [a, b] of [[[494.4, 239.8], [525.1, 240.5]], [[525.1, 240.5], [524.8, 255]], [[524.8, 255], [494.4, 254.2]], [[494.4, 254.2], [494.4, 239.8]]]) { rod(a, b, -.6, 9.4, .3, W, g); rod(a, b, 9.4, 9.65, .55, '#8d8a84', g); }
       face([[494.4, g + 9.5, 239.8], [525.1, g + 9.5, 240.5], [524.8, g + 9.5, 255], [494.4, g + 9.5, 254.2]], '#77756f');
       const a = [494.4, 239.62], b = [525.1, 240.32], n = [0, -1];
-      for (const s of [3, 7.5, 24, 28]) for (const y of [1, 4, 7]) win(a, b, n, g, s, y, 1.7, 1.5, { fr: WD, bars: 2 });
+      for (const s of [3, 7.5, 24, 28]) for (const y of [1, 4, 7]) win(a, b, n, g, s, y, 1.7, 1.5, { fr: WD, bars: 2, gl: '#5a6a70' });
       for (const y of [.6, 3.6, 6.6]) win(a, b, n, g, 15.5, y, 4.2, 2.4, { fr: WD, bars: 4, rows: 2, gl: '#3a4a50' }); }
 
     // ================= the block with the glass balconies, not on the map: glazed ground floor, three balcony floors, a set-back glazed top
@@ -261,17 +266,17 @@ export default () => ({
       win([x1 + .18, z0], [x1 + .18, z1], [1, 0], g, 15.6, .05, .9, 2.1, { fr: '#8a8a84', gl: '#4a2e24', bars: 1 }); }
 
     // ================= north of the path: the white wall with its tile coping and graffiti, the bamboo behind it
-    stucco([587, 209.6], [601, 209.8], 2.1, '#dddcd4', '#8a4a38', '#9a9890'); stucco([602.4, 209.9], [625, 210.6], 2.05, '#dddcd4', '#8a4a38', '#9a9890'); stucco([625, 210.6], [645, 211.7], 2.05, '#c9c7bd', '#8a4a38', '#9a9890'); stucco([645, 211.7], [659, 212.5], 2, '#d5d3c9', '#8a4a38', '#9a9890');
-    { const tag = (x, t, col, w, h, y) => board(x, interp([[602, 209.9], [625, 210.6], [645, 211.7], [659, 212.5]])(x) + .16, y, w, h, 180, (q, W, H) => { q.fillStyle = col; q.font = `italic 700 ${H * .7}px Arial`; q.textAlign = 'center'; q.textBaseline = 'middle'; const m = q.measureText(t).width; if (m > W * .95) q.font = `italic 700 ${H * .7 * W * .95 / m}px Arial`; q.fillText(t, W / 2, H / 2); }, 100);
+    stucco([587, 209.6], [601, 209.8], 2.1, '#dddcd4', '#8a4a38', '#9a9890'); stucco([602.4, 209.9], [625, 210.6], 2.05, '#dddcd4', '#8a4a38', '#9a9890'); stucco([625, 210.8], [645, 213.4], 2.05, '#c9c7bd', '#8a4a38', '#9a9890'); stucco([645, 213.4], [659, 212.8], 2, '#d5d3c9', '#8a4a38', '#9a9890');
+    { const tag = (x, t, col, w, h, y) => board(x, interp([[602, 209.9], [625, 210.8], [645, 213.4], [659, 212.8]])(x) + .16, y, w, h, 180, (q, W, H) => { q.fillStyle = col; q.font = `italic 700 ${H * .7}px Arial`; q.textAlign = 'center'; q.textBaseline = 'middle'; const m = q.measureText(t).width; if (m > W * .95) q.font = `italic 700 ${H * .7 * W * .95 / m}px Arial`; q.fillText(t, W / 2, H / 2); }, 100);
       tag(607, 'KÉK DUNA', '#2e5a9a', 3.2, .8, 1.1); tag(626, 'ROYAL', '#2a2c2e', 1.6, .7, 1.05); tag(629, 'ios', '#2a62b8', .9, .7, .9); tag(631.5, 'SOOK', '#2a6a48', 1.2, .7, .75); tag(648, 'KAY', '#a84a5a', 1.4, .6, .9); }
     { const G = ['#46602a', '#5f7a34', '#3d5426', '#6b7a36'];
-      for (const [cx, cz, R, hh] of [[629, 208.2, 2.2, 5], [634.5, 207.6, 1.8, 4.4], [650.5, 209.8, 1.2, 3.6]]) { for (let i = 0; i < 150; i++) { const x = cx + (hash(i + cx) - .5) * R * 2, z = cz + (hash(i + 31) - .5) * 1.6, g = height(x, z), H = hh * (.6 + hash(i + 61) * .4), lx = (hash(i + 5) - .5) * .9, lz = (hash(i + 6) - .5) * .9;
+      for (const [cx, cz, R, hh] of [[629, 208.2, 2.2, 5], [634.5, 207.6, 1.8, 4.4], [650.5, 211, 1.2, 3.6]]) { for (let i = 0; i < 150; i++) { const x = cx + (hash(i + cx) - .5) * R * 2, z = cz + (hash(i + 31) - .5) * 1.6, g = height(x, z), H = hh * (.6 + hash(i + 61) * .4), lx = (hash(i + 5) - .5) * .9, lz = (hash(i + 6) - .5) * .9;
           face([[x - .018, g, z], [x + .018, g, z], [x + lx + .008, g + H, z + lz], [x + lx - .008, g + H, z + lz]], '#7a7c46');
           for (let k = 0; k < 26; k++) { const h = k2 => hash(i * 41 + k * 7 + k2 + cx), t = .4 + h(1) * .65, px = x + lx * t + (h(2) - .5) * .9, pz = z + lz * t + (h(3) - .5) * .9, py = g + H * t + (h(4) - .5) * .4, an = h(5) * 6.3, l = .18 + h(6) * .14, dx = Math.cos(an) * l, dz = Math.sin(an) * l;
             face([[px - dx, py + .06, pz - dz], [px - dz * .17, py, pz + dx * .17], [px + dx, py - .1, pz + dz], [px + dz * .17, py, pz - dx * .17]], G[(i + k) % 4]); } } addObstacle(cx, cz - .5, .5, 'post'); } }
 
     // ================= south side: the brown picket fence on its kerb (x 508-557) with the open yard gate
-    const picket = (a, b, h = 1.3, c = '#5a3826') => { rod(a, b, -.15, .16, .18, '#a6a499'); for (const y of [.42, h - .22]) rod(a, b, y, y + .07, .05, '#46291c'); for (let t = 0, L = len(a, b); t < L; t += .17) { const p = lerp(a, b, t / L); post(p[0], p[1] - .03, .14, h + hash(p[0]) * .07, .085, c); } solid(a, b); };
+    const picket = (a, b, h = 1.3, c = '#7a4428') => { rod(a, b, -.15, .16, .18, '#a6a499'); for (const y of [.42, h - .22]) rod(a, b, y, y + .07, .05, '#46291c'); for (let t = 0, L = len(a, b); t < L; t += .17) { const p = lerp(a, b, t / L); post(p[0], p[1] - .03, .14, h + hash(p[0]) * .07, .085, c); } solid(a, b); };
     { const zf = x => zm(x) + 2.25; picket([507.8, zf(507.8)], [520, zf(520)]); picket([520, zf(520)], [531, zf(531)]); picket([536, zf(536)], [546, zf(546)]); picket([546, zf(546)], [556.6, 212.7]);
       for (const x of [531, 536]) post(x, zf(x), 0, 1.45, .12, '#3f5a44'); for (let t = 0; t <= 1; t += .1) post(...lerp([531, zf(531)], [531.6, zf(531) + 2.4], t), .1, 1.3, .08, '#5a3826'); solid([531, zf(531)], [531.6, zf(531) + 2.4]);
       // the yard: the wooden shed, the two grey containers and the green bin, the dark clipped hedge at its far side
@@ -283,7 +288,7 @@ export default () => ({
 
     // ================= south of the path: the yellow wall, the tall board fence, the picket fence in the ivy; the rough trunks of the two poplars
     stucco([602.5, 214.2], [620, 214.6], 2.4, '#d0ae52', '#5a3c2c', '#b89a50');
-    { for (let x = 620.2; x < 641; x += .15) { const z = 214.6 + (x - 620) * .04; post(x, z, 0, 1.85 + hash(x) * .03, .14, ['#6a3822', '#5f321e', '#72402a'][Math.round(x * 7) % 3]); } solid([620.2, 214.6], [641, 215.45]); picket([641, 215.6], [660, 216.6], 1.5, '#4a3222'); }
-    for (const [x, z] of [[623.6, 215.2], [646.3, 217.2]]) { cyl(x, z, 0, 3.2, .55, .46, '#6e645a'); for (let i = 0; i < 40; i++) { const a = hash(i + x) * 6.283; block(x + Math.cos(a) * .5, z + Math.sin(a) * .5, hash(i + z) * 2.4, .09, .5 + hash(i) * .5, .09, ['#544a40', '#82786c'][i % 2], -a); } addObstacle(x, z, .55, 'tree'); }
+    { for (let x = 620.2; x < 641; x += .15) { const z = 214.6 + (x - 620) * .1; post(x, z, 0, 1.85 + hash(x) * .03, .14, ['#6a3822', '#5f321e', '#72402a'][Math.round(x * 7) % 3]); } solid([620.2, 214.6], [641, 216.7]); picket([641, 216.9], [660, 217.3], 1.5, '#4a3222'); }
+    for (const [x, z] of [[623.6, 215.2], [646.3, 218.4]]) { cyl(x, z, 0, 3.2, .55, .46, '#6e645a'); for (let i = 0; i < 40; i++) { const a = hash(i + x) * 6.283; block(x + Math.cos(a) * .5, z + Math.sin(a) * .5, hash(i + z) * 2.4, .09, .5 + hash(i) * .5, .09, ['#544a40', '#82786c'][i % 2], -a); } addObstacle(x, z, .55, 'tree'); }
   },
 });
