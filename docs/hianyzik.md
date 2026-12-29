@@ -374,3 +374,5 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Sárga lombú bokorfa a rozsdás kapunál (690,52-től nyugatra, 2026-11-04)
 
 - [ ] Aelia Sabina köz, Nánási út keleti oldala z -130…90 (részletek: docs/utcak/aelia-sabina-koz.md): kis fehér tábla és falfirka (684,-21); fekete autó a kocsibehajtóban (619.5,-35.5; a terep ott 8 %-ot lejt); a 218-as térképi ház (512…526, -69…-52) egy fotón sem látszik, doboz maradt; olvashatatlan táblák (559,-31; 466,-2; 466,23); a kontyolt tetős ház homlokzata egyszerűbb a valódinál; a Nánásin a sétáló feletti lomb ősszel sűrűbb és sárgább, mint a (nyári) fotón
+- Part, a víz felőli oldal: a vékony, leveles fiatal fa a három törzs mellett (kb. 701, 20; 14428849 az 78) – egy irányból látszik, nincs megépítve.
+- Part: a nagy hántolt törzs (699,5, 29,0) helye bizonytalan: a 45040652/27682343 pár ide, a 14428849/15724387 pár 4–5 m-rel nyugatabbra teszi.

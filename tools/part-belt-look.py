@@ -5,6 +5,8 @@ import sys, os, math, cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import partview as V
 PX = 14; CHECK = 'check' in sys.argv; TREES = __import__('json').load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'part-belt.json'))) if CHECK else []; DH = {}
 if CHECK: sys.argv.remove('check')
+SIDES = (0, 90) if 'east' in sys.argv else (180, 270)
+if 'east' in sys.argv: sys.argv.remove('east')
 POLES = {'p5': (696, 5.8), 'p34': (686, 34.4), 'p61': (692, 61.6), 'p76': (675, 76), 'p-7': (684.4, -6.9), 'p-14': (686.1, -14.3), 'p-21': (687.6, -21.1)}
 def strip(i, a0):
     az = np.radians(a0 + np.arange(90 * PX) / PX); el = np.radians(24 - np.arange(36 * PX) / PX)
@@ -14,7 +16,7 @@ def strip(i, a0):
 out = []
 for q in sys.argv[2:]:
     i = next(k for k in V.HAVE if k.startswith(q)); m = V.L[i]
-    for a0 in (180, 270):
+    for a0 in SIDES:
         o = strip(i, a0)
         for k in range(0, 90, 5):
             x = k * PX; cv2.line(o, (x, o.shape[0] - 8), (x, o.shape[0]), (0, 255, 255), 1); cv2.putText(o, str(a0 + k), (x - 10, o.shape[0] - 12), 0, .4, (0, 255, 255), 1)

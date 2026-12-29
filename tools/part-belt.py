@@ -1,11 +1,13 @@
 """Crosses the trunk readings of tools/part-belt.txt (the west side of the walk) into tools/part-belt.json. A tree needs bearings from three camera places that meet
 within .12 m + 1.4 % of the distance (.6 m at most; trees up to 34 m off, the columnar poplars of the far row, kind f, up to 75 m and only with each other) (two are enough only for a trunk over .3 m seen 4-16 m away from both, meeting at 25 degrees or more, that matches nothing else). The
-heading of a panorama with no pole in sight ('?') is solved from the trunks. Prints what stayed unused.   python tools/part-belt.py"""
+heading of a panorama with no pole in sight ('?') is solved from the trunks. Prints what stayed unused.   python tools/part-belt.py [bank]"""
 import itertools, json, math, os, sys
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT + '/tools'); import partview as V
 R = []; DH = {}; free_dh = []
-for row in open(ROOT + '/tools/part-belt.txt'):
+BANK = 'bank' in sys.argv   # the water's side of the walk (tools/part-bank.txt -> tools/part-bank.json)
+NAME = 'part-bank' if BANK else 'part-belt'; X0, X1, Z0, Z1 = (694, 716, 10, 74) if BANK else (640, 690, -46, 100)
+for row in open(ROOT + f'/tools/{NAME}.txt'):
     if row[0] == '#' or not row.strip(): continue
     pid, dh, body = [q.strip() for q in row.split('|')]; i = next(q for q in V.HAVE if q.startswith(pid))
     DH[i] = 0.0 if dh == '?' else float(dh)
@@ -23,7 +25,7 @@ def solve(js):
     return p
 def fit(p, j, k=1.0):
     o = R[j]; dx, dz = p[0] - o['c'][0], p[1] - o['c'][1]; t = dx * o['s'] + dz * o['k']; off = abs(dx * o['k'] - dz * o['s']); wd = 2 * t * math.tan(math.radians(o['wd'] / 2))
-    if not 2 < t < (75 if o['kind'] == 'f' else 34) or off > k * (.12 + .014 * min(t, 34)) or not .08 < wd < 1.7 or not 640 <= p[0] <= 690 or not -46 <= p[1] <= 100: return None
+    if not 2 < t < (75 if o['kind'] == 'f' else 34) or off > k * (.12 + .014 * min(t, 34)) or not .08 < wd < 1.7 or not X0 <= p[0] <= X1 or not Z0 <= p[1] <= Z1: return None
     return off, t, wd
 def members(p, free, k):
     got = {}
@@ -87,7 +89,7 @@ for p, M, n, res in sorted(trees, key=lambda t: t[0][1]):
     kinds = [R[j]['kind'] for j, f in M if R[j]['kind']]; W = sorted(f[2] for j, f in M)
     out.append(dict(x=round(float(p[0]), 2), z=round(float(p[1]), 2), w=round(float(W[len(W) // 2]), 2), places=n, res=round(res, 2), kind=max(set(kinds), key=kinds.count) if kinds else '',
                     obs=[[R[j]['i'][:8], round(R[j]['az'] % 360, 1)] for j, f in sorted(M, key=lambda m: m[1][1])]))
-json.dump(out, open(ROOT + '/tools/part-belt.json', 'w'), separators=(',', ':'))
+json.dump(out, open(ROOT + f'/tools/{NAME}.json', 'w'), separators=(',', ':'))
 print('readings', len(R), 'trees', len(out), '3+ places', sum(t['places'] > 2 for t in out), 'unused', len(free))
 print('solved headings', {i[:8]: round(DH[i], 1) for i in free_dh})
 for t in out: print(f"{t['x']:6.1f} {t['z']:6.1f} w{t['w']:.2f} p{t['places']} r{t['res']:.2f} {t['kind']}", t['obs'][:3])
