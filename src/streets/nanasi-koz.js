@@ -134,6 +134,7 @@ export default () => ({
     // the wood-clad flat annex west of it, its two piers and dark roof edge, the bins before it
     { const P = [[539, 294], [549.3, 294], [549.3, 299.6], [539, 299.6]], g = height(544, 297), WD = '#c07a34';
       shell(P, -.4, 3.1, WD, g, .25); lid(P, g + 3.1, '#57544e'); shell(P, 3.1, 3.28, '#3c3a36', g, .42); for (let y = .3; y < 3; y += .42) shell(P, y, y + .02, '#8f561f', g, .29);
+      post(545, 299.2, 3.2, 6.2, .06, '#6d7072', g); block(545, 299.2, 6.1, .5, .05, .05, '#6d7072', 0, g); // the mast on the annex roof
       for (const x of [539.2, 549.1]) block(x, 299.6, 0, .55, 3.8, .45, '#7a4a2a', 0, g);
       win([539, 299.75], [549.3, 299.75], [0, 1], g, 7.6, .05, .95, 2.05, { fr: '#6a3a1c', gl: '#b8702c', bars: 1 }); block(546.6, 299.8, 1.65, .6, .2, .04, '#2b2d30', 0, g);
       for (let i = 0; i < 6; i++) { const x = 541.6 + i * .78, c = i ? '#2f6a3c' : '#2f4a7a'; block(x, 300.8, .05, .6, 1, .7, c); block(x, 300.8, 1.05, .64, .1, .74, i ? '#285a33' : '#2a6ab0'); addObstacle(x, 300.8, .36, 'post'); } }
@@ -164,7 +165,7 @@ export default () => ({
     const wire = (a, b, h, c = '#2f5a40', e = 2.4) => { const L = len(a, b); for (let s = 0; s <= L; s += e) post(...lerp(a, b, s / L), 0, h + .08, .06, c); for (const y of [.12, h * .5, h]) rod(a, b, y, y + .014, .014, c); for (let s = .1; s < L; s += .2) post(...lerp(a, b, s / L), .1, h, .008, c); solid(a, b); };
     { const a = [522.6, 321.6], b = [529.4, 317.6]; wire(a, b, 1.7, '#24482f', 1.3); for (const y of [.2, 1.65]) rod(a, b, y, y + .08, .07, '#24482f');
       block(527.6, 318.55, 0, .45, 1.75, .3, '#b9b6ae', rot(a, b)); block(527.5, 318.35, 1.25, .22, .3, .04, '#d8d8d4', rot(a, b));
-      board(524.9, 320.05, 1.25, .5, .3, 330, words('#eceae2', '#2a2c2e', ['MAGÁNTERÜLET'], .4), 200); board(528.9, 317.7, 1.1, .3, .22, 330, words('#e8c21e', '#1c1a12', ['!'], .7), 150);
+      board(524.9, 320.05, 1.25, .5, .3, 330, words('#eceae2', '#2a2c2e', ['▬▬▬▬▬▬', '▬▬▬▬'], .4), 200); board(528.9, 317.7, 1.1, .3, .22, 330, words('#e8c21e', '#1c1a12', ['▬▬'], .5), 150);
       wire([515.8, 320.6], a, 1.5); wire(b, [541, 313.6], 1.45); wire([547.6, 312], [557, 309.4], 1.35);
       block(530, 320.3, 0, .9, 1.25, .8, '#9a9e9c', -.5); block(530, 320.3, 1.25, .96, .12, .86, '#80847f', -.5); addObstacle(530, 320.3, .55, 'post');
       // the ivy column on the fence post
@@ -177,7 +178,7 @@ export default () => ({
       for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; if (i < 3) { const cut = i === 1 ? [608, 610.3] : [619.6, 622]; for (const [u, v] of [[a[0], cut[0]], [cut[1], b[0]]]) { const q = x => [x, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])]; if (v - u > .2) { rod(q(u), q(v), -.3, 1.05, .25, '#8f8d86'); solid(q(u), q(v), .25, 'wall', .4); for (let x = u; x <= v; x += 2.4) post(...q(x), 1, 2.75, .09, '#1f6a55'); for (const y of [1.5, 2.1, 2.7]) rod(q(u), q(v), y, y + .015, .015, '#5f8a78'); for (let x = u + .1; x < v; x += .25) post(...q(x), 1.05, 2.7, .007, '#6f8c80'); } } continue; } // open where the two mapped footways run through
         rod(a, b, -.3, 1.05, .25, '#8f8d86'); solid(a, b, .25, 'wall', .4); for (let s = 0; s <= len(a, b); s += 2.4) post(...lerp(a, b, s / len(a, b)), 1, 2.75, .09, '#1f6a55'); for (const y of [1.5, 2.1, 2.7]) rod(a, b, y, y + .015, .015, '#5f8a78'); for (let s = .1; s < len(a, b); s += .25) post(...lerp(a, b, s / len(a, b)), 1.05, 2.7, .007, '#6f8c80'); }
       const tag = (x, z, a, t, c) => board(x, z, .6, 2.6, .7, a, (q, W, H) => { q.fillStyle = c; q.font = `italic 700 ${H * .8}px Arial`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, W / 2, H / 2); }, 90);
-      tag(611.5, zd(611.5) + 2.78 - .15, 352, 'SOOK', '#2a4a8a'); tag(624, zd(624) + 2.6 - .2, 355, 'KRN', '#7a2a2a'); tag(636, 312.55, 345, 'W8OS', '#2a62b8'); }
+      tag(636, 312.55, 345, 'W8OS', '#2a62b8'); }
 
     // ================= north: the white base wall with wire along the car park, the hydrant, the white gate of the block with its wooden slats
     { const base = (a, b, h, f) => { rod(a, b, -.3, h, .26, '#d8d6ce'); wire(a, b, f, '#8a9290'); };
@@ -195,7 +196,7 @@ export default () => ({
     { for (let i = 0; i < 900; i++) { const y = hash(i + 3) * 4, r = .34 - y * .04, t = hash(i + 9) * 6.3, x = 567 + Math.cos(t) * r, z = 299.2 + Math.sin(t) * r, g = height(x, z), s = .07 + hash(i) * .06; face([[x - s, g + y, z], [x, g + y - s * .6, z + s], [x + s, g + y, z], [x, g + y + s, z - s]], ['#2f4420', '#3d5526', '#4a5e2a'][i % 3]); } addObstacle(567, 299.2, .45, 'post'); }
 
     // ================= the concrete poles with their lamps, the wires, the corner's signs and the stone
-    { const POLES = [[470.6, 311.9, 1], [497.5, 310.4, 0], [523.5, 306.8, 1], [538.6, 305.9, 1], [573, 299.9, 0], [596.6, 303.6, 0], [625, 305.6, 0]];
+    { const POLES = [[470.6, 311.9, 1], [497.5, 310.4, 0], [523.5, 306.8, 1], [538.6, 305.9, 1], [573, 299.9, 0], [596.6, 303.6, 0], [625, 305.6, 0], [654, 309.2, 0]];
       for (const [x, z, lamp] of POLES) { const g = height(x, z); cyl(x, z, 0, 9, .18, .11, '#a5a39b', g); for (let y = 1; y < 8.4; y += .7) block(x, z + .14 - y * .006, y, .09, .34, .04, '#5e5c56', 0, g); addObstacle(x, z, .24, 'post');
         if (lamp) { block(x, z + .55, 8.55, .07, .07, 1.1, '#8d9296', 0, g); block(x, z + 1.2, 8.4, .24, .18, .6, '#b9bdc0', 0, g); } }
       for (let i = 1; i < POLES.length; i++) { const [p, q] = [POLES[i - 1], POLES[i]]; for (const off of [0, -.5]) for (let k = 0; k < 8; k++) { const pt = t => { const [x, z] = lerp(p, q, t); return [x, height(p[0], p[1]) + 8.8 + off - Math.sin(t * Math.PI) * .35, z]; }, A = pt(k / 8), B = pt((k + 1) / 8); face([A, B, [B[0], B[1] + .022, B[2]], [A[0], A[1] + .022, A[2]]], '#26282a'); } }

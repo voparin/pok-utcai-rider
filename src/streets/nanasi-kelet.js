@@ -240,14 +240,14 @@ export default () => ({
       bars([469.3, 89], [469.6, 96.6], 1.65, GR);
       block(469.3, 92.6, 1, .06, .28, .2, '#e8c21e'); block(471.8, 97.4, 0, .12, 1.7, 1.3, '#e6e6e2'); addObstacle(471.8, 97.4, .5, 'wall');
       block(470.4, 98.3, 0, .35, 1.05, .35, '#d8d8d2'); rod([470.4, 98.5], [470.4, 104.2], .95, 1.03, .08, '#e8e6e0'); for (let z = 98.5; z < 104.2; z += .4) addObstacle(470.4, z, .12, 'post');
-      bars([469.8, 104.6], [470.4, 112], 1.6, '#4a2a1e', .15); board(469.7, 106.4, 1.15, .7, .45, 270, words('#eeeee6', '#3a3a3a', ['BEHAJTÁS CSAK', 'ENGEDÉLLYEL'], .42), 200); }
+      bars([469.8, 104.6], [470.4, 112], 1.6, '#4a2a1e', .15); board(469.7, 106.4, 1.15, .7, .45, 270, words('#eeeee6', '#3a3a3a', ['▬▬▬ ▬▬▬', '▬▬▬▬▬'], .4), 200); }
     // the white shed with its roof falling to the south, the small high window, the "for sale" board
     { const g = height(473, 111), W = '#e4e2da', a = [470.6, 105], b = [477, 105], c = [477, 117], d = [470.6, 117], V = (p, y) => [p[0], g + y, p[1]];
       for (const [p, q] of [[a, b], [b, c], [c, d], [d, a]]) rod(p, q, -.3, 3.2, .2, W, g);
       for (const [p, q] of [[a, d], [b, c]]) face([V(p, 3.2), V(q, 3.2), V(q, 3.25), V(p, 4.5)], W); face([V(a, 3.2), V(b, 3.2), V(b, 4.5), V(a, 4.5)], W);
       face([V([470.3, 104.8], 4.6), V([477.3, 104.8], 4.6), V([477.3, 117.3], 3.32), V([470.3, 117.3], 3.32)], '#6a6864');
       rod([470.47, 114.2], [470.47, 115.6], 2.15, 2.75, .06, '#6a4a30', g); rod([470.44, 114.3], [470.44, 115.5], 2.22, 2.68, .05, '#c8c4b0', g);
-      board(470.4, 115.4, 1.3, .9, .6, 270, words('#2450a0', '#fff', ['ELADÓ', '06 1 …'], .48), 160); }
+      board(470.4, 115.4, 1.3, .9, .6, 270, words('#2450a0', '#fff', ['ELADÓ'], .5), 160); }
     // white rendered pillars with brown pickets on a low base, the gate at z 146-150
     { const WH = '#d9d6cc', BR = '#4c3022';
       for (const [z0, z1] of [[117.3, 146], [150, 197]]) { const n = Math.round((z1 - z0) / 2.9), dz = (z1 - z0) / n;

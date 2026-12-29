@@ -1,6 +1,13 @@
 {
 "note": "Changes made by hand in src/things.json by street work (photo checked), kept by tools/build-things.mjs: drop removes a built entry with the same fields, add puts one in. Written 2026-12-25 from the difference between a rebuild and the released file.",
 "drop": {
+"poles": [
+[
+470,
+208.6,
+6.4
+]
+],
 "bins": [
 [
 -251.6,

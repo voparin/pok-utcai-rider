@@ -1,0 +1,175 @@
+[
+{
+"n": 0,
+"k": "pole",
+"x": 654.47,
+"z": 309.04,
+"places": 13,
+"eredmeny": "megépült",
+"ok": "betonoszlop a part felé (654, 309)"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 542.19,
+"z": 304.86,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop a kapunál"
+},
+{
+"n": 2,
+"k": "pole",
+"x": 501.88,
+"z": 313.01,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop a parkoló szélén"
+},
+{
+"n": 3,
+"k": "pole",
+"x": 597.09,
+"z": 302.65,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop (596,6, 303,6)"
+},
+{
+"n": 4,
+"k": "pole",
+"x": 539.95,
+"z": 307.57,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop a kapunál"
+},
+{
+"n": 5,
+"k": "pole",
+"x": 542.68,
+"z": 306.9,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a behajtani tilos tábla oszlopa"
+},
+{
+"n": 6,
+"k": "pole",
+"x": 543.39,
+"z": 308.71,
+"places": 6,
+"eredmeny": "megépült",
+"ok": "a behajtani tilos tábla oszlopa"
+},
+{
+"n": 7,
+"k": "pole",
+"x": 500.26,
+"z": 311.14,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "betonoszlop (497,5, 310,4)"
+},
+{
+"n": 8,
+"k": "pole",
+"x": 544.8,
+"z": 301.2,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "antennarúd a faburkolatú melléképületen"
+},
+{
+"n": 9,
+"k": "pole",
+"x": 539.04,
+"z": 303.69,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "rácsos betonoszlop a kapunál"
+},
+{
+"n": 10,
+"k": "pole",
+"x": 520.19,
+"z": 312.56,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "a köz oszlopsorának tagja (523,5, 306,8)"
+},
+{
+"n": 11,
+"k": "pole",
+"x": 640.34,
+"z": 338.66,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "fatörzs a parton, nem oszlop"
+},
+{
+"n": 12,
+"k": "pole",
+"x": 471.38,
+"z": 312.06,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a Nánási köz névtáblája és oszlopa"
+},
+{
+"n": 13,
+"k": "pole",
+"x": 622.31,
+"z": 306.43,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "borostyános fa, az oszlop messze mögötte"
+},
+{
+"n": 14,
+"k": "pole",
+"x": 512.84,
+"z": 317.15,
+"places": 4,
+"eredmeny": "hiányzik",
+"ok": "vékony oszlop a déli bozótban (513, 317), nem igazolható, hogy lámpa vagy törzs"
+},
+{
+"n": 15,
+"k": "pole",
+"x": 522.25,
+"z": 313.21,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a köz oszlopsorának tagja (523,5, 306,8)"
+},
+{
+"n": 16,
+"k": "pole",
+"x": 506.06,
+"z": 313.27,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a köz oszlopsorának tagja (497,5, 310,4)"
+},
+{
+"n": 0,
+"k": "pole",
+"x": 464.27,
+"z": 310.38,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "elsőbbségadás és 40-es tábla a sarkon, a tárgylistában már szerepel",
+"terulet": "Nánási út kelet"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 459.57,
+"z": 234.08,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a Nánási út nyugati oldalán áll, nem ebbe a körbe tartozik",
+"terulet": "Nánási út kelet"
+}
+]

@@ -31,7 +31,7 @@ const PLANTS = [
   // by the white house and the path: growth on the north, the bamboo is drawn below
   ...mass(587, 208.6, 601, 208.8, 1.2, 130), ...mass(606, 207.4, 622, 208.2, 1.6, 150), ...mass(646, 210.6, 658, 210.8, 1.5, 170),
   // south of the path: ivy and shrubs before the fences, the two great poplars, the trees of the gardens
-  ...mass(628, 215, 638, 216.2, .9, 200), ...mass(649, 217.6, 660, 217.4, 1.4, 210),
+  ...mass(628, 215, 638, 216.2, .9, 200), ...mass(649, 218, 658, 218, 2.4, 210), ...mass(652, 219.5, 660, 219.5, 3, 215), ...mass(483, 205.9, 506, 205.6, 1.1, 220, 2),
   ...mass(610, 220, 658, 222.5, 2.6, 230, 2.6),
   tree('poplar', 623.6, 215.2, 3.6, 19, 6, 'u', undefined), tree('poplar', 646.3, 218.4, 3.8, 20, 6, 'y'),
   ...[[608, 222, 11], [616, 224, 12], [632, 221, 12], [640, 224, 11], [654, 222, 12]].map(([x, z, h], i) => tree('broad', x, z, 4, h, 3, tone(i + 240))),
@@ -114,7 +114,7 @@ export default () => ({
     const EARTH = ground(.55, .45, .35);
     sheet(586, 660, x => zp(x) - 1.7, x => zp(x) - .8, EARTH); sheet(601, 660, x => zp(x) + .8, x => zp(x) + 1.9, EARTH);
     // ivy over the ground along the path's south side
-    for (let i = 0; i < 2400; i++) { const x = 603 + hash(i + 21) * 56, z = zp(x) + .95 + hash(i + 77) * 1.1, g = height(x, z), s2 = .07 + hash(i + 5) * .06, t = hash(i + 9) * 6.3, y = .04 + hash(i + 13) * .22;
+    for (let i = 0; i < 2400; i++) { const x = 603 + hash(i + 21) * 56, z = zp(x) + .95 + hash(i + 77) * 1.1, g = height(x, z), s2 = .045 + hash(i + 5) * .035, t = hash(i + 9) * 6.3, y = .04 + hash(i + 13) * .22;
       face([[x - Math.cos(t) * s2, g + y, z - Math.sin(t) * s2], [x + Math.sin(t) * s2 * .6, g + y + .04, z - Math.cos(t) * s2 * .6], [x + Math.cos(t) * s2, g + y, z + Math.sin(t) * s2], [x - Math.sin(t) * s2 * .6, g + y - .02, z + Math.cos(t) * s2 * .6]], ['#2f4420', '#3d5526', '#4a5e2a', '#58602a'][i % 4]); }
 
     // ================= the arcaded yellow house at the corner (map 180): the west block with its gable to the lane, three dormers over the arcade; the lower east wing
@@ -184,6 +184,8 @@ export default () => ({
       board(470, 208.75, 2.55, .75, .85, 260, (q, W, H) => { q.fillStyle = '#3f8a3a'; q.fillRect(0, 0, W, H); q.fillStyle = '#2458a8'; q.fillRect(W * .2, H * .15, W * .6, H * .5); q.fillStyle = '#fff'; q.font = `700 ${H * .42}px Arial`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('P', W / 2, H * .41); q.fillStyle = '#e8c040'; q.fillRect(W * .12, H * .75, W * .76, H * .08); });
       for (let t = 0; t <= 1; t += .035) post(...lerp([470.6, 192.4], [475.2, 191.9], t), 0, 1.75, .13, '#6b4a32'); solid([470.6, 192.4], [475.2, 191.9]); }
 
+    board(469.82, 208.58, 1.9, .34, .4, 260, words('#eeeeea', '#222', ['Nánási út', '3'], .5), 220); // the house number on the corner pole
+
     // ================= north side: chain link x 481-520, the yellow wall x 521-551 with its white gate, lamp and red hydrant
     { const a = [481, 206.9], b = [520.5, 206.5]; for (let x = 481; x <= 520.5; x += 2.6) post(x, interp([a, b])(x), 0, 1.5, .06, '#7a807c'); for (const y of [.4, .9, 1.42]) rod(a, b, y, y + .012, .012, '#8a908c'); for (let x = 481; x < 520.5; x += .22) post(x, interp([a, b])(x), .1, 1.42, .008, '#8a908c'); solid(a, b); }
     const stucco = (a, b, h, c, cope = '#8a5a44', pl = '#b09a94') => { rod(a, b, -.3, h, .28, c); rod(a, b, -.3, .32, .3, pl); rod(a, b, h, h + .09, .4, cope); solid(a, b, .25, 'wall', .4); };
@@ -195,7 +197,7 @@ export default () => ({
     { const x = 571.6, z = 207.2; cyl(x, z, 0, .72, .11, .1, '#a83428'); cyl(x, z, .72, .86, .14, .05, '#902c22'); block(x, z, .46, .34, .11, .11, '#902c22'); cyl(x, z, .5, .6, .115, .115, '#e8e4dc'); addObstacle(x, z, .16, 'post'); }
     for (const x of [541.4, 542.3]) { block(x, 205.9, 0, .58, 1, .72, '#2f5a3a'); block(x, 205.9, 1, .62, .08, .76, '#274c31'); addObstacle(x, 205.9, .34, 'post'); }
     // the poles of the lane and the wires
-    { const P = [[498, 206.65, 8, '#5a4330', .13], [509.5, 206.75, 7.5, '#8d9396', .1], [528.5, 206.3, 7.5, '#8d9396', .1], [601.6, 209.3, 8, '#6a5138', .13]];
+    { const P = [[470, 208.6, 8.5, '#6a5138', .14], [470.3, 195.2, 3.2, '#6a5138', .08], [480.3, 206.8, 7, '#8d9396', .09], [498, 206.65, 8, '#5a4330', .13], [509.5, 206.75, 7.5, '#8d9396', .1], [528.5, 206.3, 7.5, '#8d9396', .1], [601.6, 209.3, 8, '#6a5138', .13]];
       for (const [x, z, h, c, r] of P) { cyl(x, z, 0, h, r, r * .75, c); addObstacle(x, z, r + .03, 'post'); }
       const wire = (p, q) => { for (let i = 0; i < 8; i++) { const pt = t => { const [x, z] = lerp(p, q, t); return [x, height(p[0], p[1]) + p[2] + (q[2] - p[2]) * t - Math.sin(t * Math.PI) * .25, z]; }, A = pt(i / 8), B = pt((i + 1) / 8); face([A, B, [B[0], B[1] + .025, B[2]], [A[0], A[1] + .025, A[2]]], '#26282a'); } };
       wire([470, 208.6, 6.3], [498, 206.65, 7.7]); wire([498, 206.65, 7.7], [509.5, 206.75, 7.3]); wire([509.5, 206.75, 7.3], [528.5, 206.3, 7.3]); wire([528.5, 206.3, 7.3], [551.4, 206.9, 5.8]); }
@@ -268,7 +270,7 @@ export default () => ({
     // ================= north of the path: the white wall with its tile coping and graffiti, the bamboo behind it
     stucco([587, 209.6], [601, 209.8], 2.1, '#dddcd4', '#8a4a38', '#9a9890'); stucco([602.4, 209.9], [625, 210.6], 2.05, '#dddcd4', '#8a4a38', '#9a9890'); stucco([625, 210.8], [645, 213.4], 2.05, '#c9c7bd', '#8a4a38', '#9a9890'); stucco([645, 213.4], [659, 212.8], 2, '#d5d3c9', '#8a4a38', '#9a9890');
     { const tag = (x, t, col, w, h, y) => board(x, interp([[602, 209.9], [625, 210.8], [645, 213.4], [659, 212.8]])(x) + .16, y, w, h, 180, (q, W, H) => { q.fillStyle = col; q.font = `italic 700 ${H * .7}px Arial`; q.textAlign = 'center'; q.textBaseline = 'middle'; const m = q.measureText(t).width; if (m > W * .95) q.font = `italic 700 ${H * .7 * W * .95 / m}px Arial`; q.fillText(t, W / 2, H / 2); }, 100);
-      tag(607, 'KÉK DUNA', '#2e5a9a', 3.2, .8, 1.1); tag(626, 'ROYAL', '#2a2c2e', 1.6, .7, 1.05); tag(629, 'ios', '#2a62b8', .9, .7, .9); tag(631.5, 'SOOK', '#2a6a48', 1.2, .7, .75); tag(648, 'KAY', '#a84a5a', 1.4, .6, .9); }
+      tag(607, 'KÉK DUNA', '#2e5a9a', 3.2, .8, 1.1); tag(626, 'ROYAL', '#2a2c2e', 1.1, .45, 1.05); tag(629, 'ios', '#2a62b8', .6, .45, .9); tag(631.5, 'SOOK', '#2a6a48', .8, .45, .75); tag(648, 'KAY', '#a84a5a', 1.4, .6, .9); }
     { const G = ['#46602a', '#5f7a34', '#3d5426', '#6b7a36'];
       for (const [cx, cz, R, hh] of [[629, 208.2, 2.2, 5], [634.5, 207.6, 1.8, 4.4], [650.5, 211, 1.2, 3.6]]) { for (let i = 0; i < 150; i++) { const x = cx + (hash(i + cx) - .5) * R * 2, z = cz + (hash(i + 31) - .5) * 1.6, g = height(x, z), H = hh * (.6 + hash(i + 61) * .4), lx = (hash(i + 5) - .5) * .9, lz = (hash(i + 6) - .5) * .9;
           face([[x - .018, g, z], [x + .018, g, z], [x + lx + .008, g + H, z + lz], [x + lx - .008, g + H, z + lz]], '#7a7c46');

@@ -1,0 +1,119 @@
+[
+{
+"n": 0,
+"k": "pole",
+"x": 470.45,
+"z": 206.87,
+"places": 13,
+"eredmeny": "megépült",
+"ok": "faoszlop a sarkon (470, 208,6), P táblával és házszámmal"
+},
+{
+"n": 1,
+"k": "pole",
+"x": 480.35,
+"z": 207.63,
+"places": 9,
+"eredmeny": "megépült",
+"ok": "szürke lámpaoszlop a köz mellett (480,3, 206,8)"
+},
+{
+"n": 2,
+"k": "pole",
+"x": 470.25,
+"z": 195.43,
+"places": 8,
+"eredmeny": "megépült",
+"ok": "vékony faoszlop a büfé mellett (470,3, 195,2)"
+},
+{
+"n": 3,
+"k": "pole",
+"x": 572.11,
+"z": 207.29,
+"places": 7,
+"eredmeny": "elvetve",
+"ok": "a sárga fészer mögött álló lámpa, nem ezen a helyen; a parkoló lámpája (551,4, 206,9) megépült"
+},
+{
+"n": 4,
+"k": "pole",
+"x": 470.12,
+"z": 209.75,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "a Nánási út meglévő lámpája, a tárgylistában már szerepel"
+},
+{
+"n": 5,
+"k": "pole",
+"x": 467.01,
+"z": 205.54,
+"places": 6,
+"eredmeny": "elvetve",
+"ok": "a Nánási út meglévő lámpája, a tárgylistában már szerepel"
+},
+{
+"n": 6,
+"k": "pole",
+"x": 469.37,
+"z": 231.36,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "faoszlop a trafószekrénynél (468,6, 229,6)"
+},
+{
+"n": 7,
+"k": "pole",
+"x": 656.56,
+"z": 236.03,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "dőlt fatörzs, nem oszlop"
+},
+{
+"n": 8,
+"k": "pole",
+"x": 577.91,
+"z": 207.83,
+"places": 4,
+"eredmeny": "megépült",
+"ok": "a sárga fal kapuoszlopa a kaputelefonnal (585,8)"
+},
+{
+"n": 9,
+"k": "pole",
+"x": 504.33,
+"z": 207.0,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "fatörzs, nem oszlop"
+},
+{
+"n": 10,
+"k": "pole",
+"x": 561.27,
+"z": 200.78,
+"places": 4,
+"eredmeny": "elvetve",
+"ok": "a játszótér vára, nem oszlop (a játszótér megépült)"
+},
+{
+"n": 11,
+"k": "manhole",
+"x": 472.82,
+"z": 209.0,
+"places": 7,
+"eredmeny": "megépült",
+"ok": "akna, a tárgylistában már szerepel"
+},
+{
+"n": 12,
+"k": "manhole",
+"x": 473.44,
+"z": 201.19,
+"places": 5,
+"eredmeny": "megépült",
+"ok": "akna, a tárgylistában már szerepel"
+}
+]
