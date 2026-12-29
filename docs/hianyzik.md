@@ -415,11 +415,9 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Ellenőrzés hiányzik: fák lombja a parkoló autók fölött túl alacsonyan (a Nánásin kézzel javítva, a telepre nincs megszámolva)
 
 ### Váci Mihály tér, a felhasználó jelzése (2026-12-29)
-- [ ] 90/39. találkozás (323, 27): betonlapos járda
-- [ ] 91. út: karós facsemeték (kb. x 379…385, z -45…0); az északi torkolat (385, -61) sövényekkel és kiszélesedő aszfalttal
-- [ ] A 95. út két vége (294, 18) és (304, -70): íves szegély, sövény a sarkon
-- [ ] Óvoda: keleti és déli homlokzat, kerti házikó, játszótér, belső fekete korlát (kb. 340…375, -40…20); a kerítés északi oldala (kb. z -50)
-- [ ] 78. ház keleti homlokzata: üzletek, „VECTRA INGATLAN” felirat, narancs keretes erkélyek zöld korláttal (kb. x 385, z 45…75)
-- [ ] Fenyő a 122. ház déli végénél (kb. 319, 12)
+- [ ] Óvoda: a belső fekete korlát és a kerítés északi oldala nincs kimérve; a homokdomb gumiabroncsai, hinták, a kúszó növényes lugas (kb. 355…368, -20…10); az udvari tárgyak helye ±3 m
+- [ ] Óvoda keleti oldala: a sötétzöld faház és a lemezbódé helye bizonytalan (kb. 373, -48 és 373, -43); a déli homlokzat ajtói és ablakai a terasz alatt
+- [ ] 90/557 sarok: beton villanyoszlop a 78. ház sarka előtt (kb. 380, 40, ±5 m); kövek a gyepen (kb. 388, 34); alacsony fekete ívkerítés az ágyások körül (kb. 385, 40); karos fém állvány a padnál (kb. 372, 28)
+- [ ] 39. út déli vége: tűzcsap a gyepen (kb. 327, 60, ±5 m); karós facsemeték a járdától délnyugatra (kb. 310…318, 30…40)
 - [ ] Part (648, 308): a lucfenyő lombja lebeg, törzse nem látszik; a térkő út melletti fasziget (z 296), falfirkák a falon (z 404), gomba alakú esőbeálló (z 396)
 - [ ] Part z 148…200 nyugat: a rét mögötti fasor és a kerek tetejű csarnok távolabb és alacsonyabb a valóságban, nálunk a lakótelep házai látszanak mögötte
