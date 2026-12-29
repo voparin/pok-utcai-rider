@@ -498,9 +498,9 @@ function lane(scene) {
     { const A = [684.5, 31.2], B = [684.5, 29.4]; for (const [x, z] of [A, B]) { cyl(.035, .035, 2.05, x, 0, z, '#1d3a28', 8); addObstacle(x, z, .09, 'wall'); } stick([A[0], 2.03, A[1]], [B[0], 2.03, B[1]], .04, .04, '#1d3a28', 8); }
     // the bank at z 22-31: a topped dead trunk, 4.5 m (14428849, 46103817, 15724387, 18731874); on the big trunk the bark is peeled off a long patch with holes in it, and beside it lies an uprooted stump (14428849, 15724387)
     { stick([700.8, 0, 21.8], [700.6, 4.5, 21.8], .24, .19, '#4d3f30', 8); addObstacle(700.8, 21.8, .26, 'wall');
-      stick([699.5, 0, 28.96], [699.5, 4.2, 28.96], .57, .48, '#54483a', 10); box(.08, 1.9, .34, 698.93, 1.45, 28.96, '#b79a72'); for (const [y, dz] of [[1.2, .04], [1.7, -.07], [2.1, .06]]) box(.09, .13, .09, 698.92, y, 28.96 + dz, '#2a2018'); addObstacle(699.5, 28.96, .57, 'wall');
-      for (const [dx, y, dz, r] of [[0, .35, 0, .6], [-.45, .25, .3, .4], [.4, .2, -.25, .35]]) foliage(G, 699.4 + dx, at(699.4 + dx, 30.7 + dz, y), 30.7 + dz, r, .7, ['#3b2e1f', '#4a3a27', '#2c2318'], .13);
-      for (const [dx, dy, dz] of [[-.9, .5, .3], [.2, .95, -.5], [.8, .4, .6], [-.3, .9, .5]]) stick([699.4, .35, 30.7], [699.4 + dx, dy, 30.7 + dz], .07, .02, '#3b2e1f', 5); addObstacle(699.4, 30.7, .7, 'wall'); }
+      stick([696.8, 0, 29.7], [696.8, 4.2, 29.7], .57, .48, '#54483a', 10); box(.08, 1.9, .34, 696.23, 1.45, 29.7, '#b79a72'); for (const [y, dz] of [[1.2, .04], [1.7, -.07], [2.1, .06]]) box(.09, .13, .09, 696.22, y, 29.7 + dz, '#2a2018'); addObstacle(696.8, 29.7, .57, 'wall');
+      for (const [dx, y, dz, r] of [[0, .35, 0, .6], [-.45, .25, .3, .4], [.4, .2, -.25, .35]]) foliage(G, 696.6 + dx, at(696.6 + dx, 31.4 + dz, y), 31.4 + dz, r, .7, ['#3b2e1f', '#4a3a27', '#2c2318'], .13);
+      for (const [dx, dy, dz] of [[-.9, .5, .3], [.2, .95, -.5], [.8, .4, .6], [-.3, .9, .5]]) stick([696.6, .35, 31.4], [696.6 + dx, dy, 31.4 + dz], .07, .02, '#3b2e1f', 5); addObstacle(696.6, 31.4, .7, 'wall'); }
     // bank side: the wooden poles with their green bins and concrete stubs, the lamp pole with its stay, the cable
     const bin = (x, z) => { cyl(.16, .19, .48, x, .55, z, '#4ea32c', 10); cyl(.2, .2, .06, x, 1.03, z, '#3c8224', 10); cyl(.035, .035, .6, x - .05, 0, z, '#3a3d40', 6); addObstacle(x, z, .2, 'wall'); }, stub = (x, z) => { box(.2, .7, .2, x, .35, z, '#8b8a83'); addObstacle(x, z, .15, 'wall'); };
     stick([696.0, 0, 5.8], [696.05, 8.2, 5.8], .14, .1, '#4a3526'); bin(696.3, 6.15); stub(695.8, 5.3); addObstacle(696, 5.8, .18, 'wall');
