@@ -9,7 +9,7 @@ Ezt olvasd először, utána csak azt, amire hivatkozik. Minden kiadás után fr
 - **Másolat a claude.ai-on:** slug `16ef2468-cf36-4b53-a817-24b501c22157`, a `base_version`-t a `get_artifact` adja; kiadás után `publish_files` a `dist/index.html`-lel. A felhasználónak: „frissítettem”.
 
 ## Félkész
-- **317. út (észak–déli sétaút a parkban):** az `agent-a7b56dcc2b5400661` worktree-ben `src/streets/keve-jarda.js`, commit `82c72e8`, nincs tesztelve, nincs a fotókkal összevetve. Folytatás új agenttel: ezt az ágat olvassza be, nézze át, és az `s 0–150` szakaszt fejezze be először.
+- **317. út (észak–déli sétaút a parkban):** az `agent-a7b56dcc2b5400661` worktree-ben `src/streets/keve-jarda.js`, commit `82c72e8` (GitHubon: `wip-317` ág), nincs tesztelve, nincs a fotókkal összevetve. Folytatás új agenttel: ezt az ágat olvassza be, nézze át, és az `s 0–150` szakaszt fejezze be először.
 
 ## Következő
 1. 317. út (fent).
