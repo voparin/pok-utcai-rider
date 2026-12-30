@@ -1,41 +1,36 @@
-# Átadó jegyzet (2026-12-24)
+# Átadó
 
-Először ezt olvasd, utána: `CLAUDE.md`, `docs/visszajelzesek.md`, `docs/utca-agent.md`. A napló vége (`docs/naplo.md` 28–29.) az utolsó két kiadás.
+Ezt olvasd először, utána csak azt, amire hivatkozik. Minden kiadás után frissítsd; maradjon egy oldal. A régi előzmény a gitben van.
 
-## Így dolgozunk ezután (a felhasználó a kvóta miatt kérte a lassítást)
-- **Egyszerre egy utca, egy agent, Sonnet modellel** (`model: "sonnet"`). Próba: Vízimalom sétány. Utána a felhasználó dönt, marad-e a Sonnet.
-- Minden utca után állj meg, írd meg az eredményt, és várd meg a felhasználót.
-- A fő munkamenet utcánként egyetlen képlapot néz meg (játék és fotó egymás mellett), nem ismétli meg az agent munkáját.
-- Teljes kiadási ellenőrzés 2–3 utcánként.
+## Állapot (2026-12-30)
+- **Élő:** `da1e2c5`, <https://voparin.github.io/pok-utcai-rider/> (ezt a linket kapja a felhasználó). Utoljára kiment: Silvanus sétány autómentes szakasza a három korláttal, Rozgonyi Piroska utca, autóval elzárt utak, útcsatlakozások.
+- **Számok:** fizikai hiba 0; rossz csatlakozás 0 a 632-ből; kősáv 1 (Péter utca, valódi); ajtó 327, elzárt 0, burkolt út nélkül 88; elzárt út 0 hibás a 9-ből; növényzet 74,2, alacsony növényzet 47,1, épület 54,3, égbolt 50,3, talaj 81,5 (alap: `tools/baseline.json`, legfeljebb 0,3-mal lehet alatta).
+- 411 útból 282-t nem dolgozott ki kézzel senki.
+- **Másolat a claude.ai-on:** slug `16ef2468-cf36-4b53-a817-24b501c22157`, a `base_version`-t a `get_artifact` adja; kiadás után `publish_files` a `dist/index.html`-lel. A felhasználónak: „frissítettem”.
 
-## Állapot
-- **Élő: `17f83dd`**, 12 utca: Lőpormalom, Malomkerék, Tóga, Városfal köz, Vízimolnár köz, Váci Mihály tér, Őrlő köz, Sulyok, Őrlő, Pákász, Csónakház, Varsa.
-- **A helyi `main` előrébb jár, nincs kiadva:** Vitorla utca beolvasztva; a szabállyal kitett 119 kapuelőtető kivéve (75 kapuhoz volt fotó, egyen látszott: 158_11); a 148 déli falának nem látható földszintje üres. Fizikai hiba 0; kapu 296, elzárt 0, burkolt út nélkül 106. **A fotó-pontszám ezen még nem futott.**
-- Mérce (`tools/baseline.json`): növényzet 71,5, épület 53,2, égbolt 49,0, talaj 75,7; legfeljebb 0,3-mal lehet alatta.
+## Félkész
+- **317. út (észak–déli sétaút a parkban):** az `agent-a7b56dcc2b5400661` worktree-ben `src/streets/keve-jarda.js`, commit `82c72e8`, nincs tesztelve, nincs a fotókkal összevetve. Folytatás új agenttel: ezt az ágat olvassza be, nézze át, és az `s 0–150` szakaszt fejezze be először.
 
-## Állapot 2026-12-24 este
-- **Élő: `f2be053`** (2026-12-24 este; a privát artifact is frissítve). Benne: Vitorla utca, Vízimalom sétány, Városfal utca, Kanóc utca, Amfiteátrum utca, a Vízimolnár utca fő vonala. A kiadási ellenőrzés átment: fizikai hiba 0; kapu 307, elzárt 0, burkolt út nélkül 89; növényzet 71,3, épület 53,2, égbolt 49,1, talaj 81,4 (a határon).
-- A talaj mérése új szabállyal megy (napló 30.): minden fotó legfeljebb 3 m-rel elmozdulhat a GPS-hiba miatt; alap 81,7.
-- Az utcafájlok a saját ajtóikat a `build` `door(x, z, nx, nz)` függvényével jelentik be (napló 31.).
+## Következő
+1. 317. út (fent).
+2. Pók utca (68. és 10. út), 150 m-es darabokban.
+3. Utána `$PY tools/next.py` sorrendje (fotók száma, játszótér közelsége, név).
 
-## Félkész utcák (saját worktree és ág, `.claude/worktrees/agent-…`)
-| Utca | Worktree | Állapot |
-|---|---|---|
+## Egy szakasz menete
+`PY=$HOME/.cache/pok-utcai-venv/bin/python`
+1. Válassz: `$PY tools/next.py`; az adatlap: `$PY tools/next.py <way> <s0> <s1>`.
+2. Egyetlen agent: `model: "sonnet"`, `isolation: "worktree"`, legfeljebb 150 m. A megbízás ennyi: *„Olvasd el a docs/utca-agent.md-t, az a teljes megbízás. Út: <way>, s <s0>–<s1>, port <port>.”* plusz ami csak erre a helyre igaz.
+3. Ha kész: `bash tools/accept.sh <worktree> <port> <way> <s0> <s1>`. Ez beolvasztja a maint, lefuttat minden szabályt, és elkészíti a fotó | játék lapokat nyárra és télre.
+4. **Minden lapot nézz meg.** Ezen nem spórolunk: a felhasználó kérte, hogy a minőség ne csökkenjen. Ha az agent tesztet vagy korlátot módosított, próbáld ki egy régi, hibás változaton is.
+5. Kiadás háttérben, a főmappából: `bash tools/release.sh "<message>" <ág>`. Kb. 7 perc, tíz sort ír ki, a teljes kimenet `tests/out/ship.log`. Közben a főmappához ne nyúlj.
+6. Másolat frissítése, ez a fájl frissítése, rövid jelentés magyarul a linkkel: mi épült, mi tér el, mit nem néztünk meg, romlott-e szám.
+7. **Új szakasz, új session.** A felhasználó kérte, mert a hosszú session sok tokent visz.
 
-Az `isolation: worktree` agent a régi kiadásról (`origin/main`) indul: első lépése a `git merge main` legyen. Folytatáskor az ágba először a friss `main`-t kell beolvasztani. Félbehagyott agent munkáját használat előtt nézd át.
+## A felhasználóval egyeztetve
+- Nem kell utcánként engedélyt kérni a kiadáshoz, ha a kapu átengedi. Egyszerre egy agent.
+- Google Street View / Maps letöltő: nem. Belső terek: elengedve. Fizetős vagy regisztrációs forrás: nem.
+- Jelzett hiba: először szabály a tesztekbe, megszámolva az egész telepen, sor a `docs/visszajelzesek.md`-be, utána javítás.
 
-## Hátravan
-Vízimolnár utca mellékútjai (kb. 610 m, lásd hianyzik.md), Silvanus sétány (32, 37, 172), Arató Emil tér, Péter utca, Római tér, Római sétány, majd a szélső utcák (Nánási út, Kadosa, Sóvári, Palicsi, Ányos, Torma Károly): ezekhez előbb `tools/fetch-street.py`. A 90–91. út (gyalogút, x 323–461) gazdátlan. A hiánylista: `docs/hianyzik.md`.
-
-## Amit az utolsó hullám tanított
-- A csomópontok torkolata szélesebb a sávoknál (`asphalt` mező); keresés: `tools/groundwrong.py x0 z0 x1 z1`.
-- Ha egy pontszám esik, `tools/scorediff.py régi.json új.json` mutatja, melyik utcában. Előbb nézd meg, valódi hiba-e. Ha a mérés szabálya változik, az előző kiadást is mérd meg vele.
-- Szabállyal vagy véletlennel kitett elem gyanús: a borostyán és a kapuelőtető kitalált volt. **A klímák, parabolák, szárítókötelek és virágládák helye még mindig véletlen.**
-- Nem látható falat tilos tükrözni: üresen marad, és felkerül a hiánylistára.
-- `src/` módosítása után indítsd újra a szervert, különben a tesztek 0 kaput jeleznek.
-
-## Eszközök
-- `bash tools/dev.sh` (szerver, 5199), `bash tools/dev.sh stop`.
-- Kiadás: `npm run build`, `bash tools/dev.sh`, majd háttérben `PY=<python> bash tools/ship.sh "<üzenet>"`.
-- `PY`: Python numpy, scipy és OpenCV csomaggal. A mostani ideiglenes mappában van (helye a `docs/utca-agent.md`-ben); ha eltűnt, új környezet kell, és ott is át kell írni.
-- A privát artifact frissítése kiadás után: `dist/index.html`.
+## Nyitva
+- A felhasználó még nem mondta, jó helyen állnak-e a Silvanus sétány korlátai.
+- Nincs ellenőrzés arra, hogy a lombok túl alacsonyan lógnak-e a parkoló autók fölé; 36 el nem döntött járdakivétel (`tools/onpath-ok.json`); valódi telefonon nem próbáltuk; két meg nem épített domb (kb. -426, 149 és -361, 149).

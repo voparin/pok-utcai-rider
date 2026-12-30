@@ -470,3 +470,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Palicsi utcai garázsudvar (-150…-144, -327…-320): a téglafal firkája (személynév, szándékosan nem kerül be), a fal betonlábazata és a garázskapuk színei a fotóval nincsenek összevetve.
 
 - [ ] (0,-391) Sóvári utca melletti járda (534): a játékban a lomb szemmagasságban eltakarja az ösvényt; a közeli fotók az úttestről készültek, a járda fölötti lombot nem lehet belőlük megítélni.
+- [ ] Silvanus sétány a Malomkerék utca felé: a fotón (1221061637753667) sűrű, merőleges autósor áll az út északkeleti oldalán, nálunk alig egy-két autó: kb. 214, -62

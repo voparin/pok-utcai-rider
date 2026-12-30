@@ -1,0 +1,4 @@
+# two branches that both add lines to the notes: keep both
+docs/hianyzik.md merge=union
+docs/naplo.md merge=union
+docs/visszajelzesek.md merge=union
