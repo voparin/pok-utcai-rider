@@ -56,6 +56,7 @@ export default () => ({
   asphalt: [[466, 205, 470, 196, 475, 192.5, 481, 200.5, 481, 207.4, 470, 208], [524, 217, 526, 217, 526, 212, 549, 212, 556, 224, 556, 232.5, 524, 232.5], [468, 210.5, 472.2, 211, 472.2, 217, 476, 217.6, 476, 230, 470, 230]],
   offroad: [[466, 205, 470, 196, 475, 192.5, 481, 200.5, 481, 207.4, 470, 208], [524, 217, 526, 217, 526, 212, 549, 212, 556, 224, 556, 232.5, 524, 232.5], [468, 210.5, 472.2, 211, 472.2, 217, 476, 217.6, 476, 230, 470, 230]], // the forecourt of the kiosk and the parking yard: nothing drives along them
   bays: [[548, 197, 584.5, 197, 584.5, 209.2, 548, 208]],
+  walks: [[1.3, 475.6, 221.2, 479.3, 221.2]], // the path from the car park through the gap of the yew hedges to the door (same photos)
   pavers: [[510.2, 214.2, 524, 214.2, 524, 232.3, 510.2, 232.3]],
   area: [[468, 190, 482, 190, 482, 207, 468, 207], [469, 214, 477, 214, 477, 231, 469, 231], [508, 213, 557, 213, 557, 234, 508, 234], [540, 196, 586, 196, 586, 208, 540, 208]],
   // as the rides of 2026-07 show them; [x, z, bearing of the nose, 1 across]
@@ -155,7 +156,7 @@ export default () => ({
         for (const z of [z0 + .05, z1 - .05]) rod([x0, z], [x0 + 1.6, z], 2.4, e, .14, W, g);
         // behind the arches: arched windows and the brown door
         for (let i = 0; i < 5; i++) if (i !== 2) win([x0 + 1.36, z0], [x0 + 1.36, z1], [-1, 0], g, (P[i] + P[i + 1]) / 2 - z0, .9, 1.4, 1.25, { arch: 1, fr: FR, bars: 3, rows: 2 });
-        win([x0 + 1.36, z0], [x0 + 1.36, z1], [-1, 0], g, 8, .3, 1.7, 1.9, { arch: 1, fr: FR, gl: '#4a2a18', bars: 2 }); door(x0 + 1.3, 221, -1, 0);
+        win([x0 + 1.36, z0], [x0 + 1.36, z1], [-1, 0], g, 8, .3, 1.7, 1.9, { arch: 1, fr: FR, gl: '#4a2a18', bars: 2 }); door(x0, 221, -1, 0); /* the way in is the middle arch: the veranda behind it lies inside the map's outline and cannot be walked, the brown door is 1.3 m further in */
         for (let k = 0; k < 3; k++) rod([x0 - .2 - k * .3, 219.6], [x0 - .2 - k * .3, 222.4], -.3, .36 - k * .12, .34, '#a4503c', g);
         // roof: ridge north-south, gables north and south
         const low = e - .2, P3 = (x, y, z) => [x, g + y, z];
@@ -194,7 +195,7 @@ export default () => ({
       mound(478.4, 223.6, .7, .9, YEW, 5, .5); // the round clipped bush before the right-hand hedge
       const A = [473.4, 213.3], B = [475, 213]; for (const p of [A, B]) { post(...p, 0, 2.95, .09, '#8d8a84'); post(...p, 2.2, 2.97, .1, '#4a6288'); addObstacle(...p, .08, 'post'); }
       for (const y of [1.15, 1.9, 2.85]) rod(A, B, y, y + .06, .05, '#8d9092'); for (const t of [.1, .9]) post(...lerp(A, B, t), 1.15, 2.9, .07, '#d8d8d2'); rod(A, B, 2.6, 2.85, .03, '#e2e2dc');
-      { const x = 476.6, z = 221.5, K = '#1a1a1c'; post(x, z, 0, 1.45, .1, K); rod([x, z - .32], [x, z + .32], 1.2, 1.28, .07, K); for (let i = 0; i < 10; i++) { const p = Math.PI * (1.08 + .84 * i / 10), q = Math.PI * (1.08 + .84 * (i + 1) / 10), g = height(x, z); face([[x - .05, g + .62 + Math.sin(p) * .5, z + Math.cos(p) * .55], [x - .05, g + .62 + Math.sin(q) * .5, z + Math.cos(q) * .55], [x - .05, g + .74 + Math.sin(q) * .5, z + Math.cos(q) * .55], [x - .05, g + .74 + Math.sin(p) * .5, z + Math.cos(p) * .55]], K); } addObstacle(x, z, .3, 'post'); }
+      { const x = 476.6, z = 220.3, /* at the left end of the hedge, beside the path, not on it (photos 943886648345811, 1255049756305117) */ K = '#1a1a1c'; post(x, z, 0, 1.45, .1, K); rod([x, z - .32], [x, z + .32], 1.2, 1.28, .07, K); for (let i = 0; i < 10; i++) { const p = Math.PI * (1.08 + .84 * i / 10), q = Math.PI * (1.08 + .84 * (i + 1) / 10), g = height(x, z); face([[x - .05, g + .62 + Math.sin(p) * .5, z + Math.cos(p) * .55], [x - .05, g + .62 + Math.sin(q) * .5, z + Math.cos(q) * .55], [x - .05, g + .74 + Math.sin(q) * .5, z + Math.cos(q) * .55], [x - .05, g + .74 + Math.sin(p) * .5, z + Math.cos(p) * .55]], K); } addObstacle(x, z, .3, 'post'); }
       for (const z of [224.6, 226.4, 228.2]) { cyl(477.9, z, 0, 6.5, .05, .035, '#d8d8d4'); addObstacle(477.9, z, .07, 'post'); } }
 
     // ================= the corner kiosk, "Mister Wega": flat hut with a striped awning, the green name board, two umbrellas, fruit crates

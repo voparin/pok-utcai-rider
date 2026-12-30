@@ -422,8 +422,6 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] 39. út déli vége: tűzcsap a gyepen (kb. 327, 60, ±5 m); karós facsemeték a járdától délnyugatra (kb. 310…318, 30…40)
 - [ ] Part (648, 308): a lucfenyő lombja lebeg, törzse nem látszik; a térkő út melletti fasziget (z 296), falfirkák a falon (z 404), gomba alakú esőbeálló (z 396)
 - [ ] Part z 148…200 nyugat: a rét mögötti fasor és a kerek tetejű csarnok távolabb és alacsonyabb a valóságban, nálunk a lakótelep házai látszanak mögötte
-- [ ] Útcsatlakozás burkolat nélkül (`tests/joins.mjs`): (-16,95), (-154,-64), (6,-398), (-130,-303), (-144,-324)
-- [ ] Kősáv az úttesten keresztben, fotóval egyeztetni: (-131,-347) a sáv déli vége belóg, (-231,238) teljes szélességű kősáv, (71,-72) két sávvég összegabalyodik
 - [ ] Váci Mihály tér, a 95. út déli vége, nyugati sarok (290,17): az íves kőszegély a fű szélén fut a fotón; nálunk a fű széle van rossz helyen, mérni kell
 - [ ] Váci Mihály tér: két tuja (376,43) lapos sötét kúp
 
@@ -452,7 +450,6 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Rozgonyi Piroska utca: a parkoló aszfaltszéle nem olvasható (autók takarják) itt: s 68…70 (586…588; -577…-573), s 80…82, 110…114 (627…631; -566…-563), 146…152 (662…668; -560…-556), 158…163, 190…194 (706…710; -552…-548), 201…208 m.
 - [ ] Rozgonyi Piroska utca: piros virágú gesztenyék virágzata (564…586; -577…-570); a lomb sötétsége és sűrűsége a fotókhoz képest (538…655; -590…-565).
 
-- [ ] Ajtók a parti utcákban (`tests/doors.mjs` 2026-12-30 óta az egész területet nézi): (480,221) elzárva, (508,220) és (566,312) burkolt út nélkül; fotón megnézni, zárt kapu-e vagy hiba
 - [ ] Silvánus park-sétány: a játszótér napvitorlája oszlopokon (kb. 244…250; -34…-41); helye nincs elég pontosan mérve.
 - [ ] Silvánus park-sétány: a játszótér belseje: szegélyes homokozó, zöld játékház, piros csúszda és hinta pontos helye, kupolamászóka, a kerítés menti tárgyak és játékok (240…262; -22…-45).
 - [ ] Silvánus park-sétány: a kapu melletti piros-fehér szalag és a plakátok felirata; a kapu melletti információs tábla szövege (247; -29).
@@ -462,3 +459,14 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Silvánus park-sétány: a keleti végen a füves szigeten fekete zsákok (ideiglenes), a padok ívelt lécei, lapos korong alakú lámpafejek.
 - [ ] Silvanus sétány: piros tűzcsap a sáv füvében (kb. 276; 9); a háromszög-sziget mögötti magas lámpa a parkolónál (kb. 224; -33).
 - [ ] Silvánus-séta keleti vége (268.4, 0.2): az ezüstfa ősszel nálunk sárga, a 2026. októberi fotón ezüstös; lelógó alsó ágai hiányoznak
+
+### A csatlakozás- és ajtómaradék átnézése (2026-12-30)
+- [ ] Nem eldönthető: (508,220) a Marcus Aurelius köz keleti szárnyának udvari ajtaja. A léckerítés mögött a tornác előtti 2 m burkolata egyik fotón sem látszik (photos/cross, a közből dél felé); ezért nincs odáig burkolat.
+- [ ] Nem eldönthető: (566,312) a Nánási köz oromzatos házának északi ajtaja. Az ajtó előtt keskeny betonjárda látszik a kerítésen belül; hogy a kapuig ér-e, a tuják és a sövény takarja. Az ajtó helye is ±4 m (a panorámák irányai nem egyeznek a térképi házsarokkal).
+- [ ] Ugyanott a két ház közti kockaköves udvar (kb. 550…562, 318…334; panoráma 548,305, délkeletre) a játékban gyep.
+- [ ] (480,221): a tornác a térképi körvonalon belül van, nem járható; a lépcsős bejárat a középső ívnél ér véget. A kapu melletti gömblámpás oszlop (kb. 477, 220) nálunk horgonyformájú jel, gömb nélkül.
+- [ ] Váci Mihály tér, Péter utca (-231,238): a teljes szélességű kősáv a fotón is ott van (1427197489600589), a `tests/joins.mjs` sávszabálya ezt hibának számolja; a szabály módosítása döntést kér.
+- [ ] Őrlő köz torkolata (-15,100): a két utcanévtábla állványa a gyepháromszögben és a mellette fekvő fém- és téglaelemek (panoráma, -19,97 körül, kelet felé) ellenőrzendők.
+- [ ] Palicsi utcai garázsudvar (-150…-144, -327…-320): a téglafal firkája (személynév, szándékosan nem kerül be), a fal betonlábazata és a garázskapuk színei a fotóval nincsenek összevetve.
+
+- [ ] (0,-391) Sóvári utca melletti járda (534): a játékban a lomb szemmagasságban eltakarja az ösvényt; a közeli fotók az úttestről készültek, a járda fölötti lombot nem lehet belőlük megítélni.
