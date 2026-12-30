@@ -710,3 +710,4 @@ Fotókról épült (docs/utcak/rozgonyi-piroska.md). A part felé eső terep z <
 ## 65. Silvánus park-sétány (355. út) (2026-12-30)
 
 Fotókról épült (docs/utcak/silvanus-park.md): 3 csőkorlát, játszótér-kerítés kapuval, 5 festett pad, fák egyenként. Az útcsatlakozás nélküli helyek 7 → 5. A képek GPS-e itt 15 m-t is téved. Nem futott: `tests/photo.mjs`, `tests/surface.mjs`, `tools/compare.py`.
+- Rozgonyi Piroska utca, második kör: sűrű gesztenyelomb (`chestnut`, `sapling` fafajta), tojásdad bokrok, töredezett parkolóaszfalt 4 kátyúval. Hiányzik: aszfaltszél 6 takart szakaszon és s 201 után, virágzat.
