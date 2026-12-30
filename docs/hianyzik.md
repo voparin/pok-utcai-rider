@@ -339,7 +339,7 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] A sárga gallyas bokor a pálya szélén, az örökzöld sövény a -164-nél magasabb és szögletesebb, mint a játékban; a mellette álló sárga oszlop
 - [ ] Parti bozót -140 … -130: a vesszős bokrok ritkábbak a fotónál; uszadék rönk (kb. 718,-127)
 - [ ] Ősszel a gyep zöldebb a fotónál: a decemberi képeken barna avar borítja
-- [ ] A Nánási út keleti oldala és a partra vezető utcák (Rozgonyi Piroska, Monostori, Kadosa kelet, Aelia Sabina köz, Marcus Aurelius köz, Nánási köz): a házak térképi dobozok, tárgy, kerítés, fa alig van; fotó: photos/cross
+- [ ] A Nánási út keleti oldala és a partra vezető utcák (Monostori, Kadosa kelet, Aelia Sabina köz, Marcus Aurelius köz, Nánási köz): a házak térképi dobozok, tárgy, kerítés, fa alig van; fotó: photos/cross
 
 ### z -130 … -30 (2026-12-26)
 - [ ] Jachtszerviz udvara (x 665…690, z -84…-30): a hajók többsége állványon, az A-keretes hajódaru (kb. 681,-62), a hullámlemez tetős műhely és a sötét épület a konténer mögött, parkoló autók, a fal mögötti jegenyék
@@ -441,3 +441,9 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Árpád híd felőli csomópont sarka (-452; 313): a sziget körüli murvás-aszfaltos előtér (nálunk gyep) és a zöld sittes konténer (panoráma 2515187975641496).
 - [ ] Táblaoszlopok a telep északi szélén (z < -400) és a déli csomópontnál (z 310…375): 2026-12-29-én 0,5–2,6 m-rel a járda széléhez kerültek, fotó az új helyüket nem igazolja; a (335, 381) oszlop körüli ösvénykanyar és a (137, -468), (281, 323) járdavonal szintén fotó nélküli
 - [ ] Gyaloghíd (572, 409): a feljáró burkolata a híd tengelyétől odébb fut
+- [ ] Rozgonyi Piroska utca: a nyugati oldali sebességkijelző (522; -612) felirata és mérete nem olvasható; a fehér reklámtábla a sarok alatt (517; -575).
+- [ ] Rozgonyi Piroska utca: az északi kertek mögötti házakból csak tetőrész látszik (kb. 640…700; -610…-630); a magánparkoló mögötti kis krémszín épület (kb. 590; -540).
+- [ ] Rozgonyi Piroska utca: a déli társasház (603…655; -550…-535) hátsó és oldalsó homlokzata, a mélysége és a magassága becsült; a földszint a sövény mögött nem látszik.
+- [ ] Rozgonyi Piroska utca: a parkolósáv törött aszfaltja, kátyúi és laza kövei (565…600; -575…-565) nálunk sima föld.
+- [ ] Rozgonyi Piroska utca: ideiglenes dolgok (zsákos törmelék 530…548; -580, kitett kukák a kapuk előtt) kimaradtak.
+- [ ] Rozgonyi Piroska utca: a part felé lejtő terep esése nincs megmérve (640…720; -565…-550); nálunk 3 m kb. 160 m alatt.

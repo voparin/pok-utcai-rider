@@ -562,17 +562,138 @@
  },
  {
   "n": 51,
-  "k": "flowerbed",
-  "x": 564.8,
-  "z": -583.0,
-  "s": 45.8,
-  "d": -4,
-  "latta": "egy irányból",
+  "k": "bushes",
+  "x": 566.0,
+  "z": -583.1,
+  "s": 47,
+  "d": -4.3,
+  "latta": "két irányból (kelet és nyugat felé néző panoráma)",
   "eredmeny": "megépült",
-  "ok": "virágágyás szegéllyel"
+  "ok": "négy nyírott gömbbokor a téglafal előtt"
  },
  {
   "n": 52,
+  "k": "sign",
+  "x": 536.9,
+  "z": -587.1,
+  "s": 17.6,
+  "d": -3.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "várakozni tilos tábla"
+ },
+ {
+  "n": 53,
+  "k": "tree",
+  "x": 565.9,
+  "z": -573.5,
+  "s": 48.5,
+  "d": 5.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "alacsony, rózsaszín virágú gesztenye a parkolók között"
+ },
+ {
+  "n": 54,
+  "k": "tree",
+  "x": 591.2,
+  "z": -564.7,
+  "s": 75,
+  "d": 9.4,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "többtörzsű fa a parkolók között"
+ },
+ {
+  "n": 55,
+  "k": "tree",
+  "x": 646.3,
+  "z": -554.8,
+  "s": 131,
+  "d": 9.6,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "sűrű kis fa a sövény előtt"
+ },
+ {
+  "n": 56,
+  "k": "bush",
+  "x": 573.4,
+  "z": -567.1,
+  "s": 57,
+  "d": 10.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "cserje az alacsony fal mentén; hely +-2 m"
+ },
+ {
+  "n": 57,
+  "k": "bush",
+  "x": 576.8,
+  "z": -566.5,
+  "s": 60.5,
+  "d": 10.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "cserje az alacsony fal mentén; hely +-2 m"
+ },
+ {
+  "n": 58,
+  "k": "bush",
+  "x": 581.2,
+  "z": -565.7,
+  "s": 65,
+  "d": 10.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "cserje az alacsony fal mentén; hely +-2 m"
+ },
+ {
+  "n": 59,
+  "k": "bush",
+  "x": 587.2,
+  "z": -564.6,
+  "s": 71,
+  "d": 10.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "cserje az alacsony fal mentén; hely +-2 m"
+ },
+ {
+  "n": 60,
+  "k": "bush",
+  "x": 628.0,
+  "z": -557.4,
+  "s": 112.5,
+  "d": 10.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "cserje az alacsony fal mentén; hely +-2 m"
+ },
+ {
+  "n": 61,
+  "k": "bush",
+  "x": 632.5,
+  "z": -556.6,
+  "s": 117,
+  "d": 10.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "cserje az alacsony fal mentén; hely +-2 m"
+ },
+ {
+  "n": 62,
+  "k": "bush",
+  "x": 635.9,
+  "z": -556.0,
+  "s": 120.5,
+  "d": 10.2,
+  "latta": "egy irányból",
+  "eredmeny": "megépült",
+  "ok": "cserje az alacsony fal mentén; hely +-2 m"
+ },
+ {
+  "n": 63,
   "k": "pole",
   "x": 553.3,
   "z": -586.1,
@@ -583,7 +704,7 @@
   "ok": "faoszlop vezetékekkel; magasság 8,2 m becsült"
  },
  {
-  "n": 53,
+  "n": 64,
   "k": "pole",
   "x": 592.6,
   "z": -579.2,
@@ -594,7 +715,7 @@
   "ok": "faoszlop vezetékekkel; magasság 8,2 m becsült"
  },
  {
-  "n": 54,
+  "n": 65,
   "k": "pole",
   "x": 608.5,
   "z": -576.4,
@@ -605,7 +726,7 @@
   "ok": "faoszlop vezetékekkel; magasság 8,2 m becsült"
  },
  {
-  "n": 55,
+  "n": 66,
   "k": "pole",
   "x": 629.2,
   "z": -572.8,
@@ -616,7 +737,7 @@
   "ok": "faoszlop vezetékekkel; magasság 8,2 m becsült"
  },
  {
-  "n": 56,
+  "n": 67,
   "k": "pole",
   "x": 657.8,
   "z": -567.7,
@@ -627,7 +748,7 @@
   "ok": "faoszlop vezetékekkel; magasság 8,2 m becsült"
  },
  {
-  "n": 57,
+  "n": 68,
   "k": "pole",
   "x": 685.6,
   "z": -562.8,
@@ -638,7 +759,7 @@
   "ok": "faoszlop vezetékekkel; magasság 8,2 m becsült"
  },
  {
-  "n": 58,
+  "n": 69,
   "k": "pole",
   "x": 713.9,
   "z": -557.8,
@@ -649,7 +770,7 @@
   "ok": "faoszlop vezetékekkel; magasság 8,2 m becsült"
  },
  {
-  "n": 59,
+  "n": 70,
   "k": "lamp",
   "x": 613.5,
   "z": -561.0,
@@ -660,7 +781,7 @@
   "ok": "beton lámpaoszlop a déli oldalon"
  },
  {
-  "n": 60,
+  "n": 71,
   "k": "lamp",
   "x": 644.8,
   "z": -555.5,
@@ -671,7 +792,7 @@
   "ok": "beton lámpaoszlop a déli oldalon"
  },
  {
-  "n": 61,
+  "n": 72,
   "k": "lamp",
   "x": 674.0,
   "z": -550.3,
@@ -682,7 +803,7 @@
   "ok": "beton lámpaoszlop a déli oldalon"
  },
  {
-  "n": 62,
+  "n": 73,
   "k": "lamp",
   "x": 702.9,
   "z": -545.2,
@@ -693,7 +814,7 @@
   "ok": "beton lámpaoszlop a déli oldalon"
  },
  {
-  "n": 63,
+  "n": 74,
   "k": "pole",
   "x": 720.2,
   "z": -541.8,
@@ -704,7 +825,7 @@
   "ok": "ugyanaz, mint az építési táblás oszlop"
  },
  {
-  "n": 64,
+  "n": 75,
   "k": "lamp",
   "x": 524.4,
   "z": -597.8,
@@ -715,7 +836,7 @@
   "ok": "áttört betonoszlop lámpával, 40-es, megállni tilos, gyalogátkelő"
  },
  {
-  "n": 65,
+  "n": 76,
   "k": "lamp",
   "x": 527.6,
   "z": -622,
@@ -726,7 +847,7 @@
   "ok": "áttört betonoszlop lámpával"
  },
  {
-  "n": 66,
+  "n": 77,
   "k": "lamp",
   "x": 516.6,
   "z": -611.5,
@@ -737,7 +858,7 @@
   "ok": "nyugati oldali lámpaoszlop"
  },
  {
-  "n": 67,
+  "n": 78,
   "k": "sign",
   "x": 512,
   "z": -581.3,
@@ -748,7 +869,7 @@
   "ok": "elsőbbségadás, 30-as zóna vége, megállni tilos"
  },
  {
-  "n": 68,
+  "n": 79,
   "k": "sign",
   "x": 514.8,
   "z": -592.9,
@@ -759,7 +880,7 @@
   "ok": "30-as zóna"
  },
  {
-  "n": 69,
+  "n": 80,
   "k": "sign",
   "x": 515,
   "z": -595.6,
@@ -770,7 +891,7 @@
   "ok": "gyalogátkelő tábla"
  },
  {
-  "n": 70,
+  "n": 81,
   "k": "sign",
   "x": 502.5,
   "z": -595.5,
@@ -781,7 +902,7 @@
   "ok": "piros tűzcsap a nyugati oldalon"
  },
  {
-  "n": 71,
+  "n": 82,
   "k": "sign",
   "x": 520,
   "z": -593.4,
@@ -792,7 +913,7 @@
   "ok": "gyalogátkelő a Nánási úton"
  },
  {
-  "n": 72,
+  "n": 83,
   "k": "sign",
   "x": 522,
   "z": -612,
@@ -803,7 +924,7 @@
   "ok": "\"km/h\" kijelző a nyugati oldali oszlopon: felirata és mérete nem olvasható"
  },
  {
-  "n": 73,
+  "n": 84,
   "k": "board",
   "x": 517,
   "z": -575,
@@ -814,7 +935,7 @@
   "ok": "fehér reklámtábla a Nánási út keleti oldalán a sarok alatt"
  },
  {
-  "n": 74,
+  "n": 85,
   "k": "motorbike",
   "x": 740.6,
   "z": -547.9,
@@ -825,7 +946,7 @@
   "ok": "a part fájljaiban már épül"
  },
  {
-  "n": 75,
+  "n": 86,
   "k": "tree",
   "x": 539.4,
   "z": -587.8,
@@ -836,7 +957,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 76,
+  "n": 87,
   "k": "tree",
   "x": 576.9,
   "z": -581.2,
@@ -847,7 +968,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 77,
+  "n": 88,
   "k": "tree",
   "x": 584.3,
   "z": -579.9,
@@ -858,7 +979,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 78,
+  "n": 89,
   "k": "tree",
   "x": 591.6,
   "z": -578.6,
@@ -869,7 +990,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 79,
+  "n": 90,
   "k": "tree",
   "x": 599.1,
   "z": -577.2,
@@ -880,7 +1001,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 80,
+  "n": 91,
   "k": "tree",
   "x": 606.9,
   "z": -575.9,
@@ -891,7 +1012,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 81,
+  "n": 92,
   "k": "tree",
   "x": 614.3,
   "z": -574.6,
@@ -902,7 +1023,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 82,
+  "n": 93,
   "k": "tree",
   "x": 622.2,
   "z": -573.2,
@@ -913,7 +1034,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 83,
+  "n": 94,
   "k": "tree",
   "x": 630.0,
   "z": -571.8,
@@ -924,7 +1045,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 84,
+  "n": 95,
   "k": "tree",
   "x": 636.9,
   "z": -570.6,
@@ -935,7 +1056,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 85,
+  "n": 96,
   "k": "tree",
   "x": 652.2,
   "z": -567.9,
@@ -946,7 +1067,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 86,
+  "n": 97,
   "k": "tree",
   "x": 660.6,
   "z": -566.4,
@@ -957,7 +1078,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 87,
+  "n": 98,
   "k": "tree",
   "x": 674.4,
   "z": -564.0,
@@ -968,7 +1089,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 88,
+  "n": 99,
   "k": "tree",
   "x": 681.7,
   "z": -562.7,
@@ -979,7 +1100,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 89,
+  "n": 100,
   "k": "tree",
   "x": 697.0,
   "z": -560.0,
@@ -990,7 +1111,7 @@
   "ok": "vadgesztenye; törzs +-1,5 m, korona becsült"
  },
  {
-  "n": 90,
+  "n": 101,
   "k": "tree",
   "x": 546.3,
   "z": -586.4,
@@ -1001,18 +1122,7 @@
   "ok": "fiatal fa / kis gesztenye"
  },
  {
-  "n": 91,
-  "k": "tree",
-  "x": 564.0,
-  "z": -583.3,
-  "s": 45,
-  "d": -4.2,
-  "latta": "két irányból (kelet és nyugat felé néző panoráma)",
-  "eredmeny": "megépült",
-  "ok": "fiatal fa / kis gesztenye"
- },
- {
-  "n": 92,
+  "n": 102,
   "k": "tree",
   "x": 646.8,
   "z": -568.7,
@@ -1023,7 +1133,7 @@
   "ok": "fiatal fa / kis gesztenye"
  },
  {
-  "n": 93,
+  "n": 103,
   "k": "tree",
   "x": 669.4,
   "z": -564.7,
@@ -1034,7 +1144,7 @@
   "ok": "fiatal fa / kis gesztenye"
  },
  {
-  "n": 94,
+  "n": 104,
   "k": "tree",
   "x": 701.9,
   "z": -559.0,
@@ -1045,7 +1155,7 @@
   "ok": "fiatal fa / kis gesztenye"
  },
  {
-  "n": 95,
+  "n": 105,
   "k": "tree",
   "x": 710.8,
   "z": -557.5,
@@ -1056,7 +1166,7 @@
   "ok": "fiatal fa / kis gesztenye"
  },
  {
-  "n": 96,
+  "n": 106,
   "k": "tree",
   "x": 718.7,
   "z": -556.1,
@@ -1067,7 +1177,7 @@
   "ok": "fiatal fa / kis gesztenye"
  },
  {
-  "n": 97,
+  "n": 107,
   "k": "tree",
   "x": 545.1,
   "z": -573.7,
@@ -1078,7 +1188,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 98,
+  "n": 108,
   "k": "tree",
   "x": 598.2,
   "z": -567.5,
@@ -1089,7 +1199,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 99,
+  "n": 109,
   "k": "tree",
   "x": 612.9,
   "z": -564.8,
@@ -1100,7 +1210,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 100,
+  "n": 110,
   "k": "tree",
   "x": 665.3,
   "z": -555.7,
@@ -1111,7 +1221,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 101,
+  "n": 111,
   "k": "tree",
   "x": 697.3,
   "z": -550.2,
@@ -1122,7 +1232,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 102,
+  "n": 112,
   "k": "tree",
   "x": 707.2,
   "z": -548.9,
@@ -1133,7 +1243,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 103,
+  "n": 113,
   "k": "tree",
   "x": 710.1,
   "z": -547.8,
@@ -1144,7 +1254,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 104,
+  "n": 114,
   "k": "tree",
   "x": 718.0,
   "z": -546.6,
@@ -1155,7 +1265,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 105,
+  "n": 115,
   "k": "tree",
   "x": 532.7,
   "z": -578.1,
@@ -1166,7 +1276,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 106,
+  "n": 116,
   "k": "tree",
   "x": 539.7,
   "z": -577.7,
@@ -1177,7 +1287,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 107,
+  "n": 117,
   "k": "tree",
   "x": 554.4,
   "z": -574.5,
@@ -1188,7 +1298,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 108,
+  "n": 118,
   "k": "tree",
   "x": 560.4,
   "z": -574.0,
@@ -1199,7 +1309,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 109,
+  "n": 119,
   "k": "tree",
   "x": 620.4,
   "z": -563.4,
@@ -1210,7 +1320,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 110,
+  "n": 120,
   "k": "tree",
   "x": 637.1,
   "z": -559.9,
@@ -1221,7 +1331,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 111,
+  "n": 121,
   "k": "tree",
   "x": 643.1,
   "z": -559.4,
@@ -1232,7 +1342,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 112,
+  "n": 122,
   "k": "tree",
   "x": 652.0,
   "z": -557.9,
@@ -1243,7 +1353,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 113,
+  "n": 123,
   "k": "tree",
   "x": 691.4,
   "z": -551.0,
@@ -1254,7 +1364,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 114,
+  "n": 124,
   "k": "tree",
   "x": 703.2,
   "z": -548.8,
@@ -1265,7 +1375,7 @@
   "ok": "déli parkolósáv fája; törzshely talppontból"
  },
  {
-  "n": 115,
+  "n": 125,
   "k": "tree",
   "x": 604.0,
   "z": -556.8,
@@ -1276,7 +1386,7 @@
   "ok": "borostyános nyár a sövény mögött; hely +-3 m"
  },
  {
-  "n": 116,
+  "n": 126,
   "k": "tree",
   "x": 614.1,
   "z": -556.0,
@@ -1287,7 +1397,7 @@
   "ok": "borostyános nyár a sövény mögött; hely +-3 m"
  },
  {
-  "n": 117,
+  "n": 127,
   "k": "tree",
   "x": 623.0,
   "z": -555.0,
@@ -1298,7 +1408,7 @@
   "ok": "borostyános nyár a sövény mögött; hely +-3 m"
  },
  {
-  "n": 118,
+  "n": 128,
   "k": "tree",
   "x": 633.8,
   "z": -552.6,
@@ -1309,7 +1419,7 @@
   "ok": "borostyános nyár a sövény mögött; hely +-3 m"
  },
  {
-  "n": 119,
+  "n": 129,
   "k": "tree",
   "x": 645.6,
   "z": -550.9,
@@ -1320,7 +1430,7 @@
   "ok": "borostyános nyár a sövény mögött; hely +-3 m"
  },
  {
-  "n": 120,
+  "n": 130,
   "k": "tree",
   "x": 652.5,
   "z": -549.3,
@@ -1331,7 +1441,7 @@
   "ok": "borostyános nyár a sövény mögött; hely +-3 m"
  },
  {
-  "n": 121,
+  "n": 131,
   "k": "tree",
   "x": 689.9,
   "z": -542.7,
@@ -1342,7 +1452,7 @@
   "ok": "borostyános nyár a sövény mögött; hely +-3 m"
  },
  {
-  "n": 122,
+  "n": 132,
   "k": "garden",
   "x": 524,
   "z": -575,
@@ -1353,7 +1463,7 @@
   "ok": "sarok és kertek tűlevelűi, tujái (26 db, egyenként a fotókról; hely +-3 m)"
  },
  {
-  "n": 123,
+  "n": 133,
   "k": "house",
   "x": 546.4,
   "z": -598.4,
@@ -1364,7 +1474,7 @@
   "ok": "H1 hosszú zöld tetős ház"
  },
  {
-  "n": 124,
+  "n": 134,
   "k": "house",
   "x": 564.5,
   "z": -600.3,
@@ -1375,7 +1485,7 @@
   "ok": "H2 krémszín ház fehér napvitorlákkal"
  },
  {
-  "n": 125,
+  "n": 135,
   "k": "house",
   "x": 597.7,
   "z": -612.7,
@@ -1386,7 +1496,7 @@
   "ok": "H3 palatetős ház (hely +-6 m)"
  },
  {
-  "n": 126,
+  "n": 136,
   "k": "house",
   "x": 644.7,
   "z": -582.1,
@@ -1397,7 +1507,7 @@
   "ok": "H6 sárga ház"
  },
  {
-  "n": 127,
+  "n": 137,
   "k": "house",
   "x": 672.8,
   "z": -595.4,
@@ -1408,7 +1518,7 @@
   "ok": "H7 fehér ház napelemmel (hely +-6 m)"
  },
  {
-  "n": 128,
+  "n": 138,
   "k": "house",
   "x": 706.5,
   "z": -579.3,
@@ -1419,7 +1529,7 @@
   "ok": "H8 krémszín társasház"
  },
  {
-  "n": 129,
+  "n": 139,
   "k": "house",
   "x": 628.1,
   "z": -543.4,
@@ -1430,7 +1540,7 @@
   "ok": "déli négyszintes társasház (mélysége becsült)"
  },
  {
-  "n": 130,
+  "n": 140,
   "k": "house",
   "x": 718.8,
   "z": -597.5,
@@ -1441,7 +1551,7 @@
   "ok": "az északi kertek mögötti további házak: csak tetőrész látszik"
  },
  {
-  "n": 131,
+  "n": 141,
   "k": "house",
   "x": 572.9,
   "z": -547.0,
@@ -1452,7 +1562,7 @@
   "ok": "kis krémszín épület a magánparkoló mögött (x kb. 590): alaprajz nem látszik"
  },
  {
-  "n": 132,
+  "n": 142,
   "k": "cars",
   "x": 635.8,
   "z": -558.4,

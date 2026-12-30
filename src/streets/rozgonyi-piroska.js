@@ -13,14 +13,16 @@ const bush = (s, d, size, col) => ['bush', ...at(s, d), size, undefined, undefin
 // the horse chestnuts of the north verge and the young trees among them: [s, radius, top, crown base, tone]
 const NORTH = [[20, 4.5, 17, 4.6, 'd'], [58, 4.2, 16, 4.6, 'g'], [65.5, 3.6, 15, 4.8, 'u'], [73, 3.8, 16, 4.8, 'd'], [80.6, 4, 16, 4.8, 'g'], [88.5, 3.6, 15, 5, 'd'], [96, 4.2, 17, 4.8, 'u'], [104, 3.8, 16, 4.8, 'd'], [112, 4.2, 17, 4.8, 'g'],
   [119, 4.6, 16, 4.6, 'd'], [134.5, 4.4, 16, 4.6, 'g'], [143, 3.4, 12, 3.8, 'l'], [157, 4, 15, 4.6, 'd'], [164.5, 3.8, 16, 5, 'u'], [180, 3.6, 17, 4.8, 'd']];
-const YOUNG = [[27, 1.5, 5.5, 2.4, 'y'], [45, 1.4, 5.2, 2.6, 'g'], [129, 1.3, 4.8, 2.4, 'l'], [152, 2.4, 7.5, 2.8, 'g'], [185, 1.6, 6, 2.6, 'u'], [194, 1.5, 5.5, 2.6, 'g'], [202, 2.8, 9, 2.4, 'g']];
+const YOUNG = [[27, 1.5, 5.5, 2.4, 'y'], [129, 1.3, 4.8, 2.4, 'l'], [152, 2.4, 7.5, 2.8, 'g'], [185, 1.6, 6, 2.6, 'u'], [194, 1.5, 5.5, 2.6, 'g'], [202, 2.8, 9, 2.4, 'g']];
 // the south side: big trunks between the parking places, young ones among them: [s, d, radius, top, crown base, tone]
 const SOUTH = [[28, 8.6, 3.8, 13, 3.6, 'g'], [81.4, 5.5, 3.8, 15, 4.6, 'd'], [96.3, 5.6, 3.8, 14, 4.6, 'u'], [149.5, 5.4, 3.6, 14, 4.4, 'g'], [182, 5.3, 4.2, 16, 4.8, 'd'], [192, 4.8, 3.8, 15, 4.8, 'g'], [195, 5.4, 4, 16, 4.8, 'u'], [203, 5.2, 4.4, 17, 4.6, 'd'],
   [15, 6.4, 2.2, 7, 2.6, 'r'], [22, 5.6, 2.4, 9, 3.4, 'g'], [37, 6.2, 2.6, 9, 3.2, 'g'], [43, 5.6, 2, 7.5, 3, 'l'], [104, 5.6, 2.2, 8, 3, 'l'], [121, 6.2, 2, 8, 3, 'g'], [127, 5.6, 1.8, 7, 2.8, 'l'], [136, 5.6, 1.8, 7.5, 3, 'g'], [176, 5.5, 1.8, 7, 2.8, 'l'], [188, 5.6, 1.7, 6.5, 2.6, 'g']];
 const PLANTS = [
   ...NORTH.map(([s, R, H, B, c]) => tree('broad', s, -4.3, R, H, B, c)), ...YOUNG.map(([s, R, H, B, c]) => tree('broad', s, -4.2, R, H, B, c)),
   ...SOUTH.map(([s, d, R, H, B, c]) => tree('broad', s, d, R, H, B, c === 'r' ? 'b' : c)),
-  bush(30, -4.2, 1.1, 'l'), tree('thuja', 38.4, -4.3, .7, 2, .1, 'd'), tree('thuja', 40.4, -4.3, .7, 2.1, .1, 'd'), tree('thuja', 42.4, -4.3, .7, 2, .1, 'd'),
+  bush(30, -4.2, .85, 'g'), tree('broad', 7.6, -4.4, 2.4, 8, 3, 'y'),
+  // the low chestnut with pink flowers and the many-stemmed tree among the parked cars, the shrubs along the low wall
+  tree('broad', 48.5, 5.2, 3.2, 9, 2.8, 'g'), tree('broad', 75, 9.4, 3.2, 10, 2.5, 'd'), ...[57, 60.5, 65, 71, 112.5, 117, 120.5].map((s, i) => bush(s, 10.2, .9 + (i % 2) * .2, 'd')), tree('broad', 131, 9.6, 2.6, 8, 1.6, 'd'),
   // the corner lot south of the mouth: the tall poplar and the dark conifers, the trees behind the rope
   tree('poplar', 14, 10, 2.4, 21, 2, 'd'), tree('spruce', 8, 12.5, 2.6, 13, 1, 'd'), tree('spruce', 5, 16, 2.6, 12, 1, 'd'), tree('pine', 3.5, 10.5, 2.4, 7, 1.4, 'd'), tree('poplar', 20, 12.5, 2, 19, 2, 'g'), tree('poplar', 26, 13, 2.2, 20, 2, 'd'),
   tree('broad', 11, 9.5, 3, 11, 2.5, 'g'), tree('broad', 19, 8.6, 3.4, 12, 3, 'd'), tree('broad', 31, 14, 3.6, 13, 3, 'g'), tree('spruce', 44, 13, 2, 10, 1, 'd'),
@@ -37,7 +39,6 @@ const PLANTS = [
   // the verge trees of the east side of Nánási út north of the corner, behind the green screen; the planes of the west side
   xtree('broad', 537.5, -598, 4.6, 14, 3, 'y'), xtree('broad', 534, -611, 3.8, 12, 3, 'g'),
   ...[[507, -606, 5], [507.5, -614, 5.2], [508.5, -622, 4.8], [509.5, -630, 5], [511, -637, 4.6], [506.5, -576.5, 3.6]].map(([x, z, R]) => xtree('plane', x, z, R, 19, 4.5, 'g')),
-  xtree('broad', 525.6, -591.4, 2.4, 8, 3, 'y'),
 ];
 
 // parked cars where the photos show them most often: [s, d, model, colour]
@@ -110,7 +111,7 @@ export default () => ({
     // the strip of granite setts along the south edge, and the raised yellow-painted stones that edge the parking
     { const [c, g] = canvas(256); g.fillStyle = '#4a4742'; g.fillRect(0, 0, 256, 256); for (let j = 0; j < 8; j++) for (let i = -1; i < 7; i++) { const v = 108 + hash(i * 13 + j * 7) * 46 | 0; g.fillStyle = `rgb(${v},${v - 3},${v - 9})`; g.fillRect(i * 44 + (j % 2) * 22 + 2, j * 32 + 2, 40, 28); } const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8;
       strip(9, 212, 1.8, 2.7, new T.MeshStandardMaterial({ map: t, roughness: .95, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }), .016, 1.2); }
-    for (let s = 46; s < 208; s += .62) { if (s > 145.5 && s < 151) continue; const h = hash(s); if (h < .18) continue; block(at(s, 2.82), 0, .52, .045 + h * .02, .2, h > .55 ? '#c5a327' : '#8f8a7e'); }
+    for (let s = 46; s < 208; s += .38) { if (s > 145.5 && s < 151) continue; const h = hash(s); if (h < .18) continue; block(at(s, 2.82), 0, .3, .045 + h * .02, .14, h > .55 ? '#c5a327' : '#8f8a7e'); }
     // the north kerb of dressed stone, open at the drives
     const DRIVES = [[9.8, 14.6], [35.4, 38.2], [60.4, 62.4], [85, 87.8], [96.6, 98.6], [106, 109.2], [111.8, 115.8], [123.6, 125.4], [146.4, 149.6], [167.9, 171], [187.3, 191.2]];
     for (let s = 9; s < 214; s += 1) if (!DRIVES.some(([a, b]) => s + .5 > a && s - .5 < b)) block(at(s, -2.78), 0, .96, .09 + hash(s) * .02, .16, hash(s * 3) > .5 ? '#8f8b81' : '#a09a8d');
@@ -120,7 +121,7 @@ export default () => ({
 
     // ================= the zebra and the lines of Nánási út north of the mouth
     { const M = new T.MeshStandardMaterial({ color: '#d9d7cd', roughness: .9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8, side: T.DoubleSide });
-      const paint = q => { const V = [q[0], q[1], q[2], q[0], q[2], q[3]].flatMap(p => [p[0], .03, p[1]]), G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(V, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(V.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); const m = new T.Mesh(G, M); m.receiveShadow = true; scene.add(m); };
+      const paint = q => { const V = [q[0], q[2], q[1], q[0], q[3], q[2]].flatMap(p => [p[0], .03, p[1]]), G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(V, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(V.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); const m = new T.Mesh(G, M); m.receiveShadow = true; scene.add(m); };
       for (let x = 516.6; x < 523.6; x += .95) paint([[x, -595.4], [x + .5, -595.4], [x + .5, -591.2], [x, -591.2]]);
       const C = [[518.9, -588], [521, -598], [523, -606], [526.5, -622], [530.2, -640]], cx = z => { let i = 1; while (i < C.length - 1 && z < C[i][1]) i++; const [a, b] = [C[i - 1], C[i]]; return a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]); };
       for (let z = -597; z > -638; z -= z > -615 ? 1.6 : 4.5) { const L = z > -615 ? 1.6 : 2; paint([[cx(z) - .06, z], [cx(z) + .06, z], [cx(z - L) + .06, z - L], [cx(z - L) - .06, z - L]]); } }
@@ -137,7 +138,8 @@ export default () => ({
     // the white boards and the summer-camp banner on the screen, the blue sign further on
     const text = (lines, bg, fg) => (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, i) => { g.font = `700 ${H / (lines.length + .6) * .8}px Arial`; g.fillText(l, W / 2, H * (i + .8) / (lines.length + .6), W * .92); }); };
     board([531.2, -611], 1.3, 2.6, .55, 260, text(['NYÁRI TÁBOR 39.000 FT-TÓL'], '#ecebe4', '#1c1c1e'));
-    board([528.5, -593.15], 1.3, 2.6, .85, 232, (g, W, H) => { g.fillStyle = '#e9eae8'; g.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { g.fillStyle = '#5a7590'; g.fillRect(W * (.04 + i * .19), H * .28, W * .15, H * .32); g.fillStyle = '#9aa4ad'; for (let k = 0; k < 3; k++) g.fillRect(W * (.04 + i * .19), H * (.68 + k * .08), W * .14, H * .03); } });
+    board([528.25, -593.45], 1.3, 2.1, .85, 232, (g, W, H) => { g.fillStyle = '#e9eae8'; g.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { g.fillStyle = '#5a7590'; g.fillRect(W * (.04 + i * .19), H * .28, W * .15, H * .32); g.fillStyle = '#9aa4ad'; for (let k = 0; k < 3; k++) g.fillRect(W * (.04 + i * .19), H * (.68 + k * .08), W * .14, H * .03); } });
+    board([529.42, -592.02], 1.3, .9, .8, 232, text(['NYÁRI TÁBOR', '39.000 FT-TÓL'], '#ecebe4', '#1c1c1e'));
     board(at(22.4, -6.28), 1.3, 1.6, .9, 190, (g, W, H) => { g.fillStyle = '#2a8fb8'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.75)'; for (let k = 0; k < 5; k++) g.fillRect(W * .14, H * (.16 + k * .15), W * .72, H * .05); });
     // the red and white boats racked in the yard behind the gate
     for (let s = 8.5; s < 15; s += 3.2) for (let k = 0; k < 4; k++) { block(at(s + 1, -21), .5 + k * .42, 3, .24, .55, k % 2 ? '#c4262a' : '#b21f26'); if (k === 0) for (const e of [-.3, 2.3]) post(at(s + e, -21), 0, 2.2, .08, '#6a6e72'); }
@@ -160,12 +162,12 @@ export default () => ({
     // the white bar gate
     const bars = (s0, s1, h, c, pitch = .11, y0 = .1) => { const a = at(s0, -6.5), b = at(s1, -6.5), L = len(a, b); for (const y of [y0, h - .12]) rod(a, b, y, y + .06, .05, c); for (let q = .06; q < L; q += pitch) post(lerp(a, b, q / L), y0, h, .03, c); for (const p of [a, b]) post(p, 0, h + .06, .09, c); solid(a, b); };
     bars(85.2, 87.8, 1.75, '#d8d6ce');
-    // the white diamond lattice between cream pillars on a low base
-    const lattice = (() => { const [c, g] = canvas(128, 128); g.strokeStyle = '#e6e3d8'; g.lineWidth = 4; for (let k = -128; k <= 256; k += 16) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + 64, 128); g.stroke(); g.beginPath(); g.moveTo(k, 0); g.lineTo(k - 64, 128); g.stroke(); } g.fillStyle = '#e6e3d8'; for (let x = 0; x < 128; x += 16) g.fillRect(x, 0, 3, 128); g.fillRect(0, 0, 128, 6); g.fillRect(0, 122, 128, 6); const t = tex(c); t.anisotropy = 4; return t; })();
-    const whites = (s0, s1) => run(s0, s1, -6.5, 2.8, (a, b) => { rod(a, b, -.15, .45, .22, '#bdb7a8'); sheet(lerp(a, b, .5), 1.02, len(a, b) - .3, 1.1, A, lattice, .4); for (const p of [a, b]) { post(p, -.15, 1.72, .32, '#d2ccba'); block(p, 1.72, .4, .08, .4, '#bfb8a4'); cyl(p, .07, .02, 1.8, .14, '#bfb8a4', 8); } solid(a, b); });
+    // the pale grey picket panels between stone-grey pillars on a low base, two bands of crossed bars in them
+    const lattice = (() => { const [c, g] = canvas(128, 128); g.strokeStyle = g.fillStyle = '#d6d3c9'; for (let x = 2; x < 128; x += 9) g.fillRect(x, 4, 4, 124); for (const y of [14, 34, 100, 118]) g.fillRect(0, y, 128, 4); g.lineWidth = 3; for (let x = 0; x < 128; x += 18) for (const y of [18, 104]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 18, y + 16); g.moveTo(x + 18, y); g.lineTo(x, y + 16); g.stroke(); } const t = tex(c); t.anisotropy = 4; return t; })();
+    const whites = (s0, s1) => run(s0, s1, -6.5, 2.8, (a, b) => { rod(a, b, -.15, .45, .22, '#a59e90'); sheet(lerp(a, b, .5), 1.02, len(a, b) - .3, 1.1, A, lattice, .4); for (const p of [a, b]) { post(p, -.15, 1.72, .32, '#b4ac9c'); block(p, 1.72, .4, .08, .4, '#a39c8d'); cyl(p, .07, .02, 1.8, .14, '#a39c8d', 8); } solid(a, b); });
     whites(87.9, 96.6); whites(98.6, 106); whites(109.2, 111.6);
     // the arched pedestrian door and the double gate in it
-    { const a = at(96.7, -6.5), b = at(98.5, -6.5), m = lerp(a, b, .5), g = height(...m); for (const p of [a, b]) post(p, 0, 2.05, .26, '#d2ccba'); put(tint(new T.TorusGeometry(.9, .1, 6, 18, Math.PI).toNonIndexed(), '#d2ccba'), m[0], m[1], A, g + 2.02); sheet(m, .95, 1.5, 1.7, A, lattice, .4); solid(a, b); }
+    { const a = at(96.7, -6.5), b = at(98.5, -6.5), m = lerp(a, b, .5), g = height(...m); for (const p of [a, b]) post(p, 0, 2.05, .26, '#b4ac9c'); put(tint(new T.TorusGeometry(.9, .1, 6, 18, Math.PI).toNonIndexed(), '#b4ac9c'), m[0], m[1], A, g + 2.02); sheet(m, .95, 1.5, 1.7, A, lattice, .4); solid(a, b); }
     { const a = at(106.1, -6.5), b = at(109.1, -6.5), m = lerp(a, b, .5); rod(a, b, .05, .55, .05, '#dad7cd'); sheet(m, 1.12, 2.9, 1.15, A, wire('#e4e1d6', 7, 3), .4); for (const y of [.55, 1.66]) rod(a, b, y, y + .06, .06, '#dad7cd'); for (const p of [a, m, b]) post(p, 0, 1.75, .07, '#dad7cd'); solid(a, b); }
     // the black iron gate west of the yellow house, the clipped-hedge stretch and the little gate with its steps
     bars(111.7, 116.2, 1.6, '#17181a', .14);
@@ -183,7 +185,7 @@ export default () => ({
     const [sc, sg] = canvas(256, 128); sg.fillStyle = '#9c8a6c'; sg.fillRect(0, 0, 256, 128); for (let j = 0; j < 5; j++) for (let i = -1; i < 9; i++) { const x = i * 32 + (j % 2) * 16 + hash(i + j * 9) * 8, y = j * 26 + hash(i * 3 + j) * 6, v = 170 + hash(i * 7 + j * 5) * 45 | 0; sg.fillStyle = `rgb(${v + 12},${v - 2},${v - 34})`; sg.beginPath(); sg.moveTo(x + 2, y + 3); sg.lineTo(x + 24 + hash(i) * 6, y + 1); sg.lineTo(x + 29, y + 20 + hash(j + i) * 4); sg.lineTo(x + 6, y + 24); sg.closePath(); sg.fill(); }
     const stoneT = tex(sc); stoneT.anisotropy = 4;
     const stone = (s0, s1) => run(s0, s1, -6.5, 2.2, (a, b, i) => { rod(a, b, -.15, .98, .2, '#a8977a'); sheet(lerp(a, b, .5).map((v, k) => v + N[k] * .115), .45, len(a, b), 1.1, A, stoneT, .02); const L = len(a, b); for (let q = .09; q < L; q += .17) post(lerp(a, b, q / L), .98, 1.68 + .2 * Math.sin((q / L + i % 2) * Math.PI), .13, hash(q * 11 + a[0]) > .5 ? '#4a2c1e' : '#553323'); rod(a, b, 1.1, 1.17, .08, '#38221a'); rod(a, b, 1.5, 1.57, .08, '#38221a'); post(a, .9, 1.95, .09, '#9a9a94'); solid(a, b); });
-    stone(171, 187.3); planks(187.4, 191.1, 2, '#6a3d24', '#7a4a2c', .19); stone(191.2, 206);
+    stone(171, 187.3); planks(187.4, 191.1, 1.8, '#6a3d24', '#7a4a2c', .19); stone(191.2, 206);
     run(206, 214.5, -6.5, 2.4, (a, b) => { const L = len(a, b); rod(a, b, -.1, .25, .12, '#8a857a'); for (let q = .1; q < L; q += .19) post(lerp(a, b, q / L), .25, 1.85 + hash(q + a[0]) * .1, .15, hash(q * 5) > .5 ? '#3f261b' : '#492c1f'); solid(a, b); });
 
     // ================= south side
@@ -198,7 +200,7 @@ export default () => ({
     for (const s of [39, 40.4]) { const p = at(s, 4.9); block(p, 0, 1.25, 1.05, .95, '#3f7a3c'); block(p, 1.05, 1.32, .12, 1.02, '#356a33'); addObstacle(...p, .65, 'bin'); }
     { const c = at(35.2, 21.2), g = height(...c); block(c, 0, 9, 2.6, 5.5, '#b9b7ae', A, g); block(c, 2.6, 9.4, .18, 5.9, '#6d6a62', A, g); for (const s of [32.6, 37.4]) block(at(s, 18.4), .05, 3.2, 2.1, .12, '#8c9094'); }
     // the chain-link fence of the private car park, its posts, the gate at the sidewalk
-    const chain = wire('#6d7376', 10, 2); run(40, 88, 11, 3, (a, b) => { sheet(lerp(a, b, .5), .85, len(a, b), 1.5, A, chain, .35); post(a, 0, 1.75, .06, '#7b8083'); solid(a, b); });
+    const chain = wire('#8a9194', 14, 1.5); run(40, 88, 11, 3, (a, b) => { sheet(lerp(a, b, .5), .85, len(a, b), 1.5, A, chain, .35); post(a, 0, 1.75, .06, '#7b8083'); solid(a, b); });
     // the poured wall with the welded mesh and the clipped cypress hedge behind it
     const mesh = wire('#4c514d', 11, 2);
     const hedge = (() => { const [c, g] = canvas(256, 128); g.fillStyle = '#20361c'; g.fillRect(0, 0, 256, 128); for (let i = 0; i < 2600; i++) { g.fillStyle = ['#2c4a24', '#38592a', '#182a15', '#44632f'][i % 4]; g.fillRect(hash(i) * 256, hash(i + 999) * 128, 3, 6); } const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; return t; })();
@@ -206,16 +208,16 @@ export default () => ({
     const walled = (s0, s1) => { run(s0, s1, 10.8, 2.6, (a, b, i) => { rod(a, b, -.15, .72, .22, i % 3 ? '#b3ae9f' : '#a9a495'); sheet(lerp(a, b, .5), 1.22, len(a, b), 1, A, mesh, .35); post(a, .7, 1.82, .05, '#777c74'); solid(a, b); });
       run(s0, s1, 11.45, 1.7, (a, b, i) => { const h = 1.95 + hash(a[0]) * .5, L = len(a, b) + .15, m = lerp(a, b, .5), M = new T.Mesh(new T.BoxGeometry(L, h, .75), leaf); M.position.set(m[0], height(...m) + .3 + h / 2, m[1]); M.rotation.y = A; own.add(M); }); };
     walled(88, 146.4); walled(150.4, 208);
+    // the four clipped round bushes before the brick wall
+    for (const k of [0, 1, 2, 3]) { const p = at(43.6 + k * 2.3, -4.3), M = new T.Mesh(new T.SphereGeometry(.55, 12, 10).scale(1, 1.25, 1), leaf); M.position.set(p[0], height(...p) + .62, p[1]); own.add(M); addObstacle(...p, .5, 'bush'); }
     // the grey sheet-metal gates of the flats' two drives
     for (const [a, b] of [[at(146.5, 10.8), at(150.3, 10.8)]]) { rod(a, b, .1, 1.9, .06, '#8d9296'); for (let t = .06; t < 1; t += .1) post(lerp(a, b, t), .1, 1.9, .05, '#767b80'); for (const y of [.12, 1.86]) rod(a, b, y, y + .07, .09, '#6c7175'); for (const p of [a, b]) post(p, 0, 2.1, .16, '#8d9296'); solid(a, b); }
     // the concrete pillar with the builder's two boards beside the path at the end
     { const p = at(205.5, 9.6); post(p, 0, 3.4, .3, '#b4b2a8'); addObstacle(...p, .2, 'post'); for (const [s, w] of [[204.3, 1.5], [202.7, 1.6]]) board(at(s, 9.7), 1.75, w, .75, 10, (g, W, H) => { g.fillStyle = '#e8e7e1'; g.fillRect(0, 0, W, H); g.fillStyle = '#9a2a24'; g.fillRect(W * .06, H * .08, W * .88, H * .1); g.fillStyle = '#555a60'; for (let k = 0; k < 6; k++) g.fillRect(W * .08, H * (.28 + k * .1), W * (.55 + hash(k) * .3), H * .04); }); }
     // the stone troughs on the sidewalk before the lattice fence
     for (const s of [89.4, 93.2, 100.8, 104.2]) { const p = at(s, -6.1); block(p, 0, 1.25, .26, .42, '#b0aa9b'); block(p, .26, 1.1, .03, .28, '#4f4a36'); addObstacle(...p, .35, 'post'); }
-    // the flower bed with its edging before the brick wall
-    { for (let s = 44; s <= 47.6; s += .55) block(at(s, -3.35), 0, .5, .14, .16, '#b7b2a6'); for (let i = 0; i < 60; i++) { const p = at(44 + hash(i) * 3.6, -4.9 + hash(i + 31) * 1.4); cyl(p, .02, .07, 0, .2 + hash(i + 7) * .45, i % 9 ? '#3f6a30' : '#6a4a8a', 5); } }
     // the young trees' guards: three stakes and the small name board
-    for (const [s, d] of [[27, -4.2], [45, -4.2], [129, -4.2], [185, -4.2], [194, -4.2], [43, 5.6], [104, 5.6], [127, 5.6], [136, 5.6], [176, 5.5]]) { for (const [ds, dd] of [[-.45, -.3], [.45, -.3], [0, .45]]) post(at(s + ds, d + dd), 0, 1.45, .09, '#a98a5c'); board(at(s, d + (d < 0 ? .5 : -.5)), 1.45, .8, .18, d < 0 ? 190 : 10, (g, W, H) => { g.fillStyle = '#d9d6cc'; g.fillRect(0, 0, W, H); g.fillStyle = '#3d6a3a'; g.fillRect(W * .06, H * .3, W * .12, H * .4); }); }
+    for (const [s, d] of [[27, -4.2], [129, -4.2], [185, -4.2], [194, -4.2], [43, 5.6], [104, 5.6], [127, 5.6], [136, 5.6], [176, 5.5]]) { for (const [ds, dd] of [[-.45, -.3], [.45, -.3], [0, .45]]) post(at(s + ds, d + dd), 0, 1.45, .09, '#a98a5c'); board(at(s, d + (d < 0 ? .5 : -.5)), 1.45, .8, .18, d < 0 ? 190 : 10, (g, W, H) => { g.fillStyle = '#d9d6cc'; g.fillRect(0, 0, W, H); g.fillStyle = '#3d6a3a'; g.fillRect(W * .06, H * .3, W * .12, H * .4); }); }
 
     // ================= hydrants, poles, wires, lamps
     for (const [s, d, c, cap] of [[160, -4.4, '#2f7fc4', '#2a6aa8'], [199.8, -4.3, '#c32a22', '#e8e6df']]) { const p = at(s, d), g = height(...p); cyl(p, .14, .12, 0, .75, c, 10, g); cyl(p, .15, .05, .75, .16, cap, 10, g); rod([p[0] - .2, p[1]], [p[0] + .2, p[1]], .45, .58, .11, c, g); addObstacle(...p, .22, 'post'); }
@@ -240,6 +242,7 @@ export default () => ({
     // the corner of the south side: no lorries, no stopping, dead end, the two green bins, the grey cabinet, the stone post
     { const p = at(10.2, 4.9); sign(p, 3.4); disc([p[0] - .04, p[1]], 3.05, 280, 'truck'); disc([p[0] - .04, p[1]], 2.38, 280, 'X'); board([p[0] - .04, p[1]], 1.7, .52, .6, 280, (g, W, H) => { g.fillStyle = '#1f55a8'; g.fillRect(0, 0, W, H); g.fillStyle = '#f4f3ee'; g.fillRect(W * .43, H * .3, W * .14, H * .6); g.fillStyle = '#c0262b'; g.fillRect(W * .24, H * .14, W * .52, H * .18); }); board([p[0] - .04, p[1]], 1.2, .52, .3, 280, text(['ZSÁKUTCA'], '#eeeee8', '#222')); litter(at(9.3, 5.2)); litter(at(9.7, 5.7)); }
     { const p = [524.3, -576.4]; block(p, 0, .5, 1.15, 1.05, '#b9b7ae'); addObstacle(...p, .5, 'bin'); cyl([525, -578.2], .12, .1, 0, .75, '#9a968c', 8); addObstacle(525, -578.2, .16, 'post'); }
+    { const p = at(17.6, -3.2); sign(p, 2.6); disc([p[0] - .04, p[1]], 2.4, 280, 'P'); }
     // no-stopping discs on their little stands, the red and white chevron, the yield sign and the parked green wheeled bin by the club gate
     for (const [s, d] of [[17.4, 4.3], [25.6, 4.4]]) { const p = at(s, d); cyl(p, .24, .24, 0, .1, '#8a8a84', 12); sign(p, 1.7); disc([p[0] - .04, p[1]], 1.45, 280, 'X', .55); }
     { const p = at(87.6, -3.3); sign(p, 1); board([p[0] - .03, p[1] - .005], .72, .42, .75, 280, (g, W, H) => { g.fillStyle = '#c0262b'; g.fillRect(0, 0, W, H); g.fillStyle = '#f4f3ee'; g.beginPath(); g.moveTo(W * .95, H * .08); g.lineTo(W * .4, H * .5); g.lineTo(W * .95, H * .92); g.lineTo(W * .6, H * .92); g.lineTo(W * .05, H * .5); g.lineTo(W * .6, H * .08); g.fill(); }); }
