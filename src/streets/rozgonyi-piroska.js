@@ -242,7 +242,7 @@ export default () => ({
     // the stone troughs on the sidewalk before the lattice fence
     for (const s of [89.4, 93.2, 100.8, 104.2]) { const p = at(s, -6.1); block(p, 0, 1.25, .26, .42, '#b0aa9b'); block(p, .26, 1.1, .03, .28, '#4f4a36'); addObstacle(...p, .35, 'post'); }
     // the young trees' guards: three stakes and the small name board
-    for (const [s, d] of [[27, -4.2], [129, -4.2], [185, -4.2], [194, -4.2], [43, 5.6], [104, 5.6], [127, 5.6], [136, 5.6], [176, 5.5]]) { for (const [ds, dd] of [[-.45, -.3], [.45, -.3], [0, .45]]) post(at(s + ds, d + dd), 0, 1.45, .09, '#a98a5c'); board(at(s, d + (d < 0 ? .5 : -.5)), 1.45, .8, .18, d < 0 ? 190 : 10, (g, W, H) => { g.fillStyle = '#d9d6cc'; g.fillRect(0, 0, W, H); g.fillStyle = '#3d6a3a'; g.fillRect(W * .06, H * .3, W * .12, H * .4); }); }
+    for (const [s, d] of [[27, -4.2], [41.5, -4.2], [129, -4.2], [185, -4.2], [194, -4.2], [43, 5.6], [104, 5.6], [127, 5.6], [136, 5.6], [176, 5.5]]) { for (const [ds, dd] of [[-.45, -.3], [.45, -.3], [0, .45]]) post(at(s + ds, d + dd), 0, 1.45, .09, '#a98a5c'); board(at(s, d + (d < 0 ? .5 : -.5)), 1.45, .8, .18, d < 0 ? 190 : 10, (g, W, H) => { g.fillStyle = '#d9d6cc'; g.fillRect(0, 0, W, H); g.fillStyle = '#3d6a3a'; g.fillRect(W * .06, H * .3, W * .12, H * .4); }); }
 
     // ================= hydrants, poles, wires, lamps
     for (const [s, d, c, cap] of [[160, -4.4, '#2f7fc4', '#2a6aa8'], [199.8, -4.3, '#c32a22', '#e8e6df']]) { const p = at(s, d), g = height(...p); cyl(p, .14, .12, 0, .75, c, 10, g); cyl(p, .15, .05, .75, .16, cap, 10, g); rod([p[0] - .2, p[1]], [p[0] + .2, p[1]], .45, .58, .11, c, g); addObstacle(...p, .22, 'post'); }
