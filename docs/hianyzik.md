@@ -415,6 +415,7 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Ellenőrzés hiányzik: fák lombja a parkoló autók fölött túl alacsonyan (a Nánásin kézzel javítva, a telepre nincs megszámolva)
 
 ### Váci Mihály tér, a felhasználó jelzése (2026-12-29)
+- [ ] A két betonláda (303,-41) virágai: a fotón narancssárga büdöske és vegyes zöld, nálunk egyforma zöld levél; a ládák két-két lábon állnak
 - [ ] Óvoda: a belső fekete korlát és a kerítés északi oldala nincs kimérve; a homokdomb gumiabroncsai, hinták, a kúszó növényes lugas (kb. 355…368, -20…10); az udvari tárgyak helye ±3 m
 - [ ] Óvoda keleti oldala: a sötétzöld faház és a lemezbódé helye bizonytalan (kb. 373, -48 és 373, -43); a déli homlokzat ajtói és ablakai a terasz alatt
 - [ ] 90/557 sarok: beton villanyoszlop a 78. ház sarka előtt (kb. 380, 40, ±5 m); kövek a gyepen (kb. 388, 34); alacsony fekete ívkerítés az ágyások körül (kb. 385, 40); karos fém állvány a padnál (kb. 372, 28)

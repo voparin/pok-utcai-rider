@@ -233,7 +233,10 @@ export function graph(filter) {
 const PARK = [[12, 95], [28, 97], [55, 77.8], [79, 103], [89.6, 105.8], [89.6, 111], [78, 111], [50, 130.4], [46, 130], [27, 104], [12, 101]];
 const SEG = map.rail.flatMap(w => { const p = pts(w.p); return p.slice(1).map((q, i) => [...p[i], ...q]); }).filter(s => Math.min(s[0], s[2]) < 720 && Math.max(s[0], s[2]) > -720 && Math.min(s[1], s[3]) < 640 && Math.max(s[1], s[3]) > -680);
 export const track = (x, z) => { let d = 9; for (const [a, b, c, e] of SEG) { const u = c - a, v = e - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); d = Math.min(d, Math.hypot(x - a - u * t, z - b - v * t)); } return d; }; // metres to the nearest railway line
-export const noCars = (x, z) => x > 11 && x < 91 && z > 77 && z < 131 && polySD(PARK, x, z) < 0; // the small park on Sulyok utca
+// Short stretches the map closes to cars and leaves open to bicycles, where the photos show a gap too narrow for a car beside the obstacle: [x, z, along x, along z, half length, half width].
+// The two troughs of Váci Mihály tér with the bed beside them; the walk off Őrlő utca behind its wooden post.
+const SHUT = [[302.6, -40.9, -.118, .993, 1.3, 3.6], [-129.6, 217.95, -.916, .401, 1, 1.6]];
+export const noCars = (x, z) => x > 11 && x < 91 && z > 77 && z < 131 && polySD(PARK, x, z) < 0 /* the small park on Sulyok utca */ || SHUT.some(([a, b, u, v, l, w]) => Math.abs((x - a) * u + (z - b) * v) < l && Math.abs((x - a) * v - (z - b) * u) < w);
 // Spatial hash of round obstacles (trees, parked cars, posts).
 const cells = new Map(), CS = 8;
 export const placed = []; // [kind, x, z, radius of the lowest foliage or heading]: what the reality checks look at

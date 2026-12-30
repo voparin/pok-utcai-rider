@@ -114,6 +114,7 @@ export default ({ on }) => {
         const x = -156.4, z = 145.4, a = Math.PI; one(cyl(.03, .03, 2.9), '#a5a9aa', x, z); for (const [b, c] of [[box(.6, .6, .02, 0, 2.6, .04), '#1f3f7f'], [box(.1, .34, .012, 0, 2.52, .057), '#eceae4'], [box(.4, .11, .012, 0, 2.73, .057), '#b3302a']]) one(b, c, x, z, a - .6); addObstacle(x, z, .06, 'post'); }
       for (const [s, v, c] of [[77.1, 6.2, '#d9b92c'], [77.9, 6.2, '#d9b92c'], [78.7, 6.15, '#2c62b0']]) { const [x, z] = on(16, s, v), a = 2.6; one(box(.56, .92, .62, 0, .54, 0), '#23272b', x, z, a); one(box(.6, .09, .72, 0, 1.04, 0), c, x, z, a); one(box(.5, .16, .16, 0, .09, -.26), '#121314', x, z, a); addObstacle(x, z, .34, 'bin'); }
       for (let i = 0; i < 11; i++) one(new T.IcosahedronGeometry(.17 + i * 5 % 4 * .03, 1).scale(1.4, .75, 1), i % 3 ? '#b9b3a6' : '#cbc6ba', ...on(16, 165.4 + i * .68, 4.75 + (i < 2 || i > 8 ? .5 : 0)), i * 1.3); // field stones round the island
+      one(cyl(.075, .085, .8, 8), '#4a3a2e', -129.1, 216.1); addObstacle(-129.1, 216.1, .09, 'post'); // the dark wooden post where the paved walk leaves the street: the walk is closed to cars (three photos, 0.8 m apart)
       one(cyl(.17, .19, .62, 12), '#aaa69b', -116.7, 163.2); one(new T.SphereGeometry(.18, 12, 6, 0, 6.3, 0, 1.6).translate(0, .6, 0), '#b2aea3', -116.7, 163.2); addObstacle(-116.7, 163.2, .2, 'stone'); // concrete bollard at the end of the garage court
     },
   };

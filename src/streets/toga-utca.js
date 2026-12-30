@@ -66,7 +66,7 @@ export default ({ on }) => {
     build: ({ T, put, box, tint, addObstacle }) => {
       const cyl = (a, b, h, n = 9) => new T.CylinderGeometry(a, b, h, n).translate(0, h / 2, 0), one = (g, c, x, z, a = 0) => put(tint(g.index ? g.toNonIndexed() : g, c), x, z, a);
       // two worn stone bollards where the path meets the street of the family houses, and a block at the crossing
-      for (const [x, z] of [[91.7, 227.4], [90.5, 227.2]]) { one(cyl(.13, .21, .42), '#b9b2a0', x, z); one(new T.SphereGeometry(.135, 9, 5).scale(1, .6, 1).translate(0, .41, 0), '#b9b2a0', x, z); addObstacle(x, z, .2, 'stone'); }
+      for (const [x, z] of [[92.8, 227.5], [91.6, 227.3]]) { one(cyl(.13, .21, .42), '#b9b2a0', x, z); one(new T.SphereGeometry(.135, 9, 5).scale(1, .6, 1).translate(0, .41, 0), '#b9b2a0', x, z); addObstacle(x, z, .2, 'stone'); }
       one(cyl(.17, .2, .62), '#a59e8c', 117.1, 117.4); addObstacle(117.1, 117.4, .2, 'stone');
       for (let i = 0; i < 7; i++) one(new T.IcosahedronGeometry(.16 + (i % 3) * .03, 1).scale(1.4, .7, 1).translate(0, .07, 0), '#a8a294', 88.9 - i * .42, 228.2 + i * .85, i); // lumps along the western edge
       for (const [x, z, a] of [[93.6, 229.4, .3], [92.9, 231.4, .5], [91.3, 234.4, .4]]) { one(box(.5, .3, .34, 0, .15, 0), '#a5603f', x, z, a); one(box(.42, .02, .26, 0, .3, 0), '#4c3c2c', x, z, a); addObstacle(x, z, .28, 'stone'); } // terracotta blocks used as planters

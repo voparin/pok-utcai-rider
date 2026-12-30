@@ -5,6 +5,6 @@ cd "$(dirname "$0")/.." || exit 1; O=tests/out; mkdir -p $O; export PY=${PY:-$HO
 [ -n "$2" ] && { git merge --no-edit "$2" || { echo "STOP: merge failed"; exit 1; }; }
 npm run build || { echo "STOP: build failed"; exit 1; }
 bash tools/dev.sh stop; bash tools/dev.sh || exit 1; rm -f $O/failed
-for t in outside tracks orbit bank; do (node tests/$t.mjs > $O/r_$t.log 2>&1; r=$?; echo "$t exit $r"; [ $r = 0 ] || touch $O/failed) & done; wait
+for t in outside tracks orbit bank closed; do (node tests/$t.mjs > $O/r_$t.log 2>&1; r=$?; echo "$t exit $r"; [ $r = 0 ] || touch $O/failed) & done; wait
 [ -e $O/failed ] && { echo "STOP: a test failed, nothing shipped"; exit 1; }
 bash tools/ship.sh "$1"; r=$?; echo "ship exit $r"; exit $r

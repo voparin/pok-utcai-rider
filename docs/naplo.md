@@ -701,3 +701,8 @@ Fotókról épült (docs/utcak/rozgonyi-piroska.md). A part felé eső terep z <
 
 ### Az ellenőrzések területe (2026-12-30)
 - A `physical`, a `joins` és a `doors` is csak a régi telepet nézte (x < 460). Mindhárom az egész területet nézi: csatlakozás 7 a 632-ből, ajtó 327, elzárt 1, burkolt út nélkül 88. Az ajtók korábbi 122-es határa 89-re szigorodott.
+
+### Autóval elzárt utak (2026-12-30)
+- `src/geo.js` `SHUT`: ahol a fotón az akadály mellett autónak kevés a hely, az autó nem mehet át (Váci Mihály tér két betonládája, az Őrlő utcai járda). A Tóga utca két kőoszlopa az út közepére került (kb. 1,1 m-rel keletebbre), így mindkét oldalon kb. 0,9 m marad.
+- Új tárgy: sötét faoszlop (-129.1, 216.1), három fotóról; a sugarak 0,8–1,5 m-en belül találkoznak, a járda széléhez igazítva.
+- Nem nézi semmi: autóval a füvön át meg lehet-e kerülni a zárat.
