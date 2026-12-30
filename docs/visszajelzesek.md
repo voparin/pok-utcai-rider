@@ -76,3 +76,4 @@ Agenteknek a részletes munkarend: `docs/utca-agent.md`. Utcánként egy adatfá
 
 Nem a megnevezett helyet javítjuk először: a hibafajtára írunk szabályt, megszámoljuk az egész telepen, mindet javítjuk, és új sort írunk ebbe a táblázatba.
 | A fizikai ellenőrzés nem nézte a telep szélét (x 460…590, z < -420, z > 310) | A vizsgált téglalap kisebb volt a telepnél | `tests/physical.mjs`: a téglalap x -500…800, z -640…430; 119 → 0. Kavicssáv és előtér: `offroad` |
+| A Silvánus park-sétányon nem csatlakoznak az utak, és hiányoznak az autót kizáró korlátok (mindkét végén) | A 355. út gépi állapotban maradt (térképi vonal, 2,2 m, a 32. útig nem ért el, a valóstól 4,5 m-rel odébb), a korlátot pedig rossz utakon kerestük (a tér ládái, más utcák) | `tests/joins.mjs` (a két találkozás megszűnt, 7 → 5), `tests/closed.mjs` (két új hely); jelzett helynél előbb a térképen az összes átmenő utat végignézni, a gyalogutakat is |

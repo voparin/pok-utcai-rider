@@ -4,7 +4,8 @@ import './env.mjs';
 import { chromium } from 'playwright-core';
 // [name, a point on the paving on one side, a point on the other]
 const PLACES = [['Váci Mihály tér, two troughs', [302.2, -30], [304.3, -54]], ['Tóga utca south, two stones', [92.6, 219], [90.2, 235]], ['Sulyok park south', [47, 136], [47.5, 123.5]], ['Sulyok park north', [55.8, 72], [55.2, 84]],
-  ['Őrlő köz', [4, 97.2], [20.5, 98.8]], ['Tóga utca at the park', [99, 110], [80, 107.6]], ['Őrlő utca, the walk west', [-124, 215.5], [-138, 221.6]]];
+  ['Őrlő köz', [4, 97.2], [20.5, 98.8]], ['Tóga utca at the park', [99, 110], [80, 107.6]], ['Őrlő utca, the walk west', [-124, 215.5], [-138, 221.6]],
+  ['Silvánus walk, west hoop', [225.7, -45.6], [232.7, -39]], ['Silvánus walk, east hoops', [269.7, -5], [276.5, 1.6]]];
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 640, height: 360 } });
 await p.goto(`http://localhost:${process.env.PORT || 5199}/#debug`); await p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 90000 });
 const R = await p.evaluate(async PLACES => {

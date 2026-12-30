@@ -706,3 +706,7 @@ Fotókról épült (docs/utcak/rozgonyi-piroska.md). A part felé eső terep z <
 - `src/geo.js` `SHUT`: ahol a fotón az akadály mellett autónak kevés a hely, az autó nem mehet át (Váci Mihály tér két betonládája, az Őrlő utcai járda). A Tóga utca két kőoszlopa az út közepére került (kb. 1,1 m-rel keletebbre), így mindkét oldalon kb. 0,9 m marad.
 - Új tárgy: sötét faoszlop (-129.1, 216.1), három fotóról; a sugarak 0,8–1,5 m-en belül találkoznak, a járda széléhez igazítva.
 - Nem nézi semmi: autóval a füvön át meg lehet-e kerülni a zárat.
+
+## 65. Silvánus park-sétány (355. út) (2026-12-30)
+
+Fotókról épült (docs/utcak/silvanus-park.md): 3 csőkorlát, játszótér-kerítés kapuval, 5 festett pad, fák egyenként. Az útcsatlakozás nélküli helyek 7 → 5. A képek GPS-e itt 15 m-t is téved. Nem futott: `tests/photo.mjs`, `tests/surface.mjs`, `tools/compare.py`.
