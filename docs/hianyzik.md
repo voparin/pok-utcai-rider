@@ -447,9 +447,9 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Rozgonyi Piroska utca: a nyugati oldali sebességkijelző (522; -612) felirata és mérete nem olvasható; a fehér reklámtábla a sarok alatt (517; -575).
 - [ ] Rozgonyi Piroska utca: az északi kertek mögötti házakból csak tetőrész látszik (kb. 640…700; -610…-630); a magánparkoló mögötti kis krémszín épület (kb. 590; -540).
 - [ ] Rozgonyi Piroska utca: a déli társasház (603…655; -550…-535) hátsó és oldalsó homlokzata, a mélysége és a magassága becsült; a földszint a sövény mögött nem látszik.
-- [ ] Rozgonyi Piroska utca: a parkolósáv törött aszfaltja, kátyúi és laza kövei (565…600; -575…-565) nálunk sima föld.
 - [ ] Rozgonyi Piroska utca: ideiglenes dolgok (zsákos törmelék 530…548; -580, kitett kukák a kapuk előtt) kimaradtak.
 - [ ] Rozgonyi Piroska utca: a part felé lejtő terep esése nincs megmérve (640…720; -565…-550); nálunk 3 m kb. 160 m alatt.
+- [ ] Rozgonyi Piroska utca: a parkoló aszfaltszéle nem olvasható (autók takarják) itt: s 68…70 (586…588; -577…-573), s 80…82, 110…114 (627…631; -566…-563), 146…152 (662…668; -560…-556), 158…163, 190…194 (706…710; -552…-548), 201…208 m.
+- [ ] Rozgonyi Piroska utca: piros virágú gesztenyék virágzata (564…586; -577…-570); a lomb sötétsége és sűrűsége a fotókhoz képest (538…655; -590…-565).
 
 - [ ] Ajtók a parti utcákban (`tests/doors.mjs` 2026-12-30 óta az egész területet nézi): (480,221) elzárva, (508,220) és (566,312) burkolt út nélkül; fotón megnézni, zárt kapu-e vagy hiba
-- [ ] Rozgonyi Piroska utca: a fotókon (520…650, -590…-565) az utca fölött összeérő, sűrű gesztenye- és platánlomb van; nálunk ritkák és kicsik a koronák. A gömbbokrok (560…572, -583) a fotón magas, tojásdad formák.

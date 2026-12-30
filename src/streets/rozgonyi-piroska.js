@@ -11,18 +11,18 @@ const xtree = (kind, x, z, R, H, B, col) => [kind, x, z, 1, [R, H, B], undefined
 const bush = (s, d, size, col) => ['bush', ...at(s, d), size, undefined, undefined, col];
 
 // the horse chestnuts of the north verge and the young trees among them: [s, radius, top, crown base, tone]
-const NORTH = [[20, 4.5, 17, 4.6, 'd'], [58, 4.2, 16, 4.6, 'g'], [65.5, 3.6, 15, 4.8, 'u'], [73, 3.8, 16, 4.8, 'd'], [80.6, 4, 16, 4.8, 'g'], [88.5, 3.6, 15, 5, 'd'], [96, 4.2, 17, 4.8, 'u'], [104, 3.8, 16, 4.8, 'd'], [112, 4.2, 17, 4.8, 'g'],
-  [119, 4.6, 16, 4.6, 'd'], [134.5, 4.4, 16, 4.6, 'g'], [143, 3.4, 12, 3.8, 'l'], [157, 4, 15, 4.6, 'd'], [164.5, 3.8, 16, 5, 'u'], [180, 3.6, 17, 4.8, 'd']];
-const YOUNG = [[27, 1.5, 5.5, 2.4, 'y'], [129, 1.3, 4.8, 2.4, 'l'], [152, 2.4, 7.5, 2.8, 'g'], [185, 1.6, 6, 2.6, 'u'], [194, 1.5, 5.5, 2.6, 'g'], [202, 2.8, 9, 2.4, 'g']];
+const NORTH = [[20, 4.8, 17, 4.6, 'd'], [58, 5, 16, 4.8, 'g'], [65.5, 5.4, 16, 5, 'u'], [73, 5.8, 17.5, 5.2, 'd'], [80.6, 6, 18, 5.2, 'g'], [88.5, 5.6, 17, 5.4, 'd'], [96, 6, 18, 5.2, 'u'], [104, 5.8, 17.5, 5.2, 'd'], [111.1, 6, 18, 5.2, 'g'], [119, 5.8, 17, 5, 'd'], [134.5, 5, 16.5, 4.8, 'g'],
+  [143, 3.4, 12, 3.8, 'l'], [157, 4, 15, 4.6, 'd'], [164.5, 3.8, 16, 5, 'u'], [180, 3.6, 17, 4.8, 'd']]
+const YOUNG = [[27, 1.5, 5.5, 2.4, 'y'], [41.5, 1.2, 4.4, 2.2, 'g'], [129, 1.3, 4.8, 2.4, 'l'], [152, 2.4, 7.5, 2.8, 'g'], [185, 1.6, 6, 2.6, 'u'], [194, 1.5, 5.5, 2.6, 'g'], [202, 2.8, 9, 2.4, 'g']];
 // the south side: big trunks between the parking places, young ones among them: [s, d, radius, top, crown base, tone]
-const SOUTH = [[28, 8.6, 3.8, 13, 3.6, 'g'], [81.4, 5.5, 3.8, 15, 4.6, 'd'], [96.3, 5.6, 3.8, 14, 4.6, 'u'], [149.5, 5.4, 3.6, 14, 4.4, 'g'], [182, 5.3, 4.2, 16, 4.8, 'd'], [192, 4.8, 3.8, 15, 4.8, 'g'], [195, 5.4, 4, 16, 4.8, 'u'], [203, 5.2, 4.4, 17, 4.6, 'd'],
+const SOUTH = [[28, 8.6, 3.8, 13, 3.6, 'g'], [81.4, 5.4, 5, 16, 4.8, 'd'], [96.3, 6.2, 5.4, 16, 4.8, 'u'], [149.5, 5.4, 3.6, 14, 4.4, 'g'], [182, 5.3, 4.2, 16, 4.8, 'd'], [192, 4.8, 3.8, 15, 4.8, 'g'], [195, 5.4, 4, 16, 4.8, 'u'], [203, 5.2, 4.4, 17, 4.6, 'd'],
   [15, 6.4, 2.2, 7, 2.6, 'r'], [22, 5.6, 2.4, 9, 3.4, 'g'], [37, 6.2, 2.6, 9, 3.2, 'g'], [43, 5.6, 2, 7.5, 3, 'l'], [104, 5.6, 2.2, 8, 3, 'l'], [121, 6.2, 2, 8, 3, 'g'], [127, 5.6, 1.8, 7, 2.8, 'l'], [136, 5.6, 1.8, 7.5, 3, 'g'], [176, 5.5, 1.8, 7, 2.8, 'l'], [188, 5.6, 1.7, 6.5, 2.6, 'g']];
 const PLANTS = [
-  ...NORTH.map(([s, R, H, B, c]) => tree('broad', s, -4.3, R, H, B, c)), ...YOUNG.map(([s, R, H, B, c]) => tree('broad', s, -4.2, R, H, B, c)),
-  ...SOUTH.map(([s, d, R, H, B, c]) => tree('broad', s, d, R, H, B, c === 'r' ? 'b' : c)),
+  ...NORTH.map(([s, R, H, B, c]) => tree(s < 140 ? 'chestnut' : 'broad', s, s < 140 ? -4.18 : -4.3, R, H, B, c)), ...YOUNG.map(([s, R, H, B, c]) => tree('sapling', s, -4.2, R, H, B, c)),
+  ...SOUTH.map(([s, d, R, H, B, c]) => tree(R >= 5 ? 'chestnut' : R < 3 ? 'sapling' : 'broad', s, d, R, H, B, c === 'r' ? 'b' : c)),
   bush(30, -4.2, .85, 'g'), tree('broad', 7.6, -4.4, 2.4, 8, 3, 'y'),
   // the low chestnut with pink flowers and the many-stemmed tree among the parked cars, the shrubs along the low wall
-  tree('broad', 48.5, 5.2, 3.2, 9, 2.8, 'g'), tree('broad', 75, 9.4, 3.2, 10, 2.5, 'd'), ...[57, 60.5, 65, 71, 112.5, 117, 120.5].map((s, i) => bush(s, 10.2, .9 + (i % 2) * .2, 'd')), tree('broad', 131, 9.6, 2.6, 8, 1.6, 'd'),
+  tree('chestnut', 48.5, 6.5, 4.2, 10.5, 2.4, 'g'), tree('sapling', 56, 8, 1.8, 7.5, 3, 'g'), tree('sapling', 60.3, 7.8, 2.4, 9, 3, 'g'), tree('broad', 65.5, 8, 3.4, 10, 2.6, 'g'), tree('chestnut', 74.5, 7.6, 4.4, 12, 2.6, 'd'), ...[57, 60.5, 65, 71, 112.5, 117, 120.5].map((s, i) => bush(s, 10.2, .9 + (i % 2) * .2, 'd')), tree('broad', 131, 9.6, 2.6, 8, 1.6, 'd'),
   // the corner lot south of the mouth: the tall poplar and the dark conifers, the trees behind the rope
   tree('poplar', 14, 10, 2.4, 21, 2, 'd'), tree('spruce', 8, 12.5, 2.6, 13, 1, 'd'), tree('spruce', 5, 16, 2.6, 12, 1, 'd'), tree('pine', 3.5, 10.5, 2.4, 7, 1.4, 'd'), tree('poplar', 20, 12.5, 2, 19, 2, 'g'), tree('poplar', 26, 13, 2.2, 20, 2, 'd'),
   tree('broad', 11, 9.5, 3, 11, 2.5, 'g'), tree('broad', 19, 8.6, 3.4, 12, 3, 'd'), tree('broad', 31, 14, 3.6, 13, 3, 'g'), tree('spruce', 44, 13, 2, 10, 1, 'd'),
@@ -108,6 +108,27 @@ export default () => ({
     strip(45, 146, 2.9, 10.6, earthMat([.62, .5, .36], .5, -3), .014, 2.4); strip(150.5, 208, 2.9, 10.6, earthMat([.55, .45, .33], .45, -3), .014, 2.4);
     for (const [s0, s1] of [[14, 36], [38.5, 60.5], [63, 85], [89, 96.5], [99, 106], [117, 123], [126, 145], [151, 167.5], [172, 187], [191.5, 214]]) strip(s0, s1, -4.95, -2.85, earthMat([.6, .48, .33], 1, -3), .012, 2.2);
     strip(8, 45, 4.6, 10.6, earthMat([.5, .4, .27], 1, -3), .012, 2.2);
+    // what is left of the parking's asphalt: its broken edge behind the kerb and how far back it shows, [s, edge d, back d], traced panorama by
+    // panorama; rubble between the two, the potholes where a photo shows one. Where cars hid it in every view there is a gap (docs/hianyzik.md)
+    { const SEGS = [[[45,3.2,5.3],[45.7,3.2,5.3],[47.7,3.2,5.4],[48.4,2.9,5.4],[49.2,3.1,5.4],[50.5,3.6,5.4],[51.2,3.7,5.4],[52.5,4,5.2]],[[54.4,3.3,4.7],[56.1,3.2,4.6],[58.2,3.1,4.4],[59.4,3.2,4.4],[60.6,3.3,4.4],[62.4,3.4,4.4],[63,3.4,4.5],[63.9,3.5,4.4],[65.4,3.5,4.2]],[[65.4,2.9,5.1],[66,2.9,5.2],[68.2,2.9,5.4]],[[70.3,3,5],[71.1,2.9,5.6],[71.8,2.9,5.7],[73,3.1,6],[76.1,3.7,6.5],[79.5,3.5,6.5],[80.2,3.5,6.5]],[[81.7,3.1,4.2],[83.2,3.1,4.6],[85.2,3.1,5.4],[85.9,3.2,5.8],[87.5,3.3,6.2],[88.7,3.4,6.5]],[[88.7,3.1,3.6],[89.7,3.1,3.6],[91.5,3.1,3.8],[93.3,2.9,4.6],[94.4,3,5.1],[95.6,3,5.4],[96.7,3.1,5.6],[98,3.4,5.4]],[[98,3.7,5.5],[99.7,4.2,6.4],[101.3,4.2,5.8]],[[101.7,2.9,3.3],[102.8,3.1,5.5],[103.9,3,5.3],[104.5,3,5.2],[105.1,3,5.1],[106.3,2.9,5.1],[107.2,2.9,5],[110.2,2.9,5.1]],[[113.9,3.1,6.5],[116,3,6.5],[117,3,6.5],[118.9,3,6.5],[120.2,3.1,6.5],[120.7,3.2,6.5],[121.3,3.2,6.1]],[[121.3,3.6,6.5],[122.7,3.5,6.4],[123.9,3.4,6.3],[124.6,3.3,6.2],[126.2,3.3,5.8],[127.3,3.1,5.6],[128.4,3,5.3],[129.8,3.1,5],[130.4,3.1,5.1]],[[130.4,3.4,6.1],[131.7,3.7,5.6],[132.8,3.7,5.2],[135.1,3.7,5.3]],[[135.1,3.2,4.2],[135.8,3.1,4.2],[136.5,3.1,4.2],[137.9,2.9,4]],[[137.9,3.1,5.6],[138.8,3.1,5.9],[140,3.2,6.3]],[[140,3,3.9],[141.2,3.1,4],[142.8,3.2,4.2],[144.3,3.5,4.5],[145.7,3.4,4.5],[146.1,3.1,4.5]],[[151.7,2.9,4.1],[152.8,3,4.5],[154.5,3.1,5.1],[156,3.4,5],[157.1,3,4.8],[158.5,3.2,4.5]],[[162.5,2.9,3.7],[163.3,2.9,3.9],[164.9,3,4.2],[166.8,2.9,4.2],[167.9,2.9,4.3]],[[167.9,3.1,6.5],[169.3,3.1,6.5],[172.5,3.4,6.5],[172.8,3.3,6.5]],[[172.8,3,4.1],[173.9,3.1,4.2],[174.4,3.1,4.3],[176.3,3.2,4.5],[178.1,3.1,4.5],[179.3,3.3,4.4]],[[179.3,3.2,6.5],[180,3.2,6.5],[180.7,3.3,6.5],[183.1,3.5,6.5],[183.8,3.8,6.5]],[[183.8,3.1,4.6],[184.6,3.2,4.7],[185.3,3.2,4.7],[187.1,3.1,4.7],[188.4,3.2,4.7],[189.2,3.2,4.7],[190.2,3.2,4.4]],[[194,3,4.3],[195,3.2,4.5],[196.9,3.4,4.8],[199.3,3.3,4.8],[200.1,3.3,4.7],[201.5,3.4,4.6]]];
+      const [c, g] = canvas(256); g.fillStyle = '#8d8a84'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 5200; i++) { const v = 100 + hash(i) * 90 | 0; g.fillStyle = `rgba(${v},${v - 2},${v - 7},.55)`; g.fillRect(hash(i + 71) * 256, hash(i + 313) * 256, 2, 2); }
+      g.strokeStyle = 'rgba(38,36,33,.75)'; g.lineWidth = 1.3; for (let i = 0; i < 46; i++) { let x = hash(i + 5) * 256, y = hash(i + 61) * 256; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (hash(i * 7 + k) - .5) * 46; y += (hash(i * 11 + k + 3) - .5) * 46; g.lineTo(x, y); } g.stroke(); }
+      const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8;
+      const asphalt = new T.MeshStandardMaterial({ map: t, color: '#cfc7b8', roughness: .95, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -10 }); asphalt.defines = { ...asphalt.defines, SNOW_OPEN: '' };
+      // a flat polygon on the ground from [s, d] corners (vertices carry only the lift, like strip)
+      const patch = (pts, mat, y, tile) => { const P = pts.map(([s, d]) => at(s, d)), F = T.ShapeUtils.triangulateShape(P.map(p => new T.Vector2(...p)), []);
+        const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P.flatMap(p => [p[0], y, p[1]]), 3)); G.setAttribute('normal', new T.Float32BufferAttribute(P.flatMap(() => [0, 1, 0]), 3)); G.setAttribute('uv', new T.Float32BufferAttribute(P.flatMap(p => [p[0] / tile, p[1] / tile]), 2)); G.setIndex(F.flat()); const M = new T.Mesh(G, mat); M.receiveShadow = true; scene.add(M); };
+      const rubble = earthMat([.5, .43, .33], 1, -4), hole = earthMat([.34, .28, .2], 1, -6);
+      for (const R of SEGS) for (let i = 1; i < R.length; i++) { const [s0, f0, b0] = R[i - 1], [s1, f1, b1] = R[i];
+        for (let k = 0, n = Math.max(1, Math.round((s1 - s0) / .4)); k < n; k++) { const q = j => { const u = j / n, s = s0 + (s1 - s0) * u, rag = j > 0 && j < n ? (hash(s * 3.1) - .5) * .22 : 0; return [s, f0 + (f1 - f0) * u + rag, b0 + (b1 - b0) * u + rag]; }, [a, fa, ba] = q(k), [b, fb, bb] = q(k + 1);
+          patch([[a, fa], [b, fb], [b, bb], [a, ba]], asphalt, .018, 3); patch([[a, 2.86], [b, 2.86], [b, fb], [a, fa]], rubble, .016, 1.6); } }
+      // the potholes, their outlines from the photos, and the loose stones in them
+      const stone = new T.DodecahedronGeometry(1, 0);
+      for (const [H, n] of [[[[49.35, 3.54], [49.14, 3.93], [48.41, 3.92], [47.74, 3.57], [47.72, 2.91], [48.2, 2.85], [48.68, 3.1], [49.2, 3.27]], 9], [[[63.92, 2.86], [63.49, 3.47], [61.85, 3.89], [61.01, 3.82], [60.63, 3.11], [61.16, 2.86], [63.57, 2.86]], 34], [[[72.57, 3.05], [71.94, 3.3], [71.87, 2.9], [72.36, 2.86]], 3], [[[123.75, 3.45], [123.04, 3.53], [123.33, 2.93], [123.95, 2.86]], 4]]) {
+        patch(H, hole, .022, 1.2);
+        const c0 = H.reduce((m, p) => [m[0] + p[0] / H.length, m[1] + p[1] / H.length], [0, 0]);
+        for (let i = 0; i < n; i++) { const v = H[i % H.length], u = .25 + hash(i * 5 + n) * .65, p = at(c0[0] + (v[0] - c0[0]) * u + (hash(i) - .5) * .25, c0[1] + (v[1] - c0[1]) * u), r = .035 + hash(i + n) * .05;
+          put(tint(stone.clone().scale(r, r * .55, r * 1.2), i % 3 ? '#8b877d' : '#6c675e'), p[0], p[1], hash(i * 3) * 6, height(...p) + .025); } } }
     // the strip of granite setts along the south edge, and the raised yellow-painted stones that edge the parking
     { const [c, g] = canvas(256); g.fillStyle = '#4a4742'; g.fillRect(0, 0, 256, 256); for (let j = 0; j < 8; j++) for (let i = -1; i < 7; i++) { const v = 108 + hash(i * 13 + j * 7) * 46 | 0; g.fillStyle = `rgb(${v},${v - 3},${v - 9})`; g.fillRect(i * 44 + (j % 2) * 22 + 2, j * 32 + 2, 40, 28); } const t = tex(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8;
       strip(9, 212, 1.8, 2.7, new T.MeshStandardMaterial({ map: t, roughness: .95, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }), .016, 1.2); }
@@ -208,8 +229,12 @@ export default () => ({
     const walled = (s0, s1) => { run(s0, s1, 10.8, 2.6, (a, b, i) => { rod(a, b, -.15, .72, .22, i % 3 ? '#b3ae9f' : '#a9a495'); sheet(lerp(a, b, .5), 1.22, len(a, b), 1, A, mesh, .35); post(a, .7, 1.82, .05, '#777c74'); solid(a, b); });
       run(s0, s1, 11.45, 1.7, (a, b, i) => { const h = 1.95 + hash(a[0]) * .5, L = len(a, b) + .15, m = lerp(a, b, .5), M = new T.Mesh(new T.BoxGeometry(L, h, .75), leaf); M.position.set(m[0], height(...m) + .3 + h / 2, m[1]); M.rotation.y = A; own.add(M); }); };
     walled(88, 146.4); walled(150.4, 208);
-    // the four clipped round bushes before the brick wall
-    for (const k of [0, 1, 2, 3]) { const p = at(43.6 + k * 2.3, -4.3), M = new T.Mesh(new T.SphereGeometry(.55, 12, 10).scale(1, 1.25, 1), leaf); M.position.set(p[0], height(...p) + .62, p[1]); own.add(M); addObstacle(...p, .5, 'bush'); }
+    // the tall egg-shaped clipped conifers in the verge before the brick wall: two west of the young tree, four east of it
+    { const egg = new T.SphereGeometry(.5, 18, 16), P = egg.attributes.position, U = egg.attributes.uv;
+      // a narrow top and a ragged skin: the clipped conifer's sprays, not a smooth ball
+      for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), t = y / .5, k = (1 - .25 * Math.max(0, t) ** 2) * (.93 + .14 * hash(Math.round(x * 97) + Math.round(y * 89) * 7 + Math.round(z * 83) * 13)); P.setXYZ(i, x * k, y * 1.75, z * k); U.setXY(i, U.getX(i) * 3, U.getY(i) * 3); } egg.computeVertexNormals();
+      const dark = new T.MeshStandardMaterial({ map: hedge, color: '#b9c4a8', roughness: 1 });
+      for (const [q, k] of [[38.6, .86], [40.2, .9], [43.9, 1], [45.3, 1], [46.6, 1.02], [47.9, .97]]) { const p = at(q, -4.4), M = new T.Mesh(egg, dark); M.scale.setScalar(k); M.position.set(p[0], height(...p) + .08 + .9 * k, p[1]); M.castShadow = true; own.add(M); addObstacle(...p, .5 * k, 'bush'); } }
     // the grey sheet-metal gates of the flats' two drives
     for (const [a, b] of [[at(146.5, 10.8), at(150.3, 10.8)]]) { rod(a, b, .1, 1.9, .06, '#8d9296'); for (let t = .06; t < 1; t += .1) post(lerp(a, b, t), .1, 1.9, .05, '#767b80'); for (const y of [.12, 1.86]) rod(a, b, y, y + .07, .09, '#6c7175'); for (const p of [a, b]) post(p, 0, 2.1, .16, '#8d9296'); solid(a, b); }
     // the concrete pillar with the builder's two boards beside the path at the end
