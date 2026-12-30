@@ -698,3 +698,6 @@ A vizsgált terület x -500…800, z -640…430 lett; 119 hiba jött elő, most 
 ## 64. Rozgonyi Piroska utca (2026-12-30)
 
 Fotókról épült (docs/utcak/rozgonyi-piroska.md). A part felé eső terep z < -520 alatt 160 m-re nyújtva (src/terrain.js, EASY): az esés nincs megmérve.
+
+### Az ellenőrzések területe (2026-12-30)
+- A `physical`, a `joins` és a `doors` is csak a régi telepet nézte (x < 460). Mindhárom az egész területet nézi: csatlakozás 7 a 632-ből, ajtó 327, elzárt 1, burkolt út nélkül 88. Az ajtók korábbi 122-es határa 89-re szigorodott.
