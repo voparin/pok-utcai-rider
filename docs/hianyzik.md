@@ -453,7 +453,6 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Rozgonyi Piroska utca: piros virágú gesztenyék virágzata (564…586; -577…-570); a lomb sötétsége és sűrűsége a fotókhoz képest (538…655; -590…-565).
 
 - [ ] Ajtók a parti utcákban (`tests/doors.mjs` 2026-12-30 óta az egész területet nézi): (480,221) elzárva, (508,220) és (566,312) burkolt út nélkül; fotón megnézni, zárt kapu-e vagy hiba
-- [ ] Rozgonyi Piroska utca: a fotókon (520…650, -590…-565) az utca fölött összeérő, sűrű gesztenye- és platánlomb van; nálunk ritkák és kicsik a koronák. A gömbbokrok (560…572, -583) a fotón magas, tojásdad formák.
 - [ ] Silvánus park-sétány: a játszótér napvitorlája oszlopokon (kb. 244…250; -34…-41); helye nincs elég pontosan mérve.
 - [ ] Silvánus park-sétány: a játszótér belseje: szegélyes homokozó, zöld játékház, piros csúszda és hinta pontos helye, kupolamászóka, a kerítés menti tárgyak és játékok (240…262; -22…-45).
 - [ ] Silvánus park-sétány: a kapu melletti piros-fehér szalag és a plakátok felirata; a kapu melletti információs tábla szövege (247; -29).
