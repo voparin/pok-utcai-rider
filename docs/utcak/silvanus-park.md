@@ -20,7 +20,7 @@
 
 ## Eltér a képektől / bizonytalan
 - A padok ívelt lécezése helyett egyenes deszkák; a festett minták egyszerűsítve.
-- Az ezüstfa kisebb, zöldebb és magasabb törzsű a valódinál (a játék úttest fölötti koronát felemeli, és nincs ezüstfa-alakja).
+- Az ezüstfa (olajfűz) fűzként van bent, ezüstös színnel: télen kopasz, nyáron ezüstös; ősszel sárgul, a 2026. októberi fotón viszont még ezüstös. A törzse magasabb a valódinál.
 - A lámpafej a valóságban lapos korong.
 - A játszótéri hinták, csúszda, mászóka a korábbi helyükön maradtak (nem mértem újra).
 - A nyugati torkolatnál a 32. út sarka 1–2 m-rel eltérhet.

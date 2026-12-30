@@ -12,7 +12,7 @@ export default ({ on }) => {
     ['broad', ...P(26.5, -4.2), .5, [1.6, 3.6, 1.6]], ['broad', ...P(29.8, -4), .5, [1.5, 3.3, 1.5]],                 // small trees inside the fence, south end
     ['broad', ...P(15.1, 4.9), .35, [.7, 3, 1.6]], ['broad', ...P(19.1, 4.9), .35, [.75, 3.1, 1.6]], ['broad', ...P(34.2, 4.3), .35, [.7, 3, 1.6]], ['broad', ...P(38.3, 5), .35, [.8, 3.2, 1.6]], // young trees in stake frames
     ['broad', 232.4, -28.6, .55, [1.5, 4.2, 1.5]], ['broad', 256.1, -9.3, .8, [2.6, 7, 2.3]],
-    ['cedar', 244.6, -18.2, 1], ['broad', 268, .5, .5, [2.6, 5, .1], [1.8, 1.7, 1.7]] /* the oleaster's low boughs */, ['silver', 268.4, .2, 1, [3.6, 8.5, 1.2], [3.4, 2.9, 2.2]], ['spruce', 280.9, -10.7, .8, [2.6, 10, .5], [.8, 1, 1.25]],
+    ['cedar', 244.6, -18.2, 1], ['willow', 268.4, .2, 1, [4.4, 8.5, 1.2], [2.1, 1.75, 3]] /* the big oleaster: hanging grey-silver leaves, bare in winter */, ['spruce', 280.9, -10.7, .8, [2.6, 10, .5], [.8, 1, 1.25]],
   ];
   const BUSH = [[229.9, -35.9, 1.8, 3.4], [228.2, -34.8, 1.7, 3], [231.4, -34, 1.3, 2.3], [228, -37.8, 1.1, 1.8]]; // the big shrub of the triangle island: x, z, radius, top
   const BENCH = [ // x, z, back (three boards, from the top), seat (three slats, from the front), frame, painted shapes on the back

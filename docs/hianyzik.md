@@ -461,3 +461,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Silvánus park-sétány: betonoszlop piros-fehér táblával a nyugati torkolatnál (kb. 228; -52).
 - [ ] Silvánus park-sétány: a keleti végen a füves szigeten fekete zsákok (ideiglenes), a padok ívelt lécei, lapos korong alakú lámpafejek.
 - [ ] Silvanus sétány: piros tűzcsap a sáv füvében (kb. 276; 9); a háromszög-sziget mögötti magas lámpa a parkolónál (kb. 224; -33).
+- [ ] Silvánus-séta keleti vége (268.4, 0.2): az ezüstfa ősszel nálunk sárga, a 2026. októberi fotón ezüstös; lelógó alsó ágai hiányoznak
