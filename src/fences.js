@@ -16,13 +16,11 @@ const K = {
 export const laid = [];   // [kind, x, z, angle, length] of every panel, for tests/physical.mjs
 export function createFences(scene, inB) {
   const box = [], net = {}, add = (x, y, z, a, sx, sy, sz, c) => box.push([x, y, z, a, sx, sy, sz, c]);
-  // nofences [x, z, x, z, r] of a street file: the map's fence lines it builds itself, with their gates
-  const NO = all('nofences'), own = (x, z) => NO.some(([ax, az, bx, bz, r]) => { const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - ax - dx * t, z - az - dz * t) < r; });
-  for (const [mapped, [kind, ...v]] of [...LINES.map(l => [1, l]), ...[...HOUSEFENCE, ...all('fences')].map(l => [0, l])]) { const k = K[kind];
+  for (const [kind, ...v] of [...LINES, ...HOUSEFENCE, ...all('fences')]) { const k = K[kind];
     for (let i = 2; i < v.length; i += 2) {
       const ax = v[i - 2], az = v[i - 1], dx = v[i] - ax, dz = v[i + 1] - az, L = Math.hypot(dx, dz); if (L < .3) continue; const n = Math.max(1, Math.round(L / k.e)), l = L / n, a = Math.atan2(-dz, dx), ux = dx / L, uz = dz / L; let last = -2;
       for (let j = 0; j < n; j++) {
-        const t = (j + .5) * l, x = ax + ux * t, z = az + uz * t; let bad = !inB(x, z); for (const e of [-.5, 0, .5]) { const X = x + ux * l * e, Z = z + uz * l * e; if (road(X, Z) < .15 || path(X, Z) < .1 || bld(X, Z) < 0 || track(X, Z) < 1.7 || parking(X, Z) < -.3) bad = true; } if (bad || mapped && own(x, z)) continue;   // open where a road, a path or a house crosses the line
+        const t = (j + .5) * l, x = ax + ux * t, z = az + uz * t; let bad = !inB(x, z); for (const e of [-.5, 0, .5]) { const X = x + ux * l * e, Z = z + uz * l * e; if (road(X, Z) < .15 || path(X, Z) < .1 || bld(X, Z) < 0 || track(X, Z) < 1.7 || parking(X, Z) < -.3) bad = true; } if (bad) continue;   // open where a road, a path or a house crosses the line
         const y = bankY(x, z, height(x, z)), post = q => add(ax + ux * q, y, az + uz * q, a, k.w, k.h + (k.w > .15 ? .1 : .04), k.w, k.n); if (last !== j - 1) post(j * l); post((j + 1) * l); last = j; laid.push([kind, x, z, a, l]); addObstacle(x, z, .8, 'fence');
         const f = k.f ? k.f[0] : 0; if (f) add(x, y - .1, z, a, l, f + .1, .2, k.f[1]);
         if (k.s) add(x, y + f, z, a, l, k.h - f, k.w > .15 ? .14 : .03, k.s); for (const r of k.r || []) add(x, y + r, z, a, l, .04, .04, (k.p || [0, 0, k.n])[2]);
