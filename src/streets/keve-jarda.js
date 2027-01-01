@@ -4,7 +4,8 @@ export default () => {
   // [x, z, width]: behind the kerb of Vitorla utca, then behind the parking places north of the crossing walk
   const WALK = [129.3, -91, 2, 121.4, -97.3, 2, 116.6, -103.7, 2, 113, -108.7, 2, 109.6, -113.5, 2, 106.4, -118.6, 2, 105.7, -126, 2, 106.6, -134.6, 2, 108.8, -144.7, 2, 110.7, -154.8, 2, 112, -161, 2,
     113, -163.3, 1.8, 118.5, -162.6, 1.6, 118.5, -170, 1.4, 119.6, -178, 1.4, 120.7, -185, 1.4, 120.9, -195, 1.4, 121.8, -201, 1.6, 124, -207, 2.2, 127.2, -229.3, 2.2,
-    121.9, -229.9, 2.2, 125.3, -255.8, 2.2, 126.2, -263.4, 2.2, 150.7, -437.8, 2.2];
+    // from here on the line and width the game had before this file (the machine fit, src/roadfit.json), less its small loop at z -233
+    126.7, -232.2, 2.5, 125, -233.5, 2.5, 122.1, -239, 2.5, 124.3, -253.9, 2.5, 125.3, -255.8, 2.5, 126.4, -265.3, 2.5, 152.7, -437.5, 2.5];
   return {
     roads: [[317, ...WALK]],
     // the paths from the walk into the garden of house 149, and the link to the crossing walk at z -133.5
@@ -19,6 +20,7 @@ export default () => {
     cars: [[113.8, -165.8, 82, 1], [114, -168.4, 82, 1], [114.4, -171, 82, 1], [115, -174.2, 82, 1]],
     plants: [['broad', 116.8, -112.1, 1, [1.25, 2.3, -.2], [.62, .3, .14]]], // the rust-brown bush beside the first path into the garden
     hydrants: [[113.4, -158.8], [120, -117]],
+    lamps: [[119.9, -189.5, 8.4, null]], // the concrete pole at the walk's edge, south of the parking
     build({ T, put, box, tint, height, addObstacle, canvas, tex, scene }) {
       const at = (g, c, x, z, a = 0, y = 0) => put(tint(g, c), x, z, a, height(x, z) + y);
       // the blue bin with a yellow lid at the end of the third path
