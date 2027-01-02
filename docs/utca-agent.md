@@ -65,7 +65,7 @@ export default ({ on }) => ({          // on(way, s, v) -> [x, z]
 })
 ```
 
-Gyephézagos kő: `gridStone(zöld)` a `build` készletéből, uv = méter / 1,11, a rések hossza észak-déli. Minden mező elhagyható. Egyedi házhoz, kapuhoz minta: `src/lopormalom.js`, `src/southrow.js`.
+Gyephézagos kő: `gridStone(zöld)` a `build` készletéből, uv = méter / 1,11, a rések hossza észak-déli. Minden mező elhagyható. Egyedi házhoz, kapuhoz minta: `src/lopormalom.js`, `src/southrow.js`. Ha az utcafájl maga rajzol meg egy térképi házat (`ownhouses: [sorszám]`), és a fala nem a térképi körvonalon áll, add meg a megrajzolt körvonalat is: `outlines: [[sorszám, x, z, …]]`; ez lesz az ütközőteste.
 
 **Közös fájl csak akkor,** ha a hiba ott van, és csak a saját házad, utcád sora: `src/layouts.js` (ablak- és kapurend falanként), `src/looks.js` (színek), `src/porches.js` (kapuk, STYLE), `src/signs.js` (leolvasott táblák), `tools/streets.py` és `src/streets.json` ne. A `docs/hianyzik.md`-be a látott, de meg nem épített tárgyakat írd (koordinátával: `kb. 224, -33`), a készeket töröld; a `docs/naplo.md` végére legfeljebb 5 sort. A `src/map.json`-hoz, `src/trees.json`-hoz, `src/roadfit.json`-hoz ne nyúlj.
 
