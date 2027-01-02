@@ -125,7 +125,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Barna falú, tégla-lábazatú új társasház a Pók utcában: kb. 272, 250 és 253, 288
 - [ ] Piros tűzcsapok: kb. 89, 195; 190, -265; 319, -243; 282, -94; 288, -127
 - [ ] Kertes házak kerítései: kb. 202, -296-tól 222, -414-ig; 246, -248; 304, -360 (sárga); 295, -286; 296, -312; 304, -269
-- [ ] Utcanévtábla fehér csőkereten: kb. 203, -92; 280, 132; 120, -290; fa keretes irányjelző: kb. 122, -100
+- [ ] Utcanévtábla fehér csőkereten: kb. 203, -92; 280, 132; 120, -290; fa keretes irányjelző (Óbudai Múzeum és Könyvtár, Platán Könyvtár, mellette kő): a túloldalon, kb. 125, -82 (egy kép: 1427910902487290, a hely becsült)
 - [ ] Fa cölöpsor a Pók utca déli szélén: kb. 299, 265-től 432, 211-ig
 - [ ] Vörös téglás kerítés, kapuépületek és tetős társasházak a Pók utca déli oldalán: kb. 346, 256; 384, 248; 371, 232; 441, 249
 - [ ] Óvoda zöld pálcás kerítéssel betonlábazaton, faházzal: kb. 330, 1; 331, 17; 390, -18; 392, -66; 396, -36

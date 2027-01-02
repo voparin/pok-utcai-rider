@@ -14,9 +14,9 @@ s = méter a térképi vonal elejétől (130,-92). Az s 150 utáni rész a korá
 
 | hely (x, z) | fotó | mi | állapot |
 |---|---|---|---|
-| s 0–10 | 1738552610750914, 1427910902487290 | nyírt sövény a sarkon | megvan (`vitorla-utca.js`) |
+| s 0–10 | 1738552610750914, 1427910902487290 | nyírt sövény a sarkon | a helye javítva: a járda mellé, kb. 2,5 m-rel közelebb (`vitorla-utca.js`; 1738552610750914, 908696144847958) |
 | 131,-94 | 908696144847958, 1551095943341507 | „zöld kapu a sövényben” | nem látszik, nem épült |
-| 122,-100 | 1427910902487290, 2563933097456880 | „irányjelző fa kerettel” | nem látszik, nem épült |
+| 125,-82 | 1427910902487290 | könyvtári irányjelző fa kerettel, kővel; a túloldalon áll, nem 122,-100-nál | hiányzik (más utca tárgya) |
 | 120,-99 | 1886331559390210 | nádfonatos tábla a sövény végén | hiányzik |
 | 117,-112 | 1886331559390210, 1433788442276883 | rozsdabarna bokor | megépült |
 | 120,-117 | 1433788442276883, 1756948535631808 | piros-fehér tűzcsap | megépült (hely a térképről) |
