@@ -21,7 +21,7 @@ export default () => {
     plants: [['broad', 116.8, -112.1, 1, [1.25, 2.3, -.2], [.62, .3, .14]]], // the rust-brown bush beside the first path into the garden
     hydrants: [[113.4, -158.8], [120, -117]],
     lamps: [[119.9, -189.5, 8.4, null]], // the concrete pole at the walk's edge, south of the parking
-    build({ T, put, box, tint, height, addObstacle, canvas, tex, scene }) {
+    build({ T, put, box, tint, height, addObstacle, canvas, tex, own }) {
       const at = (g, c, x, z, a = 0, y = 0) => put(tint(g, c), x, z, a, height(x, z) + y);
       // the blue bin with a yellow lid at the end of the third path
       at(box(.56, .95, .66, 0, .55, 0), '#1d3f78', 114.3, -135.3, -.14); at(box(.62, .08, .72, 0, 1.07, 0), '#d8b51e', 114.3, -135.3, -.14); addObstacle(114.3, -135.3, .35, 'bin');
@@ -31,7 +31,7 @@ export default () => {
       at(box(.05, .05, 1.15, 0, .9, 0), '#d8d8d2', x, z);
       const [c, g] = canvas(256); g.fillStyle = '#eeeee8'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#1b1d1f'; g.textAlign = 'center'; g.font = '700 70px serif'; g.translate(128, 128); g.scale(1, 2.2); g.fillText('KEVE UTCA', 0, 22, 240);
       const m = new T.MeshStandardMaterial({ map: tex(c), roughness: .8 });
-      for (const side of [-1, 1]) { const p = new T.Mesh(new T.PlaneGeometry(1.08, .24), m); p.position.set(x + side * .012, height(x, z) + .68, z); p.rotation.y = side * Math.PI / 2; scene.add(p); }
+      for (const side of [-1, 1]) { const p = new T.Mesh(new T.PlaneGeometry(1.08, .24), m); p.position.set(x + side * .012, height(x, z) + .68, z); p.rotation.y = side * Math.PI / 2; own.add(p); }
     },
   };
 };

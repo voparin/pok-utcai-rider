@@ -28,3 +28,7 @@ Csatlakozás 5 → 0, keresztben fekvő kősáv 3 → 1, elzárt ajtó 1 → 0 (
 - **Palicsi utca:** a mért sáv s 132-ig egyenes, a kősáv nem kerül az úttestre (987448650942423). **Silvanus sétány:** a sarok ív, a belső kősor körbefut (1404794541790916, 4496558840610548).
 - **Marcus Aurelius köz:** a horgonyos oszlop a gyalogút mellé került, burkolt út a két sövény között; a bejárat a középső ívnél (943886648345811, 1255049756305117).
 - **Nyitott:** a Péter utca torkolati kősávja valódi (1427197489600589); javasolt szabály: az utcafájl `bands` mezőben, fotószámmal sorolja fel a keresztben lerakott sávokat, és a `joins` ezeket ne számolja. Nem vezettem be, a sávok határa 1.
+
+## 317. sétaút (Vitorla utca keleti oldala), s 0–150 (2027-01-02)
+Kész: vonal, kerti utak, KEVE UTCA tábla, 2 tűzcsap, oszlop, bokor, 4 parkoló autó a járda mellett (a gépi parkoló a járdára lógott). s 150 után minden kivéve (`wip-317`-en megvan).
+Fizika rendben; „kihagyott autó” 49 → 52 (a járdára eső gépi autók helyett fotóról 4). Részletek: `docs/utcak/keve-jarda.md`.

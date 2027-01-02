@@ -113,7 +113,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Szeméttároló bódék a lépcsők mellett, ahol még nincs megépítve: kb. 270, -113; 224, -177; 234, -111
 - [ ] Világoszöld garázskapu: kb. 207, 11; piros garázssorok: kb. 232, 88; 251, -244; 165, -175; zöldek: 278, 67; 275, 85
 - [ ] Zöld szellőzőoszlop (magas zöld cső): kb. 208, 17; 87, -83; 287, -71; -105, -99; 75, -68
-- [ ] Nyírt sövények: kb. 129, -100; 146, -78; 288, -141; 297, -185; 292, 165; 291, -157
+- [ ] Nyírt sövények: kb. 146, -78; 288, -141; 297, -185; 292, 165; 291, -157
 - [ ] Kertfal és zöld kapu a földszinti kertnél: kb. 149, -96 és 159, -80; magas deszkafal: kb. 318, -56; sötét léckerítés: kb. 265, -31
 - [ ] Vérszilvák: kb. 153, 224; 92, 307; 127, 304; 165, 300; 286, -82; 288, -127
 - [ ] Bringaút-felfestés és szaggatott középvonal az úton: kb. 169, -257; 209, -256; 292, -259
@@ -146,7 +146,7 @@ Hely: x, z méterben (lásd README). Egy sor csak akkor kerül ki, ha megépült
 - [ ] Kertes házak kerítései: kb. 387, -276; 387, -290; 390, -307; 393, -323; 396, -361; 398, -380; 455, -268 (szürke lamellás); 417, -226; 414, -383 (vörösbarna)
 - [ ] Vasút, ami a megépített töltésből és hidakból még hiányzik: felsővezeték-oszlopok és vezeték a töltésen; a boltív előtti alacsony, íves betonfal és a járda teljes szélességű aszfaltja (-449, 281); ejtőcső a híd sarkán (-453, 286); zajvédő táblák a gyaloghídon (-497, 277); az állomás lépcsői és teteje pontos magassággal (-540, 287; most a fotó alapján becsült); a déli peron széle; a keleti híd a 284, 418 körül és azon túl a vágány (nincs róla 360°-os kép)
 - [ ] Állomási lámpák és jelzők, amelyek a töltésen állnak (kb. -526, 269; -509, 280; -433, 294; -418, 296): a helyük a talajszintre volt számolva, ezért most nem látszanak
-- [ ] Térképen szereplő, fotón nem látott tűzcsapok: -32, -157; -327, -66; 430, 163; fotó nélkül: 120, -117
+- [ ] Térképen szereplő, fotón nem látott tűzcsapok: -32, -157; -327, -66; 430, 163
 - [ ] Két kőgomba az Őrlő utcánál: kb. 92, 228 és kerítés fekete pálcákkal a -391, 330 környékén (a játékban drótháló)
 - [ ] Lépcsőfeljáró, aminek a bódéja egy képen sem látszik (a játékban bódé nélkül áll): 291, 137; 353, -97. A 114-es ház (291, 137) feljáróját csak a házszám igazolja, a pontos helye nem mért
 - [ ] Takarásban lévő kapu: kb. -409, -141 (135-ös ház); kapuk azokon a falakon, amelyekről nincs leolvasott ablakkiosztás (a szabály szerint odarakott kapuk megszűntek)
@@ -228,7 +228,7 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 - [ ] Csónakház utca: a bolt második cégtáblája, a 148 táblája (nem olvasható), a 146/148 legyezős lépcsőfokai; aknafedelek jó helye 378,-212.8; 376.3,-199.3; 375.7,-191.2
 - [ ] Kadosa utca torkolat (kb. 381.6,-222.7): elsőbbségadás és lakó-pihenő tábla ide való
 - [ ] Garázssorok szintje: 139 kb. 0,5 m-rel, 140 és 141 kb. 0,3 m-rel magasabb az útnál; a játékban lapos
-- [ ] Vitorla utca: a 148 déli falának keleti fele (x 398–419): a földszint nincs fotón, üresen maradt; valószínű második kapu x≈398-nál; tábla (377,-59), piros reklámtábla (455,-57), zöld kapu a sövényben (131,-94), névtábla (196,-92), táblakeret (110,-158), hajós festés az óvoda falán
+- [ ] Vitorla utca: a 148 déli falának keleti fele (x 398–419): a földszint nincs fotón, üresen maradt; valószínű második kapu x≈398-nál; tábla (377,-59), piros reklámtábla (455,-57), zöld kapu a sövényben (131,-94; a 317. sétaút bejárásakor sem látszott a fotókon), névtábla (196,-92), hajós festés az óvoda falán
 - [ ] Utcaszinti kapuk: 119-ből 44-hez nincs jó fotó, ott előtető lehet; most egyik sincs megrajzolva. Bolti előtetők: 72_4 (-198,-8, íves), 74_6 (-259,5, csíkos)
 - [ ] Földszinti átjárók (árkádok), amelyeken átlátni és át lehet menni: 110_1, 110_3, 110_5, 72_4, 73_0, 74_6, 80_0, 143_10; a játékban ajtó van a helyükön
 - [ ] Vízimalom sétány: a 71 belső udvara (-25…-18, -57…-46) aszfalt, 4 redőnyös garázskapu a keleti falon, fehér üvegajtó, zöld tároló (a játékban fű); további zöld tárolók és drótüveg dobozok a 71 keleti falánál; a 6-os saroküzlet rózsaszín cégtáblája és nyilas táblái (-10,-66, nem olvasható), lépőkövek előtte; elosztószekrény kb. 40,8,-18 (a hely bizonytalan); fehér rácsos ajtó (193. út s 128, jobbra); a 29,-26 tábla hátoldala; autó 193. s 173 (egy sorozat)
@@ -471,3 +471,4 @@ A teljes leletlista: `docs/lopormalom-jelentes.md`; ami elkészült, a `docs/nap
 
 - [ ] (0,-391) Sóvári utca melletti járda (534): a játékban a lomb szemmagasságban eltakarja az ösvényt; a közeli fotók az úttestről készültek, a járda fölötti lombot nem lehet belőlük megítélni.
 - [ ] Silvanus sétány a Malomkerék utca felé: a fotón (1221061637753667) sűrű, merőleges autósor áll az út északkeleti oldalán, nálunk alig egy-két autó: kb. 214, -62
+- [ ] 317. sétaút (Vitorla utca keleti oldala): nádfonatos kerítéstábla a nyírt sövény nyugati végén kb. 120, -99; fa virágláda és fekete léckerítés a 149-es kertjében kb. 116, -122 és 120, -128; második kék kuka a kapunál kb. 122, -129; cégtábla a 140-es falán kb. 125, -190
