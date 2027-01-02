@@ -98,7 +98,8 @@ export default () => {
     lamps: [[119.9, -189.5, 8.4, null], // the concrete pole at the walk's edge, south of the parking
       [...P(199.8, 1.15), 9, 270], [...P(268.4, 1.25), 8.4, 270], [...P(299, 1.15), 8.4, 270], [...P(330, 1.75), 8.4, 270]], // the concrete poles with a lamp north of Kadosa utca
     ownhouses: [232, 255], // 29/B has a tiled roof with dormers; the white house stands 12 m south of the map's old outline (three panoramas)
-    footprints: [[[335.8, 9], [343, 9], [343, 6], [348, 6], [348, 17], [335.8, 17]].flatMap(q => P(...q))],
+    outlines: [[232, [317.8, 5.6], [327.9, 5.6], [327.9, 16.3], [317.8, 16.3], [317.8, 14], [315.9, 14], [313.7, 12.5], [313.8, 10.2], [315.8, 9.2], [317.8, 8.1]],
+      [255, [335.8, 9], [338.5, 9], [338.5, 7.2], [341.5, 7.2], [341.5, 4.7], [348.6, 4.7], [348.6, 6], [348, 6], [348, 9], [347.5, 9], [347.5, 17], [335.8, 17]]].map(([i, ...q]) => [i, ...q.flatMap(p => P(...p))]), // the bodies of the two houses, where they are drawn
     build({ T, photo, quad, put, box, tint, height, addObstacle, canvas, tex, own }) {
       const at = (g, c, x, z, a = 0, y = 0) => put(tint(g, c), x, z, a, height(x, z) + y);
       // the blue bin with a yellow lid at the end of the third path

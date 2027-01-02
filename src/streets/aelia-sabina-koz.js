@@ -62,6 +62,7 @@ export default () => ({
   // parked where the ride of 2025-09-04 shows them (and the black car inside the drive); all along the lane
   cars: [...[[482, 7], [545.5, 5], [551.5, 7], [578.2, 0], [583.8, 0], [649.3, 0], [654.8, 7], [662.8, 5], [682, 1]].map(([x]) => [x, +(south(x) + .25).toFixed(2), 96, 0]), [554.6, -32.4, 98, 0]],
   carmix: [[482, 7], [545.5, 5], [551.5, 7], [578.2, 0], [583.8, 0], [649.3, 0], [654.8, 7], [662.8, 5], [682, 1]].map(([x, m]) => [x, +(south(x) + .25).toFixed(2), m]).concat([[554.6, -32.4, 2]]),
+  outlines: [[219, 532, -68.4, 547.4, -68.4, 547.4, -60, 551, -60, 551, -54, 547.4, -54, 547.4, -52.4, 532, -52.4], [220, 571.6, -71, 598.6, -71, 598.6, -72, 610.1, -72, 610.1, -33, 598.6, -33, 598.6, -58.2, 571.6, -58.2]], // the house as drawn: its body for collisions and the small map
   ownhouses: [217, 219, 220],
   footprints: [[472.8, -56.5, 480.8, -56.5, 480.8, -58, 489, -58, 489, -67, 472.8, -67]], // the white house: not on the map
   partfences: [[0, [695, -86.1], [635.5, -90.6], [634.9, -80], [629.3, -80.6], [628.1, -35.9], [628.25, -26.2]]], // its south side ran 3-5 m inside the yard; the real wall is below

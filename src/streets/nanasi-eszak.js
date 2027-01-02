@@ -35,10 +35,11 @@ const PLANTS = [
 ];
 const SHOULDER = [...[-432, -450, -470, -490, -510, -531, -545].flatMap(z => [+(road(z) + 3.6).toFixed(2), z]), ...[-545, -531, -510, -490, -470, -450, -432].flatMap(z => [+(east(z) - 2.1).toFixed(2), z])];
 export default () => ({
+  outlines: [[402, 456, -452, 469, -452, 469, -443, 456, -443], [405, 460.5, -484, 475.5, -484, 475.5, -472, 460.5, -472]], // the house as drawn: its body for collisions and the small map
   ownhouses: [402, 405],
   // houses the map does not have, and the flat pavilion of the Terrasse
   footprints: [
-    [470.5, -496.5, 478, -496.5, 478, -486, 470.5, -486], [476, -520, 486, -520, 486, -498, 476, -498], [483, -541.5, 492, -541.5, 492, -531.5, 483, -531.5], [487, -564, 496, -564, 496, -553, 487, -553], [524, -507.5, 532, -507.5, 532, -497.5, 524, -497.5], [541, -561, 549, -561, 549, -547, 541, -547]],
+    [471, -496.5, 480, -496.5, 480, -486.5, 471, -486.5], [476, -520, 486, -520, 486, -498, 476, -498], [483, -541.5, 492, -541.5, 492, -531.5, 483, -531.5], [487, -564, 496, -564, 496, -553, 487, -553], [524, -507.5, 532, -507.5, 532, -497.5, 524, -497.5], [541, -561, 549, -561, 549, -547, 541, -547]],
   turns: [[440, -600, 560, -412]],
   nodice: [[470, -580, 545, -412], [461, 397, 466, 403] /* one tree of the dice on the stream path: adding plants anywhere reshuffles the dice of src/nature.js (tests/part.mjs: the ride to the bank stuck on it) */],
   // the service way of the map along the west side is a strip of bare earth and fallen leaves on the photos, not asphalt

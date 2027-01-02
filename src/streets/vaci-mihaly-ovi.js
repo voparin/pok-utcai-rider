@@ -75,7 +75,7 @@ export default () => {
     // clipped privet round the north-east corner of way 39 and beside the north mouth of walk 91
     hedges: [[1.1, 339, -55.8, 335, -56.4], [1.1, 334.8, -56.5, 334.8, -59.5, 336, -61.6, 338.2, -63, 343, -63.7], [.8, 379.2, -58, 382.4, -57.6], [.8, 380.4, -50.4, 382.6, -49.4]],
     ownhouses: [120],
-    footprints: [[340.4, -54.4, 356.9, -52.6, 356.1, -45.4, 370.3, -43.9, 369.3, -30, 337.7, -29.4]],
+    outlines: [[120, 340.4, -54.4, 356.9, -52.6, 356.1, -45.4, 370.3, -43.9, 369.3, -30, 337.7, -29.4]],
 
     build({ T, scene, own, map, height, put, box, tint, quad, canvas, tex, rng, addObstacle, door }) {
       const flat = (x, z, w, d, c, a = 0, y = .02) => put(tint(box(w, .012, d, 0, y, 0), c), x, z, a);

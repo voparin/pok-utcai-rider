@@ -12,6 +12,17 @@ import { height } from './terrain.js';
 import { all, STREETS } from './streets/index.js';
 import PART from './part.json';
 export const map = raw;
+for (const [i, ...p] of all('outlines')) map.b[i].p = p; // [index, x, z, ...]: the outline of a house that a street file draws itself (ownhouses), where the photos put it: without it the player ran into the map's old, undrawn house
+// The same for houses src/part.js draws smaller than, or beside, the outline of its data: the body is the drawn walls (tests/physical.mjs, "utkozotest kirajzolt targy nelkul"). Found by the first corner of the old outline, so that a reordered list cannot move the wrong house
+for (const [x, z, ...p] of [
+  [712.6, -276.6, [712.6, -276.6], [711.9, -270], [652, -276.7], [652.6, -283.1]], // the long shed ends at x 652
+  [701.1, -407.9, [701, -411], [722, -411], [722, -414.6], [730.5, -414.6], [730.9, -409.3], [730.9, -404.2], [729.5, -404.2], [729.5, -393.3], [722, -393.3], [722, -401], [701, -401]],
+  [716.5, -232.5, [715.2, -226.3], [724.4, -223.6], [725.3, -226.7], [716.1, -229.4]], // the buffet
+  [721.5, -176.9, [712.3, -182.4], [715.9, -182.4], [715.9, -178.3], [712.3, -178.3]],
+  [637.6, -191.4, [638, -192.3], [682, -187.2], [682, -184.2], [689.7, -183.3], [688.3, -168.6], [638, -173.8]], // the yellow house of src/streets/kadosa-kelet.js
+  [685.8, -4.4], // nothing stands there: the hut is drawn south of it and has its own body
+]) { const i = PART.solid.findIndex(q => q[0][0] === x && q[0][1] === z); if (i < 0) throw new Error(`no outline starts at ${x}, ${z} in src/part.json`); if (p.length) PART.solid[i] = p; else PART.solid.splice(i, 1); }
+export const solids = PART.solid;
 PART.houses = PART.houses.filter(h => !all('nopart').includes(h.id)).map(h => ({ ...h, ...all('repaint').find(q => q[0] === h.id)?.[1] })); // repaint: [id, fields] a street file corrects from its photos // nopart: houses of the Romai part's data that a street file draws itself
 for (const [i, p, w] of all('partroads')) PART.roads[i] = { ...PART.roads[i], p, ...(w && { w }) }; // [index, [x, z, ...], width?]: a way of that data redrawn where the photos show it
 for (const [i, ...p] of all('partfences')) PART.fences[i] = p; // [index, [x, z], ...]: a fence ring of that data redrawn where a street file has read the real line off its photos

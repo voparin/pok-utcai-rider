@@ -53,6 +53,7 @@ export default () => ({
     [...P(681, 5.4), 354, 1], [...P(687.5, 5.4), 340, 1], [...P(685.2, -4.8), 354, 1], [...P(689.3, -5.3), 354, 1]],
   repaint: [[1051016888, { rc: '#7a6a5c' }]], // the shed's weathered roof
   nopart: [265940290], // the promenade's data has the yellow house too, as a plain white one: this file draws it instead (its solid footprint stays)
+  outlines: [[480, 485, -237.9, 502, -237.9, 502, -232.3, 494.5, -232.3, 494.5, -231, 485, -231], [481, 510.3, -237, 525, -237, 525, -230.6, 510.3, -230.6]], // the house as drawn: its body for collisions and the small map
   ownhouses: [221, 480, 481],
   // the machine planted trees and shrubs in the parking bays, in the car park behind the hedge of Nánási út and in the pavilions: none of it is on the photos
   clear: [[478.5, -210.5, 3], [486.5, -210.5, 3.5], [506.5, -210.5, 3.5], [503, -212, 4], [504.5, -225.5, 3], [519.5, -224.5, 3], [487.5, -233.5, 3], [478.2, -236.8, 2], [479.5, -231.5, 3], [495.5, -233.5, 3],

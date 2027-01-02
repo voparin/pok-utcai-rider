@@ -68,7 +68,7 @@ Helyek: a hat fotó közös illesztése a térképi garázshoz (467) és a 29/B 
 | 327, 331–335 | ritkás fenyő a ház előtt; tuja és két lucfenyő a két ház közt | megépült (a fenyő lombja a fotón ritkább) |
 | 327–330 | deszkakapu fekete kerettel, vörös oszlop, betonoszlop lámpával (330) | megépült (a gépi oszlop 336-nál törölve) |
 | 330–359 | fehér fal barna lécmezőkkel (14–15 mező megszámolva), tetején futónövény | megépült |
-| 336–348 | fehér, lapos tetős ház két tömbbel, árnyékolókkal, terasszal | megépült (`ownhouses`; a térképi 255-ös körvonal 12 m-rel északabbra van, a mélysége onnan) |
+| 336–348 | fehér, lapos tetős ház két tömbbel, árnyékolókkal, terasszal | megépült (`ownhouses`, `outlines`; a térképi 255-ös körvonal 12 m-rel északabbra volt, a mélysége onnan) |
 | 341, 346, 351, 356 | csörgőfák a füves sávban (4) | megépült (±1,5 m) |
 | ~321 | piros autó a járdán (6 fotóból 3-on) | nem: „auto a jardan” szabály, hiánylistán |
 | ~323–339 | ideiglenes útszűkület-tábla (2025-09), kukák (egy napon) | kihagyva |
