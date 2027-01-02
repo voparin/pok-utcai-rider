@@ -6,7 +6,6 @@ Ezt olvasd először, utána csak azt, amire hivatkozik. Minden kiadás után fr
 - **Élő:** `d39d1c8`, <https://voparin.github.io/pok-utcai-rider/> (ezt a linket kapja a felhasználó). Utoljára kiment: a 317. út (sétaút a Vitorla utca keleti oldalán) s 0–150 szakasza.
 - **Számok:** fizikai hiba 0; rossz csatlakozás 0 a 632-ből; kősáv 1 (Péter utca, valódi); ajtó 327, elzárt 0, burkolt út nélkül 88; elzárt út 0 hibás a 9-ből; növényzet 74,2, alacsony növényzet 47,1, épület 54,3, égbolt 50,3, talaj 81,5 (alap: `tools/baseline.json`, legfeljebb 0,3-mal lehet alatta).
 - 411 útból 281-et nem dolgozott ki kézzel senki.
-- **Másolat a claude.ai-on:** slug `16ef2468-cf36-4b53-a817-24b501c22157`, a `base_version`-t a `get_artifact` adja; kiadás után `publish_files` a `dist/index.html`-lel. A felhasználónak: „frissítettem”.
 
 ## Félkész
 - **317. út, s 150–366 (a Keve utca keleti oldala):** a `wip-317` ágon (`82c72e8`) a `src/streets/keve-jarda.js` s 150 utáni része (kerítések, kapuk, fák, garázs, lámpák) és a hozzá tartozó `src/fences.js`-módosítás; nincs tesztelve, nincs a fotókkal összevetve. Az s 0–150 kész és kint van: az ágat ne olvaszd be egészben, csak az s 150 utáni elemeket vedd át a main fájljába. A félkész részben volt téves tábla, mindent fotón kell ellenőrizni.
@@ -23,10 +22,11 @@ Ezt olvasd először, utána csak azt, amire hivatkozik. Minden kiadás után fr
 3. Ha kész: `bash tools/accept.sh <worktree> <port> <way> <s0> <s1>`. Ez beolvasztja a maint, lefuttat minden szabályt, és elkészíti a fotó | játék lapokat nyárra és télre.
 4. **Minden lapot nézz meg.** Ezen nem spórolunk: a felhasználó kérte, hogy a minőség ne csökkenjen. Ha az agent tesztet vagy korlátot módosított, próbáld ki egy régi, hibás változaton is.
 5. Kiadás háttérben, a főmappából: `bash tools/release.sh "<message>" <ág>`. Kb. 7 perc, tíz sort ír ki, a teljes kimenet `tests/out/ship.log`. Közben a főmappához ne nyúlj.
-6. Másolat frissítése, ez a fájl frissítése, rövid jelentés magyarul a linkkel: mi épült, mi tér el, mit nem néztünk meg, romlott-e szám.
+6. Ez a fájl frissítése, rövid jelentés magyarul a linkkel: mi épült, mi tér el, mit nem néztünk meg, romlott-e szám.
 7. **Új szakasz, új session.** A felhasználó kérte, mert a hosszú session sok tokent visz.
 
 ## A felhasználóval egyeztetve
+- A claude.ai-os másolatot nem frissítjük többé (2027-01-02); csak a GitHub Pages él.
 - Nem kell utcánként engedélyt kérni a kiadáshoz, ha a kapu átengedi. Egyszerre egy agent.
 - Google Street View / Maps letöltő: nem. Belső terek: elengedve. Fizetős vagy regisztrációs forrás: nem.
 - Jelzett hiba: először szabály a tesztekbe, megszámolva az egész telepen, sor a `docs/visszajelzesek.md`-be, utána javítás.
