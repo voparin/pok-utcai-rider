@@ -3,17 +3,17 @@
 Ezt olvasd először, utána csak azt, amire hivatkozik. Minden kiadás után frissítsd; maradjon egy oldal. A régi előzmény a gitben van.
 
 ## Állapot (2027-01-02)
-- **Élő:** `4aa3892`, <https://voparin.github.io/pok-utcai-rider/> (ezt a linket kapja a felhasználó). Utoljára kiment: a 317. út (sétaút a Keve utca keleti oldalán) s 150–300 szakasza; az s 0–150 már korábban.
-- **Számok:** fizikai hiba 0; rossz csatlakozás 0 a 632-ből; kősáv 1 (Péter utca, valódi); ajtó 327, elzárt 0, burkolt út nélkül 88; elzárt út 0 hibás a 9-ből; növényzet 74,1, alacsony növényzet 47,1, épület 54,2, égbolt 50,3, talaj 81,5 (alap: `tools/baseline.json`, legfeljebb 0,3-mal lehet alatta).
+- **Élő:** `ecc6fc9`, <https://voparin.github.io/pok-utcai-rider/> (ezt a linket kapja a felhasználó). Utoljára kiment: a 317. út (sétaút a Keve utca keleti oldalán) vége, s 300–366; ezzel az egész út kész.
+- **Számok:** fizikai hiba 0; rossz csatlakozás 0 a 632-ből; kősáv 1 (Péter utca, valódi); ajtó 327, elzárt 0, burkolt út nélkül 88; elzárt út 0 hibás a 9-ből; ütközőtest kirajzolt tárgy nélkül 0 (új szabály, 18 volt), fal ütközőtest nélkül 18 (`wallNoBody`, csak számolva); növényzet 74,1, alacsony növényzet 47,1, épület 54,2, égbolt 50,3, talaj 81,5 (alap: `tools/baseline.json`, legfeljebb 0,3-mal lehet alatta).
 - 411 útból 281-et nem dolgozott ki kézzel senki.
 
 ## Félkész
-- **317. út, s 300–366 (a Keve utca keleti oldala, a vége):** a `wip-317` ágon (`82c72e8`) van róla teszteletlen vázlat a `src/streets/keve-jarda.js`-ben. Az ágat ne olvaszd be, csak a fotón igazolt elemeket vedd át; az s 150–300 részében több kapu 3–7 m-rel rossz helyen volt és téves tábla is akadt.
+- Nincs. A `wip-317` ág elavult, ne használd.
 
 ## Következő
-1. 317. út, s 300–366 (fent).
-2. Pók utca (68. és 10. út), 150 m-es darabokban.
-3. Utána `$PY tools/next.py` sorrendje (fotók száma, játszótér közelsége, név).
+A felhasználó a 317. út után megállást kért: a folytatást előbb vele kell megbeszélni (2027-01-02).
+1. Pók utca (68. és 10. út), 150 m-es darabokban.
+2. Utána `$PY tools/next.py` sorrendje (fotók száma, játszótér közelsége, név).
 
 ## Egy szakasz menete
 `PY=$HOME/.cache/pok-utcai-venv/bin/python`
@@ -33,6 +33,8 @@ Ezt olvasd először, utána csak azt, amire hivatkozik. Minden kiadás után fr
 
 ## Nyitva
 - 317. út s 0–150: a fák nincsenek egyenként leolvasva. s 150–300: s 226–251 kb. ±3 m, a 150-es ház tetőablakai és a sarokház Kadosa utcai kerítése (x 135-től) hiányzik; a hiányzó tárgyak a `docs/hianyzik.md` utolsó soraiban.
+- 317. út s 300–366: a helyek kb. ±1,5 m, s 345 fölött ±3 m; a 29/B féltetője, a garázs mögötti örökzöld és a Monostori sarok táblái hiányoznak; a (606, -425) gyalogút 1,2 m-es áthelyezése nincs fotóval összevetve.
+- A `wallNoBody` 18 helye nincs mind közelről megnézve (pl. 585, -57 és 582, -196: kb. 1 m-t be lehet menni).
 - A kétlábú utcanévtáblákat az egész telepen szabály rakja, nem fotó (`docs/hianyzik.md`).
 - A felhasználó még nem mondta, jó helyen állnak-e a Silvanus sétány korlátai.
 - Nincs ellenőrzés arra, hogy a lombok túl alacsonyan lógnak-e a parkoló autók fölé; 36 el nem döntött járdakivétel (`tools/onpath-ok.json`); valódi telefonon nem próbáltuk; két meg nem épített domb (kb. -426, 149 és -361, 149).
