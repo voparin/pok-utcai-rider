@@ -35,7 +35,7 @@ export default () => {
   // ---- trees read one by one. In the verge: planes, a birch, a purple-leaved plum; behind the fences a yew-like dark tree, a fig, the blue spruce and the thujas
   const tree = (kind, s, v, r, top, under, col) => [kind, ...P(s, v), 1, [r, top, under], ...(col ? [col] : [])];
   const PLANTS = [
-    tree('broad', 157, 4.2, 3.6, 9, 2.2), tree('broad', 172, 2.9, 3.2, 8, 2.2),
+    tree('broad', 172, 2.9, 3.2, 8, 2.2),
     tree('plane', 204.8, -.75, 4.6, 15, 4.5), tree('birch', 214, -.75, 2.4, 12, 3.5), tree('plane', 222, -.75, 3.2, 14, 5),
     tree('thuja', 220, 4, 2.2, 7, .4), tree('broad', 224.5, 2.7, 2, 4.4, 1),
     tree('bush', 231.5, -.75, .8, 3, -.2), tree('plum', 236, -.75, 2.8, 8.5, 2.6, [.45, .2, .3]), tree('broad', 243.5, -.75, 2.8, 8.5, 2.6),
@@ -64,7 +64,7 @@ export default () => {
     bays: [
       [111.2, -164.8, 113.3, -177, 118.6, -177, 116.8, -164.6],
       [114.8, -190, 120.1, -190, 120.2, -196, 123, -198, 124.5, -208, 117.8, -208],
-      band(160, 180.5, -3.1, -.9), // before the corner house the asphalt runs on to the kerb strip, under the flower tubs (2189790565140430)
+      band(158, 180.5, -3.1, -.9), // before the corner house the asphalt runs on to the kerb strip, under the flower tubs (2189790565140430)
     ],
     area: [[110.8, -157, 113.4, -177.2, 120, -177.2, 118, -157]],
     cars: [[113.8, -165.8, 82, 1], [114, -168.4, 82, 1], [114.4, -171, 82, 1], [115, -174.2, 82, 1]],

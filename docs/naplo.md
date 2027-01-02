@@ -33,3 +33,7 @@ Csatlakozás 5 → 0, keresztben fekvő kősáv 3 → 1, elzárt ajtó 1 → 0 (
 Kész: vonal, kerti utak, KEVE UTCA tábla, 2 tűzcsap, oszlop, bokor, 4 parkoló autó a járda mellett (a gépi parkoló a járdára lógott). s 150 után minden kivéve (`wip-317`-en megvan).
 Fizika rendben; „kihagyott autó” 49 → 52 (a járdára eső gépi autók helyett fotóról 4). Részletek: `docs/utcak/keve-jarda.md`.
 Átnézéskor javítva: a sövény kb. 2,5 m-rel a járda mellé került, a sarok aszfalt keskeny kősávval (nem térkő), a Varsa utca gyephézagos köve már nem fedi a járdát. `tools/pairs.py`: token nélkül a legközelebbi letöltött fotót veszi, nem áll le.
+
+## 317. sétaút (Keve utca keleti oldala), s 150–300 (2027-01-02)
+Kész: járdavonal, utcafronti kerítések kapukkal, oszlopok, kapuelőtető, virágtartók, szemetes, „Keve utca” táblák, fák egyenként, 3 lámpa, tűzcsap, 3 ház színe. `src/fences.js`: `nofences` mező (a térképi kerítésvonal kapuk nélkül futott volna).
+A 2025-09-11-i sorozat helye a Keve utcán hosszában 5–12 m-t téved: a helyeket a térképi házakhoz és a 2026-os sorozatokhoz igazítottam. Fizika rendben; a fatörlő körök 8 gépi fát vettek ki. Részletek: `docs/utcak/keve-jarda.md`.
