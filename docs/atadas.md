@@ -2,17 +2,17 @@
 
 Ezt olvasd először, utána csak azt, amire hivatkozik. Minden kiadás után frissítsd; maradjon egy oldal. A régi előzmény a gitben van.
 
-## Állapot (2026-12-30)
-- **Élő:** `da1e2c5`, <https://voparin.github.io/pok-utcai-rider/> (ezt a linket kapja a felhasználó). Utoljára kiment: Silvanus sétány autómentes szakasza a három korláttal, Rozgonyi Piroska utca, autóval elzárt utak, útcsatlakozások.
+## Állapot (2027-01-02)
+- **Élő:** `d39d1c8`, <https://voparin.github.io/pok-utcai-rider/> (ezt a linket kapja a felhasználó). Utoljára kiment: a 317. út (sétaút a Vitorla utca keleti oldalán) s 0–150 szakasza.
 - **Számok:** fizikai hiba 0; rossz csatlakozás 0 a 632-ből; kősáv 1 (Péter utca, valódi); ajtó 327, elzárt 0, burkolt út nélkül 88; elzárt út 0 hibás a 9-ből; növényzet 74,2, alacsony növényzet 47,1, épület 54,3, égbolt 50,3, talaj 81,5 (alap: `tools/baseline.json`, legfeljebb 0,3-mal lehet alatta).
-- 411 útból 282-t nem dolgozott ki kézzel senki.
+- 411 útból 281-et nem dolgozott ki kézzel senki.
 - **Másolat a claude.ai-on:** slug `16ef2468-cf36-4b53-a817-24b501c22157`, a `base_version`-t a `get_artifact` adja; kiadás után `publish_files` a `dist/index.html`-lel. A felhasználónak: „frissítettem”.
 
 ## Félkész
-- **317. út (észak–déli sétaút a parkban):** az `agent-a7b56dcc2b5400661` worktree-ben `src/streets/keve-jarda.js`, commit `82c72e8` (GitHubon: `wip-317` ág), nincs tesztelve, nincs a fotókkal összevetve. Folytatás új agenttel: ezt az ágat olvassza be, nézze át, és az `s 0–150` szakaszt fejezze be először.
+- **317. út, s 150–366 (a Keve utca keleti oldala):** a `wip-317` ágon (`82c72e8`) a `src/streets/keve-jarda.js` s 150 utáni része (kerítések, kapuk, fák, garázs, lámpák) és a hozzá tartozó `src/fences.js`-módosítás; nincs tesztelve, nincs a fotókkal összevetve. Az s 0–150 kész és kint van: az ágat ne olvaszd be egészben, csak az s 150 utáni elemeket vedd át a main fájljába. A félkész részben volt téves tábla, mindent fotón kell ellenőrizni.
 
 ## Következő
-1. 317. út (fent).
+1. 317. út, s 150–300, majd a vége (fent).
 2. Pók utca (68. és 10. út), 150 m-es darabokban.
 3. Utána `$PY tools/next.py` sorrendje (fotók száma, játszótér közelsége, név).
 
@@ -32,5 +32,6 @@ Ezt olvasd először, utána csak azt, amire hivatkozik. Minden kiadás után fr
 - Jelzett hiba: először szabály a tesztekbe, megszámolva az egész telepen, sor a `docs/visszajelzesek.md`-be, utána javítás.
 
 ## Nyitva
+- 317. út s 0–150: a fák nincsenek egyenként leolvasva; s 150 körül nincs fotó; a hiányzó tárgyak a `docs/hianyzik.md` utolsó soraiban.
 - A felhasználó még nem mondta, jó helyen állnak-e a Silvanus sétány korlátai.
 - Nincs ellenőrzés arra, hogy a lombok túl alacsonyan lógnak-e a parkoló autók fölé; 36 el nem döntött járdakivétel (`tools/onpath-ok.json`); valódi telefonon nem próbáltuk; két meg nem épített domb (kb. -426, 149 és -361, 149).
