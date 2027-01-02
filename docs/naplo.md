@@ -37,3 +37,7 @@ Fizika rendben; „kihagyott autó” 49 → 52 (a járdára eső gépi autók h
 ## 317. sétaút (Keve utca keleti oldala), s 150–300 (2027-01-02)
 Kész: járdavonal, utcafronti kerítések kapukkal, oszlopok, kapuelőtető, virágtartók, szemetes, „Keve utca” táblák, fák egyenként, 3 lámpa, tűzcsap, 3 ház színe. `src/fences.js`: `nofences` mező (a térképi kerítésvonal kapuk nélkül futott volna).
 A 2025-09-11-i sorozat helye a Keve utcán hosszában 5–12 m-t téved: a helyeket a térképi házakhoz és a 2026-os sorozatokhoz igazítottam. Átnézéskor: a törlőkörök helyett a gépi fák a fotó szerinti helyükre, fajtájukra javítva (treeClear 114 → 106); diófa, lucfenyő, három platán, téglaoszlopos kapu, zöld kapuk, sarki táblák megépítve; kiskapu s 283 → 276; `src/props.js`: `nosigns` mező. Részletek: `docs/utcak/keve-jarda.md`.
+
+## 317. sétaút, s 300–366 (2027-01-02)
+Kész: garázs, kerítések és kapuk, oszlopok, lámpaoszlop, fák, 29/B erkély, 3 „ház” színe (`looks.js`, `layouts.js`: 467 üres fal). Egy gépi oszlop törölve (`things-hand.json`).
+A fotósorozatok hosszában 5–9 m-re ellentmondanak: délen a térkép garázsa, északon az igazított kamerák döntöttek. Autó a járdára nem került.

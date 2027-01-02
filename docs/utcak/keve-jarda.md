@@ -1,8 +1,8 @@
-# Sétaút a Vitorla és a Keve utca keleti oldalán (317. út), s 0–300
+# Sétaút a Vitorla és a Keve utca keleti oldalán (317. út), s 0–366 (az út vége)
 
 Fájl: `src/streets/keve-jarda.js`. Források: 2025–26-os 360°-os fotók, szinte mind a Vitorla utcáról (a sétaúttól 5–14 m-re nyugatra).
 A helyek pontossága hosszában kb. 2,5 m, keresztben kb. 1 m; a fotósorozatok közt néhol 4 m az eltérés.
-s = méter a térképi vonal elejétől (130,-92). Az s 300 utáni rész a korábbi (gépi) vonal és 2,5 m szélesség. A `wip-317` vázlatból csak az került át, amit a fotókon külön is láttam.
+s = méter a térképi vonal elejétől (130,-92). A `wip-317` vázlatból csak az került át, amit a fotókon külön is láttam.
 
 ## A vonal
 - s 0–75: a Vitorla utca szegélye mögött, kb. 2 m széles aszfalt. A térképi vonaltól 1–4 m-re nyugatra.
@@ -11,30 +11,12 @@ s = méter a térképi vonal elejétől (130,-92). Az s 300 utáni rész a korá
 - s 115–150: nincs külön járda, a parkoló aszfaltja ér a fűig.
 - s 150–158: a parkoló orra körül, a nagy diófától délre (1080815575002537, 1108382891837500; kb. ±2 m).
 - s 158–181: a sarokház előtt a kerítésig aszfalt; s 183–198: átmegy a Kadosa utcán.
-- s 199–251: füves sáv, 1,4 m járda, kerítés; s 253–262: 1,8 m; s 264–300: 2,7 m járda közvetlenül a szegély mögött.
+- s 199–251: füves sáv, 1,4 m járda, kerítés; s 253–262: 1,8 m; s 264–308 és 317–331: kb. 2,8 m járda a szegélytől a kerítésig.
+- s 309–316: fű a fiatal fa körül, 1,3 m járda; s 334–366: füves sáv, 1,2 m járda, fehér kerítésfal.
 
 ## Tárgylista
 
-| hely (x, z) | fotó | mi | állapot |
-|---|---|---|---|
-| s 0–10 | 1738552610750914, 1427910902487290 | nyírt sövény a sarkon | a helye javítva: a járda mellé, kb. 2,5 m-rel közelebb (`vitorla-utca.js`; 1738552610750914, 908696144847958) |
-| 131,-94 | 908696144847958, 1551095943341507 | „zöld kapu a sövényben” | nem látszik, nem épült |
-| 125,-82 | 1427910902487290 | könyvtári irányjelző fa kerettel, kővel; a túloldalon áll, nem 122,-100-nál | hiányzik (más utca tárgya) |
-| 120,-99 | 1886331559390210 | nádfonatos tábla a sövény végén | hiányzik |
-| 117,-112 | 1886331559390210, 1433788442276883 | rozsdabarna bokor | megépült |
-| 120,-117 | 1433788442276883, 1756948535631808 | piros-fehér tűzcsap | megépült (hely a térképről) |
-| z -110 | 1433788442276883 | kerti út | megépült |
-| z -127 | 2209756993283781 | kerti út a kapuhoz | megépült (áthelyezve z -122-ről) |
-| z -134 | 1092429273138992 | kerti út | megépült |
-| 114,-135 | 966477859864357 | kék kuka sárga fedéllel | megépült (hely ±4 m) |
-| 111,-156 | 1651871843175555, 1139729645371006 | betonoszlop | megvolt (gépi lámpa) |
-| 113,-157 | 1440711960721792, 1596110735645854 | fehér csőkeretes tábla: KEVE UTCA | megépült (a félkész VITORLA UTCA felirata téves volt) |
-| 113,-159 | 1440711960721792, 1139729645371006 | piros tűzcsap | megépült |
-| z -164…-177 | 1013098297972740, 2645335572589854 | 3–4 merőleges autó a járdától nyugatra | megépült, 4 autó |
-| 120,-189 | 2235470534056956, 1111799011445939 | betonoszlop a járda szélén | megépült (lámpaként) |
-| 117,-187 | 1111799011445939 | 3 kuka (1 kék, 2 sárga fedelű) | gépi, 2 kék fedelű látszik a játékban |
-| z -190…-232 | 1420437496904307, 2134517490484291 | merőleges parkolás a garázsokig | gépi parkoló és autók, megtartva |
-| 125,-190 | 2235470534056956 | cégtábla a 140-es falán | hiányzik (a ház tárgya) |
+A teljes sor: a git előzményben (e fájl 2027-01-02 előtti változata). Nyitott belőle: könyvtári irányjelző (125,-82), nádfonatos tábla (120,-99), cégtábla a 140-es falán (125,-190), a 120,-117 tűzcsap helye a térképről.
 
 ## Tárgylista, s 150–300 (átnézve 2027-01-02; s; fotó)
 
@@ -60,9 +42,31 @@ s = méter a térképi vonal elejétől (130,-92). Az s 300 utáni rész a korá
 Házszínek: Keve 23 okkersárga (150), a krém kerítés mögötti ház homokszínű (253), a futónövényes ház barackszínű, földszintes (270) — `src/looks.js`, napos, borús és árnyékos fotó alapján.
 Lámpák: a gépi 132,-269; 135,-349; 138,-343; 143,-373 helyett három fotóról (s 200, 268, 295). Autó a járdán és a járda mellett nincs (egy sorozaton egy).
 
+## Tárgylista, s 300–366 (2027-01-02)
+
+Fotók: 1548974419962079, 990980713800406, 1494303395242013 (panoráma-kicsinyítés, dőlt), 1279885960110905, 1584584973105196, 2061383931170989.
+Helyek: délen a térkép garázskörvonalához (467-es „ház”), északon az igazított kamerákhoz kötve; a kettő közt ±4 m.
+
+| s | mi | állapot |
+|---|---|---|
+| 300–302 | zöld lemezkerítés a garázsig | megépült |
+| 302–307 | fehér, lapos tetős garázs fehér redőnykapuval, két kő sarokoszlop | megépült (a térképi doboz átszínezve) |
+| 307–329 | barna deszka- és léckerítés vörös lábazaton, vörös oszlopok, kiskapu postaládával (317–319) | megépült |
+| 309–316 | fű, fiatal fa, kőoszlopocska | megépült |
+| 318–328 | sárga ház (29/B), fa erkély piros virággal, magas fenyő előtte | megépült (ablakrend, tetőablakok nem) |
+| 329–332 | kétszárnyú deszkakapu fekete kerettel, vörös oszlop | megépült |
+| 333 | betonoszlop lámpával | megépült (a gépi oszlop 336-nál törölve) |
+| 332–362 | fehér kerítésfal barna vízszintes lécmezőkkel, tetején futónövény | megépült |
+| 335, 339 | tuja és lucfenyő a két ház közt | megépült (hely ±4 m) |
+| 343–358 | csörgőfák a füves sávban (4) | megépült (darab és hely ±3 m) |
+| 347–359 | fehér, lapos tetős ház | csak színe és teteje |
+| ~321 | piros autó a járdán (6 napból 3-on) | nem: a játék a járdára nem tesz autót |
+| ~323–339 | ideiglenes útszűkület-táblák (csak 2025-09), zöld kukák (egy napon) | kihagyva, ideiglenes |
+
 ## Nem ellenőrzött / bizonytalan
 - A fák egyenként nincsenek leolvasva a s 0–150 szakaszon; a játék lombja a fotóknál zöldebb, az őszi színek hiányoznak.
 - A házak ajtaihoz vezető utak vége (x 123–125) a fotón takart; a z -127-es út a falnál ér véget.
 - A 2025-09-11-i sorozat (1070…1956) helye hosszában 5–12 m-t téved; s 226–255 között ezért ±3 m.
 - A fák mérete szemre becsült; a tujasorok darabszáma nem számolt. A 150, 253, 270-es házak alakja, ablakrendje nincs átnézve.
+- s 366-nál (Monostori út sarok) nincs közeli fotó: a fehér fal vége (s 362) becsült.
 - A kapuk mintái (rács, ív) egyszerűsítve; s 150, 250 és 300 körül a `pairs.py` nem talál fotót; ezeket a `photos/thumbs` panorámáiból, kézzel vetettem össze.

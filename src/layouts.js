@@ -78,6 +78,8 @@ const PITCHED = Object.fromEntries([
 // backs of the houses south of Lőpormalom utca, stepping out towards the lane
 const BACK = { 7: ['W2.6 B3.4', 'g g'], 5: ['W3 N1.6 W', 'g g'], 3: ['B3.4 _', 'g g'], 1: ['W2.6', 'g'], 9: BARE, 0: ['_ W2.6 _1', BARE[0]], 8: ['_ N1.8 _', BARE[0]], 10: ['_ W2.6 _', BARE[0]], 2: BARE, 4: BARE, 6: BARE };
 export const WALLS = {
+  // the white garage of the Keve utca walk (src/streets/keve-jarda.js): blank walls; its roller door is drawn by the street file
+  '467_3': ['_', '_'], '467_0': ['_', '_'], '467_1': ['_', '_'], '467_2': ['_', '_'],
   ...Object.fromEntries([55, 57, 58, 59, 61, 62, 63, 56, 60].flatMap(b => Object.entries(BACK).map(([k, w]) => [b + '_' + k, w]))),
   ...PITCHED,
   ...TOWERS, ...BLOCKS, ...VIZI,
@@ -127,7 +129,7 @@ export const WALLS = {
 };
 // Storeys including the garage floor, where the map only counts flats
 export const storeys = (b, i) => FOUR.has(i) ? 4 : [75, 79, 82].includes(i) ? 5 /* Őrlő utca 1-17, counted on photos */ : b.k === 'apartments' && b.r === 'hipped' && b.l === 3 ? 4 : b.l;
-export const FLATS = new Set(Object.keys(WALLS).map(k => +k.split('_')[0]).filter(i => ![111, 121, 123, 185, 186, 187].includes(i))); // blocks of flats, even where the map does not say so
+export const FLATS = new Set(Object.keys(WALLS).map(k => +k.split('_')[0]).filter(i => ![111, 121, 123, 185, 186, 187, 467].includes(i))); // blocks of flats, even where the map does not say so
 // Side of the shed for each door, in the order of growing distance along the wall: R right of the steps as you face them, L left, - hidden on every photo
 export const SIDE = { '71_3': 'L', '71_5': 'L', '71_57': 'R', '71_59': 'R', '139_2': '-', '142_1': '-', '112_4': 'RRL', '113_4': 'RRL', '112_10': 'LRLR', '113_10': 'LRLR', '118_34': 'LRLR', '112_7': 'LLL', '113_7': 'RLL', '114_5': '-LR', '114_8': 'RR', '118_31': 'LL', '118_24': 'L', '148_12': 'LRR', '146_8': 'LLR', '148_19': 'RLR', '145_11': 'LRR', '149_18': 'LLR', '146_14': 'RR', '145_5': 'LL', '141_8': '-', '139_0': '-', '64_18': 'L', '64_20': 'L', '64_22': 'L', '136_4': 'L', '136_8': 'L', '135_26': '-', '140_6': '-', '141_6': '-' };
 const cache = {};
