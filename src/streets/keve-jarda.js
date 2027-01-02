@@ -1,6 +1,6 @@
 // The walk on the east side of Vitorla utca and Keve utca (way 317), s 0..366: from the corner by house 149 past house 140, across Kadosa utca and up Keve utca. Read off the 360-degree photos of 2025-26
 // (docs/utcak/keve-jarda.md). Places good to about 2.5 m along the walk, about 1 m across it (north of Kadosa utca the photo series disagree by up to 10 m along; the map's houses decided).
-// s 300..366: heights and order from the panoramas, places anchored to the map's garage outline in the south and to the aligned cameras in the north (about 3 m).
+// s 300..366: six panoramas fitted together to the map's garage and the map's outline of house 29/B (the cameras' own places are up to 9 m off along the street); good to about 1.5 m, 3 m north of s 345.
 // s = metres along the mapped way from the south, v = metres east of it.
 export default () => {
   // the mapped way itself (map.roads[317].p, unchanged since the trace): the frame every s and v from s 156 on is measured in
@@ -20,25 +20,24 @@ export default () => {
     // and wide, right behind the kerb (1501824228355001, 1573870463582331)
     ...row(264, -.05, 2.7), ...row(300, -.05, 2.7),
     // s 300..334: paved from the kerb to the fences, but for the grass round the young tree (990980713800406, 1494303395242013, 1279885960110905)
-    ...row(301, .3, 2.8), ...row(308, .3, 2.8), ...row(309, 1.15, 1.3), ...row(316, 1.15, 1.3), ...row(317, .3, 2.8), ...row(330.5, .3, 2.8), ...row(331.5, 1, 1.6),
-    // s 334..366: a strip of verge, then the walk along the white wall (1584584973105196, 2061383931170989)
-    ...row(333.5, 1.4, 1.2), ...row(362, 1.55, 1.2), 152.7, -437.5, 1.4];
+    ...row(301, .3, 2.8), ...row(308, .3, 2.8), ...row(309.5, 1.15, 1.3), ...row(317, 1.05, 1.25), ...row(318, .3, 2.8), ...row(329.5, .3, 2.8), ...row(330.5, 1, 1.6),
+    // s 331..366: a strip of verge, then the walk along the white wall (1584584973105196, 2061383931170989)
+    ...row(332, 1.4, 1.2), ...row(359, 1.55, 1.2), 152.7, -437.5, 1.4];
 
   // ---- the front fences, east of the walk: [s0, s1, v, kind]
   const FENCES = [
     [157.8, 159.8, 1.3, 'picket'], [160.4, 163.1, 1.3, 'pickgate'], [163.7, 169.2, 1.3, 'picket'], [169.8, 176.8, 1.35, 'brown'], [176.8, 180, 1.35, 'drive'], [180, 181, 1.35, 'brown'],
     [200.8, 204.4, 1.45, 'wall'], [204.4, 226, 1.45, 'cream'], [226.2, 227.5, 1.5, 'bars'], [227.9, 229, 1.5, 'blackgate'], [229.4, 243.8, 1.5, 'bars'], [243.8, 247.5, 1.5, 'greengate'], [248.1, 250.5, 1.5, 'bars'],
     [251, 254.5, 1.45, 'blackgate'], [254.9, 264.7, 1.45, 'lowstone'], [264.9, 267.3, 1.45, 'meshgate'], [268.5, 272, 1.45, 'greengate'],
-    [272, 275.9, 1.45, 'base'], [275.9, 277.1, 1.45, 'greengate'], [277.1, 284.3, 1.45, 'base'], [284.3, 285.8, 1.45, 'greengate'], [286.3, 291.2, 1.4, 'greenstone'], [291.6, 292.8, 1.4, 'browngate'], [293.2, 300, 1.4, 'greenstone'],
+    [272, 275.9, 1.45, 'base'], [275.9, 277.1, 1.45, 'greengate'], [277.1, 284.3, 1.45, 'base'], [284.3, 285.8, 1.45, 'greengate'], [286.3, 291.2, 1.4, 'greenstone'], [291.6, 292.8, 1.4, 'browngate'], [293.2, 299.4, 1.4, 'greenstone'],
   ];
   // s 300..362: [s0, v0, s1, v1, kind] (1548974419962079, 990980713800406, 1494303395242013, 1584584973105196, 2061383931170989)
-  const NORTH = [[300, 1.4, 301.6, 2.05, 'greenstone'], [307.1, 2.05, 310.1, 2.05, 'planks'], [310.5, 2.05, 316.9, 2.05, 'plinth'], [317.3, 2.05, 318.7, 2.05, 'plankgate'], [319.1, 2.05, 328.6, 2.05, 'plinth'],
-    [328.6, 2.05, 331.9, 2.05, 'wood'], [332.4, 2.35, 362, 2.35, 'white']];
+  const NORTH = [[299.95, 1.5, 301.8, 2.05, 'garagegate'], [307.1, 2.05, 310.4, 2.05, 'planks'], [310.8, 2.05, 316.7, 2.05, 'plinth'], [317.1, 2.05, 318.2, 2.05, 'plankgate'], [318.6, 2.05, 326.9, 2.05, 'plinth'],
+    [326.95, 2.05, 329.3, 2.05, 'wood'], [329.8, 2.35, 359.4, 2.35, 'white']];
   // [s, v, width, height, colour]: brick at the corner house, stone elsewhere
   const PILLARS = [...[160.1, 163.4, 169.5].map(s => [s, 1.3, .55, 1.5, '#824c3b']), [227.7, 1.5, .4, 1.75, '#7a6a55'], [229.2, 1.5, .4, 1.75, '#7a6a55'], [247.8, 1.5, .42, 1.75, '#8f7f66'], [250.75, 1.45, .42, 1.75, '#8f7f66'], [254.7, 1.45, .42, 1.75, '#8f7f66'],
     [267.8, 1.6, .55, 1.75, '#9a8467'], [286.05, 1.4, .45, 1.65, '#a08a6a'], [291.4, 1.4, .42, 2.05, '#a08a6a'], [293, 1.4, .42, 2.05, '#a08a6a'],
-    [302, 2.2, .55, 2.75, '#9a8467'], [306.85, 2.2, .55, 2.75, '#9a8467'], // the stone corners of the white garage
-    ...[310.3, 317.1, 318.95].map(s => [s, 2.05, .42, 1.85, '#85402f']), [332.15, 2.1, .42, 2.05, '#85402f']];
+    [299.7, 1.45, .45, 1.75, '#9a8467'], ...[310.6, 316.9, 318.4].map(s => [s, 2.05, .42, 1.85, '#6f3b2d']), [329.55, 2.1, .42, 2, '#6f3b2d']];
 
   // ---- trees read one by one. What the machine measured along this front (src/trees.json) is the same tree, a few metres off: KNOWN gives it its kind, size and place; PLANTS are the ones it missed
   const fix = (x, z, kind, s, v, r, top, under) => [x, z, kind, [r, top, under], null, P(s, v)];
@@ -52,7 +51,8 @@ export default () => {
     fix(135.8, -301.8, 'thuja', 223.5, 4.2, 2.6, 7.6, .3), // the broad dark evergreen (1496011798206312, 1147839370564607)
     fix(131, -309.5, 'broad', 233.5, -.75, 3.8, 9.6, 2.8), fix(132.5, -318.5, 'broad', 239.5, -.75, 3, 9, 2.8), // 1147839370564607, 1070345681612593
     fix(136.5, -321.5, 'broad', 249.6, -.75, 2.4, 9.5, 3.2), fix(133.5, -327.5, 'broad', 257.3, -.85, 4, 8.8, 2.8), // 1316345756534848, 1464220701463060, 1501824228355001
-    [149.5, -398.5, 'pine', [3.2, 13, 5], null, P(329, 3.9)], // the tall bare-trunked pine before the beige house (1279885960110905, 1584584973105196)
+    [149.5, -398.5, 'pine', [4.6, 13, 5.5], null, P(327, 3.9)], // the tall bare-trunked pine before the beige house (1279885960110905, 1584584973105196)
+    fix(151.5, -382.5, 'broad', 315.3, -.25, 2.9, 7, 2.1), // the young tree in the verge (990980713800406, 1494303395242013): the machine had put it in the garden, where no photo has one
   ];
   const tree = (kind, s, v, r, top, under, col) => [kind, ...P(s, v), 1, [r, top, under], ...(col ? [col] : [])], THUJA = [1.5, 1.35, .7];
   const PLANTS = [
@@ -66,16 +66,15 @@ export default () => {
     // shrubs: either side of the hydrant and before the end of the cream fence in the verge; over the wall, over the cream fence, behind the bars; at the foot of the tree at s 257
     ...[[206, -.85, .85, 3.1], [209.4, -.85, .9, 3.4], [225, -.85, .9, 3.6], [202.6, 2.9, 1.2, 3.3], [204.8, 2.9, 1.2, 3.3], [215.5, 2.6, 1.1, 2.7], [217.5, 2.6, 1.1, 2.7], [219.4, 2.6, 1.1, 2.7], [232, 2.6, 1.1, 2.9], [234, 2.6, 1.1, 2.9], [236, 2.6, 1.1, 2.9], [249.3, 2.7, 1.1, 2.9],
       [256.2, -.95, .7, .95], [257.6, -1, .7, .95]].map(([s, v, r, top]) => tree('bush', s, v, r, top, -.2)),
-    tree('sapling', 314.8, -.25, 2.5, 6.2, 2.1), // the young tree in the grass (990980713800406, 1494303395242013)
-    tree('spruce', 339, 12, 2.2, 11, 1), tree('thuja', 335, 9.5, 1, 7, .3), // between the beige and the white house (1584584973105196, 2061383931170989)
-    ...[343.5, 348, 352.5, 357.5].map(s => tree('broad', s, .1, 3, 7.6, 2.8)), // the row of golden rain trees in the verge (1584584973105196, 2061383931170989)
+    tree('spruce', 332.9, 12, 1.5, 10.5, 1), tree('spruce', 335.2, 13.5, 1.7, 10, 1), tree('thuja', 330.6, 10.5, .9, 5.6, .3), // between 29/B and the white house (1279885960110905, 1584584973105196, 2061383931170989)
+    ...[340.7, 346, 351.3, 356.4].map(s => tree('broad', s, .1, 3.3, 7.6, 2.8)), // the row of golden rain trees in the verge (1584584973105196, 2061383931170989)
   ];
 
   return {
     roads: [[317, ...WALK]],
     asphalt: [[127.8, -92.4, 127.8, -95.2, 124.6, -95.6, 123.4, -95.6, 124, -93.4], // the corner is paved up to the hedge (1738552610750914, 908696144847958)
       band(250.6, 254.8, -1.4, 1.5), // the drive across the verge
-      band(300, 308.5, -1.4, 2.15), band(316.5, 334.2, -1.4, 2.05)], // the garage drive and the gates
+      band(300, 308.5, -1.4, 2.15), band(317.3, 331, -1.4, 2.05)], // the garage drive and the gates
     known: KNOWN,
     hedges: [[2.2, ...P(255.2, 1.85), ...P(264.4, 1.85)]], // the creeper over the bars before the pink house
     noshrub: Array.from({ length: 56 }, (_, i) => [...P(198 + i * 3, 1.1), 3.3]),
@@ -97,8 +96,10 @@ export default () => {
       ...PLANTS],
     hydrants: [[113.4, -158.8], [120, -117], P(207.5, -.7)],
     lamps: [[119.9, -189.5, 8.4, null], // the concrete pole at the walk's edge, south of the parking
-      [...P(199.8, 1.15), 9, 270], [...P(268.4, 1.25), 8.4, 270], [...P(295.5, 1.2), 8.4, 270], [...P(332.8, 1.85), 8.4, 270]], // the concrete poles with a lamp north of Kadosa utca
-    build({ T, put, box, tint, height, addObstacle, canvas, tex, own }) {
+      [...P(199.8, 1.15), 9, 270], [...P(268.4, 1.25), 8.4, 270], [...P(299, 1.15), 8.4, 270], [...P(330, 1.75), 8.4, 270]], // the concrete poles with a lamp north of Kadosa utca
+    ownhouses: [232, 255], // 29/B has a tiled roof with dormers; the white house stands 12 m south of the map's old outline (three panoramas)
+    footprints: [[[335.8, 9], [343, 9], [343, 6], [348, 6], [348, 17], [335.8, 17]].flatMap(q => P(...q))],
+    build({ T, photo, quad, put, box, tint, height, addObstacle, canvas, tex, own }) {
       const at = (g, c, x, z, a = 0, y = 0) => put(tint(g, c), x, z, a, height(x, z) + y);
       // the blue bin with a yellow lid at the end of the third path
       at(box(.56, .95, .66, 0, .55, 0), '#1d3f78', 114.3, -135.3, -.14); at(box(.62, .08, .72, 0, 1.07, 0), '#d8b51e', 114.3, -135.3, -.14); addObstacle(114.3, -135.3, .35, 'bin');
@@ -119,8 +120,8 @@ export default () => {
         lowstone: { h: 1.45, foot: [.48, '#8d7b60'], pale: [.14, .022, '#1d2022'], pier: [2.4, .08, '#1d2022'] }, meshgate: { h: 1.75, foot: [.42, '#1d1f22'], pale: [.17, .012, '#202326'], pier: [1.2, .09, '#17191b'] },
         greengate: { h: 1.6, sheet: '#1f5443', pale: [.16, .03, '#16201e'], pier: [1.7, .1, '#16201e'] }, base: { h: 1.45, foot: [.3, '#9d988c'], pale: [.12, .025, '#1f2224'], pier: [2.4, .09, '#1f2224'] },
         greenstone: { h: 1.5, foot: [.45, '#86765e'], sheet: '#1e3f30', pier: [2.4, .07, '#23262a'] }, browngate: { h: 1.6, solid: ['#4a2d20', .06] },
-        planks: { h: 1.9, upright: [.2, .03, '#4f3322'] }, plinth: { h: 1.75, foot: [.36, '#8a3f30'], pale: [.15, .11, '#5a3523'] }, plankgate: { h: 1.7, pale: [.12, .095, '#4a2b1d'] },
-        wood: { h: 2, solid: ['#4a2f20', .07] }, white: { h: 1.85, foot: [1, '#e6e4de'], pier: [2.05, .3, '#e9e7e1', .08], level: [1.06, 1.82, .13, '#4d3326'] },
+        planks: { h: 1.9, upright: [.2, .03, '#4f3322'] }, plinth: { h: 1.75, foot: [.36, '#74402f'], pale: [.15, .13, '#5a3a29'] }, garagegate: { h: 1.6, foot: [.42, '#5b3528'], sheet: '#1f5443', pier: [.95, .06, '#16201e'] }, plankgate: { h: 1.7, pale: [.12, .095, '#4a2b1d'] },
+        wood: { h: 2, upright: [.14, 1, '#594236'] }, white: { h: 1.85, foot: [1, '#e6e4de'], pier: [2.05, .3, '#e9e7e1', .08], level: [1.06, 1.82, .13, '#4d3326'] },
       };
       const run = (a, b, kind) => {
         const k = KIND[kind], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], yaw = Math.atan2(-u[1], u[0]), q = t => [a[0] + u[0] * t, a[1] + u[1] * t];
@@ -143,15 +144,53 @@ export default () => {
       for (const [s0, v0, s1, v1, kind] of NORTH) run(P(s0, v0), P(s1, v1), kind);
       const turn = s => { const [x, z] = P(s), [x1, z1] = P(s + 1); return Math.atan2(-(z1 - z), x1 - x); }; // the turn that lays a box's length along the walk
       const on = (s, v, w, h, d, y, c) => at(box(w, h, d, 0, y + h / 2, 0), c, ...P(s, v), turn(s), 0);
-      on(330.25, 2, 3.4, .07, .11, 2.02, '#17191b'); for (const s of [328.65, 330.25, 331.85]) on(s, 2, .07, 2.05, .11, 0, '#17191b'); // the black frame of the wooden gate
-      // the fringe of the climber that shows over the top of the white wall: short uneven sprigs
-      for (let i = 0; i < 230; i++) { const s = 332.6 + i * .128 + (i * 5 % 7) * .02, h = .05 + (i * 11 % 13) * .012; on(s, 2.35 + ((i * 7 % 5) - 2) * .045, .07 + (i * 3 % 5) * .03, h, .06 + (i % 3) * .03, 1.82 + (i * 13 % 11) * .008, ['#4f6b2a', '#61812f', '#425b24'][i * 5 % 3]); }
-      // the white roller door of the garage and the dark edge of its flat roof
-      for (let i = 0; i < 11; i++) on(304.5, 2.16, 2.5, .185, .06, .02 + i * .19, i % 2 ? '#dfe0de' : '#edeeec'); on(304.5, 2.18, 2.7, .1, .08, 2.11, '#b9b7b0');
-      on(318.95, 1.82, .32, .24, .06, 1.15, '#1b1d1f'); // the black letter box on the gate pillar
-      on(311.6, .4, .18, .42, .18, 0, '#a8a49a'); addObstacle(...P(311.6, .4), .12, 'post'); // the stone post in the grass
-      // the wooden balcony at the south end of the beige house, with its red flowers
-      on(319.8, 5.05, 3.2, .14, 1.2, 2.75, '#6b4a33'); on(319.8, 4.48, 3.2, .07, .07, 3.75, '#6b4a33'); for (let i = 0; i <= 14; i++) on(318.25 + i * .22, 4.48, .09, .92, .04, 2.85, '#7a573c'); on(319.8, 4.4, 2.8, .16, .16, 3.82, '#b93a34');
+      on(328.1, 2, 2.45, .07, .11, 2.02, '#17191b'); for (const s of [326.95, 329.27]) on(s, 2, .07, 2.05, .11, 0, '#17191b'); // the black frame of the wooden gate
+      // the climber that shows along the top of the white wall: a low band of small turned leaves (1584584973105196, 2061383931170989)
+      { const h = k => Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1; for (let i = 0; i < 1300; i++) { const s = 329.9 + h(i) * 29.3, w = .05 + h(i + .3) * .07; at(box(w, w * .5, w * .8).rotateX(h(i + .5) * 3).rotateZ(h(i + .7) * 3).translate(0, 1.84 + h(i + .9) * (.08 + .09 * Math.sin(s * 2.3) ** 2), 0), ['#4f6b2a', '#61812f', '#425b24'][i % 3], ...P(s, 2.27 + h(i + .1) * .3), h(i + .2) * 6); } }
+      // the garage: stone corners, white roller door, the dark edge of its flat roof
+      for (const s of [302.25, 306.75]) on(s, 2.2, .5, 2.5, .3, 0, '#9a8467');
+      for (let i = 0; i < 11; i++) on(304.5, 2.16, 2.2, .185, .06, .02 + i * .19, i % 2 ? '#dfe0de' : '#edeeec'); on(304.5, 2.18, 2.4, .1, .08, 2.11, '#b9b7b0');
+      on(318.4, 1.82, .32, .24, .06, 1.15, '#1b1d1f'); // the black letter box on the gate pillar
+      on(311.9, .4, .18, .42, .18, 0, '#a8a49a'); addObstacle(...P(311.9, .4), .12, 'post'); // the stone post in the grass
+      // ---- the two houses, measured in the walk's own frame: s, v and height over the garden
+      const house = (S, V) => { const g = height(...P(S, V)), A = (s, v, y) => { const [x, z] = P(s, v); return [x, g + y, z]; };
+        return { A, blk: (s0, s1, v0, v1, y0, y1, c) => put(tint(box(s1 - s0, y1 - y0, v1 - v0, 0, (y0 + y1) / 2, 0), c), ...P((s0 + s1) / 2, (v0 + v1) / 2), turn(S), g),
+          face: (p, c) => { for (let i = 1; i + 1 < p.length; i++) { const t = [p[0], p[i], p[i + 1], p[i + 1]].map(q => A(...q)); put(quad(t, c), 0, 0, 0, 0); } },
+          tiles: (list, c) => { const X = [], U = []; for (const p of list) { const q = p.map(k => A(...k)), e = new T.Vector3().subVectors(new T.Vector3(...q[1]), new T.Vector3(...q[0])).normalize(), n = new T.Vector3().crossVectors(e, new T.Vector3().subVectors(new T.Vector3(...q[2]), new T.Vector3(...q[0]))).normalize(), f = new T.Vector3().crossVectors(n, e);
+            for (let i = 1; i + 1 < q.length; i++) for (const k of [q[0], q[i], q[i + 1]]) { const d = new T.Vector3(...k).sub(new T.Vector3(...q[0])); X.push(...k); U.push(d.dot(e) / 2.1, d.dot(f) / 2.1); } }
+            const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(X, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.computeVertexNormals(); const k = new T.Color(c); own.add(new T.Mesh(G, new T.MeshStandardMaterial({ map: photo.tiles, color: new T.Color(k.r / .248, k.g / .105, k.b / .058), roughness: .85, side: T.DoubleSide }))); } }; };
+      // 29/B (1584584973105196, 1279885960110905, 1494303395242013, 1548974419962079): beige, tiled roof hipped at the gable tips, two wall dormers, the eight-sided bay and the wooden balcony at the south end. The round room at the back (map only) is not drawn
+      { const { blk, face, tiles } = house(323, 11), W = '#d6bd92', WD = '#6b4733', CU = '#9a5238', GL = '#2b333a', w0 = 5.6, w1 = 16.3, a = 317.8, b = 327.9, rf = (v, up = 0) => 7.7 - Math.abs(v - 11) * .59 + up;
+        blk(a, b, w0, w1, -.6, 4.5, W);
+        for (const s of [a, b]) face([[s, w0, 4.4], [s, 9.1, 6.5], [s, 12.9, 6.5], [s, w1, 4.4]], W);
+        const s0 = a - .4, s1 = b + .4, side = (d, y) => [[s0, 11 + d * 5.9, rf(11 + d * 5.9) + y], [s1, 11 + d * 5.9, rf(11 + d * 5.9) + y], [s1, 11 + d * 1.86, 6.6 + y], [s1 - 1.6, 11, 7.7 + y], [s0 + 1.6, 11, 7.7 + y], [s0, 11 + d * 1.86, 6.6 + y]], tip = (s, r, y) => [[s, 9.14, 6.6 + y], [s, 12.86, 6.6 + y], [r, 11, 7.7 + y]];
+        tiles([side(-1, .08), side(1, .08), tip(s1, s1 - 1.6, .08), tip(s0, s0 + 1.6, .08)], '#704f40'); for (const d of [-1, 1]) face(side(d, 0), WD); // the boards under the tiles
+        // the bay: an eight-sided stair head, its own tiled hat
+        const O = [[317.8, 8.1], [315.8, 9.2], [313.8, 10.2], [313.7, 12.5], [315.9, 14], [317.8, 14]], big = O.map(([s, v]) => [s < 317 ? 316.9 + (s - 316.9) * 1.14 : s, 11.4 + (v - 11.4) * 1.12]);
+        for (let i = 0; i + 1 < O.length; i++) face([[...O[i], -.6], [...O[i + 1], -.6], [...O[i + 1], 5.05], [...O[i], 5.05]], W);
+        tiles(big.slice(1).map((q, i) => [[...big[i], 4.95], [...q, 4.95], [317.2, 11.4, 6.4]]), '#96624b');
+        // west front: wall dormers under flat tiled lids, two ground-floor windows, lamps, downpipes, the number
+        for (const s of [321.5, 324.9]) { blk(s - 1.05, s + 1.05, w0 - .03, w0 + 2.6, 4.38, 5.5, WD); blk(s - .85, s + .85, w0 - .06, w0, 4.45, 5.4, GL); for (const d of [-.85, 0, .85]) blk(s + d - .06, s + d + .06, w0 - .09, w0, 4.4, 5.45, '#8a5a3c');
+          tiles([[[s - 1.45, w0 - .75, 5.45], [s + 1.45, w0 - .75, 5.45], [s + 1.3, 9.2, 6.75], [s - 1.3, 9.2, 6.75]]], '#704f40'); face([[s - 1.45, w0 - .75, 5.38], [s + 1.45, w0 - .75, 5.38], [s + 1.3, 9.2, 6.68], [s - 1.3, 9.2, 6.68]], WD); }
+        for (const s of [321, 324.6]) { blk(s - .65, s + .65, w0 - .03, w0, 1.25, 2.5, '#4a3a30'); blk(s - .55, s + .55, w0 - .05, w0, 1.35, 2.4, GL); }
+        for (const s of [318.9, 322.9]) blk(s - .07, s + .07, w0 - .16, w0, 2.35, 2.65, '#1d1e20');
+        for (const s of [318, 323.9, 327.7]) blk(s - .05, s + .05, w0 - .12, w0 - .02, 0, 4.3, CU); blk(s0, s1, w0 - .6, w0 - .48, 4.18, 4.3, CU);
+        for (const [s, v] of [[319.7, 11.6], [322.6, 12]]) blk(s - .25, s + .25, v - .25, v + .25, 6.8, 8.4, '#e4e1d8'); // the two white chimneys
+        // the balcony round the south-west corner: floor, slats, corner post, red flowers
+        blk(314.6, 317.8, 5.8, 9.1, 2.8, 2.95, WD); blk(314.6, 317.8, 5.8, 5.87, 3.82, 3.9, WD); blk(314.6, 314.67, 5.8, 9.4, 3.82, 3.9, WD); blk(314.65, 314.8, 5.9, 6.05, -.4, 2.8, WD);
+        for (let i = 0; i < 20; i++) { blk(314.64 + i * .16, 314.76 + i * .16, 5.82, 5.86, 2.9, 3.85, '#8d6a4a'); blk(314.62, 314.66, 5.84 + i * .18, 5.97 + i * .18, 2.9, 3.85, '#8d6a4a'); }
+        for (let i = 0; i < 9; i++) blk(316 + i * .18, 316.2 + i * .18, 5.66, 5.84, 3.78, 3.95 + (i * 5 % 3) * .05, i % 3 ? '#b5302c' : '#55702f');
+        { const [c, g] = canvas(256, 128); g.clearRect(0, 0, 256, 128); g.fillStyle = '#4a2f22'; g.textAlign = 'center'; g.font = '700 92px serif'; g.fillText('29/B', 128, 96, 250); const m = new T.Mesh(new T.PlaneGeometry(.6, .3), new T.MeshStandardMaterial({ map: tex(c), alphaTest: .4, roughness: .8 })), [x, y, z] = house(323, 11).A(319.3, w0 - .03, 3.5); m.position.set(x, y, z); m.rotation.y = turn(323) + Math.PI; own.add(m); } }
+      // the white house (1584584973105196, 1279885960110905, 2061383931170989): the long flat-roofed body, the wing towards the street at its north end, slabs over the openings, terraces. The depth to the east (v 17) is the old outline's
+      { const { blk } = house(341, 11), W = '#e9e8e4', GR = '#62676b', BL = '#33312f', BR = '#6d5142';
+        blk(335.8, 347.5, 9, 17, -.6, 6.35, W); blk(335.7, 347.6, 8.9, 17.1, 6.35, 6.55, GR);
+        blk(343, 348, 6, 9, -.6, 5.45, W); blk(342.7, 349, 5.3, 9, 5.4, 5.65, GR);
+        blk(335.4, 343, 8.2, 9, 4.95, 5.2, GR); // the slab over the south part
+        for (const s of [336.6, 337.35, 338.1]) blk(s - .18, s + .18, 8.95, 9.02, 3.1, 4.75, BL);
+        blk(339.6, 341.7, 8.95, 9.02, 3.1, 4.7, BL); blk(343.6, 346.2, 5.95, 6.02, 3.1, 5, BL); blk(344.3, 345.4, 5.92, 6.02, 3.1, 5, BR);
+        blk(342.95, 343.02, 6.8, 8.7, 3.8, 4.8, BL); blk(342.92, 343.02, 7.7, 8.7, 3.8, 4.8, BR);
+        blk(338.5, 343, 7.2, 9, -.6, 3.05, W); blk(341.5, 348.6, 4.7, 6, -.6, 3, '#cfc6b4');
+        blk(340.4, 340.9, 12, 12.5, 6.5, 7.6, W); }
       // the arched canopy over the brown gate
       { const [a, b] = [P(290.2, 1.35), P(293.6, 1.35)], L = Math.hypot(b[0] - a[0], b[1] - a[1]), yaw = Math.atan2(-(b[1] - a[1]), b[0] - a[0]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
         for (let i = 0; i < 8; i++) { const t = -1 + (i + .5) / 4; at(box(L / 8 + .03, .05, 1).rotateZ(Math.atan(-t * .7)).translate(t * L / 2, 2.15 + .42 * (1 - t * t), 0), '#c9c0b2', ...m, yaw); } }
@@ -171,7 +210,6 @@ export default () => {
         const [x, z] = P(s, v), [x1, z1] = P(s + 1, v), p = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex(c), roughness: .8, side: T.DoubleSide })); p.position.set(x, height(x, z) + y, z); p.rotation.y = Math.atan2(-(z1 - z), x1 - x) + Math.PI; own.add(p); };
       plate(176.3, 1.24, 1.6, .74, .36, 'Keve utca', '23 → 17'); plate(180.5, 1.24, 1.66, .2, .2, '23');
       plate(201.6, 1.33, 1.38, .68, .28, 'Keve utca');
-      plate(324, 5.45, 3.1, .55, .3, '29/B');
     },
   };
 };

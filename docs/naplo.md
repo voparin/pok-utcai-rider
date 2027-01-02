@@ -39,5 +39,5 @@ Kész: járdavonal, utcafronti kerítések kapukkal, oszlopok, kapuelőtető, vi
 A 2025-09-11-i sorozat helye a Keve utcán hosszában 5–12 m-t téved: a helyeket a térképi házakhoz és a 2026-os sorozatokhoz igazítottam. Átnézéskor: a törlőkörök helyett a gépi fák a fotó szerinti helyükre, fajtájukra javítva (treeClear 114 → 106); diófa, lucfenyő, három platán, téglaoszlopos kapu, zöld kapuk, sarki táblák megépítve; kiskapu s 283 → 276; `src/props.js`: `nosigns` mező. Részletek: `docs/utcak/keve-jarda.md`.
 
 ## 317. sétaút, s 300–366 (2027-01-02)
-Kész: garázs, kerítések és kapuk, oszlopok, lámpaoszlop, fák, 29/B erkély, 3 „ház” színe (`looks.js`, `layouts.js`: 467 üres fal). Egy gépi oszlop törölve (`things-hand.json`).
-A fotósorozatok hosszában 5–9 m-re ellentmondanak: délen a térkép garázsa, északon az igazított kamerák döntöttek. Autó a járdára nem került.
+Kész: garázs, kerítések és kapuk, 2 lámpaoszlop, fák, a 29/B és a fehér ház fotóról megrajzolva (`ownhouses`: 232, 255). Egy gépi oszlop törölve (`things-hand.json`).
+Átnézéskor: a hat panorámát a térképi garázshoz és a 29/B-hez illesztve a kapuk, a lámpa és a fal 1,5–3 m-rel, a fehér ház 12 m-rel délebbre került; az erkély a déli végre. Az s 295,5-ös lámpa 299-re.
