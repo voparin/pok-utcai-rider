@@ -53,7 +53,7 @@ function streetSigns(scene, inB) { // Budapest style: white plate, district abov
   const P = [], N = [], U = [], I = [], posts = [];
   for (const { q, w, s } of nodes.values()) if (s.length > 1 && inB(...q)) {
     let at; for (let a = .8; a < 7 && !at; a += .5) for (const d of [w / 2 + 1.2, w / 2 + 2.6]) { const x = q[0] + Math.sin(a) * d, z = q[1] + Math.cos(a) * d; if (isGrass(x, z, .2) && bld(x, z) > .6) { at = [x, z]; break; } }
-    if (!at || posts.some(p => Math.hypot(p.x - at[0], p.z - at[1]) < 14)) continue; posts.push({ x: at[0], z: at[1] }); addObstacle(at[0], at[1], .08, 'post');
+    if (!at || all('nosigns').some(p => Math.hypot(p[0] - at[0], p[1] - at[1]) < 2) /* a street file: no such board on the photos */ || posts.some(p => Math.hypot(p.x - at[0], p.z - at[1]) < 14)) continue; posts.push({ x: at[0], z: at[1] }); addObstacle(at[0], at[1], .08, 'post');
     { const a = s[0].a; posts[posts.length - 1] = { x: at[0] + Math.sin(a) * .58, z: at[1] + Math.cos(a) * .58 }; posts.push({ x: at[0] - Math.sin(a) * .58, z: at[1] - Math.cos(a) * .58 }); }
     s.slice(0, 1).forEach((t, k) => { const i = names.indexOf(t.n); if (i < 0) return; const dx = Math.sin(t.a), dz = Math.cos(t.a), y = .62 + k * .27; for (const f of [1, -1]) { const e = P.length / 3; for (const [a, b] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { P.push(at[0] + dx * a * .55 * f + dz * f * .035, y + b * .24, at[1] + dz * a * .55 * f - dx * f * .035); N.push(dz * f, 0, -dx * f); U.push((a < 0 ? 324 : 0) / 1024, 1 - (i + 1 - b) / names.length); } I.push(e, e + 2, e + 1, e, e + 3, e + 2); } });
   }
